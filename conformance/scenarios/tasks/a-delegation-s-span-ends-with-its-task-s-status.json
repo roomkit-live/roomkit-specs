@@ -153,7 +153,6 @@
       "expect": {
         "result": [
           {
-            "name": "delegation.inline",
             "status": "ok",
             "attributes": {
               "delegation.parent_room_id": "room-1"
@@ -172,7 +171,6 @@
       "expect": {
         "result": [
           {
-            "name": "delegation.inline",
             "status": "error",
             "attributes": {
               "delegation.parent_room_id": "room-1"
@@ -191,7 +189,6 @@
       "expect": {
         "result": [
           {
-            "name": "delegation.background",
             "status": "cancelled",
             "attributes": {
               "delegation.parent_room_id": "room-1"

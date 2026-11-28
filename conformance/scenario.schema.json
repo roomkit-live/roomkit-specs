@@ -1050,7 +1050,7 @@
           }
         },
         "audit_files": {
-          "description": "How the files of the run's tool auditor and session auditor stand before the steps (\u00a715.8.3), each auditor then made before the steps, by one of: `nested`, each file under directories that do not exist yet; `unwritable`, each file's path a directory, so that every write fails and the runner reads no file; `lines`, per auditor, the JSON objects its file holds before the run, one per line, which it still holds first after the run.",
+          "description": "How the files of the run's tool auditor and session auditor stand before the steps (\u00a715.8.3), each auditor then made before the steps, by one of: `nested`, each file under directories of its own that do not exist yet; `unwritable`, each file's path a directory, so that every write fails and the runner reads no file; `lines`, per auditor, the JSON objects its file holds before the run, one per line, which it still holds first after the run.",
           "type": "object",
           "additionalProperties": false,
           "minProperties": 1,

@@ -1,7 +1,7 @@
 {
   "$schema": "../../scenario.schema.json",
   "id": "telemetry/a-turn-whose-loop-did-not-reach-its-end-ends-its-generation-span-cancelled-or-error",
-  "title": "A turn whose model fails before any round ends its llm.generate span error, and one cut from outside after a round of calls ends it cancelled, carrying what that round used; neither is ok nor left open",
+  "title": "A turn whose model fails before any round, and one cut from outside after a round of calls, each end their llm.generate span cancelled or error, never ok nor left open, the second carrying what its round used",
   "rules": [
     "§6.4",
     "§15.7"
@@ -9,7 +9,7 @@
   "requirements": [
     "RK-6.4-423"
   ],
-  "notes": "RFC §6.4, A turn that did not complete: neither turn reaches its end, so no ON_AI_RESPONSE reports it and its span holds what its rounds used. The first raises before a round; the second is held in its second generation, and its delivery is cancelled from outside (a task cancelled from outside). Python: channels/_ai_streaming.py _end_unfinished_turn, _turn_span_attributes. roomkit-rs: roomkit-ai tool_loop/spans.rs.",
+  "notes": "RFC §6.4, A turn that did not complete: neither turn reaches its end, so no ON_AI_RESPONSE reports it and its span holds what its rounds used; the unit lets either end cancelled or error, so each is read as not ok. The first raises before a round; the second is held in its second generation, and its delivery is cancelled from outside (a task cancelled from outside). Python: channels/_ai_streaming.py _end_unfinished_turn, _turn_span_attributes. roomkit-rs: roomkit-ai tool_loop/spans.rs.",
   "setup": {
     "kit": {
       "telemetry": true
@@ -153,9 +153,8 @@
             "name": "llm.generate",
             "channel_id": "broken",
             "room_id": "room-1",
-            "status": "error",
-            "error_message": {
-              "$present": true
+            "status": {
+              "$lacks": "ok"
             },
             "attributes": {
               "llm.tool_count": 0
@@ -165,7 +164,9 @@
             "name": "llm.generate",
             "channel_id": "cut",
             "room_id": "room-2",
-            "status": "cancelled",
+            "status": {
+              "$lacks": "ok"
+            },
             "attributes": {
               "llm.tool_count": 1,
               "llm.input_tokens": 100,

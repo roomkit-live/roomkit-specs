@@ -8,7 +8,7 @@
   "requirements": [
     "RK-15.6-011"
   ],
-  "notes": "Python: channels/base.py Channel.trace_enabled; core/mixins/channel_ops.py register_channel sets the framework handler. In part: every channel of a scenario is registered, so a channel holding a user callback alone, without the framework's handler, is not read.",
+  "notes": "Python: channels/base.py Channel.trace_enabled; core/mixins/channel_ops.py register_channel sets the framework handler. In part: every channel of a scenario is registered, so neither a channel holding a user callback alone, without the framework's handler, nor one holding no handler, which reads false, is read.",
   "requires_features": [
     "protocol_trace"
   ],

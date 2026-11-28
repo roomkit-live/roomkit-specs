@@ -3,7 +3,9 @@
   "id": "orchestration/an-auditor-whose-writes-fail-keeps-its-entries-and-fails-no-caller",
   "title": "When every write of an auditor's file fails, the audited call still answers the model, the application's record still returns, and each auditor keeps its entries in memory",
   "rules": [
-    "§15.8.3"
+    "§15.8.3",
+    "§15.8.1",
+    "§15.8.2"
   ],
   "requirements": [
     "RK-15.8.3-004"
