@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "0031a5c745614d6073c0dbe6286c1d25d25ef2743add49ce75a2b6721a0e18ff",
-  "corpus_sha256": "17def0cfcea68ff0b4907c7ef84d3d090aeab1f36dbb223e7d1e989ca0cefd37",
+  "corpus_sha256": "856ea7d821e3da90534077f535e73a8bb45a0718480de0770d6e12ff71310440",
   "python_commit": "49f123680f443c1d81841d7a194929d2f53fc03b",
-  "scenario_count": 4360,
+  "scenario_count": 4377,
   "sections": [
     {
       "section": "0",
@@ -596,6 +596,7 @@
         "routing/an-advisor-s-resolution-names-the-identity-on-the-binding-delivering-to-the-participant",
         "routing/an-advisor-s-resolution-on-an-unregistered-channel-does-not-open-the-room-of-the-key-s-recipient",
         "store/a-participant-id-the-room-has-is-refused-and-an-update-rewrites-a-record",
+        "store/a-participant-record-finds-the-newest-room-reaching-the-sender-through-the-channel",
         "verification/an-identity-s-id-on-a-channel-it-was-never-resolved-on-carries-no-verification"
       ]
     },
@@ -741,7 +742,8 @@
         "routing/the-name-on-a-binding-is-never-rewritten",
         "routing/the-record-names-the-sender-on-an-attach-whatever-the-channel-wrote",
         "routing/two-messages-with-no-address-on-one-missing-room-hold-a-room-each",
-        "routing/two-rooms-the-host-opened-each-take-their-own-correspondent"
+        "routing/two-rooms-the-host-opened-each-take-their-own-correspondent",
+        "store/a-binding-finds-the-newest-room-naming-the-sender-on-its-channel"
       ]
     },
     {
@@ -2900,6 +2902,7 @@
         "routing/a-room-the-host-opened-for-its-member-keeps-out-a-stranger-writing-after-her",
         "routing/two-customers-on-one-number-keep-a-conversation-each",
         "speaking/an-event-withheld-from-the-agent-is-not-among-what-its-policy-reads",
+        "store/a-conversation-read-takes-50-messages-by-default-a-refused-one-included",
         "streaming/a-reader-stopped-at-the-last-row-is-handed-no-end",
         "streaming/a-room-closed-mid-stream-ends-its-target-s-stream",
         "streaming/a-row-stored-after-its-agent-is-detached-is-blocked",
@@ -2943,9 +2946,7 @@
         "mapped_partial": 1,
         "unmapped": 10
       },
-      "decided_gaps": {
-        "step": 1
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "delivery/a-webhook-message-keeps-its-provider-s-id-as-its-provider-message-id",
@@ -2971,6 +2972,7 @@
         "store/a-held-key-refuses-every-write-without-changing-the-target-or-sequence",
         "store/a-key-is-looked-up-in-its-scope-by-lowest-index",
         "store/an-added-event-keeps-its-index-and-the-room-s-next-is-past-it",
+        "store/an-event-added-at-an-index-its-room-holds-is-refused-nothing-written",
         "store/concurrent-commits-take-each-rooms-own-sequence",
         "store/the-persistence-policy-delivers-an-event-it-keeps-out-of-the-timeline",
         "store/the-persistence-policy-stores-the-types-it-names-but-those-it-excludes"
@@ -3191,6 +3193,7 @@
         "reentrancy/routed-calls-from-a-room-s-deliveries-draw-on-its-cascade-s-budget",
         "regenerate/past-the-depth-limit-a-regeneration-asks-no-agent",
         "status/a-status-hook-s-call-is-as-deep-as-the-poster",
+        "store/a-count-without-a-filter-counts-every-row-and-with-one-what-a-page-serves",
         "streaming/chained-stream-past-the-cap",
         "tasks/a-delegated-agent-s-failed-stream-fails-its-task-once-every-stream-is-kept",
         "tasks/a-delegated-turn-past-the-depth-limit-is-not-asked",
@@ -4955,6 +4958,7 @@
         "steering/a-message-delivered-after-a-cut-gets-a-turn-of-its-own",
         "steering/a-message-during-a-tool-round-is-read-by-the-running-turn",
         "steering/a-message-handed-to-a-turn-then-cut-waits-for-the-next-turn",
+        "store/a-room-s-context-is-read-as-its-record-its-bindings-and-its-participants",
         "store/the-persistence-policy-delivers-an-event-it-keeps-out-of-the-timeline",
         "streaming/a-room-turn-its-reader-stopped-tells-its-caller-cancelled",
         "streaming/a-room-turn-its-reader-stopped-while-the-model-reasoned-tells-its-caller-cancelled",
@@ -5499,6 +5503,8 @@
         "routing/two-messages-with-no-address-on-one-missing-room-hold-a-room-each",
         "routing/two-rooms-the-host-opened-each-take-their-own-correspondent",
         "routing/what-names-the-sender-s-identity-is-their-own",
+        "store/a-binding-finds-the-newest-room-naming-the-sender-on-its-channel",
+        "store/a-participant-record-finds-the-newest-room-reaching-the-sender-through-the-channel",
         "store/a-read-leaves-the-message-delivered",
         "store/an-unlink-changes-whom-a-later-message-resolves-to-not-the-conversation",
         "tenancy/routing-stays-within-the-organization"
@@ -8592,6 +8598,7 @@
         "resilience/concurrent-messages-take-their-own-index",
         "rooms/a-hook-that-closes-the-room-refuses-its-event",
         "rooms/the-delivery-cursor-follows-the-lane",
+        "store/the-delivered-index-reads-minus-one-until-a-compare-and-set-moves-it",
         "streaming/a-streamed-row-s-commit-waits-for-the-room-lock",
         "streaming/a-streamed-row-s-hooks-run-without-the-room-lock",
         "tasks/a-delegated-turn-s-metadata-updates-wait-for-the-room-s-lock",
@@ -8719,10 +8726,11 @@
         "unmapped": 70
       },
       "decided_gaps": {
-        "step": 21
+        "step": 1
       },
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
+        "discussion/a-result-to-post-is-kept-with-the-room-s-private-state-until-it-is-committed",
         "executors/a-turn-on-another-executor-whose-rows-the-store-fails-to-read-runs-without-them",
         "hooks/a-hook-s-context-holds-a-refused-row-an-agent-s-history-leaves-out",
         "inbound/a-kit-s-inbound-rate-limit-refuses-a-channel-s-excess-messages",
@@ -8739,15 +8747,26 @@
         "rooms/public-timeline-keeps-its-pagination-and-audit-options",
         "routing/a-sender-resolves-to-the-address-linked-in-the-channel-s-form",
         "store/a-binding-exists-as-get-binding-finds-it",
+        "store/a-binding-finds-the-newest-room-naming-the-sender-on-its-channel",
+        "store/a-binding-is-read-by-its-room-and-channel-and-listed-in-the-order-first-added",
         "store/a-change-s-target-written-alone-marks-its-edits-once-deleted",
+        "store/a-conversation-read-takes-50-messages-by-default-a-refused-one-included",
+        "store/a-count-without-a-filter-counts-every-row-and-with-one-what-a-page-serves",
         "store/a-delivery-record-alone-writes-an-event-s-results",
+        "store/a-kit-s-whole-room-write-reads-the-room-under-the-lock-it-writes-under",
         "store/a-metadata-patch-removes-its-unset-keys-then-merges-its-own-and-writes-nothing-else",
+        "store/a-participant-deleted-from-its-room-is-no-longer-listed-there",
         "store/a-participant-id-the-room-has-is-refused-and-an-update-rewrites-a-record",
+        "store/a-participant-record-finds-the-newest-room-reaching-the-sender-through-the-channel",
         "store/a-read-leaves-the-message-delivered",
         "store/a-read-marker-is-the-highest-index-read-and-never-moves-back",
         "store/a-room-by-channel-is-the-oldest-bound-of-the-status-asked",
         "store/a-room-exists-from-its-creation-to-its-deletion",
+        "store/a-room-is-created-once-under-its-id-and-the-room-it-holds-is-kept",
         "store/a-room-is-written-only-while-it-holds-what-the-write-read",
+        "store/a-room-s-context-is-read-as-its-record-its-bindings-and-its-participants",
+        "store/a-room-s-private-state-is-kept-apart-from-its-metadata-and-goes-with-the-room",
+        "store/a-room-update-writes-the-whole-record-and-keeps-the-counters-the-store-holds",
         "store/a-task-is-read-by-its-id-and-rewritten-whole",
         "store/a-thread-summary-counts-the-replies-received-and-the-last",
         "store/a-timeline-read-takes-50-events-by-default-and-none-at-a-limit-of-0",
@@ -8758,6 +8777,7 @@
         "store/an-address-belongs-to-one-identity-of-an-organization-per-channel-type",
         "store/an-empty-room-read-gets-no-marker-and-its-markers-go-with-it",
         "store/an-identity-is-read-back-with-each-of-its-fields",
+        "store/an-observation-added-is-listed-with-its-room-s",
         "store/an-unlink-changes-whom-a-later-message-resolves-to-not-the-conversation",
         "store/an-update-of-a-task-the-store-lacks-is-refused",
         "store/deleting-a-room-answers-whether-the-store-held-it",
@@ -8766,6 +8786,9 @@
         "store/identity-resolution-reads-the-organization-it-names-and-none-reads-none",
         "store/link-address-links-to-an-identity-of-the-organization-it-names",
         "store/reattached-binding-moves-behind-existing-streaming-targets",
+        "store/rooms-are-found-by-organization-status-and-metadata",
+        "store/rooms-are-listed-50-and-found-100-at-a-time-by-default",
+        "store/the-delivered-index-reads-minus-one-until-a-compare-and-set-moves-it",
         "store/the-kit-marks-and-reads-a-room-s-markers-for-its-organization",
         "store/the-latest-room-follows-the-bindings-and-rooms-the-store-holds",
         "store/the-latest-room-is-the-newest-the-greatest-id-breaking-a-tie",
@@ -8800,9 +8823,7 @@
         "mapped_partial": 2,
         "unmapped": 29
       },
-      "decided_gaps": {
-        "step": 2
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "delivery/a-retried-delivery-keeps-its-successful-provider-receipt",
@@ -8841,12 +8862,17 @@
         "rooms/a-host-s-metadata-change-merges-its-keys-and-a-concurrent-writer-s-stand",
         "rooms/timers-whose-records-the-persistence-policy-keeps-out-still-pause-and-close",
         "store/a-blank-key-is-stored-as-no-key",
+        "store/a-count-without-a-filter-counts-every-row-and-with-one-what-a-page-serves",
         "store/a-delivery-record-alone-writes-an-event-s-results",
         "store/a-held-key-refuses-every-write-without-changing-the-target-or-sequence",
         "store/a-key-is-looked-up-in-its-scope-by-lowest-index",
+        "store/a-kit-s-whole-room-write-reads-the-room-under-the-lock-it-writes-under",
         "store/a-participant-id-the-room-has-is-refused-and-an-update-rewrites-a-record",
+        "store/a-room-is-created-once-under-its-id-and-the-room-it-holds-is-kept",
+        "store/a-room-update-writes-the-whole-record-and-keeps-the-counters-the-store-holds",
         "store/a-write-naming-an-event-or-a-room-the-store-lacks-is-refused-nothing-written",
         "store/an-added-event-keeps-its-index-and-the-room-s-next-is-past-it",
+        "store/an-event-added-at-an-index-its-room-holds-is-refused-nothing-written",
         "store/an-update-of-a-task-the-store-lacks-is-refused",
         "store/concurrent-commits-take-each-rooms-own-sequence",
         "store/the-persistence-policy-delivers-an-event-it-keeps-out-of-the-timeline",
@@ -9949,7 +9975,7 @@
         "unmapped": 197
       },
       "decided_gaps": {
-        "step": 6
+        "step": 5
       },
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
@@ -10018,6 +10044,7 @@
         "discussion/a-restarted-process-takes-the-discussion-back",
         "discussion/a-result-a-closing-process-did-not-post-is-posted-by-the-next-uninstall-after-later-messages",
         "discussion/a-result-s-post-that-comes-second-is-a-replay-and-stores-nothing",
+        "discussion/a-result-to-post-is-kept-with-the-room-s-private-state-until-it-is-committed",
         "discussion/a-room-holding-a-discussion-refuses-what-it-cannot-share",
         "discussion/a-room-moves-from-a-swarm-to-a-discussion-and-back",
         "discussion/a-room-of-another-organization-is-not-asked-about",
@@ -19610,12 +19637,7 @@
       "id": "RK-8.1-009",
       "section": "8.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1912",
-        "note": "Python's stores raise EventIndexTakenError and roomkit-rs's StoreError::EventIndexTaken (RMK-2190); needs that error's name in the runners' table, read from store.add_event."
-      }
+      "links": []
     },
     {
       "id": "RK-8.1-011",
@@ -36534,12 +36556,7 @@
       "id": "RK-14.1-007",
       "section": "14.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1976",
-        "note": "No error name for a refused duplicate room: README's error table has none, and neither runner maps the store's error."
-      }
+      "links": []
     },
     {
       "id": "RK-14.1-008",
@@ -36557,12 +36574,7 @@
       "id": "RK-14.1-010",
       "section": "14.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1976",
-        "note": "No store.update_room step: the whole-record write and what it keeps are not called directly."
-      }
+      "links": []
     },
     {
       "id": "RK-14.1-011",
@@ -36580,23 +36592,13 @@
       "id": "RK-14.1-013",
       "section": "14.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1976",
-        "note": "No store.list_rooms step."
-      }
+      "links": []
     },
     {
       "id": "RK-14.1-014",
       "section": "14.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1976",
-        "note": "No store.find_rooms step."
-      }
+      "links": []
     },
     {
       "id": "RK-14.1-015",
@@ -36620,23 +36622,13 @@
       "id": "RK-14.1-018",
       "section": "14.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1976",
-        "note": "No store.load_room_context step."
-      }
+      "links": []
     },
     {
       "id": "RK-14.1-019",
       "section": "14.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1976",
-        "note": "No store.get_conversation step."
-      }
+      "links": []
     },
     {
       "id": "RK-14.1-020",
@@ -36648,45 +36640,25 @@
       "id": "RK-14.1-021",
       "section": "14.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1976",
-        "note": "No store.get_delivered_index step; the room record's delivered_index, which §13.5's scenarios read, is the cursor, not this operation."
-      }
+      "links": []
     },
     {
       "id": "RK-14.1-022",
       "section": "14.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1976",
-        "note": "No store.advance_delivered_index step."
-      }
+      "links": []
     },
     {
       "id": "RK-14.1-023",
       "section": "14.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1976",
-        "note": "No store.get_private_state step."
-      }
+      "links": []
     },
     {
       "id": "RK-14.1-024",
       "section": "14.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1976",
-        "note": "No store.set_private_state step."
-      }
+      "links": []
     },
     {
       "id": "RK-14.1-025",
@@ -36698,34 +36670,19 @@
       "id": "RK-14.1-026",
       "section": "14.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1976",
-        "note": "No store.find_room_id_by_binding step: routing reaches it through the default router, whose scenarios cite §10.4."
-      }
+      "links": []
     },
     {
       "id": "RK-14.1-027",
       "section": "14.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1976",
-        "note": "No store.find_room_id_by_participant step: routing reaches it through the default router, whose scenarios cite §10.4."
-      }
+      "links": []
     },
     {
       "id": "RK-14.1-028",
       "section": "14.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1976",
-        "note": "No store step for the two room finders."
-      }
+      "links": []
     },
     {
       "id": "RK-14.1-029",
@@ -36761,12 +36718,7 @@
       "id": "RK-14.1-034",
       "section": "14.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1976",
-        "note": "No store.get_event_count step."
-      }
+      "links": []
     },
     {
       "id": "RK-14.1-035",
@@ -36808,12 +36760,7 @@
       "id": "RK-14.1-041",
       "section": "14.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1976",
-        "note": "No store.get_binding step; the kit's get_binding answers channel_not_bound, not the store's null, and no scenario asserts store.add_binding's result."
-      }
+      "links": []
     },
     {
       "id": "RK-14.1-042",
@@ -36837,12 +36784,7 @@
       "id": "RK-14.1-045",
       "section": "14.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1976",
-        "note": "No store.list_bindings step; the kit's list_bindings is the kit's read."
-      }
+      "links": []
     },
     {
       "id": "RK-14.1-046",
@@ -36860,12 +36802,7 @@
       "id": "RK-14.1-048",
       "section": "14.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1976",
-        "note": "No store.delete_participant or store.list_participants step."
-      }
+      "links": []
     },
     {
       "id": "RK-14.1-049",
@@ -36942,12 +36879,7 @@
       "id": "RK-14.1-060",
       "section": "14.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1976",
-        "note": "No store.add_observation or store.list_observations step."
-      }
+      "links": []
     },
     {
       "id": "RK-14.1-061",
@@ -37017,23 +36949,13 @@
       "id": "RK-14.1-070",
       "section": "14.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1976",
-        "note": "No store.get_event_count step."
-      }
+      "links": []
     },
     {
       "id": "RK-14.1-071",
       "section": "14.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1976",
-        "note": "No store.get_event_count step."
-      }
+      "links": []
     },
     {
       "id": "RK-14.1-072",
@@ -37185,12 +37107,7 @@
       "id": "RK-14.3-015",
       "section": "14.3",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1976",
-        "note": "No error name for a refused duplicate room: README's error table has none, and neither runner maps the store's error."
-      }
+      "links": []
     },
     {
       "id": "RK-14.3-016",
@@ -37208,12 +37125,7 @@
       "id": "RK-14.3-018",
       "section": "14.3",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1976",
-        "note": "Needs a store.update_room step held against a concurrent commit."
-      }
+      "links": []
     },
     {
       "id": "RK-14.3-019",
@@ -41725,12 +41637,7 @@
       "id": "RK-19.7.5-144",
       "section": "19.7.5",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1931",
-        "note": "Hold a post-mode task result before commit, inspect its persisted private record and verify it is absent from public room metadata."
-      }
+      "links": []
     },
     {
       "id": "RK-19.7.5-145",

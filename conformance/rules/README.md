@@ -32,18 +32,18 @@ proof: a scenario can cite a unit without covering all of it.
 | [§5 Data Models](section-5.md) | 184 | 171 | 9 | 4 | 0 | 169 | 677 | 0 | 0 | 0 | 0 | 0 |
 | [§6 Channel System](section-6.md) | 661 | 644 | 7 | 10 | 0 | 531 | 2818 | 0 | 58 | 2 | 58 | 0 |
 | [§7 Permission Model](section-7.md) | 85 | 84 | 0 | 1 | 0 | 83 | 339 | 0 | 0 | 0 | 0 | 0 |
-| [§8 Event System](section-8.md) | 177 | 176 | 1 | 0 | 0 | 158 | 1261 | 0 | 15 | 0 | 15 | 0 |
+| [§8 Event System](section-8.md) | 177 | 176 | 1 | 0 | 0 | 159 | 1262 | 0 | 14 | 0 | 14 | 0 |
 | [§9 Hook System](section-9.md) | 350 | 343 | 3 | 4 | 0 | 333 | 1343 | 0 | 0 | 0 | 0 | 0 |
 | [§10 Processing Pipelines](section-10.md) | 652 | 631 | 7 | 14 | 0 | 592 | 2278 | 0 | 0 | 0 | 0 | 0 |
 | [§11 Identity Resolution](section-11.md) | 110 | 108 | 2 | 0 | 0 | 99 | 389 | 0 | 3 | 0 | 3 | 0 |
 | [§12 Voice and Realtime Media](section-12.md) | 1299 | 1185 | 73 | 38 | 3 | 855 | 1144 | 0 | 1 | 2 | 0 | 0 |
 | [§13 Resilience and Error Handling](section-13.md) | 97 | 88 | 7 | 2 | 0 | 74 | 277 | 0 | 13 | 0 | 15 | 0 |
-| [§14 Storage Interface](section-14.md) | 110 | 107 | 1 | 2 | 0 | 77 | 155 | 0 | 23 | 0 | 23 | 0 |
+| [§14 Storage Interface](section-14.md) | 110 | 107 | 1 | 2 | 0 | 99 | 181 | 0 | 1 | 0 | 1 | 0 |
 | [§15 Observability](section-15.md) | 71 | 58 | 11 | 1 | 1 | 41 | 65 | 0 | 13 | 0 | 11 | 5 |
 | [§16 Integration Surfaces](section-16.md) | 12 | 4 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [§17 Security Considerations](section-17.md) | 78 | 62 | 16 | 0 | 0 | 36 | 181 | 0 | 15 | 0 | 14 | 4 |
 | [§18 Design Principles](section-18.md) | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| [§19 Multi-Agent Orchestration](section-19.md) | 569 | 562 | 3 | 3 | 1 | 506 | 1944 | 0 | 46 | 0 | 19 | 27 |
+| [§19 Multi-Agent Orchestration](section-19.md) | 569 | 562 | 3 | 3 | 1 | 507 | 1945 | 0 | 45 | 0 | 18 | 27 |
 | [§20 Memory System](section-20.md) | 63 | 62 | 0 | 1 | 0 | 58 | 244 | 0 | 2 | 0 | 2 | 0 |
 | [§21 Tool Access Control](section-21.md) | 216 | 201 | 13 | 2 | 0 | 159 | 933 | 0 | 40 | 0 | 31 | 14 |
 | [§22 Delivery Strategies](section-22.md) | 144 | 130 | 5 | 8 | 1 | 93 | 291 | 0 | 29 | 0 | 11 | 19 |
