@@ -116,21 +116,6 @@
       "card": "RMK-1979",
       "note": "step: a read of the metrics the runner's telemetry mock records, beside telemetry.spans: the RECOMMENDED voice metric names, Python emitting two of them as named (suspect RMK-1977)."
     },
-    "RK-15.6-010": {
-      "class": "step",
-      "card": "RMK-1979",
-      "note": "Needs a trace callback registered with on_trace and a protocols filter, which no runner step registers."
-    },
-    "RK-15.6-011": {
-      "class": "step",
-      "card": "RMK-1979",
-      "note": "Needs a channel's trace_enabled read, which no runner step reads."
-    },
-    "RK-15.6-014": {
-      "class": "step",
-      "card": "RMK-1979",
-      "note": "Needs sync and async trace callbacks registered with on_trace, which no runner step registers."
-    },
     "RK-15.6-015": {
       "class": "phase6",
       "card": "RMK-1979",
@@ -146,45 +131,10 @@
       "card": "RMK-1979",
       "note": "step: a voice backend or realtime transport that emits a protocol trace: the session-binding fallback, which a voice channel resolves."
     },
-    "RK-15.7-008": {
-      "class": "step",
-      "card": "RMK-1979",
-      "note": "Needs a store's delivery cursor spans in telemetry.spans, whose kinds hold no store span."
-    },
-    "RK-15.7-009": {
-      "class": "step",
-      "card": "RMK-1979",
-      "note": "Needs the inbound and delivery spans, which carry the addresses and the provider error, and a span's error_message: telemetry.spans has neither kind and returns no attribute or error."
-    },
     "RK-15.8.1-015": {
       "class": "step",
       "card": "RMK-1979",
       "note": "Needs an audited producer of the implementation's own, such as an MCP tool's isError result; the runners wrap scripted tools only."
-    },
-    "RK-15.8.1-023": {
-      "class": "step",
-      "card": "RMK-1979",
-      "note": "Needs a ToolAuditor of the scenario's own handed to audit_tool_handler."
-    },
-    "RK-15.8.2-014": {
-      "class": "step",
-      "card": "RMK-1979",
-      "note": "Needs a step that records an application's own entry on the session auditor."
-    },
-    "RK-15.8.3-003": {
-      "class": "step",
-      "card": "RMK-1979",
-      "note": "Needs an auditor whose file's parent directories do not exist yet."
-    },
-    "RK-15.8.3-004": {
-      "class": "step",
-      "card": "RMK-1979",
-      "note": "Needs an auditor whose file write fails."
-    },
-    "RK-15.8.3-005": {
-      "class": "step",
-      "card": "RMK-1979",
-      "note": "Needs an auditor file that holds lines before the run, so that a scenario sees them kept."
     },
     "RK-17.2-017": {
       "class": "step",
@@ -916,11 +866,6 @@
       "card": "RMK-1922",
       "note": "Expose an instrumented task completion callback and shutdown grace/unwind observations, including the callback that persists after cancellation and its log."
     },
-    "RK-23.3-094": {
-      "class": "step",
-      "card": "RMK-1922",
-      "note": "The telemetry fixture must expose delegation spans and their terminal status to compare success, worker failure and cancellation."
-    },
     "RK-23.3-095": {
       "class": "step",
       "card": "RMK-1922",
@@ -1319,16 +1264,6 @@
       "class": "step",
       "card": "RMK-1940",
       "note": "Needs a scripted model that streams text alone (generate_stream), in both runners."
-    },
-    "RK-6.4-423": {
-      "class": "step",
-      "card": "RMK-1951",
-      "note": "Needs telemetry.spans to report a span's status and what it carries; it reports name and ids only."
-    },
-    "RK-6.4-424": {
-      "class": "step",
-      "card": "RMK-1951",
-      "note": "Needs telemetry.spans to report a span's status; it reports name and ids only."
     },
     "RK-6.4-456": {
       "class": "step",

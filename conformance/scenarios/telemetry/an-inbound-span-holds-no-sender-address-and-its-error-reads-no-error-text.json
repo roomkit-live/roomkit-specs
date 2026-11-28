@@ -1,0 +1,140 @@
+{
+  "$schema": "../../scenario.schema.json",
+  "id": "telemetry/an-inbound-span-holds-no-sender-address-and-its-error-reads-no-error-text",
+  "title": "With the default telemetry configuration, a message's framework.inbound span carries no sender address, and a call that failed ends it error with a message that reads the failure's class, the same for two failures whose texts differ",
+  "rules": [
+    "§15.7"
+  ],
+  "requirements": [
+    "RK-15.7-009"
+  ],
+  "notes": "TelemetryConfig.record_sensitive_data is off by default. Each failure's text names a sender's address; the two spans' error_message are equal, so neither reads its text. In part: the delivery span's recipient and provider error (a transport channel over a scripted provider, feature transport_provider, not in the suite yet) and a provider handed alone are not read. Python: telemetry/base.py sensitive, span_error. roomkit-rs: telemetry/open.rs sender_attributes, fail_error.",
+  "setup": {
+    "kit": {
+      "telemetry": true,
+      "store_faults": true
+    },
+    "channels": [
+      {
+        "id": "ws",
+        "type": "websocket",
+        "category": "transport"
+      },
+      {
+        "id": "out",
+        "type": "websocket",
+        "category": "transport"
+      }
+    ],
+    "rooms": [
+      {
+        "id": "room-1",
+        "bindings": [
+          {
+            "channel_id": "ws"
+          },
+          {
+            "channel_id": "out"
+          }
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "call": "process_inbound",
+      "room_id": "room-1",
+      "message": {
+        "channel_id": "ws",
+        "sender_id": "alice@example.org",
+        "content": {
+          "type": "text",
+          "body": "Hello."
+        }
+      }
+    },
+    {
+      "store_fault": "commit_event",
+      "fail": "no room left for what alice@example.org sent"
+    },
+    {
+      "call": "process_inbound",
+      "room_id": "room-1",
+      "message": {
+        "channel_id": "ws",
+        "sender_id": "alice@example.org",
+        "content": {
+          "type": "text",
+          "body": "Again."
+        }
+      },
+      "expect": {
+        "error": "store_failed"
+      }
+    },
+    {
+      "store_fault": "commit_event",
+      "fail": "the disk refused bob@example.org"
+    },
+    {
+      "call": "process_inbound",
+      "room_id": "room-1",
+      "message": {
+        "channel_id": "ws",
+        "sender_id": "bob@example.org",
+        "content": {
+          "type": "text",
+          "body": "Hi."
+        }
+      },
+      "expect": {
+        "error": "store_failed"
+      }
+    },
+    {
+      "idle": true
+    },
+    {
+      "call": "telemetry.spans",
+      "site": "owner",
+      "kind": "framework.inbound",
+      "name": "framework.inbound",
+      "expect": {
+        "result": [
+          {
+            "status": "ok",
+            "error_message": null,
+            "attributes": {
+              "sender_id": {
+                "$absent": true
+              }
+            }
+          },
+          {
+            "status": "error",
+            "error_message": {
+              "$as": "failure"
+            },
+            "attributes": {
+              "sender_id": {
+                "$absent": true
+              }
+            }
+          },
+          {
+            "status": "error",
+            "error_message": {
+              "$as": "failure"
+            },
+            "attributes": {
+              "sender_id": {
+                "$absent": true
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "expect": {}
+}

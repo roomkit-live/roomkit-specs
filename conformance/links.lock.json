@@ -7757,11 +7757,20 @@
     "RK-15.6-009": {
       "media/an-emitted-protocol-trace-reaches-its-room-observer": "716eafa4832d86af894a7be4c9772b8d4a3dad5f9559e085df0f88e96876ba23"
     },
+    "RK-15.6-010": {
+      "media/a-trace-callback-is-handed-the-traces-its-protocols-allow": "505e96eb530a03c66a7f6fa0bf5b1952b73628110afa6a8beadd03a359a97357"
+    },
+    "RK-15.6-011": {
+      "media/a-registered-channel-s-trace-is-enabled-by-the-framework-s-handler": "e2de844f0d8d27c29bddd4e61cff5fcecd5137728380c5d455c1108ab29c9834"
+    },
     "RK-15.6-012": {
       "media/a-trace-naming-only-a-session-reaches-a-room-through-a-voice-channel-alone": "c2947c477f90e6034effe49d9c1fd7f48ed8b0b1224a41c585bf459b59808a17"
     },
     "RK-15.6-013": {
       "media/an-emitted-protocol-trace-reaches-its-room-observer": "9cdb5b18bf4becca99ff232ef9f508c3dd63abefc34c52726427757408e88a37"
+    },
+    "RK-15.6-014": {
+      "media/an-async-trace-callback-runs-as-a-task-and-holds-up-no-emitter": "8c963ed1f3df90fbccb2af2a85016f7b17957fcc476083eafe7252d62ed0035c"
     },
     "RK-15.6-017": {
       "media/an-emitted-protocol-trace-reaches-its-room-observer": "00c120ba265e88d12b5256e986145d213df3f274a59b2108c80ba621b8ac6f05"
@@ -7777,6 +7786,12 @@
     },
     "RK-15.7-007": {
       "executors/a-built-channel-parents-its-generation-to-the-owner-broadcast": "cb8c1ad42547827923076ac77547ccb0322e3efce9c3e1c0f33bf4743e74d6f7"
+    },
+    "RK-15.7-008": {
+      "telemetry/the-delivery-cursor-s-store-spans-are-children-of-their-message-s-inbound-span": "1c776314ff35c53dbeecaf64be68999253f713793a0ad501dc6d0c3a12c16a1a"
+    },
+    "RK-15.7-009": {
+      "telemetry/an-inbound-span-holds-no-sender-address-and-its-error-reads-no-error-text": "aa7d4d5929f609d4716d7c97778a85df8db96498e4647275b1c182b08188ac3a"
     },
     "RK-15.8.1-004": {
       "orchestration/an-audited-answer-reaches-the-model-unchanged": "614110e910d24bb3a0bd8fdb9478a2a2cbbb8ea43c18c26220b01f2cc3f24717",
@@ -7831,6 +7846,9 @@
       "orchestration/an-audited-answer-reaches-the-model-unchanged": "db5e18a0e56e53336acaf1cda3988166785e5e86d97d5ea2555f3d05b2c2ec89",
       "orchestration/an-audited-call-is-recorded-by-how-it-ended": "db5e18a0e56e53336acaf1cda3988166785e5e86d97d5ea2555f3d05b2c2ec89"
     },
+    "RK-15.8.1-023": {
+      "orchestration/an-audited-call-is-recorded-to-a-tool-auditor-of-the-integrator-s-own": "60289c174364cdee40c540e6204339f3da619be6296b33ba4943ed34235e6c29"
+    },
     "RK-15.8.2-004": {
       "orchestration/a-session-auditor-records-the-sessions-and-the-tool-calls": "33a4cfb647f8510b0fc7d491566addb683057dd439ea92af163b1ed53d20814b"
     },
@@ -7861,10 +7879,22 @@
     "RK-15.8.2-013": {
       "orchestration/a-session-auditor-records-the-sessions-and-the-tool-calls": "ea4d4c4e13910adb0b8b0b907f71801d5e7518ea4759b9c093eaa8b4480f047c"
     },
+    "RK-15.8.2-014": {
+      "orchestration/an-application-s-error-entry-takes-its-place-in-the-session-timeline": "5f1298af926123331f01d2c6f8dcfc7145402fc6264a184148faa0a1ed06f03a"
+    },
     "RK-15.8.3-002": {
       "orchestration/a-session-auditor-records-the-sessions-and-the-tool-calls": "e4b46af065d4d7bbba74781a17172755e0bf02c0df081f456d89b9c81ea4592c",
       "orchestration/an-audited-answer-reaches-the-model-unchanged": "e4b46af065d4d7bbba74781a17172755e0bf02c0df081f456d89b9c81ea4592c",
       "orchestration/an-audited-call-is-recorded-by-how-it-ended": "e4b46af065d4d7bbba74781a17172755e0bf02c0df081f456d89b9c81ea4592c"
+    },
+    "RK-15.8.3-003": {
+      "orchestration/an-auditor-creates-the-missing-directories-of-its-file": "6b7fd064bf8252ca81c769394322285e7114c1b45a8011ce87297502000911b5"
+    },
+    "RK-15.8.3-004": {
+      "orchestration/an-auditor-whose-writes-fail-keeps-its-entries-and-fails-no-caller": "0bcc9079e0d4a348fe8e92d415db60a65c7522c8d33117395ee30f6ea8fdc019"
+    },
+    "RK-15.8.3-005": {
+      "orchestration/an-auditor-appends-after-the-lines-its-file-already-holds": "c5c9db649c8f0263b0010bd7e2908b56a8ce028fa83df9e83f0ffcc386d2fa12"
     },
     "RK-15.9-002": {
       "hooks/feedback-comes-once-the-on-feedback-hooks-have-ended": "387ad7a6a7b44f47a5b468165307f4a4b372923d0c728538746a6249eae53eb6",
@@ -13739,6 +13769,9 @@
     "RK-23.3-093": {
       "tasks/a-failed-task-with-nothing-to-say-is-handed-back-as-failed": "c2060cdfde9b27d6f720dbbc3fcfa456d26af084f799c145ce69b864dc4ae574"
     },
+    "RK-23.3-094": {
+      "tasks/a-delegation-s-span-ends-with-its-task-s-status": "ad52024caca6866c253b91395a5b014bcf8824b36f911ef287a3012aef3f0dc8"
+    },
     "RK-23.3-098": {
       "tasks/a-failed-background-preparation-keeps-its-child-and-reports-no-task": "7c4e04ea6dad607c3a6bd45b82390d083948df67610773e49e169836016d3b06",
       "tasks/a-failed-inline-preparation-keeps-its-child-and-reports-no-task": "7c4e04ea6dad607c3a6bd45b82390d083948df67610773e49e169836016d3b06"
@@ -18835,6 +18868,12 @@
       "tools/continuation-error-after-tool-streaming": "518c7e716f4088791ec9c53e064ad6c957196f354cb52c84fedccf49cd25608f",
       "tools/continuation-error-before-tool-non-streaming": "518c7e716f4088791ec9c53e064ad6c957196f354cb52c84fedccf49cd25608f",
       "tools/continuation-error-before-tool-streaming": "518c7e716f4088791ec9c53e064ad6c957196f354cb52c84fedccf49cd25608f"
+    },
+    "RK-6.4-423": {
+      "telemetry/a-turn-whose-loop-did-not-reach-its-end-ends-its-generation-span-cancelled-or-error": "a7d7085069bd4032f2370635f88b0bf8d95b885dfc737036f0181e733e478abf"
+    },
+    "RK-6.4-424": {
+      "telemetry/a-turn-that-reached-its-end-cancelled-or-error-ends-its-span-with-that-status": "b78a15c1b763f410f445dbfcafcbf1a7732831febb344d3e549f4028b8eb5a79"
     },
     "RK-6.4-425": {
       "ai-router/a-generation-the-router-hands-over-keeps-the-turn-s-later-rounds": "24591107f4607774af9a5f2fc3b454475449b570dad103f5ddd62f7684b2a9fe",
