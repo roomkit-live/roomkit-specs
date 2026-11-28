@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "8056d548f29c869136db8755bda7fd75d96b84de2c0131e9fbab67aba158624a",
-  "corpus_sha256": "199986df6b2ca84e24884af26c1644def5a5aaafa898d27abe416deb34b0eb78",
+  "corpus_sha256": "810cd3bf18bb60cb831658909dcb69b69c638926ea74991d0fed603d2b44d257",
   "python_commit": "49f123680f443c1d81841d7a194929d2f53fc03b",
-  "scenario_count": 4496,
+  "scenario_count": 4515,
   "sections": [
     {
       "section": "0",
@@ -9476,11 +9476,13 @@
       "mapping": {
         "unmapped": 6
       },
-      "decided_gaps": {
-        "step": 3
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
-      "candidate_scenarios": []
+      "candidate_scenarios": [
+        "local-skills/a-reference-the-model-names-whose-link-leads-out-is-not-read",
+        "local-skills/a-script-whose-link-leads-out-never-reaches-the-executor",
+        "local-skills/a-skill-md-is-read-only-as-a-regular-file-inside-its-skill"
+      ]
     },
     {
       "section": "18",
@@ -11734,11 +11736,13 @@
       "mapping": {
         "unmapped": 11
       },
-      "decided_gaps": {
-        "step": 2
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
+        "local-skills/a-gate-neither-a-text-nor-a-list-of-texts-refuses-the-skill",
+        "local-skills/a-gate-the-line-reader-cannot-read-whole-refuses-the-skill",
+        "local-skills/a-skill-that-cannot-be-loaded-is-refused-not-marked-unavailable",
+        "local-skills/the-line-reader-reads-no-field-from-a-line-indented-under-a-key",
         "served-skills/frontmatter-brackets-open-at-once-are-read-to-64-quoted-ones-counted",
         "served-skills/frontmatter-is-read-to-65536-characters-and-no-more",
         "served-skills/frontmatter-nesting-is-read-to-64-levels-and-no-deeper"
@@ -11756,6 +11760,8 @@
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
+        "local-skills/closed-tool-names-are-the-patterns-only-unavailable-skills-gate",
+        "local-skills/register-returns-the-metadata-of-its-one-skill",
         "realtime/a-backend-is-offered-what-it-may-call-and-refused-the-rest-in-the-common-order",
         "realtime/a-denied-or-skill-closed-tool-is-refused-before-its-arguments-are-read",
         "realtime/a-skill-activation-declares-no-denied-tool",
@@ -11863,12 +11869,15 @@
         "mapped_partial": 4,
         "unmapped": 32
       },
-      "decided_gaps": {
-        "step": 5
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "instructions/a-standalone-turn-keeps-the-agent-s-prompt-tools-and-skills",
+        "local-skills/closed-tool-names-are-the-patterns-only-unavailable-skills-gate",
+        "local-skills/discover-returns-how-many-skills-it-registered",
+        "local-skills/get-metadata-reads-a-skill-s-metadata-and-null-for-a-name-it-lacks",
+        "local-skills/get-unavailable-reason-reads-a-mark-s-reason-and-null-otherwise",
+        "local-skills/register-returns-the-metadata-of-its-one-skill",
         "realtime/an-activation-on-a-realtime-session-checks-its-requires-against-the-declared-tools",
         "role-policy/a-skill-hint-keeps-the-role-restriction-non-streaming",
         "role-policy/a-skill-hint-keeps-the-role-restriction-streaming",
@@ -12124,11 +12133,14 @@
         "mapped_partial": 1,
         "unmapped": 19
       },
-      "decided_gaps": {
-        "step": 6
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
+        "local-skills/a-directory-discovery-cannot-scan-fails-it",
+        "local-skills/a-failed-discovery-leaves-the-registry-as-it-was",
+        "local-skills/a-skill-that-cannot-be-loaded-is-refused-not-marked-unavailable",
+        "local-skills/discovery-fails-by-default-on-a-skill-it-cannot-load-and-names-it",
+        "local-skills/lenient-discovery-is-asked-for-and-skips-what-it-cannot-load",
         "served-skills/a-copy-that-cannot-record-a-shared-refusal-serves-nothing-and-undoes-nothing",
         "served-skills/a-copy-that-would-list-past-the-bound-fails-and-leaves-its-source",
         "served-skills/a-replacement-is-checked-once-the-replaced-name-s-marks-are-gone",
@@ -12145,11 +12157,14 @@
         "mapped_partial": 3,
         "unmapped": 7
       },
-      "decided_gaps": {
-        "step": 3
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
+        "local-skills/a-reference-is-read-where-its-links-lead-and-refused-outside",
+        "local-skills/a-reference-that-is-no-regular-file-is-not-read",
+        "local-skills/a-reference-the-model-names-whose-link-leads-out-is-not-read",
+        "local-skills/a-script-whose-link-leads-out-never-reaches-the-executor",
+        "local-skills/a-skill-md-is-read-only-as-a-regular-file-inside-its-skill",
         "realtime/the-channel-s-own-declared-tools-pass-the-declared-check",
         "role-policy/script-denied-non-streaming",
         "role-policy/script-denied-streaming",
@@ -12200,8 +12215,7 @@
         "unmapped": 73
       },
       "decided_gaps": {
-        "phase6": 2,
-        "step": 1
+        "phase6": 2
       },
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
@@ -12212,6 +12226,7 @@
         "served-skills/a-dynamic-skill-s-approval-is-told-it-has-no-fingerprint",
         "served-skills/a-file-the-held-entry-does-not-list-is-refused-unread-and-the-skill-stays-active",
         "served-skills/a-label-another-server-holds-is-refused",
+        "served-skills/a-listing-without-its-cache-members-is-read-as-complete",
         "served-skills/a-lookup-the-server-refuses-answers-that-it-serves-no-such-skill",
         "served-skills/a-replacement-is-checked-once-the-replaced-name-s-marks-are-gone",
         "served-skills/a-served-skill-s-read-never-reaches-another-server",
@@ -38123,34 +38138,19 @@
       "id": "RK-17.8-002",
       "section": "17.8",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1986",
-        "note": "The skills fixture writes each skill to a directory, but no step stages a name that resolves outside it only once resolved (a symlink); the traversal scenarios refuse a parent segment by its name."
-      }
+      "links": []
     },
     {
       "id": "RK-17.8-003",
       "section": "17.8",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1986",
-        "note": "No step swaps a skill file between its check and its read, or makes a skill's SKILL.md resolve outside its directory."
-      }
+      "links": []
     },
     {
       "id": "RK-17.8-004",
       "section": "17.8",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1986",
-        "note": "No step stages a script name that resolves outside its skill only once resolved; the traversal scenarios refuse a parent segment by its name before the integrator's executor runs."
-      }
+      "links": []
     },
     {
       "id": "RK-17.8-005",
@@ -46195,12 +46195,7 @@
       "id": "RK-24.1-009",
       "section": "24.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1939",
-        "note": "The local fixture cannot supply arbitrary field indentation to the line-oriented reader."
-      }
+      "links": []
     },
     {
       "id": "RK-24.1-010",
@@ -46218,12 +46213,7 @@
       "id": "RK-24.1-012",
       "section": "24.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1939",
-        "note": "The local fixture enforces its own declaration shapes and cannot exercise malformed raw source across both reader paths."
-      }
+      "links": []
     },
     {
       "id": "RK-24.2-002",
@@ -46287,34 +46277,19 @@
       "id": "RK-24.3-002",
       "section": "24.3",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1939",
-        "note": "Local discover runs inside setup; its directories and returned count are not shared operations."
-      }
+      "links": []
     },
     {
       "id": "RK-24.3-003",
       "section": "24.3",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1939",
-        "note": "The registry session has no public local single-directory register operation."
-      }
+      "links": []
     },
     {
       "id": "RK-24.3-004",
       "section": "24.3",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1939",
-        "note": "The shared registry session has no get_metadata operation for a single present or absent name."
-      }
+      "links": []
     },
     {
       "id": "RK-24.3-005",
@@ -46356,12 +46331,7 @@
       "id": "RK-24.3-011",
       "section": "24.3",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1939",
-        "note": "A snapshot exposes the unavailable map but the shared registry session offers no direct get_unavailable_reason accessor."
-      }
+      "links": []
     },
     {
       "id": "RK-24.3-012",
@@ -46385,12 +46355,7 @@
       "id": "RK-24.3-015",
       "section": "24.3",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1939",
-        "note": "The shared registry snapshot offers gated_tool_names but no closed_tool_names(activated) result. The text gate cases exercise the behavioral rules about overlapping patterns separately."
-      }
+      "links": []
     },
     {
       "id": "RK-24.3-016",
@@ -46732,12 +46697,7 @@
       "id": "RK-24.5-002",
       "section": "24.5",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1939",
-        "note": "Shared local setup cannot observe invalid source as a discovery or registration failure."
-      }
+      "links": []
     },
     {
       "id": "RK-24.5-003",
@@ -46749,34 +46709,19 @@
       "id": "RK-24.5-004",
       "section": "24.5",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1939",
-        "note": "The local directory discovery operation, failure order and registry state cannot be observed through current steps."
-      }
+      "links": []
     },
     {
       "id": "RK-24.5-005",
       "section": "24.5",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1939",
-        "note": "Shared local setup cannot capture a failing discovery result identifying the skill and its cause."
-      }
+      "links": []
     },
     {
       "id": "RK-24.5-006",
       "section": "24.5",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1939",
-        "note": "The local fixture always supplies a generated directory and cannot observe discovery of an unscannable one."
-      }
+      "links": []
     },
     {
       "id": "RK-24.5-007",
@@ -46788,12 +46733,7 @@
       "id": "RK-24.5-008",
       "section": "24.5",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1939",
-        "note": "No observed local discovery operation can select and compare the explicit lenient and default modes."
-      }
+      "links": []
     },
     {
       "id": "RK-24.5-009",
@@ -46805,12 +46745,7 @@
       "id": "RK-24.5-010",
       "section": "24.5",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1939",
-        "note": "The shared fixture does not observe the local registry before and after a failing discovery."
-      }
+      "links": []
     },
     {
       "id": "RK-24.5-011",
@@ -46909,23 +46844,13 @@
       "id": "RK-24.6-003",
       "section": "24.6",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1939",
-        "note": "The local fixture supplies ordinary files and no linked directory entries for observing resolved containment."
-      }
+      "links": []
     },
     {
       "id": "RK-24.6-004",
       "section": "24.6",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1939",
-        "note": "The shared filesystem fixture cannot observe regular-file and checked-path identity at read time."
-      }
+      "links": []
     },
     {
       "id": "RK-24.6-005",
@@ -46943,12 +46868,7 @@
       "id": "RK-24.6-007",
       "section": "24.6",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1939",
-        "note": "Local setup generates an ordinary SKILL.md and does not expose the file identity or failure at discovery and load."
-      }
+      "links": []
     },
     {
       "id": "RK-24.6-008",
@@ -47052,12 +46972,7 @@
       "id": "RK-24.7-019",
       "section": "24.7",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1939",
-        "note": "ScriptedSkillServer does not expose a negotiated protocol revision, so accepting the older metadata-less response is not distinguished from ordinary listing."
-      }
+      "links": []
     },
     {
       "id": "RK-24.7-020",
