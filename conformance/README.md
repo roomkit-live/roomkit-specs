@@ -193,7 +193,18 @@ room callbacks of the setup are not compared.
   backend (§22.2) the kit is built and started with, its `retry_delay_ms`,
   `max_retry_delay_ms`, `max_queue_size` and `max_dead_letter_size`: a
   runner's idle wait then waits for its queue, its items waiting out a
-  retry and those its worker holds; and `turn_timeouts`, the bounds of the
+  retry and those its worker holds, until a `close` call closes the kit and
+  stops its worker; and `delivery_strategy`, the kit's own
+  delivery strategy (§22.2, the kit's `delivery_strategy`), the one
+  strategy every `deliver` naming none shares, so that the requests of
+  several calls wait in one queue: `kind` `wait_for_idle` or `queued`, the
+  implementation's strategy of that name, built with
+  `buffer_ms` and `playback_timeout_ms` (`wait_for_idle`, `queued`) and
+  `separator` (`queued`), the implementation's default for each absent; or
+  `kind` `scripted`, a **scripted strategy**, the runner's own
+  implementation of the strategy interface (§22.1), which delivers each
+  request as the implementation's `Immediate` does, then returns no
+  outcome; and `turn_timeouts`, the bounds of the
   kit's turns (§10.6.8), with or without `executors`, as `executors` below
   says; and `verification_policy`, the kit's
   identity verification policy (§11.7) the kit is built with: `ttl_ms`,
@@ -475,8 +486,14 @@ room callbacks of the setup are not compared.
   requests under `<agent>/summarizer`. With `verification_policy`, written
   as `kit.verification_policy`, its kit is built with that identity
   verification policy (§11.7), and so is the kit a `restart_process` step
-  opens for it. The rooms, hooks and strategies of
-  the setup are the run's own kit's.
+  opens for it. With `store: own` (`shared` by default), the process's kit
+  is built over a store and a lock manager of its own instead, the
+  implementation's in-memory ones, made anew each time the process starts,
+  its `restart_process` included, which no other kit reads, as a
+  process-local store (§22.1): it holds only what its own calls write
+  (`create_room` with its `kit`), and the runner's reads of the run's
+  store, `expect.timeline` among them, do not see it. The rooms, hooks and
+  strategies of the setup are the run's own kit's.
 - `executors`: **turn executors** beside the kit (§10.6.2, §10.6.7), served
   on the kit's turn backend, each `id`, the channel ids it `hosts` (each a
   name, or a prefix ending in `*`: `acme-*`, and `*` for every channel), the
@@ -1011,7 +1028,12 @@ scripted.
   it as JSON, §6.7, and a list of mappings each in a part's exact shape as
   those parts, §21.4), `returns_parts` content parts in order, each
   `{text}` or `{image, mime_type}` (a text and its images, §6.4), `raises` an error of a `kind` with a `message`
-  (the model reads the kind, the observers the message, §9.3), `fails` or
+  (the model reads the kind, the observers the message, §9.3), `raises_native`
+  the language's own error of the built-in class its `kind` names,
+  `TimeoutError`, with its `message`, raised by the handler itself before any
+  bound expires (§21.6): roomkit raises `TimeoutError`, the class an expired
+  bound is read from too, and roomkit-rs, whose handlers raise no class, the
+  tool error of that kind, as `raises` does, `fails` or
   `refuses` with words the model reads (§9.3), or `hangs`, never answering;
   with `gate`, each call is held at that gate until a step opens it, then
   answered so; with `declared: false`, the agent does not declare it, and
@@ -1544,7 +1566,7 @@ and declares the descriptors in `session/new`.
 | `{"lock_releases": "fail"}`, `{"lock_releases": "succeed"}` | Sets the releases of the kit's `lock_manager` failing or succeeding, from the next one on |
 | `{"under_lock": room, "do": [calls]}` | Takes the room's lock from the kit's `lock_manager` as a host does outside any pass (§13.5), makes the calls under it in order, each waited for and checked by its `expect`, then releases the lock. `room` may be a reference, a room the run created (`$r1`) |
 | `{"store_fault": operation, "fail": message}`, `{"store_fault": operation, "gate": gate}` | Arms a fault on the kit's store (`setup.kit.store_faults`), which the first call of `operation` made after the step takes, on `room_id` when the step names one (a room the run created as `$r1`): `operation` is an operation of the store's interface (§14.1), or a list of them, for a read that implementations may make with different operations (`room_exists`, `load_room_context`), whichever comes first. With `fail`, the operation does not run and the call fails with that message, as the store's own failure; with `gate`, the call holds at the gate once the operation answered, then answers it, or with `fail` too, holds in the operation's place, then fails, or with `in_place: true`, holds in the operation's place, then runs it on the store as it then stands: a store the kit closed meanwhile (`store_owner` `kit`) refuses it. A fault no call took fails the scenario |
-| `{"restart_process": id}` | Closes the named process if still running and opens a fresh kit under the same id with its configured channels, store and turn backend. Its old workers stop. A later `executor.start` can serve them again. |
+| `{"restart_process": id}` | Closes the named process if still running and opens a fresh kit under the same id with its configured channels, store and turn backend: a process with `store: own`, a store of its own made anew, empty. Its old workers stop. A later `executor.start` can serve them again. |
 | `{"acp_disconnect": channel_id}` | Closes the named scripted ACP transport's pipe and drains its agent tasks. The transport then reports `is_alive=false`; the real channel decides whether and how to reconnect. Session and reply counters continue across connections. This is a fixture fault, not a framework API call. |
 
 A call that has not returned after 10 s fails the scenario.
@@ -1680,7 +1702,10 @@ run's own kit when absent.
 | `unregister_channel` | `channel_id` | null |
 | `register_hook` | `hook` (as in the setup) | null |
 | `process_delivery_status` | `status` (a DeliveryStatus: `room_id`, `channel_id`, `provider`, `message_id`, `status`, `recipient`, `sender`, `error_code`, `error_message`, `timestamp`, `raw`) | null |
-| `deliver` | `room_id`, `content` (a text), `channel_id`, `strategy` (`immediate`, `wait_for_idle`, `queued`), `metadata`, `addressed_to`, `idempotency_key`, `session_id`, `chain_depth`, `instruction` (§22.1) | a DeliveryOutcome: `status`, `reason`, `delivery_item_id`, `event_id`, `duplicate`, `unavailable_targets`, `session_ids`, `session_outcomes`, `error`, `turn_complete` |
+| `deliver` | `room_id`, `content` (a text), `channel_id`, `strategy` (`immediate`, `wait_for_idle`, `queued`), `metadata`, `addressed_to`, `idempotency_key`, `session_id`, `chain_depth`, `instruction` (§22.1); with `strategy` `wait_for_idle` or `queued`, optional `buffer_ms` and `playback_timeout_ms`, and with `queued`, optional `separator`, which build the call's strategy as `setup.kit.delivery_strategy` builds the kit's, each the implementation's default when absent: a strategy of the call's own, which no other call shares; with no `strategy`, the kit's own (`setup.kit.delivery_strategy`, `Immediate` when absent); optional `kit` | a DeliveryOutcome: `status`, `reason`, `delivery_item_id`, `event_id`, `duplicate`, `unavailable_targets`, `session_ids`, `session_outcomes`, `error`, `turn_complete` |
+| `tool_context.read` | none: the per-call tool context's accessors, read by the runner where the call runs, outside every turn and tool call (§21.4): a host's direct call | `room_id`, `room`, `actor_id`, `allowed_names`, `call`, `chain_depth`, `requester`, `response_metadata` and `turn_host`, what `current_tool_room_id()`, `current_tool_room()`, `current_tool_actor_id()`, `current_tool_allowed_names()`, `current_tool_call()`, `current_tool_chain_depth()`, `current_tool_requester()`, `current_response_metadata()` and `current_turn_host()` answer: each null where it answers its empty value, `chain_depth` 0; any other value as the runner reads it: `room` the room's id, `allowed_names` its names sorted, `call` the call's id, `response_metadata` the record's keys and values, `turn_host` true |
+| `delivery_backend.get_queue_depth` | none: the kit's in-memory delivery backend (`setup.kit.delivery_backend`), read once the kit closed too (§22.2) | its `get_queue_depth()`: how many items it holds pending, those waiting out a retry included |
+| `delivery_backend.dequeue` | `batch_size` (1 by default) and `timeout_ms` (5000 by default): the kit's in-memory delivery backend's `dequeue`, for a worker of the runner's own, once the kit closed too (§22.2) | the items it claims, up to `batch_size`, waiting up to `timeout_ms` for a first one, in order, each `{id, room_id, content}`: an item the kit's worker held queued again at its close is claimed as any other |
 | `process_webhook` | `meta` (a WebhookMeta: `provider`, `sender`, `recipient`, `body`, `external_id`, `timestamp`, `raw`, `media_urls`, `direction`, `event_type`), `channel_id` | null |
 | `mark_read` | `room_id`, `channel_id`, `event_id` | null |
 | `mark_all_read` | `room_id`, `channel_id` | null |

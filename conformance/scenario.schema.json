@@ -873,6 +873,76 @@
                 }
               }
             },
+            "delivery_strategy": {
+              "description": "The kit's own delivery strategy (\u00a722.2), the one every deliver naming none shares, so that the requests of several calls wait in one queue: the implementation's strategy its kind names, built with these bounds and separator, the implementation's default for each absent; or a scripted strategy, the runner's own implementation of the interface (\u00a722.1), which delivers each request as Immediate does, then returns no outcome.",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind"
+              ],
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "wait_for_idle",
+                    "queued",
+                    "scripted"
+                  ]
+                },
+                "buffer_ms": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "playback_timeout_ms": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "separator": {
+                  "type": "string"
+                }
+              },
+              "allOf": [
+                {
+                  "if": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "buffer_ms"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "playback_timeout_ms"
+                        ]
+                      }
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "wait_for_idle",
+                          "queued"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "required": [
+                      "separator"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "kind": {
+                        "const": "queued"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
             "verification_policy": {
               "description": "The kit's identity verification policy (\u00a711.7), the kit built with it: each member a bound or a switch of its own, the implementation's default when absent.",
               "type": "object",
@@ -1284,6 +1354,13 @@
                     "type": "boolean"
                   }
                 }
+              },
+              "store": {
+                "description": "The store the process's kit is built over: shared (the default), the run's store and lock manager; own, an in-memory store and lock manager of its own, made anew each time the process starts, which no other kit reads (\u00a722.1).",
+                "enum": [
+                  "shared",
+                  "own"
+                ]
               }
             }
           }
@@ -3532,6 +3609,9 @@
             "host.update_room_metadata",
             "host.add_observation",
             "deliver",
+            "tool_context.read",
+            "delivery_backend.get_queue_depth",
+            "delivery_backend.dequeue",
             "list_tasks",
             "delegate",
             "task.wait",
@@ -3690,7 +3770,7 @@
           ]
         },
         "kit": {
-          "description": "The process of `setup.processes` the call runs on; the run's own kit when absent. Taken by `process_inbound`, `create_room`, `recording.start`, `attach_channel`, `add_room_hook`, `subscribe_room`, `publish_typing`, `steer`, `agent_presence`, `install_strategy`, `uninstall_strategy`, `claim_room_strategy`, `room_strategy`, `room_strategy_is_current`, `speak_queue`, `listen_only`, `talk_again`, `enter`, `request_verification`, `complete_verification` and `close`.",
+          "description": "The process of `setup.processes` the call runs on; the run's own kit when absent. Taken by `process_inbound`, `create_room`, `recording.start`, `attach_channel`, `deliver`, `add_room_hook`, `subscribe_room`, `publish_typing`, `steer`, `agent_presence`, `install_strategy`, `uninstall_strategy`, `claim_room_strategy`, `room_strategy`, `room_strategy_is_current`, `speak_queue`, `listen_only`, `talk_again`, `enter`, `request_verification`, `complete_verification` and `close`.",
           "$ref": "#/$defs/label"
         }
       },
@@ -8597,6 +8677,86 @@
               },
               "instruction": {
                 "type": "boolean"
+              },
+              "buffer_ms": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "playback_timeout_ms": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "separator": {
+                "type": "string"
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "buffer_ms"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "playback_timeout_ms"
+                      ]
+                    }
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "strategy"
+                  ],
+                  "properties": {
+                    "strategy": {
+                      "enum": [
+                        "wait_for_idle",
+                        "queued"
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "required": [
+                    "separator"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "strategy"
+                  ],
+                  "properties": {
+                    "strategy": {
+                      "const": "queued"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "delivery_backend.dequeue"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "batch_size": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "timeout_ms": {
+                "type": "integer",
+                "minimum": 0
               }
             }
           }
@@ -13377,6 +13537,25 @@
             }
           }
         },
+        "raises_native": {
+          "description": "The handler raises the language's own error of the built-in class its kind names, with its message, before any bound expires (\u00a721.6): a timeout it raises itself.",
+          "type": "object",
+          "required": [
+            "kind",
+            "message"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "TimeoutError"
+              ]
+            },
+            "message": {
+              "type": "string"
+            }
+          }
+        },
         "fails": {
           "type": "string"
         },
@@ -13514,6 +13693,11 @@
         {
           "required": [
             "raises"
+          ]
+        },
+        {
+          "required": [
+            "raises_native"
           ]
         },
         {
