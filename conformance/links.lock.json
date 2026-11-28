@@ -6929,14 +6929,47 @@
       "video/by-default-a-source-s-delta-frames-wait-one-second-for-its-keyframe": "a27a854553d7994a26aefbce05b52933b9ee98b4530fd92bc31d2c62c20c9f38",
       "video/with-no-keyframe-wait-a-delta-frame-is-forwarded-at-once": "a27a854553d7994a26aefbce05b52933b9ee98b4530fd92bc31d2c62c20c9f38"
     },
+    "RK-13.1-004": {
+      "delivery/a-channel-s-breaker-opens-once-five-of-its-deliveries-in-a-row-failed": "707e82263172ed17869b2d06bcd9d4852dabf4d87dc3ee7a7982764bd860c806"
+    },
+    "RK-13.1-005": {
+      "delivery/an-open-breaker-fails-a-delivery-at-once-without-sending-it": "4bcc7af00b076297f47aa2f430568b94f22745317429972e5b3d7daf30a86be5"
+    },
+    "RK-13.1-006": {
+      "delivery/a-half-open-breaker-lets-one-delivery-through-while-its-probe-runs": "997f7db11d9b1c42338547e2cb4995edab0f3a8905b825db0435a846c4f7e8c9"
+    },
+    "RK-13.1-007": {
+      "delivery/a-channel-s-breaker-opens-once-five-of-its-deliveries-in-a-row-failed": "aaf52fcb651946f612d837644b1760ecdc0732ac05c5fcb21e37803bcac515c4"
+    },
+    "RK-13.1-008": {
+      "delivery/a-delivery-refused-for-want-of-a-recipient-is-no-failure-of-its-channel-s-breaker": "ce835b964c078fe617deb5a91816f5ce3732c77c25cdc0d776043c5b24f28592"
+    },
+    "RK-13.1-009": {
+      "delivery/an-open-breaker-lets-a-delivery-through-once-sixty-seconds-passed": "df0c31cc07e7686c664e148cb727d2e4469e137172995d80fe85d0c9111e7b91"
+    },
+    "RK-13.1-010": {
+      "delivery/a-probe-that-succeeds-closes-the-breaker-which-says-so": "f066d09bad305f2b81844124356794ca02e13660911a2058b5f8281e97c49e71"
+    },
+    "RK-13.1-011": {
+      "delivery/a-probe-that-fails-opens-the-breaker-again-for-another-cooldown": "63841822affa7a27f6174137c466a724812f636c9d9064e958faf33349839ca2"
+    },
+    "RK-13.1-012": {
+      "delivery/a-channel-s-breaker-opens-once-five-of-its-deliveries-in-a-row-failed": "3cd23e56c9f762f59d30a4f040ca8a24c6bf5123715da442d586ef542cc15e3f"
+    },
     "RK-13.2-002": {
       "delivery/a-declared-retryable-error-is-believed-whatever-the-binding-s-retry-policy-names": "3867cca1470777e4521ac8cc7f504c624ff6996402c7cb533005c937cd7ed850"
+    },
+    "RK-13.2-003": {
+      "delivery/a-binding-s-retries-wait-the-base-delay-grown-by-its-exponent-up-to-the-most": "eef9bd1bebda687fc8163c666dadde874e80b6686354c3908664a32be0f40328"
     },
     "RK-13.2-004": {
       "delivery/a-retried-delivery-keeps-its-successful-provider-receipt": "8504abca107b13da520b70284632b270c3d86c86a32db7cb46bd3f96555880da"
     },
     "RK-13.2-005": {
       "delivery/a-declared-retryable-error-is-believed-whatever-the-binding-s-retry-policy-names": "d22135727fe885d760a6a31b18098232b3907dc8dc3c18993493b5b0249f9f0b"
+    },
+    "RK-13.2-006": {
+      "delivery/a-delivery-error-is-retried-when-the-policy-names-its-type-or-a-type-it-derives-from": "9905cf8c989c2d3373dce236ae6ee26797a7665181f84a4ff53beb101afa34aa"
     },
     "RK-13.3-002": {
       "delivery/deliveries-past-a-binding-s-rate-limit-are-queued-not-dropped": "94b984dddec8c4da0466dad473228c9faf6299f674ecf0c564c0613525501b14"
@@ -21661,6 +21694,12 @@
       "tools/a-tool-call-hook-past-its-timeout-is-reported": "becaeb1bce131571a71d64f0b3dccfae02b54beb9e10c8ba38a63e319aa160ff",
       "tools/a-tool-observer-past-its-timeout-is-reported": "becaeb1bce131571a71d64f0b3dccfae02b54beb9e10c8ba38a63e319aa160ff",
       "verification/a-hook-past-its-timeout-leaves-the-message-held": "becaeb1bce131571a71d64f0b3dccfae02b54beb9e10c8ba38a63e319aa160ff"
+    },
+    "RK-8.2-043": {
+      "delivery/a-channel-s-breaker-opens-once-five-of-its-deliveries-in-a-row-failed": "3c6025d1495827670c894750a86ead834ac55964a1d8e22d33e0358b64c490c3"
+    },
+    "RK-8.2-044": {
+      "delivery/a-probe-that-succeeds-closes-the-breaker-which-says-so": "a286f15f301654b698d295cde0df94098db894b343357e0b83dcd44e277dd05e"
     },
     "RK-8.2-045": {
       "voice/a-voice-session-announces-its-start-its-live-audio-and-its-end": "2dd0b85f55a906c70d88ab2cc666477dce3b1e3fa1f7f8932c32cf8338511e05"

@@ -601,7 +601,7 @@ class SchemaTests(unittest.TestCase):
                 change(candidate)
                 self.assertEqual(validator.is_valid(candidate), valid)
 
-    def test_a_virtual_clock_needs_a_media_feature_and_advances_by_ms(self) -> None:
+    def test_a_virtual_clock_needs_no_feature_and_advances_by_ms(self) -> None:
         schema = json.loads((ROOT / "scenario.schema.json").read_text())
         validator = Draft202012Validator(schema)
         fixture = (
@@ -612,14 +612,42 @@ class SchemaTests(unittest.TestCase):
         self.assertTrue(validator.is_valid(json.loads(fixture.read_text())))
         for change, valid in (
             (lambda s: s.update(requires_features=["realtime"]), True),
-            (lambda s: s.update(requires_features=["recording"]), False),
-            (lambda s: s.pop("requires_features"), False),
+            # The core's durations follow it too (a breaker's cooldown, a
+            # retry's delay): the clock asks for no feature of its own.
+            (lambda s: s.update(requires_features=["recording"]), True),
+            (lambda s: s.pop("requires_features"), True),
             (lambda s: s["setup"].update(virtual_clock=False), False),
             (lambda s: s["steps"][3].update(waiters=2), True),
             (lambda s: s["steps"][3].update(waiters=0), False),
             (lambda s: s["steps"][3].update(ms=-1), False),
             (lambda s: s["steps"][3].update(ms=1.5), False),
             (lambda s: s["steps"][3].pop("ms"), False),
+        ):
+            with self.subTest(change=change):
+                candidate = json.loads(fixture.read_text())
+                change(candidate)
+                self.assertEqual(validator.is_valid(candidate), valid)
+
+    def test_a_delivery_raises_a_named_built_in_error_alone(self) -> None:
+        schema = json.loads((ROOT / "scenario.schema.json").read_text())
+        validator = Draft202012Validator(schema)
+        fixture = (
+            ROOT
+            / "scenarios/delivery"
+            / "a-delivery-error-is-retried-when-the-policy-names-its-type-or-a-type-it-derives-from.json"
+        )
+        self.assertTrue(validator.is_valid(json.loads(fixture.read_text())))
+
+        def deliver(s: dict) -> dict:
+            return s["setup"]["channels"][1]["deliver"][0]
+
+        for change, valid in (
+            (lambda s: deliver(s)["raises"].update(kind="OSError"), False),
+            (lambda s: deliver(s)["raises"].pop("message"), False),
+            (lambda s: deliver(s)["raises"].update(code="E1"), False),
+            (lambda s: deliver(s).update(fail="down"), False),
+            (lambda s: deliver(s).update(refuse={"error": "down"}), False),
+            (lambda s: deliver(s).update(gate="held"), True),
         ):
             with self.subTest(change=change):
                 candidate = json.loads(fixture.read_text())

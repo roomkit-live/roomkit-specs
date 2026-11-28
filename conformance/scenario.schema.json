@@ -176,37 +176,6 @@
         "properties": {
           "setup": {
             "required": [
-              "virtual_clock"
-            ]
-          }
-        }
-      },
-      "then": {
-        "required": [
-          "requires_features"
-        ],
-        "properties": {
-          "requires_features": {
-            "contains": {
-              "enum": [
-                "voice",
-                "realtime",
-                "conference",
-                "video"
-              ]
-            }
-          }
-        }
-      }
-    },
-    {
-      "if": {
-        "required": [
-          "setup"
-        ],
-        "properties": {
-          "setup": {
-            "required": [
               "strategies"
             ],
             "properties": {
@@ -1166,7 +1135,7 @@
           }
         },
         "virtual_clock": {
-          "description": "The scenario runs on a virtual clock that only clock.advance moves: the media durations the README lists under Setup are measured and waited out on it. A scenario that sets it requires voice, realtime, conference or video.",
+          "description": "The scenario runs on a virtual clock that only clock.advance moves: the media durations the README lists under Setup, and in the core a circuit breaker's cooldown and the delays between a binding's retries (\u00a713.1, \u00a713.2), are measured and waited out on it.",
           "const": true
         },
         "sources": {
@@ -2285,6 +2254,26 @@
           "description": "Raise, with this message, once the actions ran.",
           "type": "string"
         },
+        "raises": {
+          "description": "In a `deliver` reaction: then raise an error of the built-in class `kind` names, with its `message`: an error that says nothing of whether it may be retried, which a binding's retry policy reads by its type and the types it derives from (\u00a713.2).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "message"
+          ],
+          "properties": {
+            "kind": {
+              "description": "TimeoutError, a type that derives from OSError.",
+              "enum": [
+                "TimeoutError"
+              ]
+            },
+            "message": {
+              "type": "string"
+            }
+          }
+        },
         "respond": {
           "type": "array",
           "items": {
@@ -2485,6 +2474,30 @@
             "required": [
               "invalid_result",
               "fail"
+            ]
+          }
+        },
+        {
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "raises",
+                  "fail"
+                ]
+              },
+              {
+                "required": [
+                  "raises",
+                  "refuse"
+                ]
+              },
+              {
+                "required": [
+                  "raises",
+                  "invalid_result"
+                ]
+              }
             ]
           }
         }

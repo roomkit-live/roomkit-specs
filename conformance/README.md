@@ -520,7 +520,11 @@ room callbacks of the setup are not compared.
   and the wait, before its recorder is released, for a call still running
   in it (§12.11); the interval between two audio levels of a voice or
   realtime session (§12.5); and the pacing of an STT stream kept across
-  turns, filled with silence to stay level with the clock (§12.2.3).
+  turns, filled with silence to stay level with the clock (§12.2.3). In
+  the core, two durations follow it: the cooldown of a channel's circuit
+  breaker, counted from its opening (§13.1), and the delay before each
+  retry of a delivery under its binding's retry policy (§13.2); the core's
+  other durations stay on real time (a rate limit, a timeout, a grace).
   An implementation's own delays on those paths (an echo
   canceller's tail once a playback ended) follow it too. Others stay on
   real time, and a scenario does not advance past them: the audio a session
@@ -531,8 +535,9 @@ room callbacks of the setup are not compared.
   handed to another thread: the clock decides when a wait ends, never how
   long a thread takes. Under it, `voice.settle` takes work waiting on the
   clock for waiting, not for running; `conference.settle` and the idle wait
-  do not. A scenario that sets it requires `voice`, `realtime`, `conference`
-  or `video`.
+  do not. A scenario that sets it for the core's durations alone requires
+  no feature; one that passes a media duration requires that media's
+  feature, as its steps do.
 
 ### Identity resolution
 
@@ -561,6 +566,7 @@ left, the call does what it does by default. A reaction:
 | `on_cut` | In an `on_event` reaction: actions the reacting code makes as its cleanup once the turn it runs in is cut (§12.10.4), in its execution context, in order: roomkit makes them as the cut unwinds the call, roomkit-rs, whose cut drops the call's future and runs no async cleanup in it, on a task a guard the call holds starts with `keep_context` as it drops. A runner waits for that work when it waits for the kit to go idle |
 | `after_turn` | In an `on_event` reaction: actions the turn leaves to work it began, a task in the turn's execution context that makes them in order once the turn ended (§10.6.5): a `host.<verb>` then crosses as a `room_call`. A runner waits for that work when it waits for the kit to go idle |
 | `fail` | Then raises, with this message |
+| `raises` | In a `deliver` reaction: then raises an error of the built-in class its `kind` names, `TimeoutError`, a type that derives from `OSError`, with its `message`: an error that says nothing of whether it may be retried, which a binding's retry policy reads by its type and the types it derives from (§13.2) |
 | `refuse` | In a `deliver` or `on_event` reaction: then fails with the provider's explicit refusal (§5.13), its `error`, the `code` and `retryable` it declares, and the `provider_message_id` it names |
 | `respond` | Event templates: the turn's response events (`on_event` only) |
 | `output` | `tasks`, `observations` and `metadata_updates` of the channel's output; `provider_result`, the provider receipt (`success`, optional `provider_message_id`, `error`, `metadata`) returned in its `ChannelOutput` and preserved in the delivery result (§5.13), or null; a refusal uses `refuse`; in an `on_event` reaction, `response_metadata`, the record its turn writes (§6.4), and `error`: the error the channel met while producing it, with that message, which goes on with its responses and surfaces as a raised one's (ON_ERROR) |
@@ -2222,7 +2228,7 @@ stores a simulated plan nor derives its tool result from these observations.
 |---|---|
 | `timeline` | Per room, the whole timeline in index order, `BLOCKED` records included, lifecycle records left out |
 | `rooms`, `bindings` | Per room, the room record; per room and channel, the binding, `null` for none |
-| `framework_events` | Per room (`*` for the events of no room), every framework event of the §26.1 table and `process_timeout`, and of the Level 2 features the suite exercises, `status_posted` (§19.8) and `feedback` (§15.9), identity resolution's `identity_resolved` and `identity_timeout` (§8.2), a human-input request's `user_input_required` (§9.3), and identity verification's `verification_requested`, `verification_completed` and `verification_ended` (§8.2, §11.7), and a delivery lane's `delivery_skipped` (§8.2, §13.5), in emission order |
+| `framework_events` | Per room (`*` for the events of no room), every framework event of the §26.1 table and `process_timeout`, and of the Level 2 features the suite exercises, `status_posted` (§19.8) and `feedback` (§15.9), identity resolution's `identity_resolved` and `identity_timeout` (§8.2), a human-input request's `user_input_required` (§9.3), and identity verification's `verification_requested`, `verification_completed` and `verification_ended` (§8.2, §11.7), a delivery lane's `delivery_skipped` (§8.2, §13.5), and a channel's circuit breaker's `circuit_breaker_opened` and `circuit_breaker_closed` (§8.2, §13.1), which name no room, in emission order |
 | `hooks` | Per scripted hook, its calls in order: `trigger`, `room_id`, `delegation` (`delegation_id`, `target` for `on_realtime_delegation`), `conference` (what a conference's lane, recording or barge-in hook names, as Scripted conference media and Scripted conference options say), `trace` (the §5.14 record for `on_protocol_trace`, including its UTC timestamp and binary data in base64), `event` (the payload, when an event), `context_room` (the room supplied to an event or session hook, captured on entry), `recent_events` (the ids of the events of the context supplied to an event hook, lifecycle records left out, as `contexts` reads them), `context_events`, `context_bindings` and `context_participants` (that context's events, bindings and participants, as `contexts` reads its `events`, `bindings` and `participants`), `tool_call` (the payload, when a tool call: `name`, `tool_call_id`, `arguments` as the call runs or was stopped with, and, on `on_tool_call`, `result` as the model reads it, `is_error`, `refused`, `cancelled`, `error_detail` and `structured_content`), `delivery_status` (the payload, when a delivery status, §10.4), `status_entry` (the payload, when a status entry: `on_status_posted`), `dispatch_decision` (the payload, on `on_dispatch_decision`: `room_id`, `event`, `candidates`, `decision` as `{agents, reason, judgments}`, `duration_ms`), `observation` (the payload, when an observation: `on_feedback`), `request` (the payload, when a human-input request: `pending_id`, `tool_name`, `arguments`, `room_id`, `tool_call_id`, `channel_id`, `channel_type`, `actor_id`), `identity_result` (what an identity hook is handed, §11.2), `generation` (the payload, on `before_ai_generation`: `channel_id`, `provider_name`, `purpose`, `trigger` the event the turn answers, and its context's `system_prompt`, `messages` as `models` reads them, the names of its `tools`, and `room`, `target_capabilities` and `target_media_types` as `models` reads them), `tool_round` (on `after_tool_round`: `channel_id`, `round_index`, its `calls`, each `{tool_call_id, name, arguments, metadata, partial, garbled}`, its `results` and provider-served `answered` results as `models` reads them, and the names of the turn's `tools`), `response` (on `on_ai_response`: `channel_id`, `response_content`, `segments`, `tool_calls_count`, `round_count`, `loop_end_reason`, `usage`, `usage_complete`, `usage_metadata` (the response provenance, copied unchanged), `streaming`, `thinking`, and `declared_tools`, by name: `position`, `description`, `parameters`, `origin`) |
 | `hook_order` | The order in which the hooks it lists were called, a scripted channel's room callbacks among them (`<id>.on_room_attached`, `<id>.on_room_detached`) |
 | `sources` | Per scripted source, by its channel id, its calls in order: `start`, `stop`, `healthcheck`, and `cut` when its start's task was cut (§6.5, §12.10.4) |
