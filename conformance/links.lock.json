@@ -6993,6 +6993,9 @@
       "hooks/an-injection-clears-its-supplied-idempotency-key": "ae391604f9ff911dab039310cc28b9006e713a9eb9b9a68c3ef69e20cab044f9",
       "tasks/a-delegated-turn-s-trace-is-stored-as-its-responses": "ae391604f9ff911dab039310cc28b9006e713a9eb9b9a68c3ef69e20cab044f9"
     },
+    "RK-13.4-004": {
+      "discussion/a-result-s-post-that-comes-second-is-a-replay-and-stores-nothing": "f03ddb01c2fe3d518e3f9c6088fc66b46ced7a4c8562da75259bac12e87e4884"
+    },
     "RK-13.4-005": {
       "idempotency/a-record-under-a-held-key-is-refused-without-taking-an-index": "7af3936623205ac1e2eab4a02d5a1011fd1ca5f6f89f5b524fdc6410bec31d87",
       "store/a-held-key-refuses-every-write-without-changing-the-target-or-sequence": "7af3936623205ac1e2eab4a02d5a1011fd1ca5f6f89f5b524fdc6410bec31d87"
@@ -7166,6 +7169,9 @@
     },
     "RK-13.5-030": {
       "locks/a-cursor-write-the-store-fails-leaves-the-set-as-it-ran-and-the-lane-goes-on": "80c0952ea324ad053b86161c066658d51b676a964dc09d87e8d8ca00fa4bb64e"
+    },
+    "RK-13.5-031": {
+      "locks/a-lane-delivers-under-the-room-s-claim-not-its-lock": "1757fecde7717061a693f781dd1bb289062ebf72c56336ac338d5826657e2f4b"
     },
     "RK-13.5-032": {
       "idempotency/a-record-behind-a-delivery-passes-the-lane-at-its-turn": "396eb2364a0163f940eb55a3102a5325c78c5b2c1a16ae7465bcd973d4794510"
@@ -7549,6 +7555,9 @@
       "store/a-verification-is-read-by-its-identity-within-its-organization": "bcd5cdc6bcdd00cdf9a2bfd7a5b0d866b31eb24f0f804f7e03568ff778bea8de",
       "store/the-verifications-in-force-are-the-verified-with-an-expiry": "bcd5cdc6bcdd00cdf9a2bfd7a5b0d866b31eb24f0f804f7e03568ff778bea8de",
       "verification/the-store-lists-the-verifications-in-force": "bcd5cdc6bcdd00cdf9a2bfd7a5b0d866b31eb24f0f804f7e03568ff778bea8de"
+    },
+    "RK-14.1-052": {
+      "verification/a-restarted-process-re-arms-the-expiry-of-a-verification-in-force": "2f2f23ae02a5c4086aa5432a90b8c8abfa20a2a07cfe0410d4c93aaec668bcfd"
     },
     "RK-14.1-053": {
       "store/a-verification-request-is-read-by-its-id-and-rewritten-whole": "d5fa31e99346d40130e708a19cca124e9b3bb5c58a313193d4e7ce2b210f8f83"
@@ -8124,9 +8133,15 @@
       "input-request/organization-scope-stream": "df2db821bc2d7f335e5ca92333909175f696345bf534dd89ff621ce6a808d507",
       "input-request/organization-scope-whole": "df2db821bc2d7f335e5ca92333909175f696345bf534dd89ff621ce6a808d507"
     },
+    "RK-17.2-025": {
+      "tenancy/a-channel-s-own-steer-names-no-organization": "0118a82d1d481c8a6d1e09825f80bba501907cd4ec1e48d482c90a23480d64fd"
+    },
     "RK-17.2-026": {
       "hooks/a-hook-registered-below-the-kit-ends-with-the-room-s-creation": "23e935dcd1d5a5d69b8b41a5c36fad566c162d36c3aeed3627632d227b07de18",
       "tenancy/a-hook-registered-below-the-kit-is-the-first-room-s-it-runs-in": "23e935dcd1d5a5d69b8b41a5c36fad566c162d36c3aeed3627632d227b07de18"
+    },
+    "RK-17.2-027": {
+      "tenancy/a-strategy-installed-directly-claims-a-room-whatever-its-organization": "34728d08b1fcf21266157053b471738a1fa1563274366f2988848251b75f4c01"
     },
     "RK-17.3-004": {
       "permissions/refused-messages-never-return-in-model-history": "a107d90220a0bd793ddcc9a9eaa7258890ec64896581270947c1b0d8e55f96d7"
@@ -12029,6 +12044,9 @@
       "tasks/a-structured-delegation-refuses-the-workers-own-result-tool": "362f509a3cebcc0392739ae457a2d63fe8ec64ccc27984dbb286a5d8184bbc30",
       "tasks/delegate-task-is-not-set-up-over-a-live-agent-s-own-tool": "362f509a3cebcc0392739ae457a2d63fe8ec64ccc27984dbb286a5d8184bbc30"
     },
+    "RK-21.1-056": {
+      "orchestration/a-strategy-installed-again-in-its-room-replaces-its-own-tools": "548c92cafad66a90405f42d1928c2fb8bf5e87d599403a2274d833d40b57a6a4"
+    },
     "RK-21.1-057": {
       "skills/a-generation-hook-cannot-declare-a-skill-tool-s-name": "d47d8f86c86d950c89174efd71da1746c3723fb55ba9e3a35765f9e719c26e6b",
       "tool-search/a-binding-tool-under-a-discovery-name-yields-to-the-channel-s": "d47d8f86c86d950c89174efd71da1746c3723fb55ba9e3a35765f9e719c26e6b",
@@ -12497,6 +12515,9 @@
       "steering/a-message-delivered-after-a-cut-gets-a-turn-of-its-own": "c2bd06207b7d0951372f8e1de57e5558db321ef5bab01513d69d80358f4baa1f",
       "steering/a-message-handed-to-a-turn-then-cut-waits-for-the-next-turn": "c2bd06207b7d0951372f8e1de57e5558db321ef5bab01513d69d80358f4baa1f",
       "streaming/a-message-steered-at-an-answer-a-reader-still-shows-is-too-late": "c2bd06207b7d0951372f8e1de57e5558db321ef5bab01513d69d80358f4baa1f"
+    },
+    "RK-21.3-012": {
+      "steering/a-channel-steered-directly-names-exactly-one-of-its-loop-room-or-turn": "738f2b3f9426b349b95d05dfd932fb692b3af7527dfad7b6b79dce195d4ec5ca"
     },
     "RK-21.3-013": {
       "acp/steer-isolates-running-rooms": "cfe33521423d83255069515e2c906f27622b204b59eb404409a67181df0cff2f",
@@ -20186,6 +20207,9 @@
     "RK-6.4-544": {
       "steering/an-instruction-while-an-instructed-turn-runs-waits-a-turn-of-its-own": "066884a636f58dfc9c3be580461aade48e7432953eed33a50bf884c03599b2b5"
     },
+    "RK-6.5-005": {
+      "sources/a-message-a-source-emits-goes-through-the-inbound-pipeline": "5fcf69b93713b0b1c3d75cb8eefc67f4ad1e3fea0377b3079497afd502d9225e"
+    },
     "RK-6.6-005": {
       "transcoding/a-composite-flattens-to-one-text": "cc8097d852b621c93252ac57876376a15f9719258e41bae857a3561b5fcd6c9e",
       "transcoding/a-file-a-media-channel-does-not-take-reaches-it-as-its-text": "cc8097d852b621c93252ac57876376a15f9719258e41bae857a3561b5fcd6c9e",
@@ -21627,6 +21651,24 @@
       "permissions/binding-changes-and-their-triggers": "291696a5e846ff4b24203f4552ce3a9389c8e1dd25fea3837f62b4bd4e6584c0",
       "rooms/a-detach-the-channel-fails-still-detaches": "291696a5e846ff4b24203f4552ce3a9389c8e1dd25fea3837f62b4bd4e6584c0"
     },
+    "RK-8.2-014": {
+      "sources/an-attached-source-is-announced-attached-then-connected-once-it-connects": "7863d4ded7cc024e7fef26c3c44ab5269a03a752848a5b023b6a4a2b6221b7c5"
+    },
+    "RK-8.2-015": {
+      "sources/a-detached-source-is-announced-detached-then-disconnected": "723c86fe12860fa9a459e7bb0fd7f855948a947f9a798da440fd576fcbddafa2"
+    },
+    "RK-8.2-016": {
+      "sources/an-attached-source-is-announced-attached-then-connected-once-it-connects": "ee2448277b67cb60c8d4418b42be03eca52bfc70da26e002615b1b580e6e50fe"
+    },
+    "RK-8.2-017": {
+      "sources/a-detached-source-is-announced-detached-then-disconnected": "c6c51026c1e46cc03685563139f1c566e088cbd5432152b2015e1abed6a2f260"
+    },
+    "RK-8.2-018": {
+      "sources/a-source-whose-runs-fail-is-given-up-after-its-last-restart": "2a98d22a3aca93f762ef6c9d365079f08d485c367defead0c046debfb1e0918c"
+    },
+    "RK-8.2-019": {
+      "sources/a-source-whose-runs-fail-is-given-up-after-its-last-restart": "e22e5dedf3f3a7d35c5b218881fa6a98e44fa783dde68bb81c4bbe715f2335e6"
+    },
     "RK-8.2-020": {
       "appendix-b/b1-customer-and-ai": "f1ce66b22c1900d0c7f0916c3bfb88ecef180b30a19afb50499502089c12a495",
       "appendix-b/b4-agent-chain": "f1ce66b22c1900d0c7f0916c3bfb88ecef180b30a19afb50499502089c12a495",
@@ -22494,6 +22536,10 @@
     "RK-8.4-009": {
       "streaming/a-model-s-reasoning-publishes-its-start-its-deltas-and-its-end": "04f6df9d69d5c24d97bc5acd3fc3e9374173aa5b325d6cf4ba1b7e3beb70823e"
     },
+    "RK-8.4-010": {
+      "ephemeral/a-slow-subscription-drops-its-oldest-event-past-the-in-memory-backend-s-bound": "0bb39eda08e7c8e0e648c7f3d2777a70d48170f8af262987bd691ac06dd451a2",
+      "ephemeral/a-subscription-s-queue-holds-one-event-per-id": "0bb39eda08e7c8e0e648c7f3d2777a70d48170f8af262987bd691ac06dd451a2"
+    },
     "RK-8.4-011": {
       "tenancy/a-deleted-room-s-subscription-reads-nothing-of-the-room-created-again": "a7358ea709264048cac27ac4e08b67949da01768d04e8a6e2daf7baaa870ec90"
     },
@@ -22507,6 +22553,9 @@
     },
     "RK-8.4-014": {
       "tenancy/a-subscription-made-before-its-room-exists-is-the-room-s-created-under-its-id": "1b799e8229351180891ebaaf9e90dcb4d86b50583085c595fc9d3b117b68a47a"
+    },
+    "RK-8.4-015": {
+      "ephemeral/an-event-published-on-the-backend-with-no-mark-reaches-every-subscription-of-the-id": "daffabf69061af416ac2b045d6d6efb89eacfef90d9d7ba16d196ce1c5c624f7"
     },
     "RK-8.4-016": {
       "tenancy/a-deleted-room-s-subscription-reads-nothing-of-the-room-created-again": "8803f645317e1df7ae7af601ab8e69e41732f2f154581099e1fea5876b7de5eb"
@@ -22577,6 +22626,9 @@
       "streaming/a-coalesce-window-of-zero-publishes-each-piece": "dae390803ed423fb53c48b231cb8bdef06e2ff53d4945e23b95df7e3e9de1519",
       "streaming/a-flush-past-the-preview-limit-goes-in-several-events": "dae390803ed423fb53c48b231cb8bdef06e2ff53d4945e23b95df7e3e9de1519",
       "streaming/a-model-s-reasoning-batches-by-size": "dae390803ed423fb53c48b231cb8bdef06e2ff53d4945e23b95df7e3e9de1519"
+    },
+    "RK-8.4-021": {
+      "ephemeral/a-stuck-realtime-backend-delays-a-turn-s-events-not-the-turn": "0e0972ff491157649e0a9137fcf0af0614f795950e9a49b8e7970c1480d6f4c1"
     },
     "RK-8.4-022": {
       "executors/a-turn-apart-publishes-its-thinking-and-tool-calls-to-the-room": "a1e3ffaa429013fc706f6d4e5d183b3eae43400c9b5606874553a1084c46a2ce",
@@ -25189,6 +25241,9 @@
       "tools/a-cost-budget-stops-the-turn-at-the-catalogue-price": "7a8ceda3f2776e57f12f99aa2913f79db04ed3c923e83c624e017943ced1ffe6",
       "tools/a-token-budget-stops-the-turn-where-it-is-reached": "7a8ceda3f2776e57f12f99aa2913f79db04ed3c923e83c624e017943ced1ffe6",
       "tools/continuation-natural-stop-non-streaming": "7a8ceda3f2776e57f12f99aa2913f79db04ed3c923e83c624e017943ced1ffe6"
+    },
+    "RK-A.9-011": {
+      "turn-tool-timeouts/a-tool-loop-past-its-bound-asks-for-no-further-generation": "736894d69b4045568d06918dcf110cc0271b77c01d9c9ff5263cbe62ae961490"
     },
     "RK-A.9-012": {
       "resilience/a-retryable-refusal-is-tried-again-until-it-answers": "a223c8ea253f13980afb1f9b4657a3edf27ccf939320abf608a987854d4e9447",

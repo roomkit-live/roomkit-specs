@@ -36,21 +36,6 @@
       "card": "RMK-1965",
       "note": "Needs a scripted clock to count the deliveries a full bucket lets through at once and its refill."
     },
-    "RK-13.4-004": {
-      "class": "step",
-      "card": "RMK-1965",
-      "note": "Needs a step that makes a task's posted result commit a second time, by another process or by its holder."
-    },
-    "RK-13.5-031": {
-      "class": "step",
-      "card": "RMK-1965",
-      "note": "Needs the lock manager's holds observable, to show a lane never holds the delivery claim and the room lock together."
-    },
-    "RK-14.1-052": {
-      "class": "step",
-      "card": "RMK-1976",
-      "note": "Needs the kit holding a verification in force restarted over its store, the expiry timer re-armed; no scenario restarts that kit."
-    },
     "RK-15.4-002": {
       "class": "phase6",
       "card": "RMK-1979",
@@ -115,16 +100,6 @@
       "class": "step",
       "card": "RMK-1986",
       "note": "No step registers, subscribes or unregisters a connection of a transport whose registry reads no room; roomkit-rs has none, so it needs a requires_features name."
-    },
-    "RK-17.2-025": {
-      "class": "step",
-      "card": "RMK-1986",
-      "note": "No step steers through a channel's own steer() or a turn client's, with or without an organization."
-    },
-    "RK-17.2-027": {
-      "class": "step",
-      "card": "RMK-1986",
-      "note": "No step calls a strategy's install() directly, below the kit's install_strategy()."
     },
     "RK-17.3-002": {
       "class": "step",
@@ -301,11 +276,6 @@
       "card": "RMK-1918",
       "note": "Configure a nameless native provider tool alongside discoverable named tools and inspect the native provider declaration and discovery list."
     },
-    "RK-21.1-056": {
-      "class": "step",
-      "card": "RMK-1918",
-      "note": "step: a strategy's own install on a room it is installed in (Python's Orchestration.install(kit, room_id)): install_strategy refuses a room that holds a strategy (invalid_argument) before the strategy installs again (a Discussion takes the place of one, but sets up no tools), and no other call installs one."
-    },
     "RK-21.2-019": {
       "class": "phase6",
       "card": "RMK-1918",
@@ -350,11 +320,6 @@
       "class": "phase6",
       "card": "RMK-1918",
       "note": "step: a read of a realtime or conference tool handler's context: inspect tool-handler policy on a conference call using a labelled provider."
-    },
-    "RK-21.3-012": {
-      "class": "step",
-      "card": "RMK-1918",
-      "note": "Expose direct channel steering with optional loop, room and turn selectors, capturing invalid selector combinations."
     },
     "RK-21.4-006": {
       "class": "step",
@@ -626,11 +591,6 @@
       "card": "RMK-1911",
       "note": "A scenario can store the cut record through the store calls (a binding and an internal event of a voice channel) on Python today; roomkit-rs reads no cut record, so the scenario needs a requires_features name in both runners' feature tables (decision D1), which lot T-1 does not add."
     },
-    "RK-6.5-005": {
-      "class": "step",
-      "card": "RMK-1955",
-      "note": "Needs a scripted source provider in both runners; roomkit-rs has no sources (tier 1b), feature name source_provider proposed."
-    },
     "RK-6.6-036": {
       "class": "step",
       "card": "RMK-1955",
@@ -646,55 +606,10 @@
       "card": "RMK-1912",
       "note": "Needs WebSocket connection registry steps; roomkit-rs lacks the helpers."
     },
-    "RK-8.2-014": {
-      "class": "step",
-      "card": "RMK-1912",
-      "note": "Python emits it once the source reports it connected (RMK-2190); needs a scripted source provider whose connection a step drives, and source events in framework_events; roomkit-rs lacks sources."
-    },
-    "RK-8.2-015": {
-      "class": "step",
-      "card": "RMK-1912",
-      "note": "Needs a scripted source provider; roomkit-rs lacks sources."
-    },
-    "RK-8.2-016": {
-      "class": "step",
-      "card": "RMK-1912",
-      "note": "Needs a scripted source provider; roomkit-rs lacks sources."
-    },
-    "RK-8.2-017": {
-      "class": "step",
-      "card": "RMK-1912",
-      "note": "Needs a scripted source provider; roomkit-rs lacks sources."
-    },
-    "RK-8.2-018": {
-      "class": "step",
-      "card": "RMK-1912",
-      "note": "Needs a scripted source provider; roomkit-rs lacks sources."
-    },
-    "RK-8.2-019": {
-      "class": "step",
-      "card": "RMK-1912",
-      "note": "Needs a scripted source provider; roomkit-rs lacks sources."
-    },
     "RK-8.3-021": {
       "class": "step",
       "card": "RMK-1912",
       "note": "Needs a framework-event handler reaction that spawns a task."
-    },
-    "RK-8.4-010": {
-      "class": "step",
-      "card": "RMK-1912",
-      "note": "Needs the in-memory realtime backend's options (its queue bound)."
-    },
-    "RK-8.4-015": {
-      "class": "step",
-      "card": "RMK-1912",
-      "note": "Needs a step that publishes on the backend directly, with no creation mark."
-    },
-    "RK-8.4-021": {
-      "class": "step",
-      "card": "RMK-1912",
-      "note": "Needs a slow or stuck realtime backend."
     },
     "RK-A.1-002": {
       "class": "step",
@@ -895,11 +810,6 @@
       "class": "step",
       "card": "RMK-1961",
       "note": "Needs WebSocket connection registry steps in the runners, which build scripted channels only; roomkit-rs has no connection registry (tier 1b), feature name websocket_channel proposed."
-    },
-    "RK-A.9-011": {
-      "class": "step",
-      "card": "RMK-1961",
-      "note": "No runner key sets tool_loop_timeout_seconds, and its 300-second default cannot be waited out under the suite's time rule. The audit's suspect on the configuration list is RMK-1962."
     }
   }
 }

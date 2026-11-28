@@ -2031,6 +2031,91 @@ class SchemaTests(unittest.TestCase):
                 }
                 self.assertEqual(validator.is_valid(scenario), valid)
 
+    def test_small_core_fixtures_and_calls_below_the_kit_state_their_members(self) -> None:
+        schema = json.loads((ROOT / "scenario.schema.json").read_text())
+        validator = Draft202012Validator(schema)
+        sources = ROOT / "scenarios/sources/a-source-whose-runs-fail-is-given-up-after-its-last-restart.json"
+        self.assertTrue(validator.is_valid(json.loads(sources.read_text())))
+        for source, valid in (
+            ({"channel_id": "sms", "max_restart_attempts": 2}, True),
+            ({"channel_id": "sms", "max_restart_attempts": 0}, False),
+            ({"channel_id": "sms", "start": [{"connect": True, "emit": [
+                {"channel_id": "sms", "sender_id": "u1", "content": {"type": "text", "body": "hi"}}]}]}, True),
+            ({"channel_id": "sms", "start": [{"connect": False}]}, False),
+            ({"channel_id": "sms", "start": [{"emit": []}]}, False),
+            ({"channel_id": "sms", "start": [{"emit": [{"channel_id": "sms"}]}]}, False),
+            ({"channel_id": "sms", "stop": [{"connect": True}]}, False),
+        ):
+            with self.subTest(source=source):
+                scenario = json.loads(sources.read_text())
+                scenario["steps"][0]["source"] = source
+                self.assertEqual(validator.is_valid(scenario), valid)
+        scenario = json.loads(sources.read_text())
+        del scenario["steps"][0]["source"]
+        self.assertFalse(validator.is_valid(scenario))
+        for step, valid in (
+            ({"call": "detach_source", "channel_id": "sms"}, True),
+            ({"call": "detach_source"}, False),
+            ({"wait_for": "first", "times": 2}, True),
+            ({"wait_for": "first", "times": 0}, False),
+            ({"call": "locks.read"}, True),
+            ({"call": "strategy.install", "room_id": "room-1", "strategy": "team"}, True),
+            ({"call": "strategy.install", "room_id": "room-1"}, False),
+            ({"call": "channel.steer", "channel_id": "ai", "directive": {"type": "cancel"}, "room_id": "room-1"}, True),
+            ({"call": "channel.steer", "channel_id": "ai"}, False),
+            ({"call": "realtime_backend.publish_to_room", "room_id": "room-1", "type": "typing_start", "user_id": "u1", "id": "a"}, True),
+            ({"call": "realtime_backend.publish_to_room", "room_id": "room-1", "type": "typing", "user_id": "u1"}, False),
+            ({"call": "realtime_backend.publish_to_room", "room_id": "room-1", "type": "typing_start"}, False),
+            ({"call": "subscribe_room", "room_id": "room-1", "subscriber": "slow", "hold_gate": "held"}, True),
+            ({"call": "subscribe_room", "room_id": "room-1", "subscriber": "slow", "hold_gate": "Held-1"}, False),
+        ):
+            with self.subTest(step=step):
+                scenario = json.loads(sources.read_text())
+                scenario["steps"].append(step)
+                self.assertEqual(validator.is_valid(scenario), valid)
+        for handler, valid in (
+            ({"event": "ai_response", "reactions": [{"spawn": {"gate": "late", "do": []}}]}, True),
+            ({"event": "ai_response", "reactions": [{"spawn": {"fail": "no"}}]}, False),
+            ({"event": "ai_response", "reactions": [{"fail": "no"}]}, False),
+        ):
+            with self.subTest(handler=handler):
+                scenario = json.loads(sources.read_text())
+                scenario["setup"]["event_handlers"] = [handler]
+                self.assertEqual(validator.is_valid(scenario), valid)
+        for kit, valid in (
+            ({"realtime": {"max_queue_size": 2}}, True),
+            ({"realtime": {"publish_gate": "stuck"}}, True),
+            ({"realtime": {"max_queue_size": 0}}, False),
+            ({"realtime": {}}, False),
+            ({"realtime": {"bound": 2}}, False),
+            ({"lock_manager": {"kind": "recording"}}, True),
+            ({"lock_manager": {"kind": "recording", "release_error": "lost"}}, False),
+            ({"lock_manager": {"kind": "shared"}}, False),
+        ):
+            with self.subTest(kit=kit):
+                scenario = json.loads(sources.read_text())
+                scenario["setup"]["kit"] = kit
+                self.assertEqual(validator.is_valid(scenario), valid)
+        for process, valid in (
+            ({"id": "p2", "verification_policy": {"ttl_ms": 600}}, True),
+            ({"id": "p2", "verification_policy": {"ttl_ms": 0}}, False),
+            ({"id": "p2", "verification_policy": {"ttl": 600}}, False),
+        ):
+            with self.subTest(process=process):
+                scenario = json.loads(sources.read_text())
+                scenario["setup"]["processes"] = [process]
+                self.assertEqual(validator.is_valid(scenario), valid)
+        agents = ROOT / "scenarios/turn-tool-timeouts/a-tool-loop-past-its-bound-asks-for-no-further-generation.json"
+        self.assertTrue(validator.is_valid(json.loads(agents.read_text())))
+        for bound, valid in ((100, True), (None, True), (0, False), ("100", False)):
+            with self.subTest(bound=bound):
+                scenario = json.loads(agents.read_text())
+                scenario["setup"]["channels"][1]["tool_loop_timeout_ms"] = bound
+                self.assertEqual(validator.is_valid(scenario), valid)
+        scenario = json.loads(agents.read_text())
+        scenario["setup"]["channels"][0]["tool_loop_timeout_ms"] = 100
+        self.assertFalse(validator.is_valid(scenario))
+
     def test_the_status_bus_agents_handoff_and_memories_of_section_19_state_their_members(
         self,
     ) -> None:
