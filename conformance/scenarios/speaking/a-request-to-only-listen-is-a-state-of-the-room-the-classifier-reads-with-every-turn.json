@@ -12,7 +12,7 @@
     "RK-6.4-163",
     "RK-6.4-171"
   ],
-  "notes": "The policy reads one recent turn (`history: 1`). Alice's long request to only listen is a final silence that starts the state of room-1; the two turns after it read the request with Alice as its speaker, bounded as text from outside (its end left out; the bound is the implementation's), the second once the request left the recent turns it reads; each decision is a final silence reporting `listening`. Room-2 stays open meanwhile. RK-6.4-161 is cited for the state kept per room in memory; that the channel has the policy forget a room it leaves or joins is speaking/a-room-the-agent-leaves-and-joins-again-starts-open. Python: speaking/listening.py ListeningRooms, speaking/classifier.py.",
+  "notes": "The policy reads one recent turn (`history: 1`). Alice's long request to only listen is a final silence that starts the state of room-1; the two turns after it read the request with Alice as its speaker (its opening on the first, its end left out on the second: bounded as text from outside, the bound being the implementation's), the second once the request left the recent turns it reads; each decision is a final silence reporting `listening`. Room-2 stays open meanwhile. RK-6.4-161 is cited for the state kept per room in memory; that the channel has the policy forget a room it leaves or joins is speaking/a-room-the-agent-leaves-and-joins-again-starts-open. Python: speaking/listening.py ListeningRooms, speaking/classifier.py.",
   "setup": {
     "channels": [
       {
@@ -277,7 +277,7 @@
               "listening_only": {
                 "speaker": "Alice",
                 "text": {
-                  "$lacks": "the new office lease downtown, until we ask you."
+                  "$starts_with": "Nova, from now on please only listen to us"
                 }
               }
             },

@@ -17448,7 +17448,8 @@
               "type": "string"
             },
             "max_tokens": {
-              "type": "integer"
+              "type": "integer",
+              "minimum": 0
             },
             "reasoning_effort": {
               "type": "string"

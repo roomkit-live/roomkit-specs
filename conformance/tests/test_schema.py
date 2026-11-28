@@ -1753,6 +1753,7 @@ class SchemaTests(unittest.TestCase):
             ({"llm": {"model": {"rounds": [{"text": "{}"}]}, "instructions": "Think.",
                       "timeout_ms": 500}}, True),
             ({"llm": {"instructions": "Think."}}, False),
+            ({"llm": {"model": {"rounds": []}, "max_tokens": -1}}, False),
             ({"llm": {"model": {"rounds": []}}, "thoughts": [{"thought": {}}]}, False),
         ):
             with self.subTest(thinker=thinker):

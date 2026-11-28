@@ -802,9 +802,11 @@ scripted.
   its `levels`, lowest first. A script that names a question not asked, or
   gives a question an answer of another kind, fails the scenario, outside
   the policy's fallback. The questions' names, the answers' scales and the
-  state the policy hands its classifier are the public API's, which both
-  implementations share; the reasons a decision gives are not, and a
-  scenario asserts only those the RFC names. With `answer_only: {people}`, either policy is
+  state a policy hands its classifier are the implementation's public API
+  (the classifier speak policy's are the same in both implementations; a
+  classifier dispatch names each candidate's question in the candidates'
+  order); the reasons a decision gives are not, and a scenario asserts
+  only those the RFC names. With `answer_only: {people}`, either policy is
   wrapped in the implementation's **answer-only policy** (§6.4), answering
   only those people.
   An `on_speak_decision` hook records its payload under `speak_decision`:
