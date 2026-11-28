@@ -19964,11 +19964,11 @@
       "transcoding/a-location-reads-in-decimal": "3da7ef5267a370d2338ef7bb57ce7ccb8baed07273978a7cf07b7354274fff7d"
     },
     "RK-6.6-026": {
-      "ai-context/a-content-without-text-reads-in-later-history-as-its-turn-read-it": "9f2129b2167c95cef9f8488db5fc62fc78a9664344c0f83808f25f8703b2492c",
-      "author-images/a-copy-of-a-media-or-location-label-reads-as-the-runtime-s": "9f2129b2167c95cef9f8488db5fc62fc78a9664344c0f83808f25f8703b2492c",
-      "author-images/a-describer-that-says-nothing-leaves-the-event-out": "9f2129b2167c95cef9f8488db5fc62fc78a9664344c0f83808f25f8703b2492c",
-      "author-images/a-model-that-does-not-see-reads-a-mention": "9f2129b2167c95cef9f8488db5fc62fc78a9664344c0f83808f25f8703b2492c",
-      "author-images/an-image-goes-after-its-caption": "9f2129b2167c95cef9f8488db5fc62fc78a9664344c0f83808f25f8703b2492c"
+      "ai-context/a-content-without-text-reads-in-later-history-as-its-turn-read-it": "fc3f0fe1a78d08d0b30bc4f5ddccd95994c84fc90a47cf7ace89995770eac6ed",
+      "author-images/a-copy-of-a-media-or-location-label-reads-as-the-runtime-s": "fc3f0fe1a78d08d0b30bc4f5ddccd95994c84fc90a47cf7ace89995770eac6ed",
+      "author-images/a-describer-that-says-nothing-leaves-the-event-out": "fc3f0fe1a78d08d0b30bc4f5ddccd95994c84fc90a47cf7ace89995770eac6ed",
+      "author-images/a-model-that-does-not-see-reads-a-mention": "fc3f0fe1a78d08d0b30bc4f5ddccd95994c84fc90a47cf7ace89995770eac6ed",
+      "author-images/an-image-goes-after-its-caption": "fc3f0fe1a78d08d0b30bc4f5ddccd95994c84fc90a47cf7ace89995770eac6ed"
     },
     "RK-6.6-027": {
       "appendix-b/b6-edit-with-fallback": "2760548421abe5b5843d73aeef4a3f99e0de6b30f34398488999f80945bc642b"
@@ -19978,9 +19978,9 @@
       "appendix-b/b7-delete-with-fallback": "e0338748b3dfb764d0021e84c9d1a25c9031061f66c0e298042e3afbad0ea310"
     },
     "RK-6.6-029": {
-      "acp/a-catch-up-reads-each-message-by-its-text-form": "90b4a4cc73799830500df36cbf0a44349a6118d9f8afeaba384be06935754292",
-      "acp/a-catch-up-reads-no-location-and-no-template": "90b4a4cc73799830500df36cbf0a44349a6118d9f8afeaba384be06935754292",
-      "memory/a-summary-reads-a-location-and-a-template-by-their-text-form": "90b4a4cc73799830500df36cbf0a44349a6118d9f8afeaba384be06935754292"
+      "acp/a-catch-up-reads-each-message-by-its-text-form": "7da276a6fc5626c0d0ecccde0c7809e278c67dd4d86538ec317a2e245f80246a",
+      "acp/a-catch-up-reads-no-location-and-no-template": "7da276a6fc5626c0d0ecccde0c7809e278c67dd4d86538ec317a2e245f80246a",
+      "memory/a-summary-reads-a-location-and-a-template-by-their-text-form": "7da276a6fc5626c0d0ecccde0c7809e278c67dd4d86538ec317a2e245f80246a"
     },
     "RK-6.6-030": {
       "discussion/an-agent-named-in-a-file-name-is-not-addressed": "805faa8845f9a075581c675c4687bbd8056f03c34daef58c1732ac01ac69b130"

@@ -4265,11 +4265,11 @@ exponent: 45 is `45.0`, 5e-05 is `0.00005`, and -73.6 is `-73.6`, so a
 location at latitude 45, longitude -73.6 reads "[Location: (45.0, -73.6)]".
 Every implementation then writes
 the same text, and an instruction's fingerprint over it agrees (§10.1.1
-step 6). <!-- /rfc --><!-- rfc: {"id": "RK-6.6-026", "kind": "behavior", "applies": "§6.6 Text form: every reader of a content as text takes its text form, save the mentions §6.4 gives an author image and an empty event. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->Every reader of a content as text takes its text form, save the
+step 6). <!-- /rfc --><!-- rfc: {"id": "RK-6.6-026", "kind": "behavior", "applies": "§6.6 Text form: every reader of a content as text takes its text form, save the mentions §6.4 gives an author image and an empty event; a reader outside a channel takes it of the contents it reads (below). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->Every reader of a content as text takes its text form, save the
 mentions §6.4 gives an author image and an empty event: an instruction's
 fingerprint (§10.1.1 step 6), a turn's history and input read as text (§6.4),
-a reader outside a channel (below), a part a target cannot carry and a
-composite flattened to one text (above).
+a reader outside a channel, of the contents it reads (below), a part a target
+cannot carry and a composite flattened to one text (above).
 
 <!-- /rfc -->
 <!-- rfc: {"id": "RK-6.6-027", "kind": "behavior", "applies": "§6.6 Edits and deletes: a target whose capabilities support edits or deletes natively receives the EDIT or DELETE event without transcoding. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
@@ -4280,12 +4280,14 @@ target channel does NOT support the operation, the framework MUST transcode to
 the fallback representation shown above.
 
 <!-- /rfc -->
-<!-- rfc: {"id": "RK-6.6-029", "kind": "behavior", "applies": "§6.6 Text form outside a channel: a reader that takes a room's message as text outside a channel (a delegated task's brief, a speak classifier, a discussion's dispatch and its turns' notes, a scoring query, a memory's summary, an ACP agent's catch-up) reads its text form. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+<!-- rfc: {"id": "RK-6.6-029", "kind": "behavior", "applies": "§6.6 Text form outside a channel: a reader that takes a room's message as text outside a channel (a delegated task's brief, a speak classifier, a discussion's dispatch and its turns' notes, a scoring query, a memory's summary, an ACP agent's catch-up) reads its text form: a text, a rich text, a media's label, a composite's parts; all but a memory's summary read nothing of another content (a location, a template), whether it is the message or a composite's part. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 A reader that takes a room's message as text outside a channel (a delegated
 task's brief, a speak classifier, a discussion's dispatch and the notes of
 its turns, a scoring query, a memory's summary, an ACP agent's catch-up)
-reads its text form: its text, each media as its label above, a composite's
-parts in order. <!-- /rfc --><!-- rfc: {"id": "RK-6.6-030", "kind": "behavior", "applies": "§6.6 Text form outside a channel: a reader of names (a discussion's addressing) or of a search query (a memory's retrieval) reads the author's words alone, a media's caption included, never a file name or a type. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->One that reads names in it (a discussion's addressing) or a
+reads its text form: its text, a rich text's, each media as its label above,
+a composite's parts in order. All but a memory's summary read nothing of
+another content, a location or a template, whether it is the message or a
+composite's part. <!-- /rfc --><!-- rfc: {"id": "RK-6.6-030", "kind": "behavior", "applies": "§6.6 Text form outside a channel: a reader of names (a discussion's addressing) or of a search query (a memory's retrieval) reads the author's words alone, a media's caption included, never a file name or a type. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->One that reads names in it (a discussion's addressing) or a
 search query in it (a memory's retrieval) reads the author's words alone, a
 media's caption included, never a file name or a type: an agent named in a
 file name is not addressed.

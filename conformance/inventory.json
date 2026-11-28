@@ -249,9 +249,9 @@
     },
     {
       "section": "6.6",
-      "sha256": "b90661987f690b1387693e6da2fc09b425b76ccab1fae0d7365b6a553657c7bd",
+      "sha256": "cd8c5ac71abcf273e13f42edb42198e7c9bf6b270112a6a2b21f90ef24395508",
       "classification": "normative",
-      "review": "Source inventory: Content Transcoding, split to one obligation per unit (RMK-1950): the transcoding rule by the target's media types, and the text fallback; a unit per row of the default transcoding table (its header with the TextContent row), and a unit per sentence of the composite paragraph; a unit per sentence of the text form paragraph (the sentence on why every implementation writes the same text folded into the number rule), of native edits and deletes, and of readers outside a channel; a unit per sentence of max length enforcement; and the SHOULD of a custom transcoding strategy. Every unit carries its level, must, save RK-6.6-036, should. Amended by lot P6-S1a (RMK-2021): the example of RK-6.6-006 is a conference channel, which declares AUDIO alone, since a voice channel declares TEXT too."
+      "review": "Source inventory: Content Transcoding, split to one obligation per unit (RMK-1950): the transcoding rule by the target's media types, and the text fallback; a unit per row of the default transcoding table (its header with the TextContent row), and a unit per sentence of the composite paragraph; a unit per sentence of the text form paragraph (the sentence on why every implementation writes the same text folded into the number rule), of native edits and deletes, and of readers outside a channel; a unit per sentence of max length enforcement; and the SHOULD of a custom transcoding strategy. Every unit carries its level, must, save RK-6.6-036, should. Amended by lot P6-S1a (RMK-2021): the example of RK-6.6-006 is a conference channel, which declares AUDIO alone, since a voice channel declares TEXT too. Amended on Python, the reference, with roomkit-rs (RMK-2241): a reader outside a channel reads a text, a rich text, a media's label and a composite's parts, and nothing of another content (a location, a template), a memory's summary aside, which reads every content of a message by its text form (RK-6.6-029, HITLs 6e11c213 and 84f5c1e6); RK-6.6-026 says a reader outside a channel takes the text form of the contents it reads."
     },
     {
       "section": "6.7",
