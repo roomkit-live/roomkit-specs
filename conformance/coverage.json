@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "8056d548f29c869136db8755bda7fd75d96b84de2c0131e9fbab67aba158624a",
-  "corpus_sha256": "b1107b45185bacd7f62f5ca27dbaa99928028a0431e7ff94c43ea8f40e034f92",
+  "corpus_sha256": "199986df6b2ca84e24884af26c1644def5a5aaafa898d27abe416deb34b0eb78",
   "python_commit": "49f123680f443c1d81841d7a194929d2f53fc03b",
-  "scenario_count": 4475,
+  "scenario_count": 4496,
   "sections": [
     {
       "section": "0",
@@ -1033,6 +1033,7 @@
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "acp/a-catch-up-reads-each-message-by-its-text-form",
+        "acp/a-channel-given-a-command-spawns-its-agent-and-speaks-acp-over-its-stdio",
         "acp/a-close-closes-the-session-of-each-room",
         "acp/a-copy-of-the-room-context-lines-is-replaced-and-the-runtime-s-are-kept",
         "acp/a-finished-handler-turn-reports-its-complete-answer",
@@ -1046,6 +1047,7 @@
         "acp/a-stop-reason-other-than-end-turn-is-named-on-the-turn",
         "acp/a-truncated-turn-preserves-max-tokens",
         "acp/an-agent-that-selects-another-protocol-version-fails-the-turn",
+        "acp/an-authentication-method-is-sent-after-initialize",
         "acp/an-external-agent-s-call-carries-no-intent",
         "acp/an-external-agent-s-turn-declares-no-tool-and-fires-no-tool-round",
         "acp/an-instruction-is-prompted-under-the-runtime-s-mark",
@@ -1864,6 +1866,8 @@
         "sandbox/validates-a-hidden-command-before-execution-streaming",
         "sandbox/yields-a-prefix-only-name-to-the-host-non-streaming",
         "sandbox/yields-a-prefix-only-name-to-the-host-streaming",
+        "server-instructions/each-server-s-sits-in-a-block-under-its-label-beneath-the-heading",
+        "server-instructions/they-stay-in-every-prompt-through-tool-search-eviction-and-compaction",
         "skill-scripts/arguments-non-streaming",
         "skill-scripts/arguments-streaming",
         "skill-scripts/empty-arguments-non-streaming",
@@ -3975,6 +3979,7 @@
         "inputs/a-request-still-open-when-its-turn-ends-is-withdrawn",
         "inputs/a-request-whose-call-is-cut-is-withdrawn",
         "inputs/the-kit-answers-a-turn-s-request",
+        "mcp/a-tool-listed-with-an-output-schema-fails-a-result-that-breaks-it-or-carries-none",
         "mcp/an-is-error-result-is-a-failure-never-a-refusal-non-streaming",
         "mcp/an-is-error-result-is-a-failure-never-a-refusal-streaming",
         "orchestration/a-supervisor-s-background-team-that-fails-hands-back-its-failure",
@@ -9090,6 +9095,8 @@
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
+        "mcp/a-request-carries-no-trace-context-the-kit-s-telemetry-does-not-give",
+        "mcp/a-request-carries-the-kit-s-current-span-as-its-telemetry-names-it",
         "tasks/a-delegation-s-span-ends-with-its-task-s-status",
         "telemetry/a-turn-that-reached-its-end-cancelled-or-error-ends-its-span-with-that-status",
         "telemetry/a-turn-whose-loop-did-not-reach-its-end-ends-its-generation-span-cancelled-or-error",
@@ -10830,7 +10837,7 @@
       },
       "decided_gaps": {
         "phase6": 5,
-        "step": 21
+        "step": 4
       },
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
@@ -10851,11 +10858,14 @@
         "mcp-construction/from-url-sse-timeout-endpoint",
         "mcp-construction/from-url-sse-timeout-listing",
         "mcp-host/a-content-the-model-is-not-shown-reads-as-a-note-of-its-kind-and-type",
+        "mcp-host/a-header-the-transport-writes-or-cannot-send-is-refused-at-construction",
+        "mcp-host/a-label-that-cannot-name-its-server-in-an-alias-is-refused-at-construction",
         "mcp-host/a-listing-that-pages-on-without-anything-new-stops",
         "mcp-host/a-request-on-2026-07-28-carries-the-protocol-s-own-metadata",
         "mcp-host/a-server-of-2026-07-28-is-reached-by-discovery",
         "mcp-host/a-server-refusing-discovery-over-http-is-reached-by-the-handshake",
         "mcp-host/a-tool-call-on-2026-07-28-mirrors-its-annotated-arguments-into-headers",
+        "mcp-host/a-url-the-transports-cannot-reach-as-given-is-refused-at-construction",
         "mcp-host/disconnected-access",
         "mcp-host/extension-container-validation",
         "mcp-host/handshake-copies",
@@ -10875,6 +10885,7 @@
         "mcp-host/resource-validation",
         "mcp-host/server-errors",
         "mcp-host/server-info-icon-nulls",
+        "mcp-host/the-instructions-a-server-publishes-are-kept-from-the-negotiated-result",
         "mcp-host/tool-dictionaries-empty-catalogue",
         "mcp-host/tool-dictionaries-json",
         "mcp-host/tool-dictionaries-sse",
@@ -10886,10 +10897,17 @@
         "mcp/a-bare-name-runs-on-the-first-server-of-the-chain-that-serves-it",
         "mcp/a-bare-name-runs-only-on-the-server-the-policy-admits",
         "mcp/a-catalogue-of-aliases-holds-a-policy-that-names-a-server",
+        "mcp/a-command-s-server-starts-on-connect-with-its-arguments-as-a-list-and-stops-on-disconnect",
         "mcp/a-forwarding-handler-runs-no-bare-name-the-policy-keeps-off-its-server",
         "mcp/a-policy-that-names-no-server-leaves-a-bare-name-on-the-first-server",
+        "mcp/a-request-carries-no-trace-context-the-kit-s-telemetry-does-not-give",
+        "mcp/a-request-carries-the-kit-s-current-span-as-its-telemetry-names-it",
+        "mcp/a-result-shows-the-model-four-images-at-most-each-past-as-its-note",
+        "mcp/a-result-the-model-sees-an-image-of-holds-its-texts-within-100000-characters",
         "mcp/a-tool-description-reaches-the-model-as-the-server-wrote-it",
         "mcp/a-tool-listed-twice-is-declared-once",
+        "mcp/a-tool-listed-with-an-output-schema-fails-a-result-that-breaks-it-or-carries-none",
+        "mcp/an-alias-reads-the-host-s-label-never-the-name-the-server-gives-itself",
         "mcp/an-is-error-result-is-a-failure-never-a-refusal-non-streaming",
         "mcp/an-is-error-result-is-a-failure-never-a-refusal-streaming",
         "mcp/an-unlabelled-provider-serves-an-alias-whatever-server-it-names",
@@ -10901,6 +10919,12 @@
         "role-policy/mcp-bare-policy-streaming",
         "role-policy/mcp-denied-server-non-streaming",
         "role-policy/mcp-denied-server-streaming",
+        "server-instructions/a-label-that-is-not-an-identifier-fails-the-channel-s-construction",
+        "server-instructions/a-server-s-text-past-8192-characters-is-cut",
+        "server-instructions/a-server-the-host-does-not-name-or-names-with-no-text-adds-nothing",
+        "server-instructions/each-server-s-sits-in-a-block-under-its-label-beneath-the-heading",
+        "server-instructions/they-follow-the-turn-s-prompt-and-come-before-the-skills",
+        "server-instructions/they-stay-in-every-prompt-through-tool-search-eviction-and-compaction",
         "tools/an-exemption-covers-the-channel-s-own-reader-and-no-other-tool"
       ]
     },
@@ -11137,6 +11161,7 @@
         "provider-served/bounded-mixed-round-whole",
         "realtime/a-backend-call-passes-the-channel-s-policy-gate-and-bound",
         "realtime/a-session-tool-under-a-name-the-agent-serves-is-refused",
+        "server-instructions/they-stay-in-every-prompt-through-tool-search-eviction-and-compaction",
         "tool-search/list-tools-lists-the-re-read-of-stored-results",
         "tools/a-compaction-keeps-a-skill-s-instructions-and-a-page-read-back-whole",
         "tools/a-compaction-stores-the-older-rounds-long-results",
@@ -11697,7 +11722,9 @@
       },
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
-      "candidate_scenarios": []
+      "candidate_scenarios": [
+        "server-instructions/they-follow-the-turn-s-prompt-and-come-before-the-skills"
+      ]
     },
     {
       "section": "24.1",
@@ -12717,14 +12744,16 @@
         "mapped_partial": 3,
         "unmapped": 39
       },
-      "decided_gaps": {
-        "step": 4
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
+        "acp/a-channel-given-a-command-spawns-its-agent-and-speaks-acp-over-its-stdio",
+        "acp/a-channel-takes-a-command-or-a-transport-never-both",
         "acp/a-close-closes-the-session-of-each-room",
         "acp/a-finished-handler-turn-reports-its-complete-answer",
         "acp/a-room-s-second-prompt-waits-for-the-first-to-be-answered",
+        "acp/a-spawned-agent-gets-the-variables-the-channel-adds-and-the-host-s-it-names",
+        "acp/an-authentication-method-is-sent-after-initialize",
         "acp/cancel-answers-pending-permission-cancelled",
         "acp/cancel-answers-unannounced-permission-cancelled",
         "acp/directories-empty-are-not-declared",
@@ -42698,23 +42727,13 @@
       "id": "RK-21.2-005",
       "section": "21.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1918",
-        "note": "Observe process start and exit across connect and close of a public command-backed provider."
-      }
+      "links": []
     },
     {
       "id": "RK-21.2-006",
       "section": "21.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1918",
-        "note": "Capture the argument vector of a harmless fixture process as launched by the public stdio provider."
-      }
+      "links": []
     },
     {
       "id": "RK-21.2-007",
@@ -42738,12 +42757,7 @@
       "id": "RK-21.2-057",
       "section": "21.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-2229",
-        "note": "Needs the MCP host fixture to send a request under the kit's current span, with a telemetry provider that names its spans: it drives a provider outside any kit today."
-      }
+      "links": []
     },
     {
       "id": "RK-21.2-009",
@@ -42755,34 +42769,19 @@
       "id": "RK-21.2-010",
       "section": "21.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1918",
-        "note": "Pass a selected URL into the constructor and capture construction errors independently of opening a scripted peer."
-      }
+      "links": []
     },
     {
       "id": "RK-21.2-011",
       "section": "21.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1918",
-        "note": "Pass invalid header configurations and capture the public constructor's rejection before a connection attempt."
-      }
+      "links": []
     },
     {
       "id": "RK-21.2-012",
       "section": "21.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1918",
-        "note": "Capture validation of server labels at public construction and compare a valid host label with the different identity announced at handshake."
-      }
+      "links": []
     },
     {
       "id": "RK-21.2-013",
@@ -42882,12 +42881,7 @@
       "id": "RK-21.2-022",
       "section": "21.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1918",
-        "note": "step: an MCP tool listed with an output schema and answering structured content: neither mcp_session (call_tool reports no error for a result that breaks its schema, which the runners read as their own failure) nor mcp_servers (tools list no output schema and answer text only) can script it."
-      }
+      "links": []
     },
     {
       "id": "RK-21.2-023",
@@ -42935,12 +42929,7 @@
       "id": "RK-21.2-030",
       "section": "21.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1918",
-        "note": "step: an MCP tool listed with an output schema and answering structured content, missing or breaking it: neither mcp_session (call_tool reports no error for a result that breaks its schema, which the runners read as their own failure) nor mcp_servers (tools list no output schema and answer text only) can script it."
-      }
+      "links": []
     },
     {
       "id": "RK-21.2-031",
@@ -42958,12 +42947,7 @@
       "id": "RK-21.2-033",
       "section": "21.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1918",
-        "note": "Read the public instructions property from a handshake that publishes optional instructions. The peer can supply instructions but the session fixture lacks this observation."
-      }
+      "links": []
     },
     {
       "id": "RK-21.2-034",
@@ -42997,67 +42981,37 @@
       "id": "RK-21.2-037",
       "section": "21.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1918",
-        "note": "Capture channel construction with invalid instruction labels independently from provider labels."
-      }
+      "links": []
     },
     {
       "id": "RK-21.2-038",
       "section": "21.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1918",
-        "note": "Configure host-labelled server instructions and inspect the model prompt between room-specific instructions and the skill preamble."
-      }
+      "links": []
     },
     {
       "id": "RK-21.2-039",
       "section": "21.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1918",
-        "note": "Configure server instructions and compare the prompt prefix across discovery, result eviction and history compaction."
-      }
+      "links": []
     },
     {
       "id": "RK-21.2-040",
       "section": "21.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1918",
-        "note": "Supply host-labelled server instructions and inspect the label, framing and authority wording of the composed prompt."
-      }
+      "links": []
     },
     {
       "id": "RK-21.2-041",
       "section": "21.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1918",
-        "note": "Supply overlength instructions to the channel, observing its truncated prompt and named warning."
-      }
+      "links": []
     },
     {
       "id": "RK-21.2-042",
       "section": "21.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1918",
-        "note": "Configure omitted labels and empty instructions then inspect the composed model prompt."
-      }
+      "links": []
     },
     {
       "id": "RK-21.2-043",
@@ -43159,23 +43113,13 @@
       "id": "RK-21.2-053",
       "section": "21.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1918",
-        "note": "Expose mixed text and image from the MCP handler to verify truncated text, notes and their exact text budget."
-      }
+      "links": []
     },
     {
       "id": "RK-21.2-054",
       "section": "21.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1918",
-        "note": "Configure an MCP handler returning multiple supported images and inspect the count, total encoded data URL budget and omitted-image notes in the model copy."
-      }
+      "links": []
     },
     {
       "id": "RK-21.3-004",
@@ -48537,23 +48481,13 @@
       "id": "RK-A.9.1-003",
       "section": "A.9.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1961",
-        "note": "Needs a real stdio launch of an agent process, which the runners' scripted agents do not perform (as RK-6.4-486)."
-      }
+      "links": []
     },
     {
       "id": "RK-A.9.1-004",
       "section": "A.9.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1961",
-        "note": "Needs a real agent launch from an argument vector, which the runners' scripted agents do not perform."
-      }
+      "links": []
     },
     {
       "id": "RK-A.9.1-005",
@@ -48595,12 +48529,7 @@
       "id": "RK-A.9.1-011",
       "section": "A.9.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1961",
-        "note": "The runners build every ACP channel over a transport, their scripted agent behind it; no runner key sets a command, or both. The text follows both implementations, command or transport, one of the two: Python tests/test_channels/test_acp.py::TestACPChannel::test_command_and_transport_are_mutually_exclusive, roomkit-rs crates/roomkit-acp/tests/acp/channel.rs::the_channel_takes_a_command_or_a_transport_and_an_absolute_cwd."
-      }
+      "links": []
     },
     {
       "id": "RK-A.9.1-012",
@@ -48632,12 +48561,7 @@
       "id": "RK-A.9.1-014",
       "section": "A.9.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1961",
-        "note": "No runner key sets env, inherit_env or authentication_method on an ACP channel. The text follows both implementations' channel options (Python roomkit.ACPChannel in tests/public_api_signatures.json, roomkit-rs AcpChannelOptions), which refuse env and inherit_env beside a transport: Python tests/test_channels/test_acp.py::TestACPChannel::test_spawn_only_options_are_rejected_with_a_transport, roomkit-rs crates/roomkit-acp/tests/acp/channel.rs::the_channel_takes_a_command_or_a_transport_and_an_absolute_cwd."
-      }
+      "links": []
     },
     {
       "id": "RK-A.9.1-015",
