@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "0031a5c745614d6073c0dbe6286c1d25d25ef2743add49ce75a2b6721a0e18ff",
-  "corpus_sha256": "856ea7d821e3da90534077f535e73a8bb45a0718480de0770d6e12ff71310440",
+  "corpus_sha256": "28c9ffad43287cbacec9fb7e2226ea2d6af15ea56649f82f9b96c6afaa4b9106",
   "python_commit": "49f123680f443c1d81841d7a194929d2f53fc03b",
-  "scenario_count": 4377,
+  "scenario_count": 4390,
   "sections": [
     {
       "section": "0",
@@ -1027,7 +1027,7 @@
         "unmapped": 476
       },
       "decided_gaps": {
-        "step": 45,
+        "step": 43,
         "writable": 1
       },
       "unannotated_keyword_lines": [],
@@ -2050,6 +2050,8 @@
         "tasks/one-agent-s-failure-in-a-delegated-room-never-carries-another-s-end",
         "tasks/the-repeat-guard-holds-on-delegate-task",
         "tasks/the-repeat-guard-holds-on-delegate-task-without-streaming",
+        "telemetry/a-turn-that-reached-its-end-cancelled-or-error-ends-its-span-with-that-status",
+        "telemetry/a-turn-whose-loop-did-not-reach-its-end-ends-its-generation-span-cancelled-or-error",
         "tool-allowed-names/a-handler-reads-the-resolved-catalogue-and-first-round-reread-non-streaming",
         "tool-allowed-names/a-handler-reads-the-resolved-catalogue-and-first-round-reread-streaming",
         "tool-allowed-names/a-shared-channel-reads-each-turns-configured-catalogue-non-streaming",
@@ -8603,6 +8605,7 @@
         "streaming/a-streamed-row-s-hooks-run-without-the-room-lock",
         "tasks/a-delegated-turn-s-metadata-updates-wait-for-the-room-s-lock",
         "tasks/a-delegated-turn-s-shared-answer-follows-its-metadata-updates",
+        "telemetry/the-delivery-cursor-s-store-spans-are-children-of-their-message-s-inbound-span",
         "turn-record/a-waiting-turn-leaves-the-room-s-delivery-lane-to-the-turn-before-it",
         "verification/a-rerun-whose-room-is-created-again-in-the-lane-is-refused",
         "verification/two-attempts-at-a-request-s-last-one-count-once"
@@ -8978,13 +8981,15 @@
         "unmapped": 15
       },
       "decided_gaps": {
-        "phase6": 3,
-        "step": 3
+        "phase6": 3
       },
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
+        "media/a-registered-channel-s-trace-is-enabled-by-the-framework-s-handler",
+        "media/a-trace-callback-is-handed-the-traces-its-protocols-allow",
         "media/a-trace-for-a-room-not-yet-created-reaches-its-observer-once-the-room-exists",
-        "media/a-trace-naming-only-a-session-reaches-a-room-through-a-voice-channel-alone"
+        "media/a-trace-naming-only-a-session-reaches-a-room-through-a-voice-channel-alone",
+        "media/an-async-trace-callback-runs-as-a-task-and-holds-up-no-emitter"
       ]
     },
     {
@@ -8995,11 +9000,15 @@
       "mapping": {
         "unmapped": 8
       },
-      "decided_gaps": {
-        "step": 2
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
-      "candidate_scenarios": []
+      "candidate_scenarios": [
+        "tasks/a-delegation-s-span-ends-with-its-task-s-status",
+        "telemetry/a-turn-that-reached-its-end-cancelled-or-error-ends-its-span-with-that-status",
+        "telemetry/a-turn-whose-loop-did-not-reach-its-end-ends-its-generation-span-cancelled-or-error",
+        "telemetry/an-inbound-span-holds-no-sender-address-and-its-error-reads-no-error-text",
+        "telemetry/the-delivery-cursor-s-store-spans-are-children-of-their-message-s-inbound-span"
+      ]
     },
     {
       "section": "15.8",
@@ -9024,13 +9033,15 @@
         "unmapped": 18
       },
       "decided_gaps": {
-        "step": 2
+        "step": 1
       },
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "orchestration/an-audited-answer-reaches-the-model-unchanged",
         "orchestration/an-audited-call-is-recorded-by-how-it-ended",
-        "orchestration/an-audited-call-its-turn-s-cut-cancels-is-recorded-cancelled"
+        "orchestration/an-audited-call-is-recorded-to-a-tool-auditor-of-the-integrator-s-own",
+        "orchestration/an-audited-call-its-turn-s-cut-cancels-is-recorded-cancelled",
+        "orchestration/an-auditor-whose-writes-fail-keeps-its-entries-and-fails-no-caller"
       ]
     },
     {
@@ -9041,12 +9052,12 @@
       "mapping": {
         "unmapped": 11
       },
-      "decided_gaps": {
-        "step": 1
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "orchestration/a-session-auditor-records-the-sessions-and-the-tool-calls",
+        "orchestration/an-application-s-error-entry-takes-its-place-in-the-session-timeline",
+        "orchestration/an-auditor-whose-writes-fail-keeps-its-entries-and-fails-no-caller",
         "realtime/a-session-auditor-records-each-final-words-of-the-user-and-the-model-as-speech",
         "video/a-session-auditor-records-a-vision-result-as-a-system-entry-of-its-description",
         "voice/a-session-auditor-records-a-barge-in-as-the-user-interrupting"
@@ -9060,11 +9071,13 @@
       "mapping": {
         "unmapped": 4
       },
-      "decided_gaps": {
-        "step": 3
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
-      "candidate_scenarios": []
+      "candidate_scenarios": [
+        "orchestration/an-auditor-appends-after-the-lines-its-file-already-holds",
+        "orchestration/an-auditor-creates-the-missing-directories-of-its-file",
+        "orchestration/an-auditor-whose-writes-fail-keeps-its-entries-and-fails-no-caller"
+      ]
     },
     {
       "section": "15.9",
@@ -11290,7 +11303,7 @@
       },
       "decided_gaps": {
         "phase6": 2,
-        "step": 9
+        "step": 8
       },
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
@@ -11392,6 +11405,7 @@
         "tasks/a-delegation-keeps-its-agent-s-answer-when-another-agent-answers-first",
         "tasks/a-delegation-not-posted-leaves-the-status-bus-alone",
         "tasks/a-delegation-outside-a-turn-opens-a-chain-at-depth-0",
+        "tasks/a-delegation-s-span-ends-with-its-task-s-status",
         "tasks/a-delegation-sets-how-much-of-its-result-is-handed-back",
         "tasks/a-delegation-whose-worker-fails-ends-failed",
         "tasks/a-failed-background-preparation-keeps-its-child-and-reports-no-task",
@@ -17375,23 +17389,13 @@
       "id": "RK-6.4-423",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1951",
-        "note": "Needs telemetry.spans to report a span's status and what it carries; it reports name and ids only."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-424",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1951",
-        "note": "Needs telemetry.spans to report a span's status; it reports name and ids only."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-425",
@@ -37353,23 +37357,13 @@
       "id": "RK-15.6-010",
       "section": "15.6",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1979",
-        "note": "Needs a trace callback registered with on_trace and a protocols filter, which no runner step registers."
-      }
+      "links": []
     },
     {
       "id": "RK-15.6-011",
       "section": "15.6",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1979",
-        "note": "Needs a channel's trace_enabled read, which no runner step reads."
-      }
+      "links": []
     },
     {
       "id": "RK-15.6-012",
@@ -37387,12 +37381,7 @@
       "id": "RK-15.6-014",
       "section": "15.6",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1979",
-        "note": "Needs sync and async trace callbacks registered with on_trace, which no runner step registers."
-      }
+      "links": []
     },
     {
       "id": "RK-15.6-015",
@@ -37485,23 +37474,13 @@
       "id": "RK-15.7-008",
       "section": "15.7",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1979",
-        "note": "Needs a store's delivery cursor spans in telemetry.spans, whose kinds hold no store span."
-      }
+      "links": []
     },
     {
       "id": "RK-15.7-009",
       "section": "15.7",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1979",
-        "note": "Needs the inbound and delivery spans, which carry the addresses and the provider error, and a span's error_message: telemetry.spans has neither kind and returns no attribute or error."
-      }
+      "links": []
     },
     {
       "id": "RK-15.7-010",
@@ -37626,12 +37605,7 @@
       "id": "RK-15.8.1-023",
       "section": "15.8.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1979",
-        "note": "Needs a ToolAuditor of the scenario's own handed to audit_tool_handler."
-      }
+      "links": []
     },
     {
       "id": "RK-15.8.2-008",
@@ -37673,12 +37647,7 @@
       "id": "RK-15.8.2-014",
       "section": "15.8.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1979",
-        "note": "Needs a step that records an application's own entry on the session auditor."
-      }
+      "links": []
     },
     {
       "id": "RK-15.8.2-004",
@@ -37714,34 +37683,19 @@
       "id": "RK-15.8.3-005",
       "section": "15.8.3",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1979",
-        "note": "Needs an auditor file that holds lines before the run, so that a scenario sees them kept."
-      }
+      "links": []
     },
     {
       "id": "RK-15.8.3-003",
       "section": "15.8.3",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1979",
-        "note": "Needs an auditor whose file's parent directories do not exist yet."
-      }
+      "links": []
     },
     {
       "id": "RK-15.8.3-004",
       "section": "15.8.3",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1979",
-        "note": "Needs an auditor whose file write fails."
-      }
+      "links": []
     },
     {
       "id": "RK-15.9-002",
@@ -45957,12 +45911,7 @@
       "id": "RK-23.3-094",
       "section": "23.3",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1922",
-        "note": "The telemetry fixture must expose delegation spans and their terminal status to compare success, worker failure and cancellation."
-      }
+      "links": []
     },
     {
       "id": "RK-23.3-095",
