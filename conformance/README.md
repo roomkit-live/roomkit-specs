@@ -1936,7 +1936,8 @@ the record requires (Templates): a room's `created_at` and `updated_at`, a
 binding's `attached_at`, a participant's `joined_at` and an event's `id`,
 `type` and `created_at` are now when it leaves them out, and an event's room
 is the call's `room_id`, its source the framework's. A room
-`store.update_room_if` writes that leaves out its `created_at` takes instead
+`store.update_room` or `store.update_room_if` writes that leaves out its
+`created_at` takes instead
 the `created_at` of the room the store holds under its id, if any: the write
 updates that room, it creates none, and a room is its id and its `created_at`
 (§13.5). A runner runs the scenarios of `store/` and `idempotency/` on each
@@ -1984,8 +1985,30 @@ store it ships that needs no server.
 | `store.list_verifications_in_force` | none | the verifications |
 | `store.create_verification_request`, `store.update_verification_request` | `request` | the request |
 | `store.get_verification_request` | `request_id` | the request, or null |
+| `store.update_room` | `room` | the room written: the record whole, with the counters and the delivered index the store holds |
+| `store.list_rooms` | `offset` (default 0), `limit` (default 50) | the rooms |
+| `store.find_rooms` | `organization_id`, `status`, `metadata_filter` (null for none), `limit` (default 100), `offset` (default 0) | the rooms |
+| `store.load_room_context` | `room_id` | `[room, bindings, participants]`: the room, or null, its bindings and its participants |
+| `store.get_conversation` | `room_id`, `limit` (default 50), `after_index` | the events |
+| `store.get_delivered_index` | `room_id` | the room's delivered index |
+| `store.advance_delivered_index` | `room_id`, `index`, `force` (default false) | whether the delivered index moved |
+| `store.get_private_state` | `room_id`, `key` | the map the room keeps under the key, or null |
+| `store.set_private_state` | `room_id`, `key`, `value` (a map, or null) | null |
+| `store.find_room_id_by_binding` | `channel_id`, `participant_id`, `identity_id`, `room_filter`, `recipient_key` (null for none) | the room's id, or null |
+| `store.find_room_id_by_participant` | `channel_id`, `participant_id`, `identity_id`, `room_filter` | the room's id, or null |
+| `store.get_event_count` | `room_id`, `event_filter` | a count |
+| `store.get_binding` | `room_id`, `channel_id` | the binding, or null |
+| `store.list_bindings` | `room_id` | the bindings |
+| `store.delete_participant` | `room_id`, `participant_id` | null |
+| `store.list_participants` | `room_id` | the participants |
+| `store.add_observation` | `observation` | the observation |
+| `store.list_observations` | `room_id` | the observations |
 
-A task's template is completed with an `id`, its room and a `created_at`. A
+A `room_filter` is the room finders' filter (§14.1): `statuses`, the
+statuses of the rooms it reads, and `organization_id`, their organization,
+each reading every room when absent. A task's template is completed with an
+`id`, its room and a `created_at`; an observation's, its `room_id` and
+`channel_id` given, with an `id` and a `created_at`. A
 verification and a verification request (§11.7.1, §11.7.2), and an
 identity (§5.6), as `setup.identities` takes it, are taken as written, with
 their records' defaults. An
@@ -2272,7 +2295,7 @@ refuses its value, a `ChannelId`).
 | `kit_closed` | A new operation refused once the kit's shutdown started (§12.10.4) | `KitClosedError` | `RoomKitError::KitClosed` |
 | `invalid_argument` | An argument refused before anything is read or written: the visibility `internal` (§7.3), a channel id the grammar refuses (§7.3), `standalone` on another type and an instruction's refusals on a direct injection (§10.1.1), a record naming another room (§10.5), a post from a channel that is not a host channel, a message on a host channel (§10.5), a host channel bound as an intelligence channel, a reserved room metadata key (§5.1), a hook registration §9.1 refuses, a tool set up on an agent under a name it serves already (§21.1), a tool set up for a channel whose turns do not take the owner's tools (§10.6.5), a strategy for a room that holds one, or that the strategy refuses (§19.7), `listen_only` or `talk_again` for a room holding no discussion (§19.7.5), content holding a sixth composite level (§5.3), a media URL the content model refuses (§6.4), a country code that is none, a channel's or one a number is written with (§5.7), a voice channel built with a diarizing recognizer behind a VAD or in batch mode, or naming speakers from a diarization stage it lacks or in batch mode (§12.2.3), a DTMF digit outside `0`-`9`, `*`, `#`, `A`-`D` or a duration outside 1 to 10000 ms (§12.3.6), a dialogue naming more speakers than the TTS voices or one its `voices` map lacks (§12.2), a plug into a conference channel's slot that holds a provider, a recording plugged into one with no recorder (§12.10.4), a conference channel built with a synthesizer and a speech-to-speech model, or plugged with one onto the other (§12.10.12), with a recognizer and lanes holding no VAD (§12.10.4), with a recording and no recorder or a recorder and no recording (§12.10.4), with a diarizing recognizer (§12.2.3), with the SEMANTIC interruption strategy (§12.10.5), or end-to-end encrypted with a recognizer or a recording, built or plugged (§12.10.2) | `ValueError` | `InboundError::{NotAHostChannel, InboundOnHostChannel, HostAsIntelligence, StandaloneOutsideInstruction, InternalVisibility}`, `Refused` with an instruction's reason, `LifecycleError::{InternalVisibility, HostAsIntelligence, ReservedMetadataKey}`, `MutationError::OtherRoom`, `KitError::{Config, Registration}`, `RoomKitError::ToolNameCollision`, a `ChannelId` refused, `ModelError::CompositeTooDeep` from `CompositeContent::new`, a URL `MediaContent::new` refuses, `InvalidCountryCode` from `CountryCode::new` |
 | `channel_not_registered` | The channel named is not registered (§10.1 step 1, §10.5) | `ChannelNotRegisteredError` | `InboundError::UnknownChannel`, `KitError::UnknownChannel` |
-| `room_not_found` | No such room, or another organization's (§17.2) | `RoomNotFoundError` | `InboundError::{RoomNotFound, OtherOrganization}`, `LifecycleError::RoomNotFound`, `MutationError::RoomNotFound` |
+| `room_not_found` | No such room, or another organization's (§17.2) | `RoomNotFoundError` | `InboundError::{RoomNotFound, OtherOrganization}`, `LifecycleError::RoomNotFound`, `MutationError::RoomNotFound`, `RoomKitError::RoomNotFound`, `StoreError::RoomNotFound` |
 | `channel_not_bound` | The room does not bind the channel: a direct injection or a post from it (§10.5), a detach or a binding change of it (§7.2) | `ChannelNotFoundError`; `detach_channel()` answering `False` | `Refused { reason: "source_unbound" }`, `LifecycleError::ChannelNotBound` |
 | `room_closed` | The room's status refuses new events (§5.1) | `RoomClosedError` | `Refused { reason: "room_closed" }`, `MutationError::Refused` |
 | `transition_refused` | A transition from a status it does not leave from (§5.1) | `TransitionRefusedError` | `LifecycleError::TransitionRefused` |
@@ -2282,6 +2305,8 @@ refuses its value, a `ChannelId`).
 | `identity_not_found` | No such identity, or another organization's (§5.6, §17.2) | `IdentityNotFoundError` | `RoomKitError::IdentityNotFound` |
 | `address_linked` | An address another identity of the organization holds on the channel type, at an identity's creation or a link (§5.6) | `AddressLinkedError` | `RoomKitError::AddressLinked`, `StoreError::AddressLinked` |
 | `participant_exists` | A participant added under an id its room has, the record it holds kept (§5.5, §14.3) | `ParticipantExistsError` | `StoreError::ParticipantExists` |
+| `room_exists` | A room created under an id the store holds, the room it holds kept (§14.1, §14.3) | `RoomAlreadyExistsError` | `RoomKitError::RoomAlreadyExists`, `StoreError::RoomAlreadyExists` |
+| `event_index_taken` | An event added at an index its room holds for another event, nothing written (§8.1, §14.3) | `EventIndexTakenError` | `StoreError::EventIndexTaken` |
 | `reentrant` | A message routed back into the room whose lock or admission order its caller holds (§9.5.1 A message routed back) | `ReentrantCallError` | `KitError::Reentrant` |
 | `waits_for_itself` | A completion handle's cancel from the room's lane or under its lock, where its cleanup would wait for its caller (§10.1 step 18) | `RuntimeError` from `DeliveryHandle.cancel` | `RoomKitError::Runtime` from `DeliveryHandle::cancel` |
 | `cleanup_incomplete` | A delivery's cleanup not known to be done, as its completion handle reports it: a `cancel` whose `timeout_ms` passed before the cut turns were over, or a `cancel` or a `wait` on a call one of whose turns is over without its executor's `end` (§10.1 Explicit delivery cancellation, §10.6.8) | `TimeoutError` from `DeliveryHandle.cancel` or `DeliveryHandle.wait` | `RoomKitError::Timeout` from `DeliveryHandle::cancel` or `DeliveryHandle::wait` |

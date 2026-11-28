@@ -3156,6 +3156,24 @@
             "store.check_idempotency",
             "store.get_event_by_idempotency_key",
             "store.patch_room_metadata",
+            "store.update_room",
+            "store.list_rooms",
+            "store.find_rooms",
+            "store.load_room_context",
+            "store.get_conversation",
+            "store.get_delivered_index",
+            "store.advance_delivered_index",
+            "store.get_private_state",
+            "store.set_private_state",
+            "store.find_room_id_by_binding",
+            "store.find_room_id_by_participant",
+            "store.get_event_count",
+            "store.get_binding",
+            "store.list_bindings",
+            "store.delete_participant",
+            "store.list_participants",
+            "store.add_observation",
+            "store.list_observations",
             "kit_executor.close",
             "kit_executor.closed",
             "kit_executor.executor_id",
@@ -10733,6 +10751,8 @@
         "identity_not_found",
         "address_linked",
         "participant_exists",
+        "room_exists",
+        "event_index_taken",
         "verification_refused",
         "waits_for_itself",
         "channel_failed",
@@ -13156,8 +13176,488 @@
               }
             }
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "store.update_room"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "room"
+            ],
+            "properties": {
+              "room": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "store.list_rooms"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "offset": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "limit": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "store.find_rooms"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "organization_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "status": {
+                "enum": [
+                  "active",
+                  "paused",
+                  "closed",
+                  "archived",
+                  null
+                ]
+              },
+              "metadata_filter": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "limit": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "offset": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "store.load_room_context"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "room_id"
+            ],
+            "properties": {
+              "room_id": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "store.get_conversation"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "room_id"
+            ],
+            "properties": {
+              "room_id": {
+                "type": "string"
+              },
+              "limit": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "after_index": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "store.get_delivered_index"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "room_id"
+            ],
+            "properties": {
+              "room_id": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "store.advance_delivered_index"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "room_id",
+              "index"
+            ],
+            "properties": {
+              "room_id": {
+                "type": "string"
+              },
+              "index": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "force": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "store.get_private_state"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "room_id",
+              "key"
+            ],
+            "properties": {
+              "room_id": {
+                "type": "string"
+              },
+              "key": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "store.set_private_state"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "room_id",
+              "key",
+              "value"
+            ],
+            "properties": {
+              "room_id": {
+                "type": "string"
+              },
+              "key": {
+                "type": "string"
+              },
+              "value": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "store.find_room_id_by_binding"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "channel_id",
+              "participant_id"
+            ],
+            "properties": {
+              "channel_id": {
+                "type": "string"
+              },
+              "participant_id": {
+                "type": "string"
+              },
+              "identity_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "room_filter": {
+                "$ref": "#/$defs/room_filter"
+              },
+              "recipient_key": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "store.find_room_id_by_participant"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "channel_id",
+              "participant_id"
+            ],
+            "properties": {
+              "channel_id": {
+                "type": "string"
+              },
+              "participant_id": {
+                "type": "string"
+              },
+              "identity_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "room_filter": {
+                "$ref": "#/$defs/room_filter"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "store.get_event_count"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "room_id"
+            ],
+            "properties": {
+              "room_id": {
+                "type": "string"
+              },
+              "event_filter": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "store.get_binding"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "room_id",
+              "channel_id"
+            ],
+            "properties": {
+              "room_id": {
+                "type": "string"
+              },
+              "channel_id": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "store.list_bindings"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "room_id"
+            ],
+            "properties": {
+              "room_id": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "store.delete_participant"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "room_id",
+              "participant_id"
+            ],
+            "properties": {
+              "room_id": {
+                "type": "string"
+              },
+              "participant_id": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "store.list_participants"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "room_id"
+            ],
+            "properties": {
+              "room_id": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "store.add_observation"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "observation"
+            ],
+            "properties": {
+              "observation": {
+                "type": "object",
+                "required": [
+                  "room_id",
+                  "channel_id"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "store.list_observations"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "room_id"
+            ],
+            "properties": {
+              "room_id": {
+                "type": "string"
+              }
+            }
+          }
         }
       ]
+    },
+    "room_filter": {
+      "description": "The room finders' filter (§14.1; README, Calls on the store): the statuses of the rooms they read and the rooms' organization, each reading every room when absent.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "statuses": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "enum": [
+              "active",
+              "paused",
+              "closed",
+              "archived"
+            ]
+          }
+        },
+        "organization_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
     },
     "identity_resolver": {
       "description": "A scripted identity resolver (\u00a711.1), the kit's: it records each call (`expect.resolver`), then answers with the first of its `answers` whose `when` holds, `{\"status\": \"unknown\"}` when none does.",
