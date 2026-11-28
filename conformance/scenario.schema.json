@@ -11034,6 +11034,9 @@
                 "items": {
                   "$ref": "#/$defs/skill_registry_operation"
                 }
+              },
+              "files": {
+                "$ref": "#/$defs/skill_registry_files"
               }
             }
           }
@@ -17601,6 +17604,109 @@
           "type": "object",
           "properties": {
             "method": {
+              "const": "discover"
+            },
+            "registry": {
+              "type": "string"
+            },
+            "directories": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/skill_registry_path"
+              }
+            },
+            "strict": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "method",
+            "directories"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "method": {
+              "const": "register"
+            },
+            "registry": {
+              "type": "string"
+            },
+            "skill_dir": {
+              "$ref": "#/$defs/skill_registry_path"
+            }
+          },
+          "required": [
+            "method",
+            "skill_dir"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "method": {
+              "const": "get_metadata"
+            },
+            "registry": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "method",
+            "name"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "method": {
+              "const": "get_unavailable_reason"
+            },
+            "registry": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "method",
+            "name"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "method": {
+              "const": "closed_tool_names"
+            },
+            "registry": {
+              "type": "string"
+            },
+            "activated": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "method"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "method": {
               "const": "install_channel"
             },
             "registry": {
@@ -17636,6 +17742,37 @@
           "additionalProperties": false
         }
       ]
+    },
+    "skill_registry_files": {
+      "description": "A host's own skills, written in the session's directory before its first operation: a path to a text, a file of it, or to {link: target}, a symbolic link to target, read from the link's own directory.",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^(?!(?:.*/)?\\.\\.?(?:/|$))[^/]+(?:/[^/]+)*$"
+      },
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "link": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "link"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "skill_registry_path": {
+      "type": "string",
+      "pattern": "^(?!(?:.*/)?\\.\\.?(?:/|$))[^/]+(?:/[^/]+)*$"
     },
     "skill_registry_server": {
       "type": "object",

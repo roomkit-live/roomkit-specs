@@ -2796,6 +2796,32 @@ a missing result on a refusal from matching an expected null result. Loaded skil
 origin, held URI, bytes read and verified cache (hexadecimal bytes by URI).
 No path on the host filesystem is used to represent served content.
 
+### Local skills in a registry session
+
+A registry session also holds a host's own skills (§24.1, §24.3, §24.5,
+§24.6); one of them alone declares `servers: {}`. Its `files` writes them
+before the first operation, in a directory of the session's own, removed once
+the last operation has run. Each member maps a relative path, `/`-separated
+and holding no `.` or `..` segment, to a text, written as that UTF-8 file, or
+to `{link: target}`, a symbolic link to `target`, which is read from the
+link's own directory as a relative link's target is: it may climb out of a
+skill with `..`, never out of the session's directory. The directories a
+path holds are made, and nothing else is written: a skill's `SKILL.md` is the
+text the scenario gives, read by the implementation's own frontmatter readers.
+
+Local operations name a path of that directory the same way, one that is not
+there included. `discover` takes `directories`, a list, and an optional
+`strict`, the implementation's default when it is omitted, and returns its
+count. `register` takes `skill_dir` and returns the skill's metadata, as
+`snapshot` lists it. `get_metadata` (`name`) returns that metadata or null,
+`get_unavailable_reason` (`name`) a text or null, and `closed_tool_names`
+(optional `activated`, a list of skill names, none by default) the patterns in
+code-point order. `read_file` reads a host's skill's reference, as it reads a
+served skill's file. A filesystem error is named `FileNotFoundError` when its
+file is not there (roomkit: `FileNotFoundError`; roomkit-rs: an I/O error of
+kind `NotFound`), and `OSError` otherwise. A skill installed on a channel
+reads these files through the turns its `room_call`s run in the session.
+
 ### MCP host sessions
 
 `mcp_session` runs public `MCPToolProvider` operations against a local HTTP
