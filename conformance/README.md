@@ -133,7 +133,8 @@ alone does not make it plain.
 A scenario can list the features it needs in `requires_features`. The defined
 names are `message_session`, `protocol_trace`, `voice`, `realtime`,
 `conference`, `video`, `recording`, `executor_media`, `scoring`,
-`source_provider`, `call_recovery` and `capture_source`.
+`source_provider`, `call_recovery`, `capture_source` and
+`classifier_dispatch`.
 `executor_media` requires a standalone executor that accepts both host media
 readers (§10.6.2). `scoring` requires a turn scoring hook that can attach to a
 kit or a standalone executor (§10.6.6). `source_provider` requires scripted
@@ -143,14 +144,16 @@ call the model spoke as assistant text instead of issuing it (§12.4, a
 MAY): Scripted realtime sessions write that text. `capture_source` requires
 scripted capture sources (`capture_sources`, below) and a realtime channel's
 transport that subscribes to one (§12.12, Scripted capture sources); a
-scenario that requires it also requires `realtime`. Three more names are
+scenario that requires it also requires `realtime`. `classifier_dispatch`
+requires the implementation's classifier dispatch policy (§19.7.5 rule 18)
+over a scripted classifier (§6.8, a setup strategy's `dispatch.classifier`,
+below). Two more names are
 reserved for the decided gaps that need them; no scenario uses them yet, so
 neither the schema nor a runner lists them:
 `transport_provider`, the implementation's own channel of a platform type
 (Appendix A) over a scripted provider that implements that type's provider
-interface; `websocket_channel`, the implementation's WebSocket channel and its
-connection registry (§8.2); and `classifier_dispatch`, a step that asks a
-scripted classifier its questions (§6.8). The corpus never drives a vendor's
+interface; and `websocket_channel`, the implementation's WebSocket channel and
+its connection registry (§8.2). The corpus never drives a vendor's
 provider, and no feature names one: what a provider reads and writes on its
 vendor's wire is proven by that provider's own tests, outside roomkit's
 conformance. `untested.json` names none of them: for each unit it says what
@@ -396,6 +399,12 @@ room callbacks of the setup are not compared.
   or a decision whole (`agents`, `reason`, `judgments`), the last one
   repeating, and with none it decides what the message asks with no policy;
   it holds at its `gate`, waits `delay_ms`, then raises `error` when given;
+  or, with `classifier`, the implementation's **classifier dispatch**
+  (§19.7.5 rule 18) over a scripted classifier (Scripted agents,
+  `speak_policy`), its `threshold`, `max_agents` and `recent` the
+  implementation's defaults when absent, whose calls `classifier_calls`
+  holds under `<strategy>/dispatch`: a scenario that sets one requires
+  `classifier_dispatch`;
   `dispatch_timeout_ms`, the discussion's `dispatch_timeout`, in milliseconds. A runner's idle wait counts a discussion's turn
   to give, not its driver's rest between two looks at the queue.
 - `session_auditor`: the run's **session auditor** (§15.8.2), the
@@ -753,7 +762,12 @@ scripted.
   An `on_thought` hook records `thought` with the full ThoughtEvent fields:
   `room_id`, `channel_id`, `thought`, `previous`, `duration_ms`. A null duration
   identifies an update not returned by a thinker call. These are observations,
-  not a fixture implementation of the thought lifecycle.
+  not a fixture implementation of the thought lifecycle. With `llm` in place
+  of `thoughts`, the thinker is the implementation's **LLM thinker** (§6.4)
+  over a scripted model (`model`, written as an agent's, its
+  `response_schema` true), made with `instructions`, `max_tokens`,
+  `reasoning_effort` and `timeout_ms` (its `timeout`, in milliseconds) when
+  given; `expect.models` holds its requests under `<agent>/thinker`.
 - `speak_policy`: a public `SpeakPolicy` with a nonempty `decisions` array.
   Each entry contains exactly one `decision` or `fail`, and may contain a named
   `gate`. The policy records the real `SpeakTurn`, waits at that gate when
@@ -764,8 +778,30 @@ scripted.
   outside the product's policy-error fallback. `speak_timeout_ms` supplies the
   channel's real timeout in milliseconds.
   `expect.speak_turns[channel_id]` reads the actual inputs: `event`, `recent`,
-  `people`, `channel_id`, `speakers`, and `thought`. An empty array also exists
+  `people`, `channel_id`, `speakers`, `thought`, and `cut`, the agent's cut
+  answer the turn reads (§6.4, `CutReply`: `text`, `played_ms`, `at`), null
+  for none. An empty array also exists
   for a scripted AI channel without a policy, so it can prove no policy call.
+  With `classifier` in place of `decisions`, the policy is the
+  implementation's **classifier policy** (§6.4), made with `agent_name` and,
+  when given, `agent_role`, `questions` (by name, each replacing the
+  policy's question of that name or added to them, written as a question
+  below), `languages` (each language's name and the line its notes carry),
+  `history` and `proactivity`; `composition: {decision}` replaces its
+  composition with the host's own, which decides every turn it judged so.
+  Its classifier is a **scripted classifier** (§6.8): each call takes the
+  next of its `calls`, the last repeating, records the state and the
+  questions it was handed in `expect.classifier_calls[channel_id]`, holds
+  at the entry's `gate`, then fails with a classifier error of the entry's
+  `fail` or answers as the implementation's mock classifier answers the
+  entry's `answers`: a number for a yes/no question or a score, an option's
+  name for a choice, a question it does not name read as no, its lowest
+  level or its first option. A question is written, and recorded, as
+  `instructions` and, for a yes/no question, what a `yes` and a `no` cover,
+  for a choice its `options` (each name and what it covers), for a score
+  its `levels`, lowest first. With `answer_only: {people}`, either policy is
+  wrapped in the implementation's **answer-only policy** (§6.4), answering
+  only those people.
   An `on_speak_decision` hook records its payload under `speak_decision`:
   `room_id`, `channel_id`, `event`, `decision`, `duration_ms`, `asked_again`,
   `late`, and `thought`. A hook's modify patch contains only `decision`; the
@@ -2206,6 +2242,7 @@ stores a simulated plan nor derives its tool result from these observations.
 | `external_handlers` | Per AI channel, the ordered external handler callbacks; an exact empty list proves none occurred. |
 | `thinker_calls` | Per scripted AI channel, real thinker inputs (`previous`, `context`) in invocation order; `[]` proves no call. |
 | `speak_turns` | Per scripted AI channel, the real speaking-policy inputs, in order; `[]` proves no call. The scripted-policy protocol above defines the snapshots. |
+| `classifier_calls` | Per AI channel with a classifier policy, and per setup strategy with a classifier dispatch as `<strategy>/dispatch`, each call its scripted classifier received, in order, recorded before its gate or failure: `state`, what it was asked about, as the implementation built it, and `questions`, each by name as Scripted agents writes a question |
 | `continuations` | Per channel, exact continuation callback inputs in invocation order; `[]` proves it was not called. |
 | `models` | Per scripted agent, each generation's `method` (`generate` or `generate_structured_stream`, recorded at the actual script reservation; absent for native Rust memory summarizers), and its request as its model received it, in order: the `messages` it carries, each `{role, text, parts, round}`, `text` its text parts joined (empty for a message with none, a tool's result among them), `parts` its text and image parts in order, each `{"text": ...}` or `{"image": url, "mime_type": ...}`, null for a message whose content is a text, `round` its reasoning, text and call parts in order, each `{"thinking": ..., "signature": ..., "redacted": ...}`, `{"text": ...}` or `{"call": id, "arguments": ..., "metadata": ...}`, null for a message whose content is a text, and the `tool_results`, each `{tool_call_id, name, content, is_error, references}`, `name` the tool of its call, `content` as the model reads it (a text, or a result's text and image parts in order, written as `parts` are), `is_error` whether it reads the call as failed, its `system_prompt`, its `temperature` and `max_tokens`, its `reasoning_effort`, `thinking_budget` and `enable_thinking`, its `response_schema` (null for none), `room` (the RoomContext snapshot, null when absent), `target_capabilities` (the outgoing transports' shared capabilities, null with no target) and `target_media_types` (their shared media types, compared as an unordered set), the `deferred_tools` names held unseen, the `reopened_tools` names referenced by synthetic opening exchanges, the `tools` it declares, by name: each one's position in the declaration, so that a scenario names those it asserts, declared or `$absent`, `tool_names`: their exact ordered list (including duplicates), `tool_definitions`: each declared tool's `description` and `parameters` as the model receives them, by name, and, for a model with a `chat_dialect`, `chat_messages`: the request as that rendering writes it on the wire, its system prompt first when it has one, each message's `role`, `content`, `tool_calls`, `tool_call_id`, `name` (a tool message's, under `names_tool_results`) and its dialect's reasoning field |
 | `acp_wire` | Per ACP channel, the requests and notifications its scripted ACP agent received, in order, each `{method, params}` (Scripted ACP agents) |

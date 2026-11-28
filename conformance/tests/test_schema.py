@@ -1713,3 +1713,71 @@ class SchemaTests(unittest.TestCase):
                 candidate = json.loads(fixture.read_text())
                 change(candidate)
                 self.assertEqual(validator.is_valid(candidate), valid)
+
+    def test_a_speak_policy_is_scripted_or_the_classifier_s_and_so_is_a_dispatch(self) -> None:
+        schema = json.loads((ROOT / "scenario.schema.json").read_text())
+        validator = Draft202012Validator(schema)
+        fixture = ROOT / (
+            "scenarios/speaking/the-classifier-policy-asks-its-questions-in-one-call-over-the-"
+            "turn-named-by-speaker.json"
+        )
+        self.assertTrue(validator.is_valid(json.loads(fixture.read_text())))
+        scripted = {"decisions": [{"decision": {"mode": "speak"}}]}
+        classifier = {"classifier": {"calls": [{"answers": {"hush": 0.9}}]}, "agent_name": "Nova"}
+        choice = {"instructions": "?", "options": {"a": "", "b": ""}}
+        for policy, valid in (
+            (classifier, True),
+            ({"classifier": classifier["classifier"]}, False),
+            ({**classifier, **scripted}, False),
+            ({**scripted, "agent_name": "Nova"}, False),
+            ({**scripted, "answer_only": {"people": ["Alice"]}}, True),
+            ({**classifier, "answer_only": {"people": ["Alice"]}}, True),
+            ({**scripted, "answer_only": {"people": []}}, False),
+            ({"classifier": {"calls": [{"answers": {}, "fail": "down"}]}, "agent_name": "Nova"}, False),
+            ({"classifier": {"calls": [{"fail": "down", "gate": "g"}]}, "agent_name": "Nova"}, True),
+            ({"classifier": {"calls": []}, "agent_name": "Nova"}, False),
+            ({**classifier, "questions": {"hush": choice}}, True),
+            ({**classifier, "questions": {"hush": {**choice, "options": {"a": ""}}}}, False),
+            ({**classifier, "questions": {"hush": {"instructions": "?", "levels": ["a", "b"],
+                                                  "yes": "y"}}}, False),
+            ({**classifier, "languages": {"French": "Réponds en français."}, "history": 1,
+              "proactivity": 0.3}, True),
+            ({**classifier, "composition": {"decision": {"mode": "offer"}}}, True),
+            ({**classifier, "composition": {"decision": {"mode": "speak", "final": True}}}, False),
+        ):
+            with self.subTest(policy=policy):
+                scenario = json.loads(fixture.read_text())
+                scenario["setup"]["channels"][1]["speak_policy"] = policy
+                self.assertEqual(validator.is_valid(scenario), valid)
+        for thinker, valid in (
+            ({"llm": {"model": {"rounds": [{"text": "{}"}]}, "instructions": "Think.",
+                      "timeout_ms": 500}}, True),
+            ({"llm": {"instructions": "Think."}}, False),
+            ({"llm": {"model": {"rounds": []}}, "thoughts": [{"thought": {}}]}, False),
+        ):
+            with self.subTest(thinker=thinker):
+                scenario = json.loads(fixture.read_text())
+                scenario["setup"]["channels"][1]["thinker"] = thinker
+                self.assertEqual(validator.is_valid(scenario), valid)
+        dispatching = ROOT / (
+            "scenarios/discussion/the-classifier-dispatch-picks-the-likeliest-candidates-above-"
+            "its-threshold.json"
+        )
+        self.assertTrue(validator.is_valid(json.loads(dispatching.read_text())))
+        for features, dispatch, valid in (
+            (None, None, False),
+            (["voice"], None, False),
+            (["classifier_dispatch"], {"classifier": {"calls": [{"answers": {}}]},
+                                       "threshold": 0.7, "max_agents": 1, "recent": 2}, True),
+            (["classifier_dispatch"], {"classifier": {"calls": [{"answers": {}}]},
+                                       "decisions": [["dev"]]}, False),
+            (None, {"decisions": [["dev"]]}, True),
+        ):
+            with self.subTest(features=features, dispatch=dispatch):
+                scenario = json.loads(dispatching.read_text())
+                scenario.pop("requires_features")
+                if features is not None:
+                    scenario["requires_features"] = features
+                if dispatch is not None:
+                    scenario["setup"]["strategies"][0]["discussion"]["dispatch"] = dispatch
+                self.assertEqual(validator.is_valid(scenario), valid)

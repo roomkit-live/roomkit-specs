@@ -52,7 +52,8 @@
           "scoring",
           "source_provider",
           "call_recovery",
-          "capture_source"
+          "capture_source",
+          "classifier_dispatch"
         ]
       }
     },
@@ -193,6 +194,55 @@
                 "conference",
                 "video"
               ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "setup"
+        ],
+        "properties": {
+          "setup": {
+            "required": [
+              "strategies"
+            ],
+            "properties": {
+              "strategies": {
+                "contains": {
+                  "required": [
+                    "discussion"
+                  ],
+                  "properties": {
+                    "discussion": {
+                      "required": [
+                        "dispatch"
+                      ],
+                      "properties": {
+                        "dispatch": {
+                          "required": [
+                            "classifier"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "requires_features"
+        ],
+        "properties": {
+          "requires_features": {
+            "contains": {
+              "const": "classifier_dispatch"
             }
           }
         }
@@ -11522,7 +11572,14 @@
           "additionalProperties": {
             "type": "array"
           },
-          "description": "Per scripted speaking policy, the real SpeakTurn inputs recorded before a gate or error, in invocation order; an empty array proves the policy was not called."
+          "description": "Per scripted speaking policy, the real SpeakTurn inputs recorded before a gate or error, in invocation order, the turn's `cut` among them; an empty array proves the policy was not called."
+        },
+        "classifier_calls": {
+          "description": "Per AI channel with a classifier policy, and per setup strategy with a classifier dispatch as `<strategy>/dispatch`, each call its scripted classifier received, in order, recorded before its gate or failure: `state`, what it was asked about, and `questions`, each by name as `classifier_question` writes one.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "array"
+          }
         },
         "thinker_calls": {
           "type": "object",
@@ -14932,6 +14989,35 @@
         }
       }
     },
+    "dispatch_policy": {
+      "description": "A setup strategy's dispatch policy: a scripted one, or, with `classifier`, the implementation's ClassifierDispatchPolicy over a scripted classifier (§19.7.5 rule 18), its `threshold`, `max_agents` and `recent` the implementation's defaults when absent; its classifier's calls are `expect.classifier_calls` under `<strategy>/dispatch`. A scenario that sets it requires `classifier_dispatch`.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/scripted_dispatch"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "classifier"
+          ],
+          "properties": {
+            "classifier": {
+              "$ref": "#/$defs/scripted_classifier"
+            },
+            "threshold": {
+              "type": "number"
+            },
+            "max_agents": {
+              "type": "integer"
+            },
+            "recent": {
+              "type": "integer"
+            }
+          }
+        }
+      ]
+    },
     "pipeline_options": {
       "description": "What a ConversationPipeline (\u00a719.5) is built with: its stages, the phase naming its default agent (the first stage's when absent), and its supervisor.",
       "type": "object",
@@ -15001,7 +15087,7 @@
           "type": "boolean"
         },
         "dispatch": {
-          "$ref": "#/$defs/scripted_dispatch"
+          "$ref": "#/$defs/dispatch_policy"
         },
         "dispatch_timeout_ms": {
           "type": "integer",
@@ -17035,12 +17121,9 @@
       ]
     },
     "speak_policy": {
-      "description": "A public SpeakPolicy with ordered decisions. An invocation records its real input, waits at gate if present, then returns decision or raises fail. The last entry repeats.",
+      "description": "A public SpeakPolicy with ordered decisions, or, with `classifier`, the implementation's ClassifierSpeakPolicy over a scripted classifier (§6.4), made with `agent_name` and its optional arguments; `composition` replaces its composition with a decision of the host's. A scripted invocation records its real input, waits at gate if present, then returns decision or raises fail; the last entry repeats. `answer_only` wraps either in the implementation's AnswerOnly, answering only its `people`.",
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "decisions"
-      ],
       "properties": {
         "decisions": {
           "type": "array",
@@ -17072,7 +17155,248 @@
               }
             ]
           }
+        },
+        "classifier": {
+          "$ref": "#/$defs/scripted_classifier"
+        },
+        "agent_name": {
+          "type": "string"
+        },
+        "agent_role": {
+          "type": "string"
+        },
+        "questions": {
+          "description": "Questions replacing the policy's by name, or added to them.",
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/classifier_question"
+          }
+        },
+        "languages": {
+          "description": "The languages the agent answers in, each with the line its turn's notes carry.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "history": {
+          "type": "integer"
+        },
+        "proactivity": {
+          "type": "number"
+        },
+        "composition": {
+          "description": "The host's composition, in place of the policy's: every turn the classifier answered is decided `decision`.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "decision"
+          ],
+          "properties": {
+            "decision": {
+              "$ref": "#/$defs/speak_decision"
+            }
+          }
+        },
+        "answer_only": {
+          "description": "The implementation's AnswerOnly around the policy: only `people` are answered.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "people"
+          ],
+          "properties": {
+            "people": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            }
+          }
         }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "decisions"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "classifier"
+                ]
+              },
+              {
+                "required": [
+                  "agent_name"
+                ]
+              },
+              {
+                "required": [
+                  "agent_role"
+                ]
+              },
+              {
+                "required": [
+                  "questions"
+                ]
+              },
+              {
+                "required": [
+                  "languages"
+                ]
+              },
+              {
+                "required": [
+                  "history"
+                ]
+              },
+              {
+                "required": [
+                  "proactivity"
+                ]
+              },
+              {
+                "required": [
+                  "composition"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "required": [
+            "classifier",
+            "agent_name"
+          ],
+          "not": {
+            "required": [
+              "decisions"
+            ]
+          }
+        }
+      ]
+    },
+    "scripted_classifier": {
+      "description": "A scripted classifier (§6.8): each call takes the next of `calls`, the last repeating, and records its state and its questions, which `expect.classifier_calls` reads, before it holds at the call's `gate`; it answers as the implementation's MockClassifier answers that call's `answers` (a number for a yes/no question or a score, an option's name for a choice, a question it does not name read as no, its lowest level or its first option), or fails with a classifier error of `fail`.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "calls"
+      ],
+      "properties": {
+        "calls": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "answers": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": [
+                    "number",
+                    "string"
+                  ]
+                }
+              },
+              "fail": {
+                "type": "string"
+              },
+              "gate": {
+                "type": "string"
+              }
+            },
+            "oneOf": [
+              {
+                "required": [
+                  "answers"
+                ]
+              },
+              {
+                "required": [
+                  "fail"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "classifier_question": {
+      "description": "A classifier's question (§6.8): a yes/no question (`instructions`, and what a `yes` and a `no` cover), a choice among `options` (each name with what it covers) or a score on `levels`, lowest first.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "instructions"
+      ],
+      "properties": {
+        "instructions": {
+          "type": "string"
+        },
+        "yes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "no": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "options": {
+          "type": "object",
+          "minProperties": 2,
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "levels": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "options",
+              "levels"
+            ]
+          },
+          {
+            "required": [
+              "options",
+              "yes"
+            ]
+          },
+          {
+            "required": [
+              "options",
+              "no"
+            ]
+          },
+          {
+            "required": [
+              "levels",
+              "yes"
+            ]
+          },
+          {
+            "required": [
+              "levels",
+              "no"
+            ]
+          }
+        ]
       }
     },
     "thought": {
@@ -17094,13 +17418,46 @@
       }
     },
     "scripted_thinker": {
-      "description": "A public Thinker; records the actual context, waits at gate if present, then returns thought or raises fail; the last entry repeats.",
+      "description": "A public Thinker; records the actual context, waits at gate if present, then returns thought or raises fail; the last entry repeats. With `llm`, the implementation's LLM thinker over a scripted model, whose requests `expect.models` reads under `<agent>/thinker`.",
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "thoughts"
+      "oneOf": [
+        {
+          "required": [
+            "thoughts"
+          ]
+        },
+        {
+          "required": [
+            "llm"
+          ]
+        }
       ],
       "properties": {
+        "llm": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "model"
+          ],
+          "properties": {
+            "model": {
+              "$ref": "#/$defs/model"
+            },
+            "instructions": {
+              "type": "string"
+            },
+            "max_tokens": {
+              "type": "integer"
+            },
+            "reasoning_effort": {
+              "type": "string"
+            },
+            "timeout_ms": {
+              "type": "number"
+            }
+          }
+        },
         "thoughts": {
           "type": "array",
           "minItems": 1,
