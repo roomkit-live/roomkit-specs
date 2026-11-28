@@ -8180,6 +8180,15 @@
     "RK-17.7-009": {
       "conference/a-call-reports-presence-without-changing-room-membership": "ea7e6d0bec934386da126546e983715647ac19849b3075ed688483b31ae4f580"
     },
+    "RK-17.8-002": {
+      "local-skills/a-reference-the-model-names-whose-link-leads-out-is-not-read": "ab9660cec8ffa6c51666aa6a49cf5443bb1b3e245276e3ead8d23352cd940b07"
+    },
+    "RK-17.8-003": {
+      "local-skills/a-skill-md-is-read-only-as-a-regular-file-inside-its-skill": "afb277721fda706b26e2976f3f7e4583b38e1bab57588038c2245909358111fc"
+    },
+    "RK-17.8-004": {
+      "local-skills/a-script-whose-link-leads-out-never-reaches-the-executor": "79fdd538d08da69da7d48efd11ecdc1f7b329eb15caa7126ea2a0898efdec9cb"
+    },
     "RK-17.8-005": {
       "served-skills/text-activation-keeps-server-content-apart": "de81010b701c8aa7ee868097e30940133fc05409d315ac00d084c374f7d81c63",
       "served-skills/text-reference-carries-its-origin": "de81010b701c8aa7ee868097e30940133fc05409d315ac00d084c374f7d81c63",
@@ -14395,6 +14404,9 @@
       "served-skills/frontmatter-is-read-to-65536-characters-and-no-more": "4118ffbcd6f770e82d924a78e66887b4b5f6a6f003a207343b7f48140deb8518",
       "served-skills/frontmatter-nesting-is-read-to-64-levels-and-no-deeper": "4118ffbcd6f770e82d924a78e66887b4b5f6a6f003a207343b7f48140deb8518"
     },
+    "RK-24.1-009": {
+      "local-skills/the-line-reader-reads-no-field-from-a-line-indented-under-a-key": "1f8be0496fc8003a064453ab644d0f603677a2dac6369fa270f0195b608cd270"
+    },
     "RK-24.1-010": {
       "skill-gating/list-globs-hide-and-refuse-only-matching-tools-non-streaming": "54e6dd5feffe4595a825fbf54f405d76fb580101013129f7b145db1630f87782",
       "skill-gating/list-globs-hide-and-refuse-only-matching-tools-streaming": "54e6dd5feffe4595a825fbf54f405d76fb580101013129f7b145db1630f87782",
@@ -14414,6 +14426,10 @@
       "skill-prerequisites/requirements-are-exact-names-not-glob-grants-streaming": "8c8fbb8ecf807a8e83b3024beb52e7ea4fa121ddff044496bf93c5c6a94f9258",
       "skill-prerequisites/scalar-prerequisites-include-the-candidates-own-gated-tools-non-streaming": "8c8fbb8ecf807a8e83b3024beb52e7ea4fa121ddff044496bf93c5c6a94f9258",
       "skill-prerequisites/scalar-prerequisites-include-the-candidates-own-gated-tools-streaming": "8c8fbb8ecf807a8e83b3024beb52e7ea4fa121ddff044496bf93c5c6a94f9258"
+    },
+    "RK-24.1-012": {
+      "local-skills/a-gate-neither-a-text-nor-a-list-of-texts-refuses-the-skill": "ae7772602f7b227db7f020c9223b9827981b8ec6babc3a678bd073ec518632cc",
+      "local-skills/a-gate-the-line-reader-cannot-read-whole-refuses-the-skill": "ae7772602f7b227db7f020c9223b9827981b8ec6babc3a678bd073ec518632cc"
     },
     "RK-24.2-002": {
       "served-skills/listing-reads-no-content-or-tool-grant": "58e2ce5e339274d4785863ed199a7b6de79c8adb585f563e02d718b121dc569f",
@@ -14463,6 +14479,15 @@
     },
     "RK-24.2-009": {
       "served-skills/metadata-keeps-license-compatibility-and-every-other-key-as-text": "d76611eb2021fc7bb580c5320583b39ca502c7aefbb20d4f54feebb0565c82f7"
+    },
+    "RK-24.3-002": {
+      "local-skills/discover-returns-how-many-skills-it-registered": "abc02b7fd71ec2efa7379e0684c45c994ac8ad439fc01ab9294374b417f57612"
+    },
+    "RK-24.3-003": {
+      "local-skills/register-returns-the-metadata-of-its-one-skill": "26e48e8589a1d72070aa1e8b62f8cbbdaa4ac3f0aaefd8809acdcc6ece635cdb"
+    },
+    "RK-24.3-004": {
+      "local-skills/get-metadata-reads-a-skill-s-metadata-and-null-for-a-name-it-lacks": "1a121595dbf36930bc31ecab0e2e38c359439bf2008610d716342d0bf1fbdbe0"
     },
     "RK-24.3-005": {
       "served-skills/file-failure-retires-every-copy": "110660a0df7ad1f48b846b05fff75754a9b1f66d19471b5a0439a7714e9f8705",
@@ -14526,6 +14551,9 @@
       "skill-prerequisites/each-turn-uses-its-own-prerequisites-and-availability-non-streaming": "08f1b63d7f0cd92f11d40f0cf1a0a8ca19101e210db663ee770e4f93e2c9cbc9",
       "skill-prerequisites/each-turn-uses-its-own-prerequisites-and-availability-streaming": "08f1b63d7f0cd92f11d40f0cf1a0a8ca19101e210db663ee770e4f93e2c9cbc9"
     },
+    "RK-24.3-011": {
+      "local-skills/get-unavailable-reason-reads-a-mark-s-reason-and-null-otherwise": "c4817b10052bac8449572d7a56862f20b9c16bcab5c4ada098a9cf2ee972603c"
+    },
     "RK-24.3-012": {
       "served-skills/first-uri-wins-across-pages": "8f806cdce47b3cc3838205de2cce8b9313f0164e3e962c039335dbfd004cbbc9",
       "served-skills/listing-reads-no-content-or-tool-grant": "8f806cdce47b3cc3838205de2cce8b9313f0164e3e962c039335dbfd004cbbc9"
@@ -14537,6 +14565,9 @@
     },
     "RK-24.3-014": {
       "served-skills/listing-reads-no-content-or-tool-grant": "633f4f6575381a1343fe89b92c071d745e23f55d4a23e6ed5f3401bdbbdc2481"
+    },
+    "RK-24.3-015": {
+      "local-skills/closed-tool-names-are-the-patterns-only-unavailable-skills-gate": "3fd0c30673a9029233b16cb8f6c9347f73dd9c16c30f73fa6bdeca69478f3154"
     },
     "RK-24.3-016": {
       "skill-prerequisites/a-host-matcher-failure-never-opens-a-gate-non-streaming": "229a5cd19460f1ad22a21b1c32ebb89dfd2decf6d0a8f5a771d95f4dc684bdbd",
@@ -15028,8 +15059,26 @@
       "skill-prerequisites/each-turn-uses-its-own-prerequisites-and-availability-non-streaming": "cf345eaaa5ccd728ff7424f27760f3b6cd70a2845fba388589fd0f690575b3c1",
       "skill-prerequisites/each-turn-uses-its-own-prerequisites-and-availability-streaming": "cf345eaaa5ccd728ff7424f27760f3b6cd70a2845fba388589fd0f690575b3c1"
     },
+    "RK-24.5-002": {
+      "local-skills/a-skill-that-cannot-be-loaded-is-refused-not-marked-unavailable": "4ef213b1ed155d0f87fa78410df994f1877500b031e54f89ff4f6751d1c59c02"
+    },
     "RK-24.5-003": {
       "served-skills/first-uri-wins-across-pages": "4f3825ebc7b17e2396feb1e46a819c4a84d37168b0d54f78f9a5f03b58a115b8"
+    },
+    "RK-24.5-004": {
+      "local-skills/discovery-fails-by-default-on-a-skill-it-cannot-load-and-names-it": "25fdf204d196302e8229d8b8e83ae8dfc352de38d0cc4550548af54aaacfe5ac"
+    },
+    "RK-24.5-005": {
+      "local-skills/discovery-fails-by-default-on-a-skill-it-cannot-load-and-names-it": "4ba31558849afccc0d34030e6614696ea90399a8bdf51799a65554cfb8077bd2"
+    },
+    "RK-24.5-006": {
+      "local-skills/a-directory-discovery-cannot-scan-fails-it": "4ebbf9b36032a81d5a41263c0f97486f6c2e936e1995063a535dab387869d856"
+    },
+    "RK-24.5-008": {
+      "local-skills/lenient-discovery-is-asked-for-and-skips-what-it-cannot-load": "f9f86460442a8919ad6817c644e9137df75c37106d8cef3e035e76a8cb3b9a82"
+    },
+    "RK-24.5-010": {
+      "local-skills/a-failed-discovery-leaves-the-registry-as-it-was": "81c05f1948f7060b247bd4b5cc2cfba92860237c50d469549589a39977b38fb2"
     },
     "RK-24.5-011": {
       "served-skills/the-manifest-may-take-65536-characters-and-no-more": "b088e565879544466ac35fd53648362dc240c6838c6018e1767f0975b6c1c7df"
@@ -15056,6 +15105,16 @@
     "RK-24.6-002": {
       "skill-scripts/traversal-non-streaming": "bcc933d273ff6fcacf5c445e55720824a7eb7d303e59a18b02160c86fbe6d61d",
       "skill-scripts/traversal-streaming": "bcc933d273ff6fcacf5c445e55720824a7eb7d303e59a18b02160c86fbe6d61d"
+    },
+    "RK-24.6-003": {
+      "local-skills/a-reference-is-read-where-its-links-lead-and-refused-outside": "e86a6f68043490ef7c21ad71a71310255b7fc885435e7900ac40633068faa4fc",
+      "local-skills/a-reference-the-model-names-whose-link-leads-out-is-not-read": "e86a6f68043490ef7c21ad71a71310255b7fc885435e7900ac40633068faa4fc"
+    },
+    "RK-24.6-004": {
+      "local-skills/a-reference-that-is-no-regular-file-is-not-read": "b2be03658121fd3f26a008291dcf4a6962ab04f142798fc5464e3d0a360252d6"
+    },
+    "RK-24.6-007": {
+      "local-skills/a-skill-md-is-read-only-as-a-regular-file-inside-its-skill": "dd80dc0c44ce631dce7082a73323357b643bd545a4cbc11d42c8b70f3f66e2db"
     },
     "RK-24.6-008": {
       "skills/a-reference-name-is-normalized-before-it-is-checked": "42c26fbe7ac67bc71d311dd151b8038900c119cdd5484782892afedd35b7828b"
@@ -15173,6 +15232,9 @@
       "served-skills/listing-reads-no-content-or-tool-grant": "b8ac2f9579e418e6b710f8d402674ceb3b2efb629358aa103c93f85a723734b0",
       "served-skills/only-full-copies-fetch-unlisted": "b8ac2f9579e418e6b710f8d402674ceb3b2efb629358aa103c93f85a723734b0",
       "served-skills/text-inactive-reference-is-refused": "b8ac2f9579e418e6b710f8d402674ceb3b2efb629358aa103c93f85a723734b0"
+    },
+    "RK-24.7-019": {
+      "served-skills/a-listing-without-its-cache-members-is-read-as-complete": "32fe513c1f4bb0f8153ff32b88841db52bd552c5648e98cef2771ee583d95145"
     },
     "RK-24.7-020": {
       "served-skills/registering-a-server-again-retires-what-it-no-longer-offers-everywhere": "7dfdb2b70fa95dc0cc8d843819d513300cbd17f054bd204c96245978338dc287"

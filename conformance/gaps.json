@@ -156,21 +156,6 @@
       "card": "RMK-1986",
       "note": "step: voice.open DTMF redaction: under DTMF redaction, no raw digit in raw_payload, transcripts or log output."
     },
-    "RK-17.8-002": {
-      "class": "step",
-      "card": "RMK-1986",
-      "note": "The skills fixture writes each skill to a directory, but no step stages a name that resolves outside it only once resolved (a symlink); the traversal scenarios refuse a parent segment by its name."
-    },
-    "RK-17.8-003": {
-      "class": "step",
-      "card": "RMK-1986",
-      "note": "No step swaps a skill file between its check and its read, or makes a skill's SKILL.md resolve outside its directory."
-    },
-    "RK-17.8-004": {
-      "class": "step",
-      "card": "RMK-1986",
-      "note": "No step stages a script name that resolves outside its skill only once resolved; the traversal scenarios refuse a parent segment by its name before the integrator's executor runs."
-    },
     "RK-19.1-004": {
       "class": "phase6",
       "card": "RMK-1925",
@@ -610,91 +595,6 @@
       "class": "phase6",
       "card": "RMK-1922",
       "note": "step: setup_realtime_delegation: set up delegation on a realtime voice channel and inspect its session's declared tool and execution."
-    },
-    "RK-24.1-009": {
-      "class": "step",
-      "card": "RMK-1939",
-      "note": "The local fixture cannot supply arbitrary field indentation to the line-oriented reader."
-    },
-    "RK-24.1-012": {
-      "class": "step",
-      "card": "RMK-1939",
-      "note": "The local fixture enforces its own declaration shapes and cannot exercise malformed raw source across both reader paths."
-    },
-    "RK-24.3-002": {
-      "class": "step",
-      "card": "RMK-1939",
-      "note": "Local discover runs inside setup; its directories and returned count are not shared operations."
-    },
-    "RK-24.3-003": {
-      "class": "step",
-      "card": "RMK-1939",
-      "note": "The registry session has no public local single-directory register operation."
-    },
-    "RK-24.3-004": {
-      "class": "step",
-      "card": "RMK-1939",
-      "note": "The shared registry session has no get_metadata operation for a single present or absent name."
-    },
-    "RK-24.3-011": {
-      "class": "step",
-      "card": "RMK-1939",
-      "note": "A snapshot exposes the unavailable map but the shared registry session offers no direct get_unavailable_reason accessor."
-    },
-    "RK-24.3-015": {
-      "class": "step",
-      "card": "RMK-1939",
-      "note": "The shared registry snapshot offers gated_tool_names but no closed_tool_names(activated) result. The text gate cases exercise the behavioral rules about overlapping patterns separately."
-    },
-    "RK-24.5-002": {
-      "class": "step",
-      "card": "RMK-1939",
-      "note": "Shared local setup cannot observe invalid source as a discovery or registration failure."
-    },
-    "RK-24.5-004": {
-      "class": "step",
-      "card": "RMK-1939",
-      "note": "The local directory discovery operation, failure order and registry state cannot be observed through current steps."
-    },
-    "RK-24.5-005": {
-      "class": "step",
-      "card": "RMK-1939",
-      "note": "Shared local setup cannot capture a failing discovery result identifying the skill and its cause."
-    },
-    "RK-24.5-006": {
-      "class": "step",
-      "card": "RMK-1939",
-      "note": "The local fixture always supplies a generated directory and cannot observe discovery of an unscannable one."
-    },
-    "RK-24.5-008": {
-      "class": "step",
-      "card": "RMK-1939",
-      "note": "No observed local discovery operation can select and compare the explicit lenient and default modes."
-    },
-    "RK-24.5-010": {
-      "class": "step",
-      "card": "RMK-1939",
-      "note": "The shared fixture does not observe the local registry before and after a failing discovery."
-    },
-    "RK-24.6-003": {
-      "class": "step",
-      "card": "RMK-1939",
-      "note": "The local fixture supplies ordinary files and no linked directory entries for observing resolved containment."
-    },
-    "RK-24.6-004": {
-      "class": "step",
-      "card": "RMK-1939",
-      "note": "The shared filesystem fixture cannot observe regular-file and checked-path identity at read time."
-    },
-    "RK-24.6-007": {
-      "class": "step",
-      "card": "RMK-1939",
-      "note": "Local setup generates an ordinary SKILL.md and does not expose the file identity or failure at discovery and load."
-    },
-    "RK-24.7-019": {
-      "class": "step",
-      "card": "RMK-1939",
-      "note": "ScriptedSkillServer does not expose a negotiated protocol revision, so accepting the older metadata-less response is not distinguished from ordinary listing."
     },
     "RK-24.7-053": {
       "class": "phase6",
