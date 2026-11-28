@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "8056d548f29c869136db8755bda7fd75d96b84de2c0131e9fbab67aba158624a",
-  "corpus_sha256": "5650da8f588baaeb255c250d8beb13117467dd17cdf33c7baf349fc72deaf8ba",
+  "corpus_sha256": "e180b363a12ede412de843c2958bb54a13b8e3a36e03418dc85405097d574958",
   "python_commit": "49f123680f443c1d81841d7a194929d2f53fc03b",
-  "scenario_count": 4424,
+  "scenario_count": 4447,
   "sections": [
     {
       "section": "0",
@@ -925,10 +925,7 @@
       "mapping": {
         "unmapped": 25
       },
-      "decided_gaps": {
-        "step": 4,
-        "writable": 1
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "author-images/a-room-the-agent-joins-again-sends-a-refused-image-again",
@@ -936,9 +933,11 @@
         "broadcast/a-delivery-s-context-holds-its-event",
         "inbound/a-failed-turn-fires-on-error",
         "inbound/an-agent-s-task-is-created",
+        "inbound/the-responses-of-a-channel-that-did-not-answer-do-not-re-enter",
         "injection/a-direct-event-names-no-provider-its-call-does-not-name",
         "kit-close/a-channel-whose-close-fails-holds-no-other-back-and-fails-the-close-last",
         "kit-close/a-close-from-a-channel-s-close-returns-at-once",
+        "providers/a-channel-s-provider-name-is-its-provider-s-name-or-none",
         "rooms/a-channel-attached-once-its-refusal-is-over-is-bound",
         "rooms/a-channel-sends-into-the-room-it-is-told-of",
         "rooms/a-detach-of-nothing-tells-no-one",
@@ -956,9 +955,11 @@
         "store/updated-bindings-keep-the-first-streaming-target",
         "streaming/a-channel-streams-in-the-rooms-it-says",
         "streaming/a-channel-that-declares-no-streaming-streams-in-the-rooms-it-says",
+        "streaming/a-channel-that-keeps-the-default-reader-is-delivered-the-whole-text-once",
         "streaming/a-cut-after-two-generations-keeps-what-they-used",
         "streaming/a-cut-in-the-first-generation-records-only-its-end",
         "streaming/a-cut-turn-that-wrote-no-message-tells-its-caller-what-it-used",
+        "streaming/a-default-reader-is-delivered-what-it-read-before-its-stream-failed",
         "streaming/a-generation-a-fallback-serves-names-it-on-what-it-told-and-on-its-cut",
         "streaming/a-generation-in-flight-at-a-cut-is-not-counted",
         "streaming/a-generation-that-reported-nothing-leaves-a-cut-record-incomplete",
@@ -967,6 +968,7 @@
         "streaming/a-generation-the-fallback-served-names-it-to-a-streaming-channel",
         "streaming/a-model-s-reasoning-between-its-calls-stays-in-its-order",
         "streaming/a-model-s-reasoning-reaches-a-streaming-channel-before-its-text",
+        "streaming/a-reader-s-failure-to-end-a-cut-stream-is-its-own",
         "streaming/a-reader-that-stops-keeps-what-the-generations-used",
         "streaming/a-stream-cut-from-outside-ends-its-reader-s-stream-with-the-cut-row",
         "streaming/an-answer-streams-to-its-first-streaming-target-and-is-delivered-whole-to-the-others",
@@ -988,13 +990,12 @@
       "mapping": {
         "unmapped": 11
       },
-      "decided_gaps": {
-        "step": 1
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "hooks/a-channel-types-filter-naming-a-type-no-table-lists-runs-for-its-events",
         "inbound/a-channel-of-a-type-no-table-lists-keeps-that-type-on-its-records",
+        "inbound/a-channel-type-holding-a-character-outside-the-grammar-is-refused",
         "permissions/a-channel-claiming-the-system-type-is-refused",
         "video/a-video-an-audio-video-and-a-conference-channel-bind-as-transports-of-their-media",
         "voice/a-voice-and-a-realtime-channel-bind-as-transports-of-audio-and-text"
@@ -1027,8 +1028,7 @@
         "unmapped": 476
       },
       "decided_gaps": {
-        "step": 14,
-        "writable": 1
+        "step": 1
       },
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
@@ -1416,14 +1416,17 @@
         "ai-external-handler/reused-call-ids-in-the-next-round-get-new-reports-streaming",
         "ai-external-handler/withdrawn-local-tool-never-reaches-the-handler-non-streaming",
         "ai-external-handler/withdrawn-local-tool-never-reaches-the-handler-streaming",
+        "ai-router/a-channel-given-both-a-provider-and-a-router-or-neither-is-refused",
         "ai-router/a-generation-that-spoke-is-not-handed-over",
         "ai-router/a-generation-the-router-hands-over-keeps-the-turn-s-later-rounds",
         "ai-router/a-retry-the-router-names-no-model-for-fails-with-the-last-refusal",
+        "ai-router/a-router-that-names-no-model-for-a-turn-fails-the-turn",
         "ai-router/a-thought-asks-the-router-as-a-turn-s-start-does",
         "ai-router/a-worker-s-turn-inside-a-supervisor-s-asks-its-own-router",
         "ai-router/before-ai-generation-names-the-model-the-router-picks",
         "ai-router/the-router-picks-each-turn-s-model-and-its-rounds-stay-on-it",
         "ai-router/the-turn-s-context-is-built-for-the-model-the-router-picks",
+        "ai-router/with-a-router-the-channel-has-no-provider-and-names-the-router",
         "author-images/a-call-streamed-before-a-refusal-refuses-no-image",
         "author-images/a-context-overflow-nothing-can-relieve-refuses-the-images",
         "author-images/a-context-overflow-the-compaction-relieves-refuses-no-image",
@@ -1448,9 +1451,11 @@
         "author-images/an-attached-image-alone-a-model-that-does-not-see-reads-a-mention",
         "author-images/an-attached-image-comes-before-the-replayed-tool-images",
         "author-images/an-attached-image-follows-its-event-s-words",
+        "author-images/an-attached-media-reader-that-fails-names-none-for-that-event",
         "author-images/an-error-that-may-not-be-the-content-s-refuses-nothing",
         "author-images/an-image-goes-after-its-caption",
         "author-images/an-image-that-does-not-resolve-reads-as-unavailable",
+        "author-images/an-image-the-provider-cannot-send-is-a-refusal-of-the-content",
         "author-images/an-image-the-provider-refused-reads-as-refused-after",
         "author-images/an-instruction-is-read-without-attached-media",
         "author-images/attached-images-count-in-the-bound",
@@ -1546,6 +1551,7 @@
         "instructions/an-instruction-that-opened-the-room-opens-its-later-history",
         "mcp/a-tool-description-reaches-the-model-as-the-server-wrote-it",
         "memory/a-blank-input-s-notes-join-the-last-user-message",
+        "memory/a-block-a-generation-hook-adds-joins-the-turn-s-notes-or-opens-them",
         "memory/a-budget-charges-an-earlier-tool-round-to-the-turn-it-belongs-to",
         "memory/a-budget-counts-a-labelled-turn-as-it-is-sent",
         "memory/a-compacting-memory-never-summarizes-a-returned-current-input",
@@ -1713,6 +1719,7 @@
         "provider-served/without-handler-stream",
         "provider-served/without-handler-whole",
         "providers/a-kit-s-close-leaves-open-the-provider-its-agent-was-handed",
+        "providers/a-provider-that-streams-text-alone-streams-a-turn-without-tools-through-it",
         "realtime/a-broadcast-text-enters-under-its-author-s-label",
         "realtime/a-call-a-cut-delegation-left-is-answered-before-the-next-generation",
         "realtime/a-call-the-agent-backend-s-policy-denies-is-refused-before-the-channel-s-gate",
@@ -1948,6 +1955,7 @@
         "speaking/offer-adds-its-own-note-after-the-decision-notes-non-streaming",
         "speaking/offer-adds-its-own-note-after-the-decision-notes-streaming",
         "speaking/one-thinker-call-at-a-time-and-the-next-one-reads-the-latest-context",
+        "speaking/only-the-decision-is-read-off-a-speak-decision-modify",
         "speaking/policy-failure-falls-back-to-speak-non-streaming",
         "speaking/policy-failure-falls-back-to-speak-streaming",
         "speaking/policy-timeout-falls-back-to-speak-non-streaming",
@@ -1976,6 +1984,7 @@
         "speaking/while-the-room-listens-one-person-s-request-without-the-address-is-not-the-agent-s",
         "speaking/while-the-room-listens-what-the-agent-has-in-mind-makes-it-offer",
         "status/the-bus-reads-its-recent-entries-as-text",
+        "steering/a-channel-that-steers-its-room-turns-without-serializing-them-is-refused",
         "steering/a-message-delivered-after-a-cut-gets-a-turn-of-its-own",
         "steering/a-message-during-a-tool-round-is-read-by-the-running-turn",
         "steering/a-message-during-the-answer-is-answered-by-the-same-turn",
@@ -2267,6 +2276,8 @@
         "tools/a-repeated-list-tools-is-refused-at-its-second",
         "tools/a-replay-refused-again-ends-the-turn",
         "tools/a-replayed-prefix-is-withheld-from-the-room",
+        "tools/a-required-intent-is-listed-in-each-schema-s-required-list",
+        "tools/a-required-intent-refuses-no-call-that-comes-without-it",
         "tools/a-result-of-parts-is-not-noted",
         "tools/a-result-of-parts-read-as-text-is-noted",
         "tools/a-result-says-whether-its-call-failed",
@@ -2274,6 +2285,8 @@
         "tools/a-room-the-agent-joins-again-replays-no-tool-image",
         "tools/a-round-a-cancel-keeps-from-running-publishes-no-tool-call-event",
         "tools/a-round-after-a-compaction-builds-on-the-compacted-context",
+        "tools/a-round-hook-s-modify-without-an-event-is-an-unusable-result",
+        "tools/a-round-hook-s-modify-without-an-event-that-fails-open-changes-nothing",
         "tools/a-round-of-calls-publishes-its-start-and-its-end",
         "tools/a-round-older-than-the-history-window-is-not-replayed",
         "tools/a-round-out-of-room-after-a-tool-round-ends-the-turn-truncated",
@@ -2317,6 +2330,8 @@
         "tools/an-intent-is-not-what-an-approval-shows-and-grants-nothing",
         "tools/an-intent-never-fails-or-changes-its-call",
         "tools/an-intent-written-without-its-underscore-is-taken-as-the-intent",
+        "tools/an-intents-list-limits-what-is-shown-not-what-is-read",
+        "tools/an-intents-list-shows-the-property-on-the-tools-it-names-alone",
         "tools/an-on-tool-call-hook-s-structured-copy-reaches-the-end-row",
         "tools/an-unexpected-call-is-told-and-tried-again-on-the-first-round",
         "tools/another-turn-among-a-round-s-starts-leaves-its-results-paired",
@@ -2528,9 +2543,7 @@
         "mapped_partial": 4,
         "unmapped": 70
       },
-      "decided_gaps": {
-        "step": 3
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "acp/tools-observer-turn-context",
@@ -2576,6 +2589,7 @@
         "inbound/a-turn-takes-its-binding-s-reasoning-effort",
         "inbound/a-turn-with-no-effort-set-asks-for-none",
         "orchestration/a-worker-tool-is-named-as-every-provider-accepts",
+        "providers/a-provider-that-streams-text-alone-streams-a-turn-without-tools-through-it",
         "resilience/a-fallback-whose-answer-fails-its-check-leaves-the-primary-s-error",
         "resilience/a-refusal-after-text-a-schema-held-is-tried-again",
         "response-schema/a-binding-s-schema-outside-the-portable-subset-fails-the-turn",
@@ -2624,6 +2638,7 @@
         "streaming/each-round-s-reasoning-ends-with-its-own-block",
         "tools/a-result-says-whether-its-call-failed",
         "tools/a-stream-without-its-done-event-completes-the-round",
+        "tools/a-tool-name-no-vendor-accepts-is-refused-when-the-tool-is-defined",
         "tools/the-generation-reads-the-effort-a-hook-left",
         "tools/the-generation-reads-the-reasoning-settings-a-hook-left",
         "turn-config/a-binding-s-reasoning-settings-read-as-the-context-reads-them",
@@ -3572,6 +3587,7 @@
         "speaking/no-policy-runs-without-a-decision-report-streaming",
         "speaking/offer-adds-its-own-note-after-the-decision-notes-non-streaming",
         "speaking/offer-adds-its-own-note-after-the-decision-notes-streaming",
+        "speaking/only-the-decision-is-read-off-a-speak-decision-modify",
         "speaking/policy-failure-falls-back-to-speak-non-streaming",
         "speaking/policy-failure-falls-back-to-speak-streaming",
         "speaking/policy-timeout-falls-back-to-speak-non-streaming",
@@ -4215,6 +4231,8 @@
         "tools/a-result-override-on-a-refused-or-failed-call-is-ignored",
         "tools/a-result-says-whether-its-call-failed",
         "tools/a-room-s-tool-hook-gates-that-room-s-calls",
+        "tools/a-round-hook-s-modify-without-an-event-is-an-unusable-result",
+        "tools/a-round-hook-s-modify-without-an-event-that-fails-open-changes-nothing",
         "tools/a-second-call-under-an-id-in-its-round-is-refused",
         "tools/a-success-that-changes-nothing-keeps-the-count",
         "tools/a-tool-call-hook-past-its-timeout-is-reported",
@@ -6664,11 +6682,13 @@
         "streaming/a-cut-in-a-round-tried-again-reads-incomplete",
         "streaming/a-cut-in-the-first-generation-records-only-its-end",
         "streaming/a-cut-turn-that-wrote-no-message-tells-its-caller-what-it-used",
+        "streaming/a-default-reader-is-delivered-what-it-read-before-its-stream-failed",
         "streaming/a-failed-stream-hands-its-end-before-its-failure",
         "streaming/a-generation-cut-from-outside-counts-the-input-it-told",
         "streaming/a-generation-in-flight-at-a-cut-is-not-counted",
         "streaming/a-generation-that-reported-nothing-leaves-a-cut-record-incomplete",
         "streaming/a-provider-that-fails-after-a-blank-delta-stores-no-text",
+        "streaming/a-reader-s-failure-to-end-a-cut-stream-is-its-own",
         "streaming/a-reader-that-stops-at-a-delta-before-a-call-leaves-the-call-unrun",
         "streaming/a-reader-that-stops-ends-the-turn-while-its-agent-holds-its-next-piece",
         "streaming/a-reader-that-stops-keeps-the-input-its-generation-told",
@@ -10517,7 +10537,7 @@
         "unmapped": 66
       },
       "decided_gaps": {
-        "step": 3
+        "step": 2
       },
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
@@ -10753,6 +10773,7 @@
         "tool-search/invalid-arguments-keep-the-schema-for-the-turn-alone",
         "tool-search/tool-search-names-no-denied-tool-and-runs-under-an-allow-list",
         "tools/a-hoisted-call-runs-folded-into-params",
+        "tools/a-host-tool-under-a-name-the-channel-holds-is-refused-at-construction",
         "tools/a-policy-pattern-holding-a-bracket-is-refused-where-it-is-configured",
         "tools/a-policy-pattern-s-punctuation-stands-for-itself",
         "tools/a-quoted-primitive-runs-as-its-declared-type",
@@ -14435,23 +14456,13 @@
       "id": "RK-6.1-006",
       "section": "6.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1955",
-        "note": "Needs a scripted streaming channel that keeps deliver_stream's default, which the runners' streaming channels replace with their own reader."
-      }
+      "links": []
     },
     {
       "id": "RK-6.1-007",
       "section": "6.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1955",
-        "note": "Needs a scripted streaming channel that keeps deliver_stream's default and a stream that raises, which the runners' streaming channels replace with their own reader."
-      }
+      "links": []
     },
     {
       "id": "RK-6.1-008",
@@ -14463,12 +14474,7 @@
       "id": "RK-6.1-009",
       "section": "6.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1955",
-        "note": "Needs a deliver_cut reaction that raises on the scripted streaming channel."
-      }
+      "links": []
     },
     {
       "id": "RK-6.1-010",
@@ -14510,12 +14516,7 @@
       "id": "RK-6.1-016",
       "section": "6.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1955",
-        "note": "Needs a channel built on a provider whose name the event source carries; scripted channels have no provider (feature name transport_provider proposed)."
-      }
+      "links": []
     },
     {
       "id": "RK-6.1-017",
@@ -14539,12 +14540,7 @@
       "id": "RK-6.1-018",
       "section": "6.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "writable",
-        "card": "RMK-1955",
-        "note": "agent.direct_prompt reads the responded flag: a channel that does not answer, its response events not re-entering."
-      }
+      "links": []
     },
     {
       "id": "RK-6.1-019",
@@ -14634,12 +14630,7 @@
       "id": "RK-6.2-009",
       "section": "6.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1955",
-        "note": "register_channel with a type outside the grammar: the Rust runner fails building the scripted channel instead of reporting the refusal as an outcome."
-      }
+      "links": []
     },
     {
       "id": "RK-6.2-010",
@@ -15132,45 +15123,25 @@
       "id": "RK-6.4-104",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1911",
-        "note": "Needs the scripted agent options tool_call_intents_required and tool_call_intents_only in both runners."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-105",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1911",
-        "note": "Needs the scripted agent options tool_call_intents_required and tool_call_intents_only in both runners."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-106",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1911",
-        "note": "Needs the scripted agent options tool_call_intents_required and tool_call_intents_only in both runners."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-107",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1911",
-        "note": "Needs the scripted agent options tool_call_intents_required and tool_call_intents_only in both runners."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-108",
@@ -15404,11 +15375,7 @@
       "id": "RK-6.4-146",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "writable",
-        "card": "RMK-1911"
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-147",
@@ -16097,12 +16064,7 @@
       "id": "RK-6.4-259",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1940",
-        "note": "Needs a scripted AFTER_TOOL_ROUND hook whose MODIFY returns no event, in both runners."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-260",
@@ -16258,12 +16220,7 @@
       "id": "RK-6.4-284",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1940",
-        "note": "Needs a scripted model that refuses an image before any request leaves, in both runners."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-285",
@@ -16281,12 +16238,7 @@
       "id": "RK-6.4-287",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1940",
-        "note": "Needs a scripted BEFORE_AI_GENERATION hook that adds a block to the turn's notes, in both runners."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-288",
@@ -16478,12 +16430,7 @@
       "id": "RK-6.4-316",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1940",
-        "note": "Needs an attached-media reader that fails, in both runners."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-317",
@@ -16749,12 +16696,7 @@
       "id": "RK-6.4-516",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1951",
-        "note": "Needs a channel spec that gives both a provider and a router, or neither, and a step that expects its build to fail."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-517",
@@ -16772,12 +16714,7 @@
       "id": "RK-6.4-519",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1951",
-        "note": "Needs a scripted router whose pick at a turn's start may name no model: the schema takes only a model's name in `router.turns` (a retry's pick alone may be null), though both runners would read a null pick as none."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-520",
@@ -16813,12 +16750,7 @@
       "id": "RK-6.4-525",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1951",
-        "note": "Needs a step that reads a channel's provider and provider_name."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-526",
@@ -17180,12 +17112,7 @@
       "id": "RK-6.4-399",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1940",
-        "note": "Needs a scripted model that streams text alone (generate_stream), in both runners."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-403",
@@ -17521,12 +17448,7 @@
       "id": "RK-6.4-456",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1951",
-        "note": "Needs a channel that declares it steers its room turns without serializing them, registered in both runners."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-457",
@@ -18322,12 +18244,7 @@
       "id": "RK-6.7-110",
       "section": "6.7",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1955",
-        "note": "Needs a scripted model that streams text only (generate_stream), in both runners."
-      }
+      "links": []
     },
     {
       "id": "RK-6.7-111",
@@ -18345,12 +18262,7 @@
       "id": "RK-6.7-019",
       "section": "6.7",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1955",
-        "note": "Needs a scripted model that streams text only (generate_stream), in both runners."
-      }
+      "links": []
     },
     {
       "id": "RK-6.7-020",
@@ -18737,12 +18649,7 @@
       "id": "RK-6.7-094",
       "section": "6.7",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1955",
-        "note": "A tool name is refused when the tool is defined, before any step: needs a step that defines a tool and reads the refusal."
-      }
+      "links": []
     },
     {
       "id": "RK-6.7-095",
@@ -42676,12 +42583,7 @@
       "id": "RK-21.1-054",
       "section": "21.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1918",
-        "note": "step: register_channel reporting an AI channel's construction refusal of a host tool as the call's error: both runners build a scripted agent inside their reading of the call, so the refusal (two host tools under one name, one under a name the channel serves) is the runner's failure, not invalid_argument."
-      }
+      "links": []
     },
     {
       "id": "RK-21.1-055",
