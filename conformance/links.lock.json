@@ -21655,13 +21655,13 @@
       "sources/an-attached-source-is-announced-attached-then-connected-once-it-connects": "7863d4ded7cc024e7fef26c3c44ab5269a03a752848a5b023b6a4a2b6221b7c5"
     },
     "RK-8.2-015": {
-      "sources/a-detached-source-is-announced-detached-then-disconnected": "723c86fe12860fa9a459e7bb0fd7f855948a947f9a798da440fd576fcbddafa2"
+      "sources/a-detached-source-is-announced-detached-and-disconnected": "723c86fe12860fa9a459e7bb0fd7f855948a947f9a798da440fd576fcbddafa2"
     },
     "RK-8.2-016": {
       "sources/an-attached-source-is-announced-attached-then-connected-once-it-connects": "ee2448277b67cb60c8d4418b42be03eca52bfc70da26e002615b1b580e6e50fe"
     },
     "RK-8.2-017": {
-      "sources/a-detached-source-is-announced-detached-then-disconnected": "c6c51026c1e46cc03685563139f1c566e088cbd5432152b2015e1abed6a2f260"
+      "sources/a-detached-source-is-announced-detached-and-disconnected": "c6c51026c1e46cc03685563139f1c566e088cbd5432152b2015e1abed6a2f260"
     },
     "RK-8.2-018": {
       "sources/a-source-whose-runs-fail-is-given-up-after-its-last-restart": "2a98d22a3aca93f762ef6c9d365079f08d485c367defead0c046debfb1e0918c"
@@ -25243,7 +25243,7 @@
       "tools/continuation-natural-stop-non-streaming": "7a8ceda3f2776e57f12f99aa2913f79db04ed3c923e83c624e017943ced1ffe6"
     },
     "RK-A.9-011": {
-      "turn-tool-timeouts/a-tool-loop-past-its-bound-asks-for-no-further-generation": "736894d69b4045568d06918dcf110cc0271b77c01d9c9ff5263cbe62ae961490"
+      "turn-tool-timeouts/a-tool-loop-past-its-bound-ends-with-the-reason-timeout": "736894d69b4045568d06918dcf110cc0271b77c01d9c9ff5263cbe62ae961490"
     },
     "RK-A.9-012": {
       "resilience/a-retryable-refusal-is-tried-again-until-it-answers": "a223c8ea253f13980afb1f9b4657a3edf27ccf939320abf608a987854d4e9447",

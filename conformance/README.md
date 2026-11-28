@@ -250,8 +250,9 @@ room callbacks of the setup are not compared.
   the kit built with the implementation's in-memory realtime backend (§8.4):
   `max_queue_size`, the bound of each subscription's queue (the
   implementation's default, 100, when absent), and `publish_gate`, a gate
-  each publication on it made once the steps start holds at before it
-  reaches the backend, a stuck backend until a step opens that gate; and
+  each publication on it made once the steps start, and before the run's
+  own teardown, holds at before it reaches the backend, a stuck backend
+  until a step opens that gate; and
   `task_runner`, a **scripted task runner** (§23.1) the kit is built with in
   place of its default: `refuses`, a message, makes each of its `submit`
   calls raise the runner's own failure with that message, the task not
@@ -539,8 +540,8 @@ room callbacks of the setup are not compared.
   a channel of the setup, and attached to the kit for it after the rooms, with its
   `auto_restart` (default false), `restart_delay_ms` (the
   implementation's default when absent) and `max_restart_attempts`, the
-  implementation's: how many failed runs in a row the source is given
-  before the kit gives it up, the first counted, each `source_error`
+  implementation's: how many failed runs since its attach the source is
+  given before the kit gives it up, the first counted, each `source_error`
   naming its run's `attempt` from 1 (no bound when absent); `start`, `stop` and
   `healthcheck` hold the reactions of those methods (`gate`, `do`, `spawn`,
   `fail`): its start, once its reaction's actions ran, reports itself
@@ -1695,7 +1696,7 @@ run's own kit when absent.
 | `locks.read` | none: what the kit's `lock_manager` (`{"kind": "recording"}`) holds now (§13.5), a read | `room_locks`, the rooms whose lock it holds, and `delivery_claims`, the rooms whose delivery claim it holds, each sorted |
 | `close` | none | null once the kit's shutdown ended (§12.10.4) |
 | `source_health` | `channel_id`: the kit's `source_health` (§6.5), a read | the `status` of the health of the source attached for the channel; null for none |
-| `attach_source` | `source`, a scripted source as in the setup's `sources`: the kit's `attach_source` (§6.5) for its `channel_id`, with its `auto_restart` (false when absent, as in the setup, where the kit's own default restarts), `restart_delay_ms` and `max_restart_attempts` | null |
+| `attach_source` | `source`, a scripted source as in the setup's `sources`: the kit's `attach_source` (§6.5) for its `channel_id`, with its `auto_restart` (false when absent, as in the setup; the kit's own default restarts), `restart_delay_ms` and `max_restart_attempts` | null |
 | `detach_source` | `channel_id`: the kit's `detach_source` (§6.5), which stops the source attached for the channel | null |
 | `enter` | optional `kit`: enters the kit's context, as an integrator opens the kit (§12.10.4): roomkit's `async with` (its `__aenter__`), roomkit-rs's `start` | null; once the kit's close started, `kit_closed` |
 | `steer` | `room_id`, the room whose turns it reaches, `channel_id`, the agent, optional `kit` selecting the owner, and `directive` (a SteeringDirective in the serialized form: `{"type": "cancel", "reason"}`, ...) (§21.3) | how many of the agent's running loops in the room it reached |

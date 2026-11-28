@@ -9,7 +9,7 @@
   "requirements": [
     "RK-14.1-052"
   ],
-  "notes": "p2 opens and completes alice's verification, which arms its expiry, then restart_process closes p2, its timer with it, and opens a new p2, which the enter step starts: it reads the verifications in force from the store and re-arms the expiry. Its room hook, added once it started, sees the verification end 1000 ms after its completion. The run's own kit never armed one. Python: core/mixins/verification.py check_verifications (RoomKit.__aenter__); roomkit-rs: kit/verification/timers.rs resume_verifications (the kit's start).",
+  "notes": "p2 opens and completes alice's verification, which arms its expiry, then restart_process closes p2, its timer with it, and opens a new p2, which takes its room hook, then the enter step starts it: it reads the verifications in force from the store and re-arms the expiry. The hook sees the verification end 1000 ms after its completion. The run's own kit never armed one. Python: core/mixins/verification.py check_verifications (RoomKit.__aenter__); roomkit-rs: kit/verification/timers.rs resume_verifications (the kit's start).",
   "setup": {
     "processes": [
       {
@@ -49,10 +49,6 @@
       "restart_process": "p2"
     },
     {
-      "call": "enter",
-      "kit": "p2"
-    },
-    {
       "call": "add_room_hook",
       "kit": "p2",
       "room_id": "room-1",
@@ -66,6 +62,10 @@
           }
         ]
       }
+    },
+    {
+      "call": "enter",
+      "kit": "p2"
     },
     {
       "wait_for": "ended"

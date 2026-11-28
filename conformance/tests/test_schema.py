@@ -2105,7 +2105,7 @@ class SchemaTests(unittest.TestCase):
                 scenario = json.loads(sources.read_text())
                 scenario["setup"]["processes"] = [process]
                 self.assertEqual(validator.is_valid(scenario), valid)
-        agents = ROOT / "scenarios/turn-tool-timeouts/a-tool-loop-past-its-bound-asks-for-no-further-generation.json"
+        agents = ROOT / "scenarios/turn-tool-timeouts/a-tool-loop-past-its-bound-ends-with-the-reason-timeout.json"
         self.assertTrue(validator.is_valid(json.loads(agents.read_text())))
         for bound, valid in ((100, True), (None, True), (0, False), ("100", False)):
             with self.subTest(bound=bound):

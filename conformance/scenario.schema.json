@@ -1087,7 +1087,7 @@
                   "minimum": 1
                 },
                 "publish_gate": {
-                  "description": "A gate each publication on the backend made once the steps start holds at before it reaches it: a stuck backend until a step opens the gate.",
+                  "description": "A gate each publication on the backend made once the steps start, and before the run's teardown, holds at before it reaches it: a stuck backend until a step opens the gate.",
                   "$ref": "#/$defs/label"
                 }
               }
@@ -1328,7 +1328,7 @@
                 "minimum": 1
               },
               "max_restart_attempts": {
-                "description": "How many failed runs in a row the kit restarts before it gives the source up (source_exhausted); no bound when absent.",
+                "description": "How many failed runs since its attach the source is given before the kit gives it up (source_exhausted), the first counted; no bound when absent.",
                 "type": "integer",
                 "minimum": 1
               },

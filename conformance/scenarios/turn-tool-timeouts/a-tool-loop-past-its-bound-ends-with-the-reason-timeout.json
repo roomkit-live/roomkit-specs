@@ -1,7 +1,7 @@
 {
   "$schema": "../../scenario.schema.json",
-  "id": "turn-tool-timeouts/a-tool-loop-past-its-bound-asks-for-no-further-generation",
-  "title": "An agent's tool loop that runs past its bound ends with the reason timeout, before the model's last answer",
+  "id": "turn-tool-timeouts/a-tool-loop-past-its-bound-ends-with-the-reason-timeout",
+  "title": "An agent's tool loop that runs past its bound ends with the reason timeout",
   "rules": [
     "§6.4",
     "Appendix A.9"
