@@ -30,7 +30,7 @@ proof: a scenario can cite a unit without covering all of it.
 | [§3 Architecture Overview](section-3.md) | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [§4 Core Concepts](section-4.md) | 11 | 0 | 0 | 0 | 11 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [§5 Data Models](section-5.md) | 184 | 171 | 9 | 4 | 0 | 169 | 677 | 0 | 0 | 0 | 0 | 0 |
-| [§6 Channel System](section-6.md) | 661 | 644 | 7 | 10 | 0 | 533 | 2820 | 0 | 56 | 2 | 56 | 0 |
+| [§6 Channel System](section-6.md) | 661 | 644 | 7 | 10 | 0 | 562 | 2852 | 0 | 27 | 2 | 27 | 0 |
 | [§7 Permission Model](section-7.md) | 85 | 84 | 0 | 1 | 0 | 83 | 339 | 0 | 0 | 0 | 0 | 0 |
 | [§8 Event System](section-8.md) | 177 | 176 | 1 | 0 | 0 | 159 | 1262 | 0 | 14 | 0 | 14 | 0 |
 | [§9 Hook System](section-9.md) | 350 | 343 | 3 | 4 | 0 | 333 | 1343 | 0 | 0 | 0 | 0 | 0 |
@@ -43,7 +43,7 @@ proof: a scenario can cite a unit without covering all of it.
 | [§16 Integration Surfaces](section-16.md) | 12 | 4 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [§17 Security Considerations](section-17.md) | 78 | 62 | 16 | 0 | 0 | 36 | 181 | 0 | 15 | 0 | 14 | 4 |
 | [§18 Design Principles](section-18.md) | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| [§19 Multi-Agent Orchestration](section-19.md) | 569 | 562 | 3 | 3 | 1 | 507 | 1945 | 0 | 45 | 0 | 18 | 27 |
+| [§19 Multi-Agent Orchestration](section-19.md) | 569 | 562 | 3 | 3 | 1 | 511 | 1950 | 0 | 41 | 0 | 14 | 27 |
 | [§20 Memory System](section-20.md) | 63 | 62 | 0 | 1 | 0 | 58 | 244 | 0 | 2 | 0 | 2 | 0 |
 | [§21 Tool Access Control](section-21.md) | 216 | 201 | 13 | 2 | 0 | 159 | 933 | 0 | 40 | 0 | 31 | 14 |
 | [§22 Delivery Strategies](section-22.md) | 144 | 130 | 5 | 8 | 1 | 93 | 291 | 0 | 29 | 0 | 11 | 19 |

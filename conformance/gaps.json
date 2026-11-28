@@ -411,26 +411,6 @@
       "card": "RMK-1931",
       "note": "Configure two independently held committed-event memory notifications and compare parallel versus sequential completion."
     },
-    "RK-19.7.5-171": {
-      "class": "step",
-      "card": "RMK-1931",
-      "note": "Exercise the built-in classifier through shared fixtures and inspect the batch of candidate questions with recent labelled messages, identity and outstanding asks."
-    },
-    "RK-19.7.5-172": {
-      "class": "step",
-      "card": "RMK-1931",
-      "note": "Drive the classifier dispatch adapter with known probabilities and assert threshold (default 0.5), descending order, maximum agents (default two) and empty selection."
-    },
-    "RK-19.7.5-173": {
-      "class": "step",
-      "card": "RMK-1931",
-      "note": "Inspect the built-in classifier adapter's returned per-channel probability map for every candidate. A scripted dispatch judgment is not this adapter."
-    },
-    "RK-19.7.5-174": {
-      "class": "step",
-      "card": "RMK-1931",
-      "note": "Inspect built-in classifier questions for regular and identity-free candidates, including custom handles."
-    },
     "RK-19.8-003": {
       "class": "step",
       "card": "RMK-1925",
@@ -1086,159 +1066,14 @@
       "card": "RMK-1911",
       "note": "Needs the scripted agent options tool_call_intents_required and tool_call_intents_only in both runners."
     },
-    "RK-6.4-144": {
-      "class": "step",
-      "card": "RMK-1911",
-      "note": "Needs a classifier fixture: scripted classifier answers behind the provided speak policy."
-    },
     "RK-6.4-146": {
       "class": "writable",
       "card": "RMK-1911"
-    },
-    "RK-6.4-153": {
-      "class": "step",
-      "card": "RMK-1911",
-      "note": "Needs a classifier fixture: scripted classifier answers behind the provided speak policy."
-    },
-    "RK-6.4-157": {
-      "class": "step",
-      "card": "RMK-1911",
-      "note": "Needs a classifier fixture: scripted classifier answers behind the provided speak policy."
-    },
-    "RK-6.4-158": {
-      "class": "step",
-      "card": "RMK-1911",
-      "note": "Needs a classifier fixture: scripted classifier answers behind the provided speak policy."
-    },
-    "RK-6.4-159": {
-      "class": "step",
-      "card": "RMK-1911",
-      "note": "Needs a classifier fixture: scripted classifier answers behind the provided speak policy."
-    },
-    "RK-6.4-160": {
-      "class": "step",
-      "card": "RMK-1911",
-      "note": "Needs a classifier fixture: scripted classifier answers behind the provided speak policy."
-    },
-    "RK-6.4-161": {
-      "class": "step",
-      "card": "RMK-1911",
-      "note": "Needs a classifier fixture: scripted classifier answers behind the provided speak policy."
-    },
-    "RK-6.4-162": {
-      "class": "step",
-      "card": "RMK-1911",
-      "note": "Needs a classifier fixture: scripted classifier answers behind the provided speak policy."
-    },
-    "RK-6.4-163": {
-      "class": "step",
-      "card": "RMK-1911",
-      "note": "Needs a classifier fixture: scripted classifier answers behind the provided speak policy."
-    },
-    "RK-6.4-164": {
-      "class": "step",
-      "card": "RMK-1911",
-      "note": "Needs a classifier fixture: scripted classifier answers behind the provided speak policy."
-    },
-    "RK-6.4-165": {
-      "class": "step",
-      "card": "RMK-1911",
-      "note": "Needs a classifier fixture: scripted classifier answers behind the provided speak policy."
-    },
-    "RK-6.4-166": {
-      "class": "step",
-      "card": "RMK-1911",
-      "note": "Needs a classifier fixture: scripted classifier answers behind the provided speak policy."
-    },
-    "RK-6.4-167": {
-      "class": "step",
-      "card": "RMK-1911",
-      "note": "Needs a classifier fixture: scripted classifier answers behind the provided speak policy."
-    },
-    "RK-6.4-168": {
-      "class": "step",
-      "card": "RMK-1911",
-      "note": "Needs a classifier fixture: scripted classifier answers behind the provided speak policy."
-    },
-    "RK-6.4-169": {
-      "class": "step",
-      "card": "RMK-1911",
-      "note": "Needs a classifier fixture: scripted classifier answers behind the provided speak policy."
-    },
-    "RK-6.4-170": {
-      "class": "step",
-      "card": "RMK-1911",
-      "note": "Needs a classifier fixture: scripted classifier answers behind the provided speak policy."
-    },
-    "RK-6.4-171": {
-      "class": "step",
-      "card": "RMK-1911",
-      "note": "Needs a classifier fixture: scripted classifier answers behind the provided speak policy."
-    },
-    "RK-6.4-172": {
-      "class": "step",
-      "card": "RMK-1911",
-      "note": "Needs a step that builds the provided answer-only policy around a scripted one."
-    },
-    "RK-6.4-173": {
-      "class": "step",
-      "card": "RMK-1911",
-      "note": "Needs a step that builds the provided answer-only policy around a scripted one."
-    },
-    "RK-6.4-174": {
-      "class": "step",
-      "card": "RMK-1911",
-      "note": "Needs a step that builds the provided answer-only policy around a scripted one."
-    },
-    "RK-6.4-175": {
-      "class": "step",
-      "card": "RMK-1911",
-      "note": "Needs a step that builds the provided answer-only policy around a scripted one."
-    },
-    "RK-6.4-201": {
-      "class": "step",
-      "card": "RMK-1911",
-      "note": "Needs a classifier fixture: scripted classifier answers behind the provided speak policy."
-    },
-    "RK-6.4-202": {
-      "class": "step",
-      "card": "RMK-1911",
-      "note": "Needs a classifier fixture: scripted classifier answers behind the provided speak policy."
-    },
-    "RK-6.4-203": {
-      "class": "step",
-      "card": "RMK-1911",
-      "note": "Needs a classifier fixture: scripted classifier answers behind the provided speak policy."
-    },
-    "RK-6.4-204": {
-      "class": "step",
-      "card": "RMK-1911",
-      "note": "Needs a step that chooses the provided LLM thinker over a scripted provider answering JSON."
-    },
-    "RK-6.4-206": {
-      "class": "step",
-      "card": "RMK-1911",
-      "note": "A scenario can store the cut record through the store calls (a binding and an internal event of a voice channel) on Python today; roomkit-rs reads no cut record, so the scenario needs a requires_features name in both runners' feature tables (decision D1), which lot T-1 does not add."
     },
     "RK-6.4-208": {
       "class": "step",
       "card": "RMK-1911",
       "note": "A scenario can store the cut record through the store calls (a binding and an internal event of a voice channel) on Python today; roomkit-rs reads no cut record, so the scenario needs a requires_features name in both runners' feature tables (decision D1), which lot T-1 does not add."
-    },
-    "RK-6.4-212": {
-      "class": "step",
-      "card": "RMK-1911",
-      "note": "Needs a stored cut record and the speak_turns snapshot to carry the turn's cut, in both runners."
-    },
-    "RK-6.4-213": {
-      "class": "step",
-      "card": "RMK-1911",
-      "note": "Needs a classifier fixture (scripted classifier answers behind the provided speak policy) and a stored cut record."
-    },
-    "RK-6.4-214": {
-      "class": "step",
-      "card": "RMK-1911",
-      "note": "Needs a classifier fixture (scripted classifier answers behind the provided speak policy) and a stored cut record."
     },
     "RK-6.4-259": {
       "class": "step",

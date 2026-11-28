@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "0031a5c745614d6073c0dbe6286c1d25d25ef2743add49ce75a2b6721a0e18ff",
-  "corpus_sha256": "28c9ffad43287cbacec9fb7e2226ea2d6af15ea56649f82f9b96c6afaa4b9106",
+  "corpus_sha256": "882009652c9fed2c8f423b019028d27d372d88a2f361df12ad20e72a0b7856f8",
   "python_commit": "49f123680f443c1d81841d7a194929d2f53fc03b",
-  "scenario_count": 4390,
+  "scenario_count": 4413,
   "sections": [
     {
       "section": "0",
@@ -1027,7 +1027,7 @@
         "unmapped": 476
       },
       "decided_gaps": {
-        "step": 43,
+        "step": 14,
         "writable": 1
       },
       "unannotated_keyword_lines": [],
@@ -1891,6 +1891,7 @@
         "skills/a-turn-s-skill-tools-do-not-count-toward-the-catalogue",
         "speaking/a-block-silences-the-agent-non-streaming",
         "speaking/a-block-silences-the-agent-streaming",
+        "speaking/a-classifier-that-fails-lets-the-agent-speak-in-an-open-room",
         "speaking/a-failed-closed-hook-silences-the-agent-non-streaming",
         "speaking/a-failed-closed-hook-silences-the-agent-streaming",
         "speaking/a-failed-open-hook-keeps-the-decision-non-streaming",
@@ -1914,9 +1915,14 @@
         "speaking/a-late-speak-decision-runs-no-turn-non-streaming",
         "speaking/a-late-speak-decision-runs-no-turn-streaming",
         "speaking/a-later-event-reads-the-thought-and-no-late-decision-is-owed-to-the-earlier-one",
+        "speaking/a-listening-room-resumes-no-cut-answer",
+        "speaking/a-question-that-waits-for-someone-else-is-theirs-to-answer-first",
         "speaking/a-replaced-generation-context-reaches-the-thinker-non-streaming",
         "speaking/a-replaced-generation-context-reaches-the-thinker-streaming",
+        "speaking/a-request-to-only-listen-is-a-state-of-the-room-the-classifier-reads-with-every-turn",
+        "speaking/a-room-the-agent-leaves-and-joins-again-starts-open",
         "speaking/a-silence-a-hook-leaves-is-thought-about",
+        "speaking/a-speak-policy-reads-the-agent-s-cut-answer-until-it-answers-again",
         "speaking/a-thinker-call-running-while-the-agent-spoke-does-not-bring-back-what-it-said",
         "speaking/a-thought-cut-short-names-the-block-it-holds",
         "speaking/a-thought-in-time-is-marked-as-another-decision-non-streaming",
@@ -1924,6 +1930,12 @@
         "speaking/a-thought-in-time-offers-and-is-emptied-non-streaming",
         "speaking/a-thought-in-time-offers-and-is-emptied-streaming",
         "speaking/a-thought-on-a-context-taken-while-the-agent-answered-wants-to-say-nothing",
+        "speaking/a-turn-a-listening-room-cannot-judge-is-silent",
+        "speaking/a-turn-is-decided-as-it-was-judged-when-another-turn-changes-the-state-meanwhile",
+        "speaking/a-turn-that-lets-the-agent-talk-again-ends-the-listening-state",
+        "speaking/after-a-cut-the-classifier-policy-resumes-when-the-turn-leaves-the-agent-free-to-go-on",
+        "speaking/an-agent-that-answers-only-some-people-judges-with-only-them",
+        "speaking/an-agent-that-answers-only-some-people-only-listens-to-the-others",
         "speaking/an-event-withheld-from-the-agent-is-not-among-what-its-policy-reads",
         "speaking/an-instruction-bypasses-the-policy-non-streaming",
         "speaking/an-instruction-bypasses-the-policy-streaming",
@@ -1951,8 +1963,17 @@
         "speaking/strategy-bypasses-policy-and-thinker-one-pass-streaming",
         "speaking/strategy-bypasses-policy-and-thinker-two-passes-non-streaming",
         "speaking/strategy-bypasses-policy-and-thinker-two-passes-streaming",
+        "speaking/the-classifier-policy-asks-its-questions-in-one-call-over-the-turn-named-by-speaker",
+        "speaking/the-classifier-policy-composes-its-judgments-in-the-rfc-s-order",
+        "speaking/the-classifier-policy-s-questions-are-replaced-by-name-and-its-composition-is-its-host-s",
+        "speaking/the-llm-thinker-thinks-through-a-model-answering-under-a-json-schema",
         "speaking/the-people-a-policy-reads-are-the-voices-of-one-microphone-when-more",
         "speaking/the-people-a-policy-reads-are-those-taking-part-named-as-their-turns-name-them",
+        "speaking/told-its-languages-the-classifier-policy-judges-the-speaker-s-and-its-notes-name-it",
+        "speaking/what-the-agent-has-in-mind-makes-the-classifier-policy-offer-at-its-proactivity",
+        "speaking/while-the-room-listens-a-question-put-to-the-agent-directly-is-answered-and-the-room-goes-on-listening",
+        "speaking/while-the-room-listens-one-person-s-request-without-the-address-is-not-the-agent-s",
+        "speaking/while-the-room-listens-what-the-agent-has-in-mind-makes-it-offer",
         "status/the-bus-reads-its-recent-entries-as-text",
         "steering/a-message-delivered-after-a-cut-gets-a-turn-of-its-own",
         "steering/a-message-during-a-tool-round-is-read-by-the-running-turn",
@@ -2581,6 +2602,7 @@
         "response-schema/an-object-that-declares-no-properties-fails-the-turn",
         "response-schema/an-object-whose-required-misses-or-repeats-a-property-fails-the-turn",
         "response-schema/tools-beside-a-schema-fail-where-the-model-cannot-take-both",
+        "speaking/the-llm-thinker-thinks-through-a-model-answering-under-a-json-schema",
         "streaming/a-coalesce-window-of-zero-publishes-each-piece",
         "streaming/a-flush-past-the-preview-limit-goes-in-several-events",
         "streaming/a-model-s-reasoning-batches-by-size",
@@ -2640,7 +2662,27 @@
       },
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
-      "candidate_scenarios": []
+      "candidate_scenarios": [
+        "discussion/the-classifier-dispatch-asks-one-question-per-candidate-by-its-handle-in-one-call",
+        "discussion/the-classifier-dispatch-picks-the-likeliest-candidates-above-its-threshold",
+        "speaking/a-classifier-that-fails-lets-the-agent-speak-in-an-open-room",
+        "speaking/a-listening-room-resumes-no-cut-answer",
+        "speaking/a-question-that-waits-for-someone-else-is-theirs-to-answer-first",
+        "speaking/a-request-to-only-listen-is-a-state-of-the-room-the-classifier-reads-with-every-turn",
+        "speaking/a-room-the-agent-leaves-and-joins-again-starts-open",
+        "speaking/a-turn-a-listening-room-cannot-judge-is-silent",
+        "speaking/a-turn-is-decided-as-it-was-judged-when-another-turn-changes-the-state-meanwhile",
+        "speaking/a-turn-that-lets-the-agent-talk-again-ends-the-listening-state",
+        "speaking/after-a-cut-the-classifier-policy-resumes-when-the-turn-leaves-the-agent-free-to-go-on",
+        "speaking/the-classifier-policy-asks-its-questions-in-one-call-over-the-turn-named-by-speaker",
+        "speaking/the-classifier-policy-composes-its-judgments-in-the-rfc-s-order",
+        "speaking/the-classifier-policy-s-questions-are-replaced-by-name-and-its-composition-is-its-host-s",
+        "speaking/told-its-languages-the-classifier-policy-judges-the-speaker-s-and-its-notes-name-it",
+        "speaking/what-the-agent-has-in-mind-makes-the-classifier-policy-offer-at-its-proactivity",
+        "speaking/while-the-room-listens-a-question-put-to-the-agent-directly-is-answered-and-the-room-goes-on-listening",
+        "speaking/while-the-room-listens-one-person-s-request-without-the-address-is-not-the-agent-s",
+        "speaking/while-the-room-listens-what-the-agent-has-in-mind-makes-it-offer"
+      ]
     },
     {
       "section": "7",
@@ -7075,6 +7117,9 @@
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
+        "speaking/a-listening-room-resumes-no-cut-answer",
+        "speaking/a-speak-policy-reads-the-agent-s-cut-answer-until-it-answers-again",
+        "speaking/after-a-cut-the-classifier-policy-resumes-when-the-turn-leaves-the-agent-free-to-go-on",
         "voice/a-backchannel-heard-only-with-its-final-leaves-the-reply-playing",
         "voice/a-backchannel-leaves-no-turn-in-the-context",
         "voice/a-barge-in-before-allow-during-first-ms-of-playback-cuts-nothing",
@@ -9988,7 +10033,7 @@
         "unmapped": 197
       },
       "decided_gaps": {
-        "step": 5
+        "step": 1
       },
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
@@ -10169,6 +10214,8 @@
         "discussion/talking-again-ends-a-wait-that-was-for-it",
         "discussion/the-agent-whose-turn-ended-yields-to-another-a-person-put-after-it",
         "discussion/the-agents-answer-in-the-order-decided",
+        "discussion/the-classifier-dispatch-asks-one-question-per-candidate-by-its-handle-in-one-call",
+        "discussion/the-classifier-dispatch-picks-the-likeliest-candidates-above-its-threshold",
         "discussion/the-depth-limit-stops-a-turn-once-and-a-person-resumes-it",
         "discussion/the-dispatch-policy-reads-agents-by-their-handles",
         "discussion/the-host-s-rules-name-another-agent-s-handle-and-the-silence-token",
@@ -15331,12 +15378,7 @@
       "id": "RK-6.4-144",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1911",
-        "note": "Needs a classifier fixture: scripted classifier answers behind the provided speak policy."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-145",
@@ -15394,12 +15436,7 @@
       "id": "RK-6.4-153",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1911",
-        "note": "Needs a classifier fixture: scripted classifier answers behind the provided speak policy."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-154",
@@ -15423,210 +15460,115 @@
       "id": "RK-6.4-157",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1911",
-        "note": "Needs a classifier fixture: scripted classifier answers behind the provided speak policy."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-158",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1911",
-        "note": "Needs a classifier fixture: scripted classifier answers behind the provided speak policy."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-159",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1911",
-        "note": "Needs a classifier fixture: scripted classifier answers behind the provided speak policy."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-160",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1911",
-        "note": "Needs a classifier fixture: scripted classifier answers behind the provided speak policy."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-161",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1911",
-        "note": "Needs a classifier fixture: scripted classifier answers behind the provided speak policy."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-162",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1911",
-        "note": "Needs a classifier fixture: scripted classifier answers behind the provided speak policy."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-163",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1911",
-        "note": "Needs a classifier fixture: scripted classifier answers behind the provided speak policy."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-164",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1911",
-        "note": "Needs a classifier fixture: scripted classifier answers behind the provided speak policy."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-165",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1911",
-        "note": "Needs a classifier fixture: scripted classifier answers behind the provided speak policy."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-166",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1911",
-        "note": "Needs a classifier fixture: scripted classifier answers behind the provided speak policy."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-167",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1911",
-        "note": "Needs a classifier fixture: scripted classifier answers behind the provided speak policy."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-168",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1911",
-        "note": "Needs a classifier fixture: scripted classifier answers behind the provided speak policy."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-169",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1911",
-        "note": "Needs a classifier fixture: scripted classifier answers behind the provided speak policy."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-170",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1911",
-        "note": "Needs a classifier fixture: scripted classifier answers behind the provided speak policy."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-171",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1911",
-        "note": "Needs a classifier fixture: scripted classifier answers behind the provided speak policy."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-172",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1911",
-        "note": "Needs a step that builds the provided answer-only policy around a scripted one."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-173",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1911",
-        "note": "Needs a step that builds the provided answer-only policy around a scripted one."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-174",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1911",
-        "note": "Needs a step that builds the provided answer-only policy around a scripted one."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-175",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1911",
-        "note": "Needs a step that builds the provided answer-only policy around a scripted one."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-176",
@@ -15782,45 +15724,25 @@
       "id": "RK-6.4-201",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1911",
-        "note": "Needs a classifier fixture: scripted classifier answers behind the provided speak policy."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-202",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1911",
-        "note": "Needs a classifier fixture: scripted classifier answers behind the provided speak policy."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-203",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1911",
-        "note": "Needs a classifier fixture: scripted classifier answers behind the provided speak policy."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-204",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1911",
-        "note": "Needs a step that chooses the provided LLM thinker over a scripted provider answering JSON."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-205",
@@ -15832,12 +15754,7 @@
       "id": "RK-6.4-206",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1911",
-        "note": "A scenario can store the cut record through the store calls (a binding and an internal event of a voice channel) on Python today; roomkit-rs reads no cut record, so the scenario needs a requires_features name in both runners' feature tables (decision D1), which lot T-1 does not add."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-207",
@@ -15878,34 +15795,19 @@
       "id": "RK-6.4-212",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1911",
-        "note": "Needs a stored cut record and the speak_turns snapshot to carry the turn's cut, in both runners."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-213",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1911",
-        "note": "Needs a classifier fixture (scripted classifier answers behind the provided speak policy) and a stored cut record."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-214",
       "section": "6.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1911",
-        "note": "Needs a classifier fixture (scripted classifier answers behind the provided speak policy) and a stored cut record."
-      }
+      "links": []
     },
     {
       "id": "RK-6.4-215",
@@ -41777,45 +41679,25 @@
       "id": "RK-19.7.5-171",
       "section": "19.7.5",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1931",
-        "note": "Exercise the built-in classifier through shared fixtures and inspect the batch of candidate questions with recent labelled messages, identity and outstanding asks."
-      }
+      "links": []
     },
     {
       "id": "RK-19.7.5-172",
       "section": "19.7.5",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1931",
-        "note": "Drive the classifier dispatch adapter with known probabilities and assert threshold (default 0.5), descending order, maximum agents (default two) and empty selection."
-      }
+      "links": []
     },
     {
       "id": "RK-19.7.5-173",
       "section": "19.7.5",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1931",
-        "note": "Inspect the built-in classifier adapter's returned per-channel probability map for every candidate. A scripted dispatch judgment is not this adapter."
-      }
+      "links": []
     },
     {
       "id": "RK-19.7.5-174",
       "section": "19.7.5",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1931",
-        "note": "Inspect built-in classifier questions for regular and identity-free candidates, including custom handles."
-      }
+      "links": []
     },
     {
       "id": "RK-19.7.5-175",

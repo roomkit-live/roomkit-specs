@@ -764,8 +764,8 @@ scripted.
   identifies an update not returned by a thinker call. These are observations,
   not a fixture implementation of the thought lifecycle. With `llm` in place
   of `thoughts`, the thinker is the implementation's **LLM thinker** (§6.4)
-  over a scripted model (`model`, written as an agent's, its
-  `response_schema` true), made with `instructions`, `max_tokens`,
+  over a scripted model (`model`, written as an agent's, with
+  `response_schema: true`, which the thinker needs), made with `instructions`, `max_tokens`,
   `reasoning_effort` and `timeout_ms` (its `timeout`, in milliseconds) when
   given; `expect.models` holds its requests under `<agent>/thinker`.
 - `speak_policy`: a public `SpeakPolicy` with a nonempty `decisions` array.
@@ -799,7 +799,12 @@ scripted.
   level or its first option. A question is written, and recorded, as
   `instructions` and, for a yes/no question, what a `yes` and a `no` cover,
   for a choice its `options` (each name and what it covers), for a score
-  its `levels`, lowest first. With `answer_only: {people}`, either policy is
+  its `levels`, lowest first. A script that names a question not asked, or
+  gives a question an answer of another kind, fails the scenario, outside
+  the policy's fallback. The questions' names, the answers' scales and the
+  state the policy hands its classifier are the public API's, which both
+  implementations share; the reasons a decision gives are not, and a
+  scenario asserts only those the RFC names. With `answer_only: {people}`, either policy is
   wrapped in the implementation's **answer-only policy** (§6.4), answering
   only those people.
   An `on_speak_decision` hook records its payload under `speak_decision`:

@@ -10927,6 +10927,19 @@
     "RK-19.7.5-170": {
       "discussion/an-agent-a-decision-picks-still-answers-through-its-speak-policy": "f241c99d8aa1542805564cd7e38f65adefde571f2c3b1e2c705793e1317ec281"
     },
+    "RK-19.7.5-171": {
+      "discussion/the-classifier-dispatch-asks-one-question-per-candidate-by-its-handle-in-one-call": "f967b19ebefdb89f9a5b1cdc1f1abdf22d351f8160f21242a298534659142246"
+    },
+    "RK-19.7.5-172": {
+      "discussion/the-classifier-dispatch-picks-the-likeliest-candidates-above-its-threshold": "2318f82a74dc6eb71431caa93a9d058c1eaf99af70d718dc16e55b63881c0408"
+    },
+    "RK-19.7.5-173": {
+      "discussion/the-classifier-dispatch-asks-one-question-per-candidate-by-its-handle-in-one-call": "1c11889e1e33da1dde16fb2508d018e1d9a2e1debee5405c52b8f24d1f4b9ba1",
+      "discussion/the-classifier-dispatch-picks-the-likeliest-candidates-above-its-threshold": "1c11889e1e33da1dde16fb2508d018e1d9a2e1debee5405c52b8f24d1f4b9ba1"
+    },
+    "RK-19.7.5-174": {
+      "discussion/the-classifier-dispatch-asks-one-question-per-candidate-by-its-handle-in-one-call": "f29131cfb65c56bfd0cd3b4d1e2201860898b4c2a8e5de5a0cd9a7eba7941a29"
+    },
     "RK-19.7.5-175": {
       "tasks/a-background-task-names-its-agent-by-the-discussion-s-handle": "8233f7b3ad44013da9f548f635d78d65c0ec8d35283a6205c15b1b06b91d0233",
       "tasks/a-background-tool-keeps-its-turns-name-before-a-post": "8233f7b3ad44013da9f548f635d78d65c0ec8d35283a6205c15b1b06b91d0233",
@@ -17431,6 +17444,9 @@
       "speaking/strategy-bypasses-policy-and-thinker-two-passes-non-streaming": "fe69181a53a8846780e4ca9c6c4636072d48e1d554d932d7d04e7f8b3e4aa94c",
       "speaking/strategy-bypasses-policy-and-thinker-two-passes-streaming": "fe69181a53a8846780e4ca9c6c4636072d48e1d554d932d7d04e7f8b3e4aa94c"
     },
+    "RK-6.4-144": {
+      "speaking/the-classifier-policy-asks-its-questions-in-one-call-over-the-turn-named-by-speaker": "b3e825d7c1b7a6d77e28645e2f1237c676961fba95413e8b6a1b7a5e0d6f9760"
+    },
     "RK-6.4-145": {
       "speaking/a-block-silences-the-agent-non-streaming": "e70f08ed4aa5281f1160f9db942e562e53cbd618ecfe2e0831ffeee1579f1566",
       "speaking/a-block-silences-the-agent-streaming": "e70f08ed4aa5281f1160f9db942e562e53cbd618ecfe2e0831ffeee1579f1566",
@@ -17471,6 +17487,69 @@
     "RK-6.4-152": {
       "speaking/the-people-a-policy-reads-are-the-voices-of-one-microphone-when-more": "9b3e184084173b0dc45a864ef4072c09a0e5622dac2890c47f96c422b4ad8adc",
       "speaking/the-people-a-policy-reads-are-those-taking-part-named-as-their-turns-name-them": "9b3e184084173b0dc45a864ef4072c09a0e5622dac2890c47f96c422b4ad8adc"
+    },
+    "RK-6.4-153": {
+      "speaking/the-classifier-policy-asks-its-questions-in-one-call-over-the-turn-named-by-speaker": "a0865812e58a402ff3eb515fbea03de14ee6a72d5036c47793c7dd36868c8818",
+      "speaking/the-classifier-policy-composes-its-judgments-in-the-rfc-s-order": "a0865812e58a402ff3eb515fbea03de14ee6a72d5036c47793c7dd36868c8818"
+    },
+    "RK-6.4-157": {
+      "speaking/the-classifier-policy-asks-its-questions-in-one-call-over-the-turn-named-by-speaker": "773703b8de1761a9cf5b5205c693921598514443cf6c9a5312a8910c50a68f06"
+    },
+    "RK-6.4-158": {
+      "speaking/the-classifier-policy-s-questions-are-replaced-by-name-and-its-composition-is-its-host-s": "0545965ac7084704d522171367e7250794aa27e20f764d4e204319ad00002072"
+    },
+    "RK-6.4-159": {
+      "speaking/told-its-languages-the-classifier-policy-judges-the-speaker-s-and-its-notes-name-it": "2575df1c7a04fc3f290404b53dddd398a52eaf32d354d66ccec101feea8ba503"
+    },
+    "RK-6.4-160": {
+      "speaking/a-classifier-that-fails-lets-the-agent-speak-in-an-open-room": "8035d964e17ff97a36cb5bd3646b3df9f64e939b11cfea20fc235b34352c0367",
+      "speaking/a-turn-a-listening-room-cannot-judge-is-silent": "8035d964e17ff97a36cb5bd3646b3df9f64e939b11cfea20fc235b34352c0367"
+    },
+    "RK-6.4-161": {
+      "speaking/a-request-to-only-listen-is-a-state-of-the-room-the-classifier-reads-with-every-turn": "1aaeffc5276e6c444c649f23ef5de258fb1050c3b07da07eae93c6f0a86ab512",
+      "speaking/a-room-the-agent-leaves-and-joins-again-starts-open": "1aaeffc5276e6c444c649f23ef5de258fb1050c3b07da07eae93c6f0a86ab512"
+    },
+    "RK-6.4-162": {
+      "speaking/a-request-to-only-listen-is-a-state-of-the-room-the-classifier-reads-with-every-turn": "618c435374bfa08efeb4ad3cfd92f5af3742446a06dc345bae7ac26163bf0c3d"
+    },
+    "RK-6.4-163": {
+      "speaking/a-request-to-only-listen-is-a-state-of-the-room-the-classifier-reads-with-every-turn": "6a710072005b0fe24f9df28875799c44a924dad5f2ecdb7cf9f19d3ddd89511d"
+    },
+    "RK-6.4-164": {
+      "speaking/while-the-room-listens-what-the-agent-has-in-mind-makes-it-offer": "3910e8f346379059c982208a16786a54e1556d00b78651e6424f8711818dc4b2"
+    },
+    "RK-6.4-165": {
+      "speaking/while-the-room-listens-a-question-put-to-the-agent-directly-is-answered-and-the-room-goes-on-listening": "9ba843c007772b48f1a32e6d884240a6c586ab2f81852d1af76ad62d48044a8e"
+    },
+    "RK-6.4-166": {
+      "speaking/a-turn-that-lets-the-agent-talk-again-ends-the-listening-state": "f93827e206816f16fc1ade7ae0ec397d8e02573704e7a539a02b9211746b9a01"
+    },
+    "RK-6.4-167": {
+      "speaking/a-turn-a-listening-room-cannot-judge-is-silent": "c43c3cfccd354f72e2bc204d6ee7dd25f55cacecf161d30c5fd3236b512a0f38"
+    },
+    "RK-6.4-168": {
+      "speaking/a-turn-is-decided-as-it-was-judged-when-another-turn-changes-the-state-meanwhile": "14b861b2b4fdfc73fbef2dececd5315f45194607ba8a0cbe0c34ff3ee50883a0"
+    },
+    "RK-6.4-169": {
+      "speaking/while-the-room-listens-one-person-s-request-without-the-address-is-not-the-agent-s": "ad390a679cf839c5e9f59804fe529f512fca3620aee09a2baf8551abbf13cdba"
+    },
+    "RK-6.4-170": {
+      "speaking/a-listening-room-resumes-no-cut-answer": "dd32b3a6393a127be6cd9fe6b597a7cc950374edb55f8732a17fa00d08391da5"
+    },
+    "RK-6.4-171": {
+      "speaking/a-request-to-only-listen-is-a-state-of-the-room-the-classifier-reads-with-every-turn": "b410be4f0d919308b702bba60dd68253add0a52d43ef73f96f0ad25a9553df2c"
+    },
+    "RK-6.4-172": {
+      "speaking/an-agent-that-answers-only-some-people-only-listens-to-the-others": "7b859d7106dfe4544acee748ef20c8b1d04bd911c6f9013c68473ecdf481c35c"
+    },
+    "RK-6.4-173": {
+      "speaking/an-agent-that-answers-only-some-people-judges-with-only-them": "16036d32acd0543a0ecdcb6a3fad9b98554d350ff35b5428714ba276f1caf4d4"
+    },
+    "RK-6.4-174": {
+      "speaking/an-agent-that-answers-only-some-people-only-listens-to-the-others": "35cb71c8a56b781574368bc6470c540e3223df1a96d011ef98c2024d615a9f3c"
+    },
+    "RK-6.4-175": {
+      "speaking/an-agent-that-answers-only-some-people-only-listens-to-the-others": "75f40831bec23fdd30e4e1eba0aabb7b418f987f5e6e62095486f97fc392749f"
     },
     "RK-6.4-176": {
       "speaking/silence-thinks-without-a-new-request-non-streaming": "73e3a0f0c00079faddd7a4d0dc55de7d5fbc47f0351357d82f63d1f384518e85",
@@ -17648,8 +17727,23 @@
       "speaking/silence-thinks-without-a-new-request-non-streaming": "65f8767e005d814b5e1a243113cdcb83065f8a76080be79b9c60f4ad1c8e71c1",
       "speaking/silence-thinks-without-a-new-request-streaming": "65f8767e005d814b5e1a243113cdcb83065f8a76080be79b9c60f4ad1c8e71c1"
     },
+    "RK-6.4-201": {
+      "speaking/what-the-agent-has-in-mind-makes-the-classifier-policy-offer-at-its-proactivity": "7a29c4accff8615ab4d4cbbfe8b1b26c23f819fe4ddffc931bfdeb10b7e1f653"
+    },
+    "RK-6.4-202": {
+      "speaking/what-the-agent-has-in-mind-makes-the-classifier-policy-offer-at-its-proactivity": "172f94e47319121d7557c5d5fd4445e90e7d6b89f8f6c7d83b32ce6c86f61028"
+    },
+    "RK-6.4-203": {
+      "speaking/a-question-that-waits-for-someone-else-is-theirs-to-answer-first": "32d70b859c4e6f75feccac2c3006db91a0777946f1edd9cbdb01b5098ba95827"
+    },
+    "RK-6.4-204": {
+      "speaking/the-llm-thinker-thinks-through-a-model-answering-under-a-json-schema": "f21f6212f6e75002f09c766c7ca8f94ab81e3f63d07e193cb9f4bc4bf70a4376"
+    },
     "RK-6.4-205": {
       "voice/a-barge-in-on-the-agent-s-answer-leaves-a-record-its-next-turn-reads-as-cut": "e25c2046c20edf0e9df2bd34a148fc9dcaf751b00e43be4d222c714e25fe7236"
+    },
+    "RK-6.4-206": {
+      "speaking/a-speak-policy-reads-the-agent-s-cut-answer-until-it-answers-again": "6de9036c8430d4ef845914f153f644321142c895ae5e21e1bbd46fbbcabdd41c"
     },
     "RK-6.4-207": {
       "voice/a-barge-in-on-the-agent-s-answer-leaves-a-record-its-next-turn-reads-as-cut": "f2818e3f5192e6c53dcde6fa2f969a05d6c80762a4984562d43e9ad83a7c45de",
@@ -17663,6 +17757,15 @@
     },
     "RK-6.4-211": {
       "voice/a-cut-answer-reads-followed-by-a-mark-and-the-turn-s-notes-say-how": "37f338d7d3e38526d32d726db60f0ac0eceef6372549dd1f4fe0579993a4ae76"
+    },
+    "RK-6.4-212": {
+      "speaking/a-speak-policy-reads-the-agent-s-cut-answer-until-it-answers-again": "f1baea5be56ae71ece3c1a53e8d21fbc3c70737a554e9eb499f610c5e2dcca86"
+    },
+    "RK-6.4-213": {
+      "speaking/after-a-cut-the-classifier-policy-resumes-when-the-turn-leaves-the-agent-free-to-go-on": "463e3140e1851c2f7a4f1fc2aea31d278baeb9b5d8dadabb88c98f51e3df7e80"
+    },
+    "RK-6.4-214": {
+      "speaking/after-a-cut-the-classifier-policy-resumes-when-the-turn-leaves-the-agent-free-to-go-on": "6097e1bb2cbd89f83ae53f8a628bd792d2b29049b3f26790451cdfd0d48296e8"
     },
     "RK-6.4-215": {
       "voice/a-barge-in-on-the-agent-s-answer-leaves-a-record-its-next-turn-reads-as-cut": "3016ccf4a6acf43578e4a96032709987a5422607270f1b22e2cbc90c356b389a"
