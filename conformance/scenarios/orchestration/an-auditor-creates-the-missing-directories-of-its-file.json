@@ -8,7 +8,7 @@
   "requirements": [
     "RK-15.8.3-003"
   ],
-  "notes": "setup.audit_files.nested puts each file under directories that do not exist yet; the runner reads each file after the run and finds one line per entry. Python: orchestration/tool_audit.py and session_audit.py, the auditors' constructors. roomkit-rs: orchestration/tool_audit.rs create_parent.",
+  "notes": "setup.audit_files.nested puts each file under directories of its own that do not exist yet; the runner reads each file after the run and finds one line per entry. Python: orchestration/tool_audit.py and session_audit.py, the auditors' constructors. roomkit-rs: orchestration/tool_audit.rs create_parent.",
   "setup": {
     "audit_files": {
       "nested": true
