@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "8056d548f29c869136db8755bda7fd75d96b84de2c0131e9fbab67aba158624a",
-  "corpus_sha256": "e9683362e060bf429567057d459dc404be5e4c47a109d0bd5e6afc5348854cba",
+  "corpus_sha256": "b1107b45185bacd7f62f5ca27dbaa99928028a0431e7ff94c43ea8f40e034f92",
   "python_commit": "49f123680f443c1d81841d7a194929d2f53fc03b",
-  "scenario_count": 4460,
+  "scenario_count": 4475,
   "sections": [
     {
       "section": "0",
@@ -8184,8 +8184,12 @@
         "status/a-status-posted-after-close-starts-no-room-hook",
         "status/a-task-the-close-cuts-reaches-the-status-hooks-before-the-store-is-sealed",
         "tasks/a-closing-kit-hands-a-cut-task-back-to-no-one-and-still-fires-its-completion",
+        "tasks/a-completion-callback-running-as-the-kit-closes-is-given-the-close-s-grace",
+        "tasks/a-completion-callback-still-running-past-the-close-s-grace-is-cut",
         "tasks/a-hand-back-under-way-as-the-kit-closes-is-cut-with-its-turn",
         "tasks/a-task-announced-as-the-kit-s-close-began-ends-cancelled-before-it-runs",
+        "tasks/an-unannounced-child-s-terminal-write-outlives-its-caller-and-holds-the-close",
+        "tasks/an-unannounced-child-s-terminal-write-still-held-past-the-close-s-grace-is-cut",
         "tasks/nonempty-task-and-observation-reads-remain-available-during-close",
         "tasks/the-kit-s-close-cuts-an-inline-task-and-a-background-one-and-waits-for-their-ends"
       ]
@@ -8883,6 +8887,7 @@
         "store/timeline-predicates-precede-the-page-cut",
         "store/unlink-address-removes-an-address-the-identity-holds-in-its-organization",
         "store/updated-bindings-keep-the-first-streaming-target",
+        "tasks/a-re-prompted-turn-s-context-holds-the-child-room-s-conversation-alone",
         "tasks/the-kit-lists-a-room-s-tasks-by-status",
         "verification/the-store-lists-the-verifications-in-force"
       ]
@@ -11355,14 +11360,15 @@
       "mapping": {
         "unmapped": 8
       },
-      "decided_gaps": {
-        "step": 3
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "tasks/a-background-delegation-relays-its-result-to-the-notified-agent",
         "tasks/a-background-task-s-child-room-reads-in-progress-while-its-worker-runs",
+        "tasks/a-cancelled-task-s-completion-runs-to-its-end-though-the-cancel-s-caller-was-cancelled",
+        "tasks/a-task-its-runner-refuses-ends-failed-once-wherever-its-end-is-read",
         "tasks/the-kit-cancels-a-background-task-once",
+        "tasks/the-kit-s-task-runner-closed-on-its-own-ends-its-running-task-cancelled",
         "tasks/two-background-delegations-of-a-room-run-at-once-each-to-its-own-end"
       ]
     },
@@ -11388,8 +11394,7 @@
         "unmapped": 115
       },
       "decided_gaps": {
-        "phase6": 2,
-        "step": 8
+        "phase6": 2
       },
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
@@ -11467,9 +11472,13 @@
         "tasks/a-buffered-delegated-turn-failing-after-it-began-keeps-its-end",
         "tasks/a-buffered-turn-cut-short-fails-its-task-with-its-narration",
         "tasks/a-buffered-worker-whose-record-names-a-cut-fails-its-task",
+        "tasks/a-cancelled-delegation-waits-for-its-child-room-s-write-then-marks-it-cancelled",
+        "tasks/a-cancelled-task-s-completion-runs-to-its-end-though-the-cancel-s-caller-was-cancelled",
         "tasks/a-child-room-belongs-to-its-parent-room-s-organization",
         "tasks/a-child-room-of-a-room-with-no-envelope-holds-the-delegation-s-keys-alone",
         "tasks/a-closing-kit-hands-a-cut-task-back-to-no-one-and-still-fires-its-completion",
+        "tasks/a-completion-callback-running-as-the-kit-closes-is-given-the-close-s-grace",
+        "tasks/a-completion-callback-still-running-past-the-close-s-grace-is-cut",
         "tasks/a-delegated-agent-s-failed-stream-fails-its-task-once-every-stream-is-kept",
         "tasks/a-delegated-agent-s-streamed-answer-is-kept-as-one-message",
         "tasks/a-delegated-reply-that-fails-is-reported-once-on-either-path",
@@ -11493,6 +11502,7 @@
         "tasks/a-delegation-outside-a-turn-opens-a-chain-at-depth-0",
         "tasks/a-delegation-s-span-ends-with-its-task-s-status",
         "tasks/a-delegation-sets-how-much-of-its-result-is-handed-back",
+        "tasks/a-delegation-whose-child-room-was-never-written-creates-none-to-record-its-end",
         "tasks/a-delegation-whose-worker-fails-ends-failed",
         "tasks/a-failed-background-preparation-keeps-its-child-and-reports-no-task",
         "tasks/a-failed-inline-preparation-keeps-its-child-and-reports-no-task",
@@ -11510,9 +11520,12 @@
         "tasks/a-person-named-like-an-agent-s-label-reads-as-a-participant-in-a-worker-s-brief",
         "tasks/a-posted-result-crosses-the-room-s-before-broadcast-hooks",
         "tasks/a-posted-result-says-its-task-failed-or-was-cancelled-never-its-error",
+        "tasks/a-preparation-s-child-that-cannot-be-marked-keeps-the-preparation-s-error",
+        "tasks/a-preparation-s-child-that-cannot-be-read-keeps-the-preparation-s-error",
         "tasks/a-private-worker-s-tool-end-row-keeps-its-structured-copy-non-streaming",
         "tasks/a-private-worker-s-tool-end-row-keeps-its-structured-copy-streaming",
         "tasks/a-re-prompt-never-reaches-a-shared-transport",
+        "tasks/a-re-prompted-turn-s-context-holds-the-child-room-s-conversation-alone",
         "tasks/a-re-prompted-worker-s-task-carries-its-last-turn-s-record-only",
         "tasks/a-relayed-task-result-names-its-worker-by-the-discussion-handle",
         "tasks/a-result-call-an-on-tool-call-hook-blocks-is-no-result",
@@ -11533,6 +11546,7 @@
         "tasks/a-task-announced-as-the-kit-s-close-began-ends-cancelled-before-it-runs",
         "tasks/a-task-carries-its-worker-s-turn-record",
         "tasks/a-task-cut-before-its-worker-wrote-any-text-fails-with-no-output",
+        "tasks/a-task-its-runner-refuses-ends-failed-once-wherever-its-end-is-read",
         "tasks/a-task-s-context-never-says-how-its-turn-ended",
         "tasks/a-task-s-end-reason-tells-a-cut-a-cancel-an-error-and-a-success-apart",
         "tasks/a-task-s-line-gives-a-reason-of-the-closed-list-alone",
@@ -11553,6 +11567,8 @@
         "tasks/an-empty-start-task-hand-back-keeps-the-default-or-configured-mode",
         "tasks/an-inline-delegation-runs-its-agent-in-a-child-room",
         "tasks/an-inline-task-its-worker-s-round-cap-cut-fails-with-its-narration",
+        "tasks/an-unannounced-child-s-terminal-write-outlives-its-caller-and-holds-the-close",
+        "tasks/an-unannounced-child-s-terminal-write-still-held-past-the-close-s-grace-is-cut",
         "tasks/cancelling-a-worker-cancels-the-task-its-delegate-task-waits-for",
         "tasks/delegate-task-answers-its-model-with-the-task-or-why-not",
         "tasks/delegate-task-answers-why-its-inline-task-failed",
@@ -11566,6 +11582,7 @@
         "tasks/start-task-runs-an-agent-s-work-in-the-background",
         "tasks/the-kit-cancels-a-background-task-once",
         "tasks/the-kit-s-close-cuts-an-inline-task-and-a-background-one-and-waits-for-their-ends",
+        "tasks/the-kit-s-task-runner-closed-on-its-own-ends-its-running-task-cancelled",
         "tasks/two-background-delegations-of-a-room-run-at-once-each-to-its-own-end",
         "turn-record/a-delegated-turn-s-row-carries-no-value-under-turns"
       ]
@@ -11580,9 +11597,7 @@
         "unmapped": 67
       },
       "decided_gaps": {
-        "phase6": 1,
-        "step": 3,
-        "writable": 1
+        "phase6": 1
       },
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
@@ -11616,6 +11631,7 @@
         "tasks/a-task-s-context-never-says-how-its-turn-ended",
         "tasks/a-task-s-end-reason-tells-a-cut-a-cancel-an-error-and-a-success-apart",
         "tasks/a-task-s-line-gives-a-reason-of-the-closed-list-alone",
+        "tasks/a-task-the-host-wrote-into-the-cache-answers-any-agent-the-latest-kept-winning",
         "tasks/a-task-whose-end-is-being-told-reads-ended-at-once",
         "tasks/a-turn-s-notes-list-the-room-s-tasks-and-how-far-each-got",
         "tasks/a-worker-cut-at-its-round-cap-tells-its-requester-why",
@@ -11640,6 +11656,8 @@
         "tasks/delegate-task-offers-the-conversation-on-the-host-s-option-alone",
         "tasks/delegate-task-reaches-its-handler-as-its-gate-left-it-at-its-turn-s-depth",
         "tasks/delegate-task-s-cache-answers-a-repeat-of-the-same-work",
+        "tasks/delegate-task-s-cache-keeps-a-task-for-its-time-to-live-from-its-end",
+        "tasks/delegate-task-s-cache-keeps-no-task-that-ended-past-its-bound",
         "tasks/start-task-runs-an-agent-s-work-in-the-background",
         "tasks/the-repeat-guard-holds-on-delegate-task",
         "tasks/the-repeat-guard-holds-on-delegate-task-without-streaming",
@@ -44863,12 +44881,7 @@
       "id": "RK-23.1-009",
       "section": "23.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1922",
-        "note": "Create an in-memory runner directly, submit work and close it, observing its tasks cancelled and resources released independently of kit.close()."
-      }
+      "links": []
     },
     {
       "id": "RK-23.1-003",
@@ -44886,23 +44899,13 @@
       "id": "RK-23.1-005",
       "section": "23.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1922",
-        "note": "Install a runner whose public submission raises without taking the task and observe exactly one completion from delegation."
-      }
+      "links": []
     },
     {
       "id": "RK-23.1-006",
       "section": "23.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1922",
-        "note": "Cancel the caller while the runner's cancel awaits completion and observe that the original completion finishes."
-      }
+      "links": []
     },
     {
       "id": "RK-23.1-007",
@@ -45520,12 +45523,7 @@
       "id": "RK-23.3-086",
       "section": "23.3",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1922",
-        "note": "Expose an instrumented task completion callback and shutdown grace/unwind observations, including the callback that persists after cancellation and its log."
-      }
+      "links": []
     },
     {
       "id": "RK-23.3-087",
@@ -45579,34 +45577,19 @@
       "id": "RK-23.3-095",
       "section": "23.3",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1922",
-        "note": "Install a runner that rejects submission or raises outside the turn after announcement and observe exactly one failing task end."
-      }
+      "links": []
     },
     {
       "id": "RK-23.3-096",
       "section": "23.3",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1922",
-        "note": "Expose a rejected submission and its callbacks, waiters and delegation span alongside the child metadata, hooks and status bus."
-      }
+      "links": []
     },
     {
       "id": "RK-23.3-097",
       "section": "23.3",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1922",
-        "note": "Provide a runner refusal and a background run raising outside its turn; separately observe the caller error and notification."
-      }
+      "links": []
     },
     {
       "id": "RK-23.3-098",
@@ -45658,12 +45641,7 @@
       "id": "RK-23.3-102",
       "section": "23.3",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1922",
-        "note": "Arrange a pre-creation failure and an existing child with a different task_id, observing both that no new child was made and that the unrelated child was not written."
-      }
+      "links": []
     },
     {
       "id": "RK-23.3-103",
@@ -45680,34 +45658,19 @@
           ],
           "executions": []
         }
-      ],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1922",
-        "note": "Gate the child store write separately from its post-create hooks and cancel preparation to observe cleanup ordering."
-      }
+      ]
     },
     {
       "id": "RK-23.3-104",
       "section": "23.3",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1922",
-        "note": "Instrument terminal cleanup while issuing repeated caller cancellation and framework close under the configured budgets."
-      }
+      "links": []
     },
     {
       "id": "RK-23.3-105",
       "section": "23.3",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1922",
-        "note": "Inject a store error specifically during preparation cleanup and compare the original error or cancellation, absence of announcement and logged cleanup diagnostic."
-      }
+      "links": []
     },
     {
       "id": "RK-23.3-106",
@@ -45952,12 +45915,7 @@
       "id": "RK-23.4-030",
       "section": "23.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1922",
-        "note": "Allow deterministic advancement or injection of a CompletedTaskCache clock and supply running durations around the reference expiry and maximum-run boundaries."
-      }
+      "links": []
     },
     {
       "id": "RK-23.4-031",
@@ -45975,12 +45933,7 @@
       "id": "RK-23.4-033",
       "section": "23.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1922",
-        "note": "Expose host insertion into the public task cache to compare caller-specific and host values and the most recent of both."
-      }
+      "links": []
     },
     {
       "id": "RK-23.4-034",
@@ -46162,12 +46115,7 @@
       "id": "RK-23.4-059",
       "section": "23.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "writable",
-        "card": "RMK-1922",
-        "note": "Keep a stale running bus entry, exceed the global ended-task retention using other rooms and then query the original task."
-      }
+      "links": []
     },
     {
       "id": "RK-23.4-060",
@@ -46227,12 +46175,7 @@
       "id": "RK-23.4-068",
       "section": "23.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1922",
-        "note": "Invoke the delegation tool itself without any current tool call and observe refusal. The delegate.handle step supplies a room explicitly and tests a different public API."
-      }
+      "links": []
     },
     {
       "id": "RK-23.5-002",
