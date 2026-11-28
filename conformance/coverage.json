@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "8056d548f29c869136db8755bda7fd75d96b84de2c0131e9fbab67aba158624a",
-  "corpus_sha256": "adc3ecbabddfb73b446d62850042dbe60a08652647d843115beb95cb46d96d04",
+  "corpus_sha256": "5650da8f588baaeb255c250d8beb13117467dd17cdf33c7baf349fc72deaf8ba",
   "python_commit": "49f123680f443c1d81841d7a194929d2f53fc03b",
-  "scenario_count": 4415,
+  "scenario_count": 4424,
   "sections": [
     {
       "section": "0",
@@ -3034,13 +3034,15 @@
         "unmapped": 63
       },
       "decided_gaps": {
-        "step": 10
+        "step": 8
       },
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "appendix-b/b2-block-and-inject",
         "broadcast/a-partial-failure-is-reported-before-its-deliveries",
         "conference/a-track-recording-announces-its-start-and-its-stop-with-its-track",
+        "delivery/a-channel-s-breaker-opens-once-five-of-its-deliveries-in-a-row-failed",
+        "delivery/a-probe-that-succeeds-closes-the-breaker-which-says-so",
         "executors/a-turn-apart-emits-its-framework-events",
         "hooks/a-failing-fail-closed-hook-blocks",
         "hooks/a-failing-hook-lets-the-event-through",
@@ -5206,6 +5208,7 @@
         "broadcast/one-event-reaches-twelve-transports",
         "delivery/a-call-cancelled-at-the-room-lock-waits-for-no-turn",
         "delivery/a-cancelled-call-returns-while-a-transport-still-delivers",
+        "delivery/a-delivery-refused-for-want-of-a-recipient-is-no-failure-of-its-channel-s-breaker",
         "delivery/a-delivery-the-closing-observer-placed-held-behind-another-process-s-set-is-dropped",
         "delivery/a-greeting-keeps-its-cursor-behind-its-held-delivery",
         "delivery/a-handle-cancel-returns-while-a-transport-still-delivers",
@@ -8435,10 +8438,18 @@
         "unmapped": 10
       },
       "decided_gaps": {
-        "step": 10
+        "step": 1
       },
       "unannotated_keyword_lines": [],
-      "candidate_scenarios": []
+      "candidate_scenarios": [
+        "delivery/a-channel-s-breaker-opens-once-five-of-its-deliveries-in-a-row-failed",
+        "delivery/a-delivery-refused-for-want-of-a-recipient-is-no-failure-of-its-channel-s-breaker",
+        "delivery/a-half-open-breaker-lets-one-delivery-through-while-its-probe-runs",
+        "delivery/a-probe-that-fails-opens-the-breaker-again-for-another-cooldown",
+        "delivery/a-probe-that-succeeds-closes-the-breaker-which-says-so",
+        "delivery/an-open-breaker-fails-a-delivery-at-once-without-sending-it",
+        "delivery/an-open-breaker-lets-a-delivery-through-once-sixty-seconds-passed"
+      ]
     },
     {
       "section": "13.2",
@@ -8448,12 +8459,12 @@
       "mapping": {
         "unmapped": 5
       },
-      "decided_gaps": {
-        "step": 2
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
+        "delivery/a-binding-s-retries-wait-the-base-delay-grown-by-its-exponent-up-to-the-most",
         "delivery/a-declared-retryable-error-is-believed-whatever-the-binding-s-retry-policy-names",
+        "delivery/a-delivery-error-is-retried-when-the-policy-names-its-type-or-a-type-it-derives-from",
         "delivery/the-worker-retries-an-unavailable-destination"
       ]
     },
@@ -19862,23 +19873,13 @@
       "id": "RK-8.2-043",
       "section": "8.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1912",
-        "note": "Needs a circuit breaker on a scripted transport."
-      }
+      "links": []
     },
     {
       "id": "RK-8.2-044",
       "section": "8.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1912",
-        "note": "Needs a circuit breaker on a scripted transport."
-      }
+      "links": []
     },
     {
       "id": "RK-8.2-045",
@@ -35783,100 +35784,55 @@
       "id": "RK-13.1-004",
       "section": "13.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1965",
-        "note": "Needs a channel's breaker state observable in the runners."
-      }
+      "links": []
     },
     {
       "id": "RK-13.1-005",
       "section": "13.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1965",
-        "note": "Needs failing deliveries counted by a channel's breaker and the open breaker's fail-fast observable in the runners."
-      }
+      "links": []
     },
     {
       "id": "RK-13.1-006",
       "section": "13.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1965",
-        "note": "Needs the half-open breaker's probe observable in the runners, and a cooldown a scenario can wait out."
-      }
+      "links": []
     },
     {
       "id": "RK-13.1-007",
       "section": "13.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1965",
-        "note": "Needs a breaker observable in the runners: both implementations open it after 5 consecutive failures, the default the text names (D5), and neither takes another threshold. Python: tests/test_application_recipient_error.py::test_application_recipient_refusal_and_provider_answer_have_distinct_breaker_effects[provider] (five failures, then circuit_breaker_open) and ::test_missing_recipient_releases_the_probe_for_the_next_send; roomkit-rs: crates/roomkit/tests/sends.rs::five_failed_sends_open_the_channel_s_breaker."
-      }
+      "links": []
     },
     {
       "id": "RK-13.1-008",
       "section": "13.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1965",
-        "note": "Needs a breaker observable in the runners, to show a recipient-less refusal counts as no failure."
-      }
+      "links": []
     },
     {
       "id": "RK-13.1-009",
       "section": "13.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1965",
-        "note": "Needs a breaker observable in the runners and the virtual clock in the core: both implementations let a probe through once the cooldown passed, 60 s after the breaker opened in Python (tests/test_application_recipient_error.py::test_missing_recipient_releases_the_probe_for_the_next_send) and 61 s after in roomkit-rs (crates/roomkit/tests/sends.rs::five_failed_sends_open_the_channel_s_breaker), the default the text names (D5); neither test shows a probe refused before, and neither implementation takes another cooldown."
-      }
+      "links": []
     },
     {
       "id": "RK-13.1-010",
       "section": "13.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1965",
-        "note": "Needs a breaker observable in the runners and a cooldown a scenario can wait out."
-      }
+      "links": []
     },
     {
       "id": "RK-13.1-011",
       "section": "13.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1965",
-        "note": "Needs a breaker observable in the runners and a cooldown a scenario can wait out."
-      }
+      "links": []
     },
     {
       "id": "RK-13.1-012",
       "section": "13.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1965",
-        "note": "Needs circuit_breaker_opened among the framework events the runners record."
-      }
+      "links": []
     },
     {
       "id": "RK-13.2-002",
@@ -35888,12 +35844,7 @@
       "id": "RK-13.2-003",
       "section": "13.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1965",
-        "note": "Needs a scripted clock to read the delay before each retry; the runners only see that a retry happened."
-      }
+      "links": []
     },
     {
       "id": "RK-13.2-004",
@@ -35911,12 +35862,7 @@
       "id": "RK-13.2-006",
       "section": "13.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1965",
-        "note": "Needs delivery errors of named types and a subtype in the runners, which script a refusal or a failure message only."
-      }
+      "links": []
     },
     {
       "id": "RK-13.3-002",
