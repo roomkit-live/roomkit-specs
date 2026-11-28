@@ -30,25 +30,25 @@ proof: a scenario can cite a unit without covering all of it.
 | [§3 Architecture Overview](section-3.md) | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [§4 Core Concepts](section-4.md) | 11 | 0 | 0 | 0 | 11 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [§5 Data Models](section-5.md) | 184 | 171 | 9 | 4 | 0 | 169 | 677 | 0 | 0 | 0 | 0 | 0 |
-| [§6 Channel System](section-6.md) | 661 | 644 | 7 | 10 | 0 | 585 | 2878 | 0 | 4 | 0 | 6 | 0 |
+| [§6 Channel System](section-6.md) | 661 | 644 | 7 | 10 | 0 | 586 | 2879 | 0 | 3 | 0 | 5 | 0 |
 | [§7 Permission Model](section-7.md) | 85 | 84 | 0 | 1 | 0 | 83 | 339 | 0 | 0 | 0 | 0 | 0 |
-| [§8 Event System](section-8.md) | 177 | 176 | 1 | 0 | 0 | 161 | 1264 | 0 | 12 | 0 | 12 | 0 |
+| [§8 Event System](section-8.md) | 177 | 176 | 1 | 0 | 0 | 170 | 1274 | 0 | 3 | 0 | 3 | 0 |
 | [§9 Hook System](section-9.md) | 350 | 343 | 3 | 4 | 0 | 333 | 1343 | 0 | 0 | 0 | 0 | 0 |
 | [§10 Processing Pipelines](section-10.md) | 652 | 631 | 7 | 14 | 0 | 592 | 2278 | 0 | 0 | 0 | 0 | 0 |
 | [§11 Identity Resolution](section-11.md) | 110 | 108 | 2 | 0 | 0 | 99 | 389 | 0 | 3 | 0 | 3 | 0 |
 | [§12 Voice and Realtime Media](section-12.md) | 1299 | 1185 | 73 | 38 | 3 | 855 | 1144 | 0 | 1 | 2 | 0 | 0 |
-| [§13 Resilience and Error Handling](section-13.md) | 97 | 88 | 7 | 2 | 0 | 85 | 288 | 0 | 2 | 0 | 4 | 0 |
-| [§14 Storage Interface](section-14.md) | 110 | 107 | 1 | 2 | 0 | 99 | 182 | 0 | 1 | 0 | 1 | 0 |
+| [§13 Resilience and Error Handling](section-13.md) | 97 | 88 | 7 | 2 | 0 | 87 | 290 | 0 | 0 | 0 | 2 | 0 |
+| [§14 Storage Interface](section-14.md) | 110 | 107 | 1 | 2 | 0 | 100 | 183 | 0 | 0 | 0 | 0 | 0 |
 | [§15 Observability](section-15.md) | 71 | 58 | 11 | 1 | 1 | 51 | 75 | 0 | 3 | 0 | 1 | 5 |
 | [§16 Integration Surfaces](section-16.md) | 12 | 4 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| [§17 Security Considerations](section-17.md) | 78 | 62 | 16 | 0 | 0 | 39 | 185 | 0 | 12 | 0 | 11 | 4 |
+| [§17 Security Considerations](section-17.md) | 78 | 62 | 16 | 0 | 0 | 41 | 187 | 0 | 10 | 0 | 9 | 4 |
 | [§18 Design Principles](section-18.md) | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [§19 Multi-Agent Orchestration](section-19.md) | 569 | 562 | 3 | 3 | 1 | 524 | 1963 | 0 | 28 | 0 | 2 | 26 |
 | [§20 Memory System](section-20.md) | 63 | 62 | 0 | 1 | 0 | 60 | 246 | 0 | 0 | 0 | 0 | 0 |
-| [§21 Tool Access Control](section-21.md) | 216 | 201 | 13 | 2 | 0 | 177 | 954 | 0 | 22 | 0 | 13 | 14 |
+| [§21 Tool Access Control](section-21.md) | 216 | 201 | 13 | 2 | 0 | 179 | 956 | 0 | 20 | 0 | 11 | 14 |
 | [§22 Delivery Strategies](section-22.md) | 144 | 130 | 5 | 8 | 1 | 93 | 291 | 0 | 29 | 0 | 11 | 19 |
 | [§23 Task Delegation](section-23.md) | 207 | 205 | 1 | 0 | 1 | 196 | 624 | 0 | 3 | 0 | 0 | 3 |
 | [§24 Skills Framework](section-24.md) | 184 | 174 | 3 | 6 | 1 | 168 | 801 | 0 | 2 | 0 | 0 | 2 |
 | [§25 Image Generation](section-25.md) | 38 | 30 | 0 | 7 | 1 | 1 | 15 | 0 | 0 | 0 | 0 | 0 |
 | [§26 Conformance Levels](section-26.md) | 24 | 21 | 0 | 0 | 3 | 20 | 229 | 0 | 0 | 0 | 0 | 0 |
-| [Appendix A: Channel Reference](appendix-A.md) | 202 | 200 | 0 | 2 | 0 | 137 | 310 | 0 | 41 | 0 | 37 | 4 |
+| [Appendix A: Channel Reference](appendix-A.md) | 202 | 200 | 0 | 2 | 0 | 138 | 311 | 0 | 40 | 0 | 36 | 4 |
