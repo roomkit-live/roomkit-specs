@@ -699,6 +699,18 @@
         "kit": {
           "type": "object",
           "additionalProperties": false,
+          "dependentSchemas": {
+            "store_spans": {
+              "required": [
+                "telemetry"
+              ],
+              "properties": {
+                "telemetry": {
+                  "const": true
+                }
+              }
+            }
+          },
           "properties": {
             "max_chain_depth": {
               "type": "integer",
@@ -942,6 +954,10 @@
               "description": "The kit built over the run's store wrapped so that store_fault steps make its operations fail or hold; every operation the store's own otherwise.",
               "const": true
             },
+            "store_spans": {
+              "description": "The kit built over the run's store wrapped so that each read and each write of a room's delivery cursor (\u00a713.5) records a store.query span, store.get_delivered_index or store.advance_delivered_index, to the provider the kit hands its store, under the span current when it is called; it needs telemetry.",
+              "const": true
+            },
             "store_owner": {
               "description": "Who owns the run's store, over which the kit is built wrapped (\u00a712.10.4): `kit`, a store the kit's close closes, every operation made after it failing as a closed store's own failure; `integrator`, a store the kit's close leaves open, as a pool the integrator handed in.",
               "enum": [
@@ -1030,6 +1046,42 @@
           "properties": {
             "attached": {
               "type": "boolean"
+            }
+          }
+        },
+        "audit_files": {
+          "description": "How the files of the run's tool auditor and session auditor stand before the steps (\u00a715.8.3), each auditor then made before the steps, by one of: `nested`, each file under directories that do not exist yet; `unwritable`, each file's path a directory, so that every write fails and the runner reads no file; `lines`, per auditor, the JSON objects its file holds before the run, one per line, which it still holds first after the run.",
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "maxProperties": 1,
+          "properties": {
+            "nested": {
+              "const": true
+            },
+            "unwritable": {
+              "const": true
+            },
+            "lines": {
+              "type": "object",
+              "additionalProperties": false,
+              "minProperties": 1,
+              "properties": {
+                "tool_audit": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object"
+                  }
+                },
+                "session_audit": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              }
             }
           }
         },
@@ -1775,10 +1827,11 @@
           }
         },
         "audit": {
-          "description": "The auditor the agent's tool calls are recorded to (\u00a715.8): its tool handler, serving every scripted tool, wrapped in the implementation's audit_tool_handler under the agent's id, recording to the run's tool auditor (`tool_auditor`) or to the run's session auditor through its tool_auditor bridge (`session_auditor`).",
+          "description": "The auditor the agent's tool calls are recorded to (\u00a715.8): its tool handler, serving every scripted tool, wrapped in the implementation's audit_tool_handler under the agent's id, recording to the run's tool auditor (`tool_auditor`), to the run's session auditor through its tool_auditor bridge (`session_auditor`), or to the run's own tool auditor (`own_auditor`), a ToolAuditor the runner implements, which `expect.own_audit` reads.",
           "enum": [
             "tool_auditor",
-            "session_auditor"
+            "session_auditor",
+            "own_auditor"
           ]
         },
         "acp": {
@@ -2976,6 +3029,8 @@
             "capture.read",
             "parse_voice_session",
             "emit_protocol_trace",
+            "channel.on_trace",
+            "channel.trace_enabled",
             "process_inbound",
             "send_event",
             "post",
@@ -3191,6 +3246,8 @@
             "declare_host_verb",
             "host.call",
             "telemetry.spans",
+            "telemetry.reset",
+            "session_audit.record",
             "turn_backend.fault",
             "current_turn_host"
           ]
@@ -7190,6 +7247,76 @@
           "if": {
             "properties": {
               "call": {
+                "const": "channel.on_trace"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "channel_id",
+              "callback"
+            ],
+            "properties": {
+              "channel_id": {
+                "type": "string"
+              },
+              "callback": {
+                "$ref": "#/$defs/label"
+              },
+              "protocols": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "uniqueItems": true,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "async": {
+                "type": "boolean"
+              },
+              "gate": {
+                "$ref": "#/$defs/label"
+              }
+            },
+            "dependentSchemas": {
+              "gate": {
+                "required": [
+                  "async"
+                ],
+                "properties": {
+                  "async": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "channel.trace_enabled"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "channel_id"
+            ],
+            "properties": {
+              "channel_id": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
                 "const": "process_inbound"
               }
             }
@@ -10484,14 +10611,108 @@
               "attributes": {
                 "type": "object"
               },
+              "name": {
+                "type": "string"
+              },
+              "distinct": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "enum": [
+                    "name",
+                    "span_id",
+                    "parent_id",
+                    "room_id",
+                    "channel_id",
+                    "status",
+                    "attributes",
+                    "error_message"
+                  ]
+                }
+              },
               "kind": {
                 "enum": [
+                  "framework.inbound",
                   "framework.broadcast",
                   "llm.generate",
                   "hook.sync",
                   "llm.tool_call",
-                  "realtime.session"
+                  "realtime.session",
+                  "store.query",
+                  "delegation"
                 ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "telemetry.reset"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "site"
+            ],
+            "properties": {
+              "site": {
+                "type": "string",
+                "pattern": "^(owner|executor/.+)$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "session_audit.record"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "entry"
+            ],
+            "properties": {
+              "entry": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "ts",
+                  "type",
+                  "content"
+                ],
+                "properties": {
+                  "ts": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string"
+                  },
+                  "role": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "content": {
+                    "type": "string"
+                  },
+                  "duration_ms": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "metadata": {
+                    "type": "object"
+                  }
+                }
               }
             }
           }
@@ -11123,18 +11344,35 @@
           }
         },
         "tool_audit": {
-          "description": "The run's tool auditor's entries in the order it recorded them, each with its entry's members (\u00a715.8.3); its JSONL file holds one line per entry, those members.",
+          "description": "The run's tool auditor's entries in the order it recorded them, each with its entry's members (\u00a715.8.3); its JSONL file holds one line per entry, those members, after the lines `audit_files.lines` gave it, and is not read under `audit_files.unwritable`.",
           "type": [
             "array",
             "object"
           ]
         },
         "session_audit": {
-          "description": "The run's session auditor's entries in the order it recorded them, each with its entry's members (\u00a715.8.3); its JSONL file holds one line per entry, those members.",
+          "description": "The run's session auditor's entries in the order it recorded them, each with its entry's members (\u00a715.8.3); its JSONL file holds one line per entry, those members, after the lines `audit_files.lines` gave it, and is not read under `audit_files.unwritable`.",
           "type": [
             "array",
             "object"
           ]
+        },
+        "own_audit": {
+          "description": "The entries the run's own tool auditor (`own_auditor`) was handed, in order, each a tool entry's members (\u00a715.8.3).",
+          "type": [
+            "array",
+            "object"
+          ]
+        },
+        "trace_callbacks": {
+          "description": "Per callback `channel.on_trace` registered, by its name, the traces it recorded, in the order it recorded them, each the \u00a75.14 record as `hooks` reads `trace`; the runner first waits for each async callback that started to record.",
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "array",
+              "object"
+            ]
+          }
         },
         "acp_wire": {
           "description": "Per ACP channel, the requests and notifications its scripted agent received, in order: each `{method, params}`, `params` as the client wrote them (README, \"Scripted ACP agents\").",

@@ -1658,3 +1658,58 @@ class SchemaTests(unittest.TestCase):
                 scenario = json.loads(fixture.read_text())
                 scenario["steps"].append(step)
                 self.assertEqual(validator.is_valid(scenario), valid)
+
+    def test_spans_traces_and_auditors_state_their_members(self) -> None:
+        schema = json.loads((ROOT / "scenario.schema.json").read_text())
+        validator = Draft202012Validator(schema)
+        fixture = (
+            ROOT
+            / "scenarios/telemetry"
+            / "the-delivery-cursor-s-store-spans-are-children-of-their-message-s-inbound-span.json"
+        )
+        self.assertTrue(validator.is_valid(json.loads(fixture.read_text())))
+        spans = {"call": "telemetry.spans", "site": "owner", "kind": "store.query"}
+        entry = {"ts": "2026-01-01T00:00:00+00:00", "type": "error", "content": "x"}
+        for step, valid in (
+            ({**spans, "name": "store.get_delivered_index"}, True),
+            ({**spans, "kind": "delegation", "distinct": ["status"]}, True),
+            ({**spans, "kind": "framework.delivery"}, False),
+            ({**spans, "distinct": []}, False),
+            ({**spans, "distinct": ["kind"]}, False),
+            ({"call": "telemetry.reset", "site": "executor/worker"}, True),
+            ({"call": "telemetry.reset", "site": "everywhere"}, False),
+            ({"call": "channel.on_trace", "channel_id": "ws", "callback": "seen"}, True),
+            ({"call": "channel.on_trace", "channel_id": "ws", "callback": "seen",
+              "protocols": None, "async": True, "gate": "held"}, True),
+            ({"call": "channel.on_trace", "channel_id": "ws", "callback": "seen",
+              "gate": "held"}, False),
+            ({"call": "channel.on_trace", "channel_id": "ws", "callback": "Seen"}, False),
+            ({"call": "channel.trace_enabled", "channel_id": "ws"}, True),
+            ({"call": "channel.trace_enabled"}, False),
+            ({"call": "session_audit.record", "entry": entry}, True),
+            ({"call": "session_audit.record", "entry": {**entry, "level": "x"}}, False),
+            ({"call": "session_audit.record", "entry": {"type": "error"}}, False),
+        ):
+            with self.subTest(step=step):
+                scenario = json.loads(fixture.read_text())
+                scenario["steps"].append(step)
+                self.assertEqual(validator.is_valid(scenario), valid)
+        line = {"ts": "t", "type": "error", "content": "x"}
+        for change, valid in (
+            (lambda s: s["setup"]["kit"].pop("telemetry"), False),
+            (lambda s: s["setup"]["kit"].update(telemetry=False), False),
+            (lambda s: s["setup"].update(audit_files={"nested": True}), True),
+            (lambda s: s["setup"].update(audit_files={"lines": {"session_audit": [line]}}), True),
+            (lambda s: s["setup"].update(audit_files={"lines": {}}), False),
+            (lambda s: s["setup"].update(audit_files={"nested": True, "unwritable": True}), False),
+            (lambda s: s["setup"].update(audit_files={}), False),
+            (lambda s: s["setup"]["channels"].append(
+                {"id": "a", "type": "ai", "audit": "own_auditor"}), True),
+            (lambda s: s["setup"]["channels"].append(
+                {"id": "a", "type": "ai", "audit": "elsewhere"}), False),
+            (lambda s: s["expect"].update(own_audit=[], trace_callbacks={"seen": []}), True),
+        ):
+            with self.subTest(change=change):
+                candidate = json.loads(fixture.read_text())
+                change(candidate)
+                self.assertEqual(validator.is_valid(candidate), valid)

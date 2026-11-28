@@ -216,7 +216,13 @@ room callbacks of the setup are not compared.
   `persist_types`; and `store_faults: true`, the kit built over the run's
   store wrapped so that `store_fault` steps make its operations fail or
   hold, every operation the store's own otherwise; a runner runs such a
-  scenario on each store it ships; and `store_owner`, who owns the run's
+  scenario on each store it ships; and `store_spans: true`, with
+  `telemetry`, the kit built over the run's store wrapped so that each read
+  and each write of a room's delivery cursor (§13.5) records a `store.query`
+  span, `store.get_delivered_index` or `store.advance_delivered_index`, to
+  the telemetry provider the kit hands its store, under the span current
+  when the operation is called, as a store that traces its queries does
+  (§15.7), every operation the store's own otherwise; and `store_owner`, who owns the run's
   store, which the kit is then built over wrapped as `store_faults` wraps
   it (§12.10.4): `kit`, a store the kit's close closes, every operation made
   after its close failing as a closed store's own failure (roomkit's
@@ -396,6 +402,14 @@ room callbacks of the setup are not compared.
   implementation's JSONL session auditor over a file of its own, which
   `expect.session_audit` reads; with `attached: true`, attached to the kit
   before the steps, as the implementation's `attach` registers its hooks.
+- `audit_files`: how the files of the run's tool auditor and session
+  auditor stand before the steps (§15.8.3), each auditor then made before
+  the steps, by one of: `nested: true`, each file under directories that do
+  not exist yet; `unwritable: true`, each file's path a directory, so that
+  every write of the auditor fails, and the runner reads no file; `lines`,
+  per auditor (`tool_audit`, `session_audit`), the JSON objects its file
+  holds before the run, one per line, which the runner then checks it still
+  holds first, the auditor's entries after them.
 - `processes`: other **processes** serving the rooms (§19.7.5 rule 16), each
   `id`, how a call's `kit` names it: a kit of its own over the run's store
   and lock manager, as processes share a database and its locks, holding
@@ -1117,8 +1131,11 @@ scripted.
   handler, serving every scripted tool, is wrapped in the implementation's
   `audit_tool_handler` under the agent's id, recording to the run's **tool
   auditor**, the implementation's JSONL tool auditor over a file of its own
-  (`tool_auditor`), or to the run's session auditor through its
-  `tool_auditor` bridge (`session_auditor`).
+  (`tool_auditor`), to the run's session auditor through its
+  `tool_auditor` bridge (`session_auditor`), or to the run's own tool
+  auditor (`own_auditor`), a ToolAuditor the runner implements as an
+  integrator's backend does, keeping each entry it is handed, in order, which
+  `expect.own_audit` reads.
 
 A hook on `before_tool_use` or `on_tool_call` is registered on the kit as the
 implementation registers a hook on those triggers. Its payload is a tool
@@ -1399,6 +1416,8 @@ run's own kit when absent.
 | `capture.read` | `source_id` | the source as it stands: `started`, whether it is capturing; `start_count`, how many times its start acquired the device, the setup's included; and `subscribers`, per scripted subscriber of the source, by its name: `frames`, each frame its callback was handed, in order (`data` in base64, `sample_rate`, `channels`, `sample_width`), `raised`, how many times its callback raised, and what its subscription reports: `replayed_bytes`, `truncated` and `active` |
 | `parse_voice_session` | `session` (a voice session with `id`, `room_id`, `channel_id`, `participant_id` and optional `metadata`), `channel_id`, optional `metadata` | the InboundMessage made by the voice adapter (§5.12), including its session |
 | `emit_protocol_trace` | `trace`, a §5.14 record for a registered channel; its optional `raw` is text, null, or `{"base64": "..."}` for bytes | emits through the channel; the kit supplies the timestamp and dispatches the trace to its room's hooks (§9.2) |
+| `channel.on_trace` | `channel_id`, `callback` (a name), optional `protocols` (a list of protocol names, or null), `async` (false by default) and, with `async`, `gate` | registers a callback of that name with the channel's `on_trace` (§15.6), `protocols` as given: a sync function that records each trace it is handed as it is called, or with `async`, a coroutine function, which reaches `gate` when it names one, holding there until a step opens it, then records the trace; `expect.trace_callbacks` reads what it recorded; null |
+| `channel.trace_enabled` | `channel_id` | the channel's `trace_enabled` (§15.6), a boolean |
 | `process_inbound` | `message` (an InboundMessage; its optional `session` uses the same form as `parse_voice_session`), `room_id` | an InboundResult: `event`, `blocked`, `duplicate`, `reason`, `error` (its message), `response_metadata`, `response_events`, `unavailable_targets`, `delivery_results`, `cancellation_reason` |
 | `process_inbound` with `defer_delivery: true` | as above | the InboundResult at the commit (§10.1 step 18); its completion handle is named by the call's `as` label |
 | `delivery.cancel` | `of`, the label of a deferred `process_inbound`; `reason` (default `caller_cancelled`), `timeout_ms` (default 5000) | the handle's InboundResult once the turns it cut are over (§10.1 Explicit delivery cancellation); a handle done returns its result unchanged |
@@ -1472,7 +1491,9 @@ run's own kit when absent.
 | `owner.kill` | none: the run's kit, the owner of its turns, falls silent on each turn's link as a killed process does: it sends nothing more there, releases nothing and reads nothing more, its turns left to the executors' liveness checks (§10.6.8); the rest of the kit runs on, its node of a distributed backend included, and no scenario observes what it does of those turns; a kit with `turn_backend_faults` or `executor_catalogue: false` takes none | null |
 | `executor.pause`, `executor.resume` | `executor`: it stops declaring its channels, or declares them again, keeping what it holds (§10.6.7) | null |
 | `executor.reserve` | `executor`, an id of `setup.executors`, or null; `process`, an id of `setup.processes`, or `main`: from now the run's kit submits each of its turns to that executor alone, as a host that reserved it by rules of its own does (§10.6.7), named by its id, and in that process when `process` names one, which is unreadable outside a distributed turn backend; an executor not served, paused or closed is reserved as any other, and the submission then fails; null: the kit's turns are placed as usual again | null |
-| `telemetry.spans` | `site` (`owner` or `executor/<id>`), `kind` (`framework.broadcast`, `llm.generate`, `hook.sync`, `llm.tool_call` or `realtime.session`), optional exact `attributes` to select matching spans | completed spans at that site, each with `name`, `span_id` and `parent_id` |
+| `telemetry.spans` | `site` (`owner` or `executor/<id>`), `kind` (`framework.inbound`, `framework.broadcast`, `llm.generate`, `hook.sync`, `llm.tool_call`, `realtime.session`, `store.query` or `delegation`), optional exact `attributes` and `name` to select matching spans, and optional `distinct`, a list of the members below | completed spans at that site, in the order they ended, each with `name`, `span_id`, `parent_id`, `room_id`, `channel_id` (each null when the span has none), `status` (`ok`, `error` or `cancelled`), `attributes` (the span's attributes, its end's included) and `error_message` (null for none); with `distinct`, each span holding only the members it lists, a span equal to one before it left out |
+| `telemetry.reset` | `site` (`owner` or `executor/<id>`) | the recording provider at that site forgets the spans it recorded so far (its `reset`), so that a later `telemetry.spans` reads only what the steps after it made; null |
+| `session_audit.record` | `entry`, a SessionAuditEntry (`ts`, `type`, `role`, `content`, `duration_ms`, `metadata`) | records the entry on the run's session auditor (its `record`, §15.8.2), as an application records one of its own; null |
 | `executor.calls` | `executor`: what it did so far, as `expect.executors` reads it; a turn's reaction may make it, to read that at a point of the turn | the list |
 | `channel.publish` | `executor`, `channel_id`, `room_id`, `kind` (an ephemeral event's type), `data`, `gate`: in a reaction's `after_turn`, work the turn began publishes on the channel's realtime, once held at `gate` when it names one; the call returns once the room owner took it, or refused it (§10.6.3) | null |
 | `acp.close` | `channel_id`: close the local ACP channel directly, leaving the kit alive so its shutdown cannot hide a pending channel preparation | null |
@@ -2199,7 +2220,9 @@ stores a simulated plan nor derives its tool result from these observations.
 | `router_calls` | The custom inbound router calls in order: `{channel_id, channel_type, participant_id, channel_data, organization_id, identity_id}`; absent identity, organization and sender are null |
 | `resolver` | The scripted resolver's calls, in order |
 | `media_resolver` | The kit's media resolver's calls, in order: `{url, room_id}` |
-| `tool_audit`, `session_audit` | The run's tool auditor's and session auditor's entries, in the order each recorded them, each entry's members (§15.8.3: a tool entry's `ts`, `agent_id`, `tool_name`, `arguments`, `result`, `status`, `duration_ms`, `metadata`; a session entry's `ts`, `type`, `role`, `content`, `duration_ms`, `metadata`); the runner also checks that the auditor's JSONL file holds one line per entry, those members |
+| `tool_audit`, `session_audit` | The run's tool auditor's and session auditor's entries, in the order each recorded them, each entry's members (§15.8.3: a tool entry's `ts`, `agent_id`, `tool_name`, `arguments`, `result`, `status`, `duration_ms`, `metadata`; a session entry's `ts`, `type`, `role`, `content`, `duration_ms`, `metadata`); the runner also checks that the auditor's JSONL file holds one line per entry, those members, after the lines `audit_files.lines` gave it, and reads no file under `audit_files.unwritable` |
+| `own_audit` | The entries the run's own tool auditor (`own_auditor`) was handed, in order, each a tool entry's members (§15.8.3) |
+| `trace_callbacks` | Per callback `channel.on_trace` registered, by its name, the traces it recorded, in the order it recorded them, each the §5.14 record as `hooks` reads `trace`; the runner first waits for each async callback that started to record |
 
 An outcome is `{"result": ...}`, matched as below, or `{"error": name}` (or
 `{"error": {"name": ..., "reason": ...}}`). A call whose outcome names neither
