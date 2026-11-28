@@ -165,6 +165,9 @@
         {
           "tool_results": [
             {
+              "tool_call_id": "s1"
+            },
+            {
               "tool_call_id": "s2",
               "content": {
                 "$contains": "exit_code"

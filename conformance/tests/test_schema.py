@@ -671,6 +671,55 @@ class SchemaTests(unittest.TestCase):
                 change(candidate)
                 self.assertEqual(validator.is_valid(candidate), valid)
 
+    def test_a_registry_session_writes_local_files_inside_its_own_directory(self) -> None:
+        schema = json.loads((ROOT / "scenario.schema.json").read_text())
+        validator = Draft202012Validator(schema)
+        fixture = (
+            ROOT
+            / "scenarios/local-skills"
+            / "a-reference-is-read-where-its-links-lead-and-refused-outside.json"
+        )
+        self.assertTrue(validator.is_valid(json.loads(fixture.read_text())))
+
+        def files(s: dict) -> dict:
+            return s["steps"][0]["files"]
+
+        def operations(s: dict) -> list:
+            return s["steps"][0]["operations"]
+
+        for change, valid in (
+            (lambda s: files(s).update({"a/b.md": "text"}), True),
+            (lambda s: files(s).update({"/etc/x": "text"}), False),
+            (lambda s: files(s).update({"a/../b": "text"}), False),
+            (lambda s: files(s).update({"./a": "text"}), False),
+            (lambda s: files(s).update({"a//b": "text"}), False),
+            (lambda s: files(s).update({"a": {"link": ""}}), False),
+            (lambda s: files(s).update({"a": {"link": "b", "mode": 1}}), False),
+            (lambda s: files(s).update({"a": 1}), False),
+            (lambda s: operations(s).append({"method": "discover", "directories": []}), True),
+            (lambda s: operations(s).append({"method": "discover", "strict": False}), False),
+            (lambda s: operations(s).append(
+                {"method": "discover", "directories": ["../x"]}), False),
+            (lambda s: operations(s).append(
+                {"method": "discover", "directories": ["x"], "strict": "no"}), False),
+            (lambda s: operations(s).append({"method": "register", "skill_dir": "a/b"}), True),
+            (lambda s: operations(s).append({"method": "register", "skill_dir": "/a"}), False),
+            (lambda s: operations(s).append({"method": "register"}), False),
+            (lambda s: operations(s).append({"method": "get_metadata", "name": "a"}), True),
+            (lambda s: operations(s).append({"method": "get_metadata"}), False),
+            (lambda s: operations(s).append(
+                {"method": "get_unavailable_reason", "name": "a"}), True),
+            (lambda s: operations(s).append({"method": "closed_tool_names"}), True),
+            (lambda s: operations(s).append(
+                {"method": "closed_tool_names", "activated": ["a"]}), True),
+            (lambda s: operations(s).append(
+                {"method": "closed_tool_names", "activated": "a"}), False),
+        ):
+            with self.subTest(change=change):
+                candidate = json.loads(fixture.read_text())
+                change(candidate)
+                self.assertEqual(validator.is_valid(candidate), valid)
+
     def test_a_delivery_raises_a_named_built_in_error_alone(self) -> None:
         schema = json.loads((ROOT / "scenario.schema.json").read_text())
         validator = Draft202012Validator(schema)
