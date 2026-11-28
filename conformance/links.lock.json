@@ -7354,11 +7354,18 @@
       "verification/a-release-from-a-hook-that-closes-the-room-is-answered-by-no-agent": "ec58689c5ec831b7256c7ccfa0f241893b149acbf057ac3e2c1e46ce2a0be3b9",
       "verification/a-release-whose-pass-goes-on-before-a-later-hook-closes-the-room-is-answered-by-no-agent": "ec58689c5ec831b7256c7ccfa0f241893b149acbf057ac3e2c1e46ce2a0be3b9"
     },
+    "RK-14.1-007": {
+      "store/a-room-is-created-once-under-its-id-and-the-room-it-holds-is-kept": "88fdfcd589846f09ba6072d682a58640b0cd18adf1477b0ba0a4747a99e320f8"
+    },
     "RK-14.1-008": {
       "store/a-room-is-written-only-while-it-holds-what-the-write-read": "73f5ce8e033d1560c2955a35526f17b0375b0f3a861679970b0b78295f931815"
     },
     "RK-14.1-009": {
       "store/a-room-exists-from-its-creation-to-its-deletion": "1970f959f51c430d5ea19a1de52094e68df3625b56c65f8a36a7e633d7d6f6fb"
+    },
+    "RK-14.1-010": {
+      "store/a-kit-s-whole-room-write-reads-the-room-under-the-lock-it-writes-under": "2d7ab2cb37842ab0329650cc054d402b1b83683a1cd1ca7c19a012e7eb24bc49",
+      "store/a-room-update-writes-the-whole-record-and-keeps-the-counters-the-store-holds": "2d7ab2cb37842ab0329650cc054d402b1b83683a1cd1ca7c19a012e7eb24bc49"
     },
     "RK-14.1-011": {
       "store/a-metadata-patch-removes-its-unset-keys-then-merges-its-own-and-writes-nothing-else": "974bed6e5f4d75480e41f3107cd5b2470102a62fd6b0695419e3044b72fed3f2"
@@ -7366,6 +7373,13 @@
     "RK-14.1-012": {
       "store/a-room-exists-from-its-creation-to-its-deletion": "53dbbcd4d5ab9e8e9d9a98bfd3c38f083d4b5ed42fe0cbc631c224077d2b7451",
       "store/deleting-a-room-answers-whether-the-store-held-it": "53dbbcd4d5ab9e8e9d9a98bfd3c38f083d4b5ed42fe0cbc631c224077d2b7451"
+    },
+    "RK-14.1-013": {
+      "store/rooms-are-listed-50-and-found-100-at-a-time-by-default": "0653a93e6c07057d293ed122f317b837a963d449659fa8b3f14918bb8e586236"
+    },
+    "RK-14.1-014": {
+      "store/rooms-are-found-by-organization-status-and-metadata": "c317a5aed950f955417849c84e9f8940914eef47879d1bddfd434daa5608dfe4",
+      "store/rooms-are-listed-50-and-found-100-at-a-time-by-default": "c317a5aed950f955417849c84e9f8940914eef47879d1bddfd434daa5608dfe4"
     },
     "RK-14.1-015": {
       "store/the-latest-room-follows-the-bindings-and-rooms-the-store-holds": "f2d480afc04070e54e3244c30bb869d549ab8d8a9ba807f4568b45150547af91",
@@ -7378,12 +7392,40 @@
     "RK-14.1-017": {
       "store/a-room-is-written-only-while-it-holds-what-the-write-read": "3abf41c0b7906d98e14872834179c1bdae98c474601da2bf52998b422a669eb5"
     },
+    "RK-14.1-018": {
+      "store/a-room-s-context-is-read-as-its-record-its-bindings-and-its-participants": "5871e0e73b8ca87c47d019880f1c60603542d11f9743a099e2b9e5d1c0eaf94f"
+    },
+    "RK-14.1-019": {
+      "store/a-conversation-read-takes-50-messages-by-default-a-refused-one-included": "83c2ca25cfd7458a2d4795be3c3b5e28c1ef25a38b83685171f529d2244009e2"
+    },
     "RK-14.1-020": {
       "store/the-timeline-is-what-the-room-received-every-type-in-index-order": "270424b9968859141af0786df464495ed651387d99e12e0045243af970827248",
       "store/timeline-predicates-precede-the-page-cut": "270424b9968859141af0786df464495ed651387d99e12e0045243af970827248"
     },
+    "RK-14.1-021": {
+      "store/the-delivered-index-reads-minus-one-until-a-compare-and-set-moves-it": "9aa0bbc351c13a5983ccba781367285eb08a4d840b9bff12f309206d65a3f247"
+    },
+    "RK-14.1-022": {
+      "store/the-delivered-index-reads-minus-one-until-a-compare-and-set-moves-it": "b655c2b1dd2b7266efd75a72ea88b5f078e16c9eb8f27eabe8e7c99f768bdada"
+    },
+    "RK-14.1-023": {
+      "store/a-room-s-private-state-is-kept-apart-from-its-metadata-and-goes-with-the-room": "502a8be5d3242a4f7f0af1d7df54db737c66898379a51ef9af7b4db023514b09"
+    },
+    "RK-14.1-024": {
+      "store/a-room-s-private-state-is-kept-apart-from-its-metadata-and-goes-with-the-room": "4859343e7771276c6f044a630711abd72d04ac01acf36310211756e1d65c38a9"
+    },
     "RK-14.1-025": {
       "rooms/a-metadata-update-merges-the-caller-s-keys": "61a0e6d4ebc96d2430c20fb02d19f9f3fb36720f56fe0736876e0701b41c80c0"
+    },
+    "RK-14.1-026": {
+      "store/a-binding-finds-the-newest-room-naming-the-sender-on-its-channel": "c8828350f4ff7b90281ed02fb7cdbfbdc9a7f0098cae688dfdb8060b190ee653"
+    },
+    "RK-14.1-027": {
+      "store/a-participant-record-finds-the-newest-room-reaching-the-sender-through-the-channel": "2ae219217e8e564494046485bb0eb563d46f4a183e92b64e823ca3dd57d23bbc"
+    },
+    "RK-14.1-028": {
+      "store/a-binding-finds-the-newest-room-naming-the-sender-on-its-channel": "e17430c7f4e90fb8f1067e2dd78061e733d80058e91b14040492da6e652c127f",
+      "store/a-participant-record-finds-the-newest-room-reaching-the-sender-through-the-channel": "e17430c7f4e90fb8f1067e2dd78061e733d80058e91b14040492da6e652c127f"
     },
     "RK-14.1-029": {
       "store/a-delivery-record-alone-writes-an-event-s-results": "cab7383d562dbb2c74b99501f9ca953a1e8624aba6a06f38aa64886781bfdb40",
@@ -7405,6 +7447,9 @@
     },
     "RK-14.1-033": {
       "store/a-thread-summary-counts-the-replies-received-and-the-last": "f707cd71d8ba3eb449baf0e07f8d9441a809ded90cbd1d6b8bbd5fa8538549e8"
+    },
+    "RK-14.1-034": {
+      "store/a-count-without-a-filter-counts-every-row-and-with-one-what-a-page-serves": "9960ff82654d2537aa2f3d9e7c73467b303abbf886d0918fab14bfeb06b58c65"
     },
     "RK-14.1-035": {
       "store/a-delivery-record-alone-writes-an-event-s-results": "201d0c07d7948414f97f0a10dfc92e32e0fd97bdf46b2cc56143513f9e8d4764"
@@ -7428,6 +7473,9 @@
     "RK-14.1-040": {
       "store/a-key-is-looked-up-in-its-scope-by-lowest-index": "fa96bbf8507c523440099e4f9a583a059c4b7a078df9b94898eaaf627788a591"
     },
+    "RK-14.1-041": {
+      "store/a-binding-is-read-by-its-room-and-channel-and-listed-in-the-order-first-added": "3239fd2160b66564713da4907f53353b3e7a2f40515ba655f2f7a1bedfaef313"
+    },
     "RK-14.1-042": {
       "store/a-binding-exists-as-get-binding-finds-it": "b048c62c9b15bdd3fad9c87a27e2aa69d9f2889817cdbc89a4834cfeed478507"
     },
@@ -7438,11 +7486,17 @@
       "store/a-binding-exists-as-get-binding-finds-it": "2eee2c63f11a3f7f7da4b8506bfb627aa380729da0a02cd6ab73b17474a74fdb",
       "store/the-latest-room-follows-the-bindings-and-rooms-the-store-holds": "2eee2c63f11a3f7f7da4b8506bfb627aa380729da0a02cd6ab73b17474a74fdb"
     },
+    "RK-14.1-045": {
+      "store/a-binding-is-read-by-its-room-and-channel-and-listed-in-the-order-first-added": "0c811f635570feaafd253da28ecb0e6e60f8f7a8e57cd5a6da2f529c09d31b72"
+    },
     "RK-14.1-046": {
       "store/a-participant-id-the-room-has-is-refused-and-an-update-rewrites-a-record": "de25d5c5f2fb0e813bbcebe07bdf22d4c5490e18b2b7913ccf3105b3de906828"
     },
     "RK-14.1-047": {
       "store/a-participant-id-the-room-has-is-refused-and-an-update-rewrites-a-record": "6a46aed5a5b2fcefa072830bb69b7d65ecc8bff8274cafb72a2408c61edcf574"
+    },
+    "RK-14.1-048": {
+      "store/a-participant-deleted-from-its-room-is-no-longer-listed-there": "afc890fce53f88e00fa40db275a654fee7a3734e60e8652fa55d335ca2d3967d"
     },
     "RK-14.1-049": {
       "routing/a-sender-resolves-to-the-address-linked-in-the-channel-s-form": "e1ad2ec39f00515cf1e28bede7e64974f8b83b79dad1347ac0adb21d463902b0",
@@ -7490,6 +7544,9 @@
     "RK-14.1-059": {
       "store/an-update-of-a-task-the-store-lacks-is-refused": "17bd44545527cc9ccfde23e7c6b1e9cce4228c2c2f2d6dabeccfb729c39bd273"
     },
+    "RK-14.1-060": {
+      "store/an-observation-added-is-listed-with-its-room-s": "6065e97ffa105c9c54d911637e9cd32d972992dfe1010a586a707910be7d0565"
+    },
     "RK-14.1-061": {
       "rooms/public-timeline-keeps-its-pagination-and-audit-options": "269fb7a924de28089561c38181589d38e6642cd12146597227d58c5c73d202e6",
       "store/the-timeline-is-what-the-room-received-every-type-in-index-order": "269fb7a924de28089561c38181589d38e6642cd12146597227d58c5c73d202e6"
@@ -7528,6 +7585,12 @@
     "RK-14.1-069": {
       "rooms/public-timeline-keeps-its-pagination-and-audit-options": "b898bd6ff19a307c40ba6390765d36d878d3c54bb52dffad953647ce8fac6733",
       "store/timeline-predicates-precede-the-page-cut": "b898bd6ff19a307c40ba6390765d36d878d3c54bb52dffad953647ce8fac6733"
+    },
+    "RK-14.1-070": {
+      "store/a-count-without-a-filter-counts-every-row-and-with-one-what-a-page-serves": "39bdbfffb6affe8cf0c3d34f2cc03c6ab91a74d96648b807921c024c5b56f557"
+    },
+    "RK-14.1-071": {
+      "store/a-count-without-a-filter-counts-every-row-and-with-one-what-a-page-serves": "2846ad52cbf376572c6191ed37cf1fa94e5bd582d6f5a05f31780072019d8a60"
     },
     "RK-14.1-072": {
       "rooms/a-room-s-bindings-are-listed-in-the-order-they-were-first-added": "7daf2b214cfac91eefc4d75e65b6a26a7a982242f929ebdf3657341e83a685a0"
@@ -7590,11 +7653,15 @@
       "streaming/a-streamed-row-the-persistence-policy-keeps-out-keeps-its-hook-s-effects": "26973a805db7ed5e621c8b134ebf27c7744bfe5bd66e6adcda9f525b9dcbd9eb"
     },
     "RK-14.3-013": {
+      "store/a-room-update-writes-the-whole-record-and-keeps-the-counters-the-store-holds": "d6f30a96f91a17dd305b9a3849584465e677b3f9223dadbbb6983e937072cbcf",
       "store/a-write-naming-an-event-or-a-room-the-store-lacks-is-refused-nothing-written": "d6f30a96f91a17dd305b9a3849584465e677b3f9223dadbbb6983e937072cbcf"
     },
     "RK-14.3-014": {
       "store/a-participant-id-the-room-has-is-refused-and-an-update-rewrites-a-record": "bb294945d1783bc35c9900f61a596aeaad68fa2244e58f32b0bf129c2ee25c25",
       "store/an-update-of-a-task-the-store-lacks-is-refused": "bb294945d1783bc35c9900f61a596aeaad68fa2244e58f32b0bf129c2ee25c25"
+    },
+    "RK-14.3-015": {
+      "store/a-room-is-created-once-under-its-id-and-the-room-it-holds-is-kept": "45aeb5d4d41753b7a5a0ab624533c5a316ad96e4a7574710bc0272a08568b73c"
     },
     "RK-14.3-016": {
       "edits/a-hard-delete-leaves-the-index-it-took": "d35e336ddbb9218fc96297a4151ab1ccba838c13ce070ad5fc3d0a6c53a73da3",
@@ -7602,6 +7669,9 @@
     },
     "RK-14.3-017": {
       "idempotency/a-hard-delete-releases-the-key-and-keeps-its-index-spent": "395054f277e2919cc886eabd38c48e6ea6be2722aed59b172f3044f9c481dca8"
+    },
+    "RK-14.3-018": {
+      "store/a-kit-s-whole-room-write-reads-the-room-under-the-lock-it-writes-under": "f3a8efcde1220e36980f437f4419a91d0f138d8c157307d0de252428ca410778"
     },
     "RK-14.3-019": {
       "store/a-room-is-written-only-while-it-holds-what-the-write-read": "73d60c0e9c34aeba31ea853741ab57a7aa3b98347c30581099a51d8d26abc9ec"
@@ -10687,6 +10757,9 @@
       "discussion/an-instruction-past-the-depth-limit-is-dropped-and-reported": "02b0faf69e58e3193b4a675338107969716eb70de41dfe69190d4c02e46c1b32",
       "discussion/an-instruction-reaching-a-process-whose-install-another-replaced-is-dropped": "02b0faf69e58e3193b4a675338107969716eb70de41dfe69190d4c02e46c1b32",
       "discussion/what-a-process-held-when-another-install-replaced-its-own-is-not-kept": "02b0faf69e58e3193b4a675338107969716eb70de41dfe69190d4c02e46c1b32"
+    },
+    "RK-19.7.5-144": {
+      "discussion/a-result-to-post-is-kept-with-the-room-s-private-state-until-it-is-committed": "e7268929f5a3926d95e57c5aa7b56cce11d84ee2438168aaf6ada1cfdb456fb6"
     },
     "RK-19.7.5-145": {
       "discussion/a-hook-s-injected-instruction-gives-no-turn": "926cae1cbb438f0c72ed785cfb2b72d77ca342d9b1529c1d57eef6ef61bd5569",
@@ -20892,6 +20965,9 @@
     "RK-8.1-007": {
       "resilience/concurrent-messages-take-their-own-index": "a28abdc9204febfdf3c733e1486218872645f36177dc03b97c9ff8b0626a2891",
       "store/concurrent-commits-take-each-rooms-own-sequence": "a28abdc9204febfdf3c733e1486218872645f36177dc03b97c9ff8b0626a2891"
+    },
+    "RK-8.1-009": {
+      "store/an-event-added-at-an-index-its-room-holds-is-refused-nothing-written": "c3de5678cbb9cc71f6407aa7c9f37be598451e9125cf8e6d6b63fd763a2d555f"
     },
     "RK-8.1-011": {
       "inbound/a-parsed-event-takes-the-framework-s-id": "8df45eb9feee3f863720aefc1e78d549799b3247408b89f3977c46bd23865508"

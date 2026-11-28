@@ -114,6 +114,71 @@ class SchemaTests(unittest.TestCase):
                 scenario["steps"][0]["expect"] = {"error": error}
                 self.assertEqual(validator.is_valid(scenario), valid)
 
+    def test_room_store_calls_require_their_arguments(self) -> None:
+        schema = json.loads((ROOT / "scenario.schema.json").read_text())
+        validator = Draft202012Validator(schema)
+        store = ROOT / "scenarios/store"
+        fixtures = {
+            "store.update_room": "a-room-update-writes-the-whole-record-and-keeps-the-counters-the-store-holds",
+            "store.advance_delivered_index": "the-delivered-index-reads-minus-one-until-a-compare-and-set-moves-it",
+            "store.set_private_state": "a-room-s-private-state-is-kept-apart-from-its-metadata-and-goes-with-the-room",
+            "store.find_room_id_by_binding": "a-binding-finds-the-newest-room-naming-the-sender-on-its-channel",
+            "store.get_binding": "a-binding-is-read-by-its-room-and-channel-and-listed-in-the-order-first-added",
+            "store.delete_participant": "a-participant-deleted-from-its-room-is-no-longer-listed-there",
+            "store.add_observation": "an-observation-added-is-listed-with-its-room-s",
+        }
+        required = {
+            "store.update_room": ("room",),
+            "store.advance_delivered_index": ("room_id", "index"),
+            "store.set_private_state": ("room_id", "key", "value"),
+            "store.find_room_id_by_binding": ("channel_id", "participant_id"),
+            "store.get_binding": ("room_id", "channel_id"),
+            "store.delete_participant": ("room_id", "participant_id"),
+            "store.add_observation": ("observation",),
+        }
+        for call, name in fixtures.items():
+            path = store / f"{name}.json"
+            self.assertTrue(validator.is_valid(json.loads(path.read_text())))
+            for argument in required[call]:
+                with self.subTest(call=call, argument=argument):
+                    scenario = json.loads(path.read_text())
+                    step = next(s for s in scenario["steps"] if s.get("call") == call)
+                    del step[argument]
+                    self.assertFalse(validator.is_valid(scenario))
+        finder = store / f"{fixtures['store.find_room_id_by_binding']}.json"
+        for room_filter, valid in (
+            ({"statuses": ["active"], "organization_id": "org-a"}, True),
+            ({}, True),
+            (None, True),
+            ({"status": "active"}, False),
+            ({"statuses": ["shut"]}, False),
+            ("active", False),
+        ):
+            with self.subTest(room_filter=room_filter):
+                scenario = json.loads(finder.read_text())
+                step = next(
+                    s for s in scenario["steps"] if s.get("call") == "store.find_room_id_by_binding"
+                )
+                step["room_filter"] = room_filter
+                self.assertEqual(validator.is_valid(scenario), valid)
+        found = store / "rooms-are-found-by-organization-status-and-metadata.json"
+        for status, valid in (("closed", True), (None, True), ("shut", False)):
+            with self.subTest(status=status):
+                scenario = json.loads(found.read_text())
+                step = next(s for s in scenario["steps"] if s.get("status") == "closed")
+                step["status"] = status
+                self.assertEqual(validator.is_valid(scenario), valid)
+        created = store / "a-room-is-created-once-under-its-id-and-the-room-it-holds-is-kept.json"
+        for error, valid in (
+            ("room_exists", True),
+            ("event_index_taken", True),
+            ("room_taken", False),
+        ):
+            with self.subTest(error=error):
+                scenario = json.loads(created.read_text())
+                scenario["steps"][1]["expect"] = {"error": error}
+                self.assertEqual(validator.is_valid(scenario), valid)
+
     def test_feature_requirements_are_known_nonempty_unique_names(self) -> None:
         schema = json.loads((ROOT / "scenario.schema.json").read_text())
         validator = Draft202012Validator(schema)
