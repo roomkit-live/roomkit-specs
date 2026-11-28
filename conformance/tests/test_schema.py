@@ -1896,3 +1896,66 @@ class SchemaTests(unittest.TestCase):
                     "on_event": [{"respond": [], "output": output}],
                 }
                 self.assertEqual(validator.is_valid(scenario), valid)
+
+    def test_the_status_bus_agents_handoff_and_memories_of_section_19_state_their_members(
+        self,
+    ) -> None:
+        schema = json.loads((ROOT / "scenario.schema.json").read_text())
+        validator = Draft202012Validator(schema)
+        fixture = ROOT / "scenarios/status/a-subscriber-is-handed-each-entry-until-it-unsubscribes.json"
+        self.assertTrue(validator.is_valid(json.loads(fixture.read_text())))
+        post = {"call": "status.post", "agent_id": "a", "action": "x", "status": "ok"}
+        for step, valid in (
+            ({**post, "wait": False}, True),
+            ({**post, "wait": "no"}, False),
+            ({"call": "status.subscribe", "subscriber": "s", "gate": "g"}, True),
+            ({"call": "status.subscribe"}, False),
+            ({"call": "status.unsubscribe", "subscriber": "s"}, True),
+            ({"call": "status.unsubscribe"}, False),
+            ({"call": "status.has_completed"}, True),
+            ({"call": "status.has_completed", "agent_id": None}, True),
+            ({"call": "status.has_completed", "agent_id": 1}, False),
+            ({"call": "agent.build_identity_block", "channel_id": "a", "language": "fr"}, True),
+            ({"call": "agent.build_identity_block"}, False),
+            ({"call": "handoff_handler", "handler": "h", "router": {}, "agents": ["a"]}, True),
+            ({"call": "handoff_handler", "handler": "h", "router": {}, "agents": "a"}, False),
+        ):
+            with self.subTest(step=step):
+                scenario = json.loads(fixture.read_text())
+                scenario["steps"].append(step)
+                self.assertEqual(validator.is_valid(scenario), valid)
+        custom = {"name": "vip", "answers": [False, True]}
+        rule = {"agent_id": "a", "conditions": {"custom": custom}}
+        memory = {"handoff": True, "records_footprint": True, "ingest_gate": "g"}
+        summarizing = {"max_context_tokens": 700, "summary_cache_ttl_ms": 0}
+        agent = {"id": "a", "type": "ai", "agent": {"role": "R"}}
+        for change, valid in (
+            (lambda s: s["setup"].update(channels=[{**agent, "model": None}]), True),
+            (lambda s: s["setup"].update(channels=[{**agent, "model": {"rounds": []},
+                                                    "memory": memory}]), True),
+            (lambda s: s["setup"].update(channels=[{**agent, "model": {"rounds": []},
+                                                    "memory": {"handoff": "yes"}}]), False),
+            (lambda s: s["setup"].update(channels=[{**agent, "model": {"rounds": []},
+                                                    "memory": {"summarizing": summarizing}}]),
+             True),
+            (lambda s: s["setup"].update(channels=[{**agent, "model": {"rounds": []},
+                                                    "declared": True,
+                                                    "takes_owner_tools": False}]), True),
+            (lambda s: s["setup"].update(hooks=[{"name": "r", "trigger": "before_broadcast",
+                                                 "router": {"rules": [rule]}}]), True),
+            (lambda s: s["setup"].update(hooks=[{"name": "r", "trigger": "before_broadcast",
+                                                 "router": {"rules": [{**rule, "conditions": {
+                                                     "custom": {"answers": []}}}]}}]), False),
+            (lambda s: s["setup"].update(strategies=[{"id": "s",
+                                                      "uninstall": {"fail": "no"}}]), True),
+            (lambda s: s["setup"].update(strategies=[{"id": "s",
+                                                      "uninstall": {"refuse": "no"}}]), False),
+            (lambda s: s.update(expect={"status_subscribers": {"s": []},
+                                        "custom_conditions": {"vip": []},
+                                        "footprints": {"r1": {"a": []}}}), True),
+        ):
+            with self.subTest(change=change):
+                candidate = json.loads(fixture.read_text())
+                candidate.setdefault("setup", {})
+                change(candidate)
+                self.assertEqual(validator.is_valid(candidate), valid)

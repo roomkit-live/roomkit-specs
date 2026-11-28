@@ -176,16 +176,6 @@
       "card": "RMK-1925",
       "note": "step: voice.read of the TTS call, voice.open TTS options: exercise a voice-configured agent's TTS voice."
     },
-    "RK-19.1-009": {
-      "class": "step",
-      "card": "RMK-1925",
-      "note": "Expose the public identity builder with a caller-specified language; turn prompt inspection exercises its output only indirectly."
-    },
-    "RK-19.1-014": {
-      "class": "phase6",
-      "card": "RMK-1925",
-      "note": "step: an agent with no model in the setup: a configuration-only agent on a realtime channel accepted, making no generation call; every scripted agent has a model today."
-    },
     "RK-19.1-041": {
       "class": "step",
       "card": "RMK-1925",
@@ -195,11 +185,6 @@
       "class": "step",
       "card": "RMK-1925",
       "note": "Needs a realtime session's id a step can name (realtime.start returning it, or the fixture fixing it, as voice.open's session_ids does): deliver's session_id targets a session that hosts a realtime model only, a voice session's is refused with session_requires_realtime."
-    },
-    "RK-19.4-013": {
-      "class": "step",
-      "card": "RMK-1925",
-      "note": "Add a configurable predicate receiving event, context and conversation state, and assert its effect on routing."
     },
     "RK-19.5-021": {
       "class": "phase6",
@@ -226,11 +211,6 @@
       "card": "RMK-1925",
       "note": "step: realtime.read of the session configuration: verify the session's actual channel-provided capabilities; the existing refusal observes installation, not a live session."
     },
-    "RK-19.6-026": {
-      "class": "step",
-      "card": "RMK-1925",
-      "note": "The summary reaches the target's model through the implementation's handoff memory (HandoffMemoryProvider), which no strategy installs and no runner offers: a step family wrapping a scripted agent's memory in the handoff memory (a scripted memory member), so that handoff.handle's summary shows in the target's next request."
-    },
     "RK-19.6-044": {
       "class": "phase6",
       "card": "RMK-1925",
@@ -241,11 +221,6 @@
       "card": "RMK-1925",
       "note": "step: a handoff handler given its agents: set_language on a realtime channel whose active agent is held by its declaration alone is refused before the room's language is written."
     },
-    "RK-19.6-046": {
-      "class": "step",
-      "card": "RMK-1925",
-      "note": "Supply an agent held by declaration to the non-realtime handler and assert its acceptance; the direct handler fixture must support supplying that agent."
-    },
     "RK-19.6-052": {
       "class": "phase6",
       "card": "RMK-1925",
@@ -255,11 +230,6 @@
       "class": "phase6",
       "card": "RMK-1929",
       "note": "step: several realtime sessions per channel and across rooms, realtime.read of the session configuration: configure global realtime delegation and check declaration and destination across two rooms."
-    },
-    "RK-19.7-055": {
-      "class": "step",
-      "card": "RMK-1929",
-      "note": "Make strategy cleanup raise on room close and observe its log message and the closed room together; the shared execution surface has no application-log oracle."
     },
     "RK-19.7-069": {
       "class": "phase6",
@@ -285,16 +255,6 @@
       "class": "phase6",
       "card": "RMK-1929",
       "note": "step: voice_channel_id on a scripted pipeline strategy: installing a Pipeline whose voice channel is a realtime voice channel is refused."
-    },
-    "RK-19.7.3-030": {
-      "class": "step",
-      "card": "RMK-1929",
-      "note": "Expose a configuration-only supervisor to the shared sequential team fixture, then inspect the workers' actual inputs and order without a supervisor generation. Python tests/orchestration/test_supervisor_text_background.py::test_a_supervisor_without_a_model_lets_its_chain_run_unsupervised checks worker order natively."
-    },
-    "RK-19.7.4-007": {
-      "class": "step",
-      "card": "RMK-1929",
-      "note": "Provide a declared reviewer whose turns take no owner tools, script both APPROVED and verdict-shaped text, and inspect its declared tools and unapproved outcome. Python tests/test_declared_strategies.py::test_a_reviewer_whose_turns_take_no_owner_tools_approves_nothing and Rust crates/roomkit/tests/review_loop.rs::a_reviewer_whose_turns_take_no_owner_tools_approves_nothing test that outcome natively."
     },
     "RK-19.7.4-018": {
       "class": "phase6",
@@ -350,41 +310,6 @@
       "class": "phase6",
       "card": "RMK-1929",
       "note": "step: realtime.tool_call of a strategy's background tool: verify that an asynchronous Loop returns its instruction to the originating realtime voice session."
-    },
-    "RK-19.7.5-037": {
-      "class": "step",
-      "card": "RMK-1931",
-      "note": "Configure two independently held committed-event memory notifications and compare parallel versus sequential completion."
-    },
-    "RK-19.8-003": {
-      "class": "step",
-      "card": "RMK-1925",
-      "note": "Expose the nonwaiting post and a held bus subscriber to compare return boundaries with post_async. A gated asynchronous hook body is not a bus subscriber."
-    },
-    "RK-19.8-004": {
-      "class": "step",
-      "card": "RMK-1925",
-      "note": "Add a StatusBus subscription callback that records each posted entry. ON_STATUS_POSTED hook registration only observes the framework bridge."
-    },
-    "RK-19.8-005": {
-      "class": "step",
-      "card": "RMK-1925",
-      "note": "Expose a removable bus subscriber and observe that later posted entries no longer reach it."
-    },
-    "RK-19.8-008": {
-      "class": "step",
-      "card": "RMK-1925",
-      "note": "Expose StatusBus.has_completed and exercise the fiftieth completed-entry boundary for an optional agent."
-    },
-    "RK-20.3-023": {
-      "class": "step",
-      "card": "RMK-1917",
-      "note": "The built-in summarizing fixture exposes neither summary_cache_ttl_seconds nor a deterministic clock for its cache. Add a controllable expiry and compare whether the next summarizer request reuses its prior summary."
-    },
-    "RK-20.3-040": {
-      "class": "step",
-      "card": "RMK-1917",
-      "note": "The current_turn_footprint() tuple is observable to a custom memory. Extend the scripted memory recorder for its measured input, reply budget, and indexed replay tuples. Native tests include Python tests/test_turn_footprint.py::test_the_footprint_is_the_turn_as_round_0_sends_it and Rust crates/roomkit-ai/tests/turn_footprint.rs::the_footprint_is_the_turn_as_its_first_round_sends_it."
     },
     "RK-21.1-023": {
       "class": "step",

@@ -329,7 +329,10 @@ room callbacks of the setup are not compared.
     `keeps`; `do` runs actions in the calling context; `fail` raises the scripted failure after changes and before
     answering (the Python harness declares that exception for reconstruction);
   - with `declared`, the kit holds it by its declaration alone, and the
-    executors of `executors` that host it build it (below);
+    executors of `executors` that host it build it (below); with
+    `takes_owner_tools: false` too, that declaration says its turns take
+    none of the tools their room owner serves (§10.6.5, the declaration's
+    `takes_owner_tools`, true by default);
   - with `holds_end`, a gate, on an intelligence channel or a scripted
     agent: each of its turns that its owner cuts, sending the turn's
     executor a `close` or a `cancel` (§10.6.8), owes its `end` until a step
@@ -342,7 +345,9 @@ room callbacks of the setup are not compared.
     distributed-turn executor pass, whose transport is its own, refuses the
     member.
     `expect.turn_ends` reads what became of each turn so held;
-  - an `ai` channel with a `model` is a **scripted agent** instead (below).
+  - an `ai` channel with a `model` is a **scripted agent** instead (below),
+    and one with an `agent` and `"model": null` the implementation's
+    configuration-only Agent (Scripted agents, `agent`).
 - `rooms`: each is created (`id`, `organization_id`, `metadata`, `timers`),
   `store_metadata` then written through the store (`patch_room_metadata`), the
   way to seed a key only the framework writes (§5.1), which `metadata` has
@@ -361,7 +366,12 @@ room callbacks of the setup are not compared.
   `before_broadcast`: the implementation's ConversationRouter built from
   its `rules` (each `agent_id`, `priority` (default 0) and `conditions`:
   `phases`, `channel_types`, `intents`, `source_channel_ids`, each a list,
-  absent for no condition), `default_agent_id` and `supervisor_id`, the
+  absent for no condition, and `custom`, a **scripted predicate**, the
+  rule's `custom`: each call answers the next of its `answers`, the last
+  repeating, and is recorded under `custom_conditions` by its `name`, with
+  the event it is handed (`event_id`), the room of the context
+  (`room_id`) and the conversation state (`phase`, `active_agent_id`)),
+  `default_agent_id` and `supervisor_id`, the
   hook its router gives. It records no call and has no reactions. A room's
   hook (`add_room_hook`) may have one too. A hook with `as` in place of
   `name` is registered with no name, the name the implementation gives it
@@ -389,7 +399,8 @@ room callbacks of the setup are not compared.
   `gate`, makes the actions of its `do` in order, `$room` naming the room
   it is installed in, then, for an install, refuses the room with
   `refuse`, the strategy's own refusal, an `invalid_argument` (an
-  uninstall step refuses nothing). A strategy with a `loop` is the
+  uninstall step refuses nothing; with `fail`, it then raises that message,
+  the strategy's own failure to be taken back). A strategy with a `loop` is the
   implementation's **Loop** instead (§19.7.4), built from its members:
   `agent`, the producer, and `reviewer` or `reviewers`, each the channel id
   of a scripted agent with an `agent` identity, `max_iterations` (default 3)
@@ -1169,7 +1180,11 @@ scripted.
   `greeting` and `auto_greet` (default true), it greets each room a text
   session starts in that binds it, once per room: its greeting stored as its
   event, marked `auto_greeting`, and delivered before the message that
-  started the session is processed (§19.1).
+  started the session is processed (§19.1). With `"model": null`, it is
+  the implementation's **configuration-only Agent** (§19.1): an Agent
+  given no AI provider, its identity and `system_prompt` what it holds; it
+  takes no other member of a scripted agent, and `models` holds nothing
+  under its id.
 - `memory`: a **scripted memory** in place of the default (§20): the room's
   latest `max_events` events as a sliding window reads them (default the
   agent's `max_context_events`); `returns_current_event: true` also returns
@@ -1199,7 +1214,16 @@ scripted.
   or fails with `fails`; with `indexes: true`, it first answers with the
   passages the memory handed it to index, the latest first, each with the
   metadata it was indexed with at score 1, leaving out one whose content
-  is the search's query.
+  is the search's query. A compacting or summarizing memory's
+  `summary_cache_ttl_ms` is its `summary_cache_ttl_seconds`, in
+  milliseconds (§20.3, the implementation's default when absent).
+  `handoff: true` wraps the memory, outermost, in the implementation's
+  handoff memory (§19.6, HandoffMemoryProvider), which sets the summary a
+  handoff left in the room's conversation state before the messages of
+  the memory it wraps. `records_footprint: true`: each read records what
+  `current_turn_footprint()` returns as it reads (§20.3), which
+  `expect.footprints` reads. `ingest_gate`: each event the memory is
+  handed is recorded, then held at that gate until a step opens it.
 - `human_input`: its human-input handler (§9.3, ON_USER_INPUT_REQUIRED,
   where the other party is a human; §10.6.5, Human input): the agent
   declares `tools` (each `name`, `description`, `parameters`) and serves
@@ -1537,6 +1561,7 @@ run's own kit when absent.
 | `close_room`, `archive_room` | `room_id` | the room |
 | `pause_room`, `resume_room`, `reopen_room` | `room_id` | the room after the integrator's transition; a status it cannot leave, `transition_refused` (§5.1) |
 | `send_greeting` | `room_id`, optional `channel_id`, `agent_id`, `greeting` | null: the agent's greeting, or `greeting`, stored as its event and delivered (§19.1) |
+| `agent.build_identity_block` | `channel_id`, a scripted agent with an `agent` identity, optional `language` | the agent's `build_identity_block(language)` (§19.1): its identity block, in that language over its own, null for none |
 | `get_room`, `list_bindings` | `room_id` | the room, or its bindings, through the public API in any room status |
 | `get_binding` | `room_id`, `channel_id` | the binding; an unbound channel, `channel_not_bound` |
 | `list_members` | `room_id`, `include_left` (false) | ACTIVE members by default; with `include_left`, every member |
@@ -1572,7 +1597,7 @@ run's own kit when absent.
 | `default_router.route` | `channel_id`, `channel_type`, `participant_id`, `identity_id`, `organization_id`: the implementation's DefaultInboundRoomRouter over the kit's store, whatever router the kit holds (§10.4), reading no channel | the id of the room, null for none |
 | `addressing_of.normalize` | `channel_type`, `address`, `country_code`: the addressing the implementation gives a channel of that type by default (`addressing_of`), writing `address` in its form with that country code, none when absent (§5.7) | the address so written; a country code it refuses, `invalid_argument` |
 | `save_conversation_state` | `room_id`, `transitions`: each a phase transition (`to_phase`, `to_agent`, `reason`, `metadata`) made in order from the conversation state of the room the store holds, the default state for a room it lacks; the state the last one leaves is saved as the room's (§19.2) | null |
-| `handoff_handler` | `handler`, the name the later calls give it; `router`, a conversation router as a hook's (§19.4); `agent_aliases`, `phase_map`, `allowed_transitions` (each phase's list of phases), `known_agents` and `event_channel_id`: the implementation's HandoffHandler, serving no agent yet and installing no hook, its `greeting_map` set from the call's (§19.6) | null |
+| `handoff_handler` | `handler`, the name the later calls give it; `router`, a conversation router as a hook's (§19.4); `agent_aliases`, `phase_map`, `allowed_transitions` (each phase's list of phases), `known_agents` and `event_channel_id`: the implementation's HandoffHandler, serving no agent yet and installing no hook, its `greeting_map` set from the call's; with `agents`, channel ids, its agents then set to the channels the kit holds under them, live or by their declaration (§19.6) | null |
 | `install_router` | `handler`, `router`, `agents` (channel ids), `agent_aliases`, `phase_map`, `hook_priority`: the router's `install` on the kit, its handler named `handler` (§19.6) | null |
 | `conversation_pipeline` | `stages` (each `phase`, `agent_id`, `next`, `can_return_to`, `description`), `default_phase`, `supervisor_id`: the implementation's ConversationPipeline, built and read (§19.5) | `stages` (each with `can_return_to` as a sorted list), `phase_map`, `allowed_transitions` (each phase's sorted list) |
 | `discussion` | `agents`, each a channel id or an agent given live (`id`, its channel id, and `name`, its display name), `handles`, `people`, `addressed_only`, `everyone`, `max_turns`, `max_depth`, `silent_token`, `rules`, `dispatch` (a scripted dispatch policy, as a setup's) and `dispatch_timeout_ms`, each the implementation's default when absent: the implementation's Discussion, built and read, installed nowhere (§19.7.5) | `agents`, the channel ids in order; `handles`, what its `handles()` answers: empty while an agent named by an id that is no handle waits for the install to read its name |
@@ -2138,7 +2163,8 @@ no lifecycle record, so it reads as normalized.
 
 A call `status.<operation>` is the operation of the kit's status bus (§19.8);
 `status.post` is its `post_async`, which returns once the bus's subscribers
-ran. A call `host.<verb>` is a verb of the turn's host (§10.6.5), made by an
+ran, and with `wait: false` its `post`, which returns without waiting for
+them. A call `host.<verb>` is a verb of the turn's host (§10.6.5), made by an
 action of a scripted intelligence channel's turn (`on_event`), during the
 turn (`do`) or after it (`after_turn`), or of a hook an executor fires while
 the turn runs (§10.6.6): a runner refuses one made anywhere else, where no
@@ -2146,7 +2172,10 @@ turn's host is. `current_turn_host` reads whether one is.
 
 | Call | Arguments | Result |
 |---|---|---|
-| `status.post` | `agent_id`, `action`, `status` (a StatusLevel: `ok`, `failed`, `pending`, `info`, `completed`), `detail`, `metadata` | the entry |
+| `status.post` | `agent_id`, `action`, `status` (a StatusLevel: `ok`, `failed`, `pending`, `info`, `completed`), `detail`, `metadata`, `wait` (default true; false: the bus's `post`) | the entry |
+| `status.subscribe` | `subscriber` (a name), optional `gate` | null; the bus's `subscribe` of a callback of that name, which records each entry it is handed, in the order handed, then holds at `gate` when it names one, until a step opens it; `expect.status_subscribers` reads what it recorded |
+| `status.unsubscribe` | `subscriber` | null; the bus's `unsubscribe` of that callback |
+| `status.has_completed` | `agent_id` (default null) | the bus's `has_completed`: whether a `completed` entry, that agent's when it names one, is among the bus's last 50 completed ones |
 | `status.recent` | `n` (default 10), `agent_id`, `status` | the entries, oldest first |
 | `status.recent_text` | `n` (default 10) | the newest entries as an agent's context reads them, one line each: `[HH:MM:SS] <agent>: <action> → <status> | “<detail>”`, the agent and the action as identifiers, the detail quoted (§19.8, §6.4); `No activity yet.` for none |
 | `update_room_metadata` | `room_id`, `metadata` | the room |
@@ -2290,6 +2319,9 @@ stores a simulated plan nor derives its tool result from these observations.
 | `tool_events` | Per room, the `tool_call_start`, `tool_call_end` and `tool_call_delta` ephemeral events its subscribers read, in order: each `{type, tool_calls, round, channel_id}`, and `duration_ms` for an end that ran its calls (§6.4, §8.4) |
 | `custom_events` | Per room, the CUSTOM ephemeral events its subscribers read, in order: each `{room_id, channel_id, data}`; ACP configuration, plans, tool progress and usage retain their wire payload. |
 | `subscribers` | Per subscriber a `subscribe_room` call named, the ephemeral events its callback read during the steps, in order: each `{type, room_id, user_id}` (§8.4, §17.2); a subscriber that read none, `[]` |
+| `status_subscribers` | Per subscriber a `status.subscribe` call named, the status entries its callback was handed, in order, each as `status.post` returns one (§19.8); a subscriber handed none, `[]` |
+| `custom_conditions` | Per scripted predicate of a router rule (`custom`), by its name, each call it was handed, in order: `{event_id, room_id, phase, active_agent_id}` (§19.4) |
+| `footprints` | Per room and scripted agent whose scripted memory `records_footprint`, what `current_turn_footprint()` returned at each of its reads, in order: `{input_tokens, reply_tokens, replayed}`, `replayed` each `[index, turn, tokens]`, `index` read as Normalization reads an event's (§20.3), null where it returned none |
 | `presence_events` | Per room, the `presence_online` and `presence_offline` ephemeral events its subscribers read during the steps, in order: each `{type, user_id}`, `user_id` the agent's channel id (§10.6.7, §8.4) |
 | `streamed` | Per room and streaming channel, the items its `deliver_stream` read, in order: `{"text": ...}` for a text delta, `{"thinking": ...}` for a piece of the model's reasoning, `{"usage": ..., "partial": ..., "model": ..., "provider": ...}` for what a generation used, `partial` true for what it told before its end, when the channel `reads_usage`, `{"row": event}` for a row the store holds, `{"loop_end": {"reason", "rounds", "usage"}}` for the turn's end, when the channel `reads_loop_end`, `{"failed": true}` where the stream raised, `{"cut": event}` for the end of a stream cut from outside, the row its `deliver_cut` was handed (§6.1, §12.2 step 13s), null for none |
 | `turns` | Per room and intelligence channel, the events its `on_event()` received |

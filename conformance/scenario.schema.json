@@ -1507,7 +1507,15 @@
           "$ref": "#/$defs/reactions"
         },
         "model": {
-          "$ref": "#/$defs/model"
+          "description": "A scripted agent's model; null, with an `agent`, the implementation's configuration-only Agent (§19.1), which takes no other member of a scripted agent.",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/model"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "mcp_servers": {
           "description": "MCP servers the agent's tool handler serves (\u00a721.2), each reached through the implementation's own MCP tool provider, their handlers chained in this order before the scripted tools'.",
@@ -2041,6 +2049,10 @@
         },
         "declared": {
           "description": "The kit holds the channel by its declaration alone, and the executors of `setup.executors` that host it build it (\u00a710.6.2).",
+          "type": "boolean"
+        },
+        "takes_owner_tools": {
+          "description": "With `declared`: false makes its declaration say its turns take none of the tools their room owner serves (\u00a710.6.5); true by default.",
           "type": "boolean"
         },
         "holds_end": {
@@ -3388,6 +3400,9 @@
             "setup_delegation",
             "delegate.handle",
             "status.recent_text",
+            "status.subscribe",
+            "status.unsubscribe",
+            "status.has_completed",
             "store.put_verification",
             "store.get_verification",
             "store.list_verifications_in_force",
@@ -3419,6 +3434,7 @@
             "room_strategy",
             "save_conversation_state",
             "send_greeting",
+            "agent.build_identity_block",
             "handoff_handler",
             "install_router",
             "setup_handoff",
@@ -8128,6 +8144,10 @@
                   "object",
                   "null"
                 ]
+              },
+              "wait": {
+                "description": "True by default, the bus's post_async, which returns once its subscribers ran; false, its post, which returns without waiting for them (§19.8).",
+                "type": "boolean"
               }
             }
           }
@@ -9068,6 +9088,94 @@
           "if": {
             "properties": {
               "call": {
+                "const": "status.subscribe"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "subscriber"
+            ],
+            "properties": {
+              "subscriber": {
+                "description": "The callback's name, under which expect.status_subscribers reads what it recorded.",
+                "type": "string"
+              },
+              "gate": {
+                "description": "The callback holds at this gate once it recorded an entry, until a step opens it.",
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "status.unsubscribe"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "subscriber"
+            ],
+            "properties": {
+              "subscriber": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "status.has_completed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "agent_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "agent.build_identity_block"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "channel_id"
+            ],
+            "properties": {
+              "channel_id": {
+                "description": "A scripted agent with an `agent` identity.",
+                "type": "string"
+              },
+              "language": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
                 "enum": ["input_request", "await_input_request"]
               }
             }
@@ -9549,6 +9657,13 @@
               },
               "known_agents": {
                 "description": "The targets taken though no binding of the room names them.",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "agents": {
+                "description": "Channel ids: the handler's agents are then set to the channels the kit holds under them, live or by their declaration (§19.6).",
                 "type": "array",
                 "items": {
                   "type": "string"
@@ -11772,6 +11887,30 @@
           "type": "object",
           "additionalProperties": {
             "type": "array"
+          }
+        },
+        "status_subscribers": {
+          "description": "Per subscriber a `status.subscribe` call named, the status entries its callback was handed, in order, each as `status.post` returns one (\u00a719.8).",
+          "type": "object",
+          "additionalProperties": {
+            "type": "array"
+          }
+        },
+        "custom_conditions": {
+          "description": "Per scripted predicate of a router rule, by its name, each call it was handed, in order: `{event_id, room_id, phase, active_agent_id}` (\u00a719.4).",
+          "type": "object",
+          "additionalProperties": {
+            "type": "array"
+          }
+        },
+        "footprints": {
+          "description": "Per room and scripted agent whose scripted memory records its footprint, what current_turn_footprint() returned at each of its reads, in order: `{input_tokens, reply_tokens, replayed}`, each replayed piece `[index, turn, tokens]` (\u00a720.3).",
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array"
+            }
           }
         },
         "continuations": {
@@ -14592,6 +14731,11 @@
             "min_events": {
               "type": "integer",
               "minimum": 0
+            },
+            "summary_cache_ttl_ms": {
+              "description": "Its summary_cache_ttl_seconds, in milliseconds (§20.3); the implementation's default when absent.",
+              "type": "integer",
+              "minimum": 0
             }
           }
         },
@@ -14624,6 +14768,11 @@
               "minimum": 0
             },
             "min_events": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "summary_cache_ttl_ms": {
+              "description": "Its summary_cache_ttl_seconds, in milliseconds (§20.3): how long a summary outlives the room's last read; the implementation's default when absent.",
               "type": "integer",
               "minimum": 0
             }
@@ -14700,6 +14849,18 @@
         "returns_current_event": {
           "type": "boolean",
           "description": "Also return the answered event once, in index order among the retained events (default false; RFC \u00a720.1)."
+        },
+        "handoff": {
+          "description": "True wraps the memory, outermost, in the implementation's handoff memory (\u00a719.6, HandoffMemoryProvider): the summary a handoff left in the room's conversation state comes before the messages of the memory it wraps.",
+          "type": "boolean"
+        },
+        "records_footprint": {
+          "description": "True: each read records what current_turn_footprint() returns as it reads (\u00a720.3), which expect.footprints reads.",
+          "type": "boolean"
+        },
+        "ingest_gate": {
+          "description": "Each event the memory is handed is recorded, then held at this gate until a step opens it.",
+          "type": "string"
         }
       }
     },
@@ -15039,7 +15200,7 @@
       }
     },
     "strategy_uninstall_step": {
-      "description": "What a scripted strategy's own uninstall step does (\u00a719.7): it holds at its `gate`, then makes its actions in order, `$room` the room it is installed in.",
+      "description": "What a scripted strategy's own uninstall step does (\u00a719.7): it holds at its `gate`, then makes its actions in order, `$room` the room it is installed in, then raises `fail` when it names one.",
       "type": "object",
       "additionalProperties": false,
       "properties": {
@@ -15052,6 +15213,10 @@
           "items": {
             "$ref": "#/$defs/action"
           }
+        },
+        "fail": {
+          "description": "Then raise this message: the strategy's own failure to be taken back.",
+          "type": "string"
         }
       }
     },
@@ -15122,6 +15287,27 @@
               "type": "array",
               "items": {
                 "type": "string"
+              }
+            },
+            "custom": {
+              "description": "A scripted predicate, the rule's custom (§19.4): each call answers the next of its `answers`, the last repeating, and is recorded under `expect.custom_conditions` by its `name`.",
+              "type": "object",
+              "required": [
+                "name",
+                "answers"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "answers": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "boolean"
+                  }
+                }
               }
             }
           }

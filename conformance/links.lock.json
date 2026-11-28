@@ -8215,6 +8215,9 @@
       "orchestration/an-agent-s-turn-prompt-ends-with-its-identity": "c13a9923c81acd6192323776b6ab35c8b8c2ac8927a1b9915c507a10fdda0010",
       "tool-search/the-preamble-comes-before-an-agent-s-identity": "c13a9923c81acd6192323776b6ab35c8b8c2ac8927a1b9915c507a10fdda0010"
     },
+    "RK-19.1-009": {
+      "orchestration/an-agent-builds-its-identity-block-in-the-language-it-is-given": "32c4b594528e08abc2d7c58f118ef02300d25f4298145a66c1667ac28e6b1c61"
+    },
     "RK-19.1-010": {
       "orchestration/an-agent-s-turn-prompt-ends-with-its-identity": "6f04949f26034b3dfe44312bf5fd74048da8156b0cfe3a678f909eed09c2e491",
       "tool-search/the-preamble-comes-before-an-agent-s-identity": "6f04949f26034b3dfe44312bf5fd74048da8156b0cfe3a678f909eed09c2e491"
@@ -8227,6 +8230,9 @@
     },
     "RK-19.1-013": {
       "orchestration/an-agent-s-turn-prompt-ends-with-its-identity": "da29e6d678ab216290f0f506f25c3df1090316c3b42a8c061c1af7144cc8178a"
+    },
+    "RK-19.1-014": {
+      "orchestration/a-supervisor-without-a-model-runs-its-sequential-team-unsupervised": "0d521d3e1ffe6165cfc28389367ac521b866c1c358be3aa26bcfb742e232bb81"
     },
     "RK-19.1-015": {
       "greeting/two-agents-greet-before-the-message": "eaa4201f5551cdc4cfd837aa86c5511c10712708ac40dfc458ce609de180f626",
@@ -8636,6 +8642,9 @@
     "RK-19.4-012": {
       "orchestration/a-rule-matches-the-channels-a-message-comes-from": "e06a684e1a0391e1caf9177ffe7cf146c7fccdbe7a79ce26f97bafb4e20f7e85"
     },
+    "RK-19.4-013": {
+      "orchestration/a-router-rule-s-custom-predicate-reads-the-event-its-context-and-the-state": "c14cc577af190e28e1cd515681a23d66e13ef0f7285f9cc75aeb75c6c1bc6517"
+    },
     "RK-19.4-014": {
       "orchestration/a-supervisor-watches-an-addressed-message": "e58af19ad03653968c56a53cfc538290a1dc6dd8f7ce8fa014d8156818fde9aa",
       "orchestration/an-addressed-message-is-left-to-its-address": "e58af19ad03653968c56a53cfc538290a1dc6dd8f7ce8fa014d8156818fde9aa"
@@ -8934,6 +8943,9 @@
       "orchestration/a-room-held-for-a-human-takes-no-handoff-to-an-agent": "0aab86ba052c42cf02ea889f700d939e8e0bad6d07d916bc8c2d25b07607c6ff",
       "orchestration/an-inbound-after-a-handoff-to-a-human-asks-no-agent": "0aab86ba052c42cf02ea889f700d939e8e0bad6d07d916bc8c2d25b07607c6ff"
     },
+    "RK-19.6-026": {
+      "orchestration/a-handoff-s-summary-reaches-its-target-s-next-turn-under-the-caller-s-id": "4781c97ea9f6df0ec87c1855dac846a0c6589536de05ad265334b765f5db44a8"
+    },
     "RK-19.6-027": {
       "orchestration/a-copied-handoff-record-is-replaced": "37990af19637dea67de858566b5a148d49c2dd15112c50b95f7ed54c7cc3e0dc",
       "orchestration/a-handoff-hands-the-room-to-its-target": "37990af19637dea67de858566b5a148d49c2dd15112c50b95f7ed54c7cc3e0dc",
@@ -9002,6 +9014,9 @@
     },
     "RK-19.6-043": {
       "realtime/a-handoff-reconfigures-its-room-s-session-alone-and-a-language-change-the-active-agent-s": "fd7e32feabcd07b564621263f7a2b7dd7d02ae2da14dc1ab6902c80490a234d2"
+    },
+    "RK-19.6-046": {
+      "orchestration/a-handoff-handler-with-no-realtime-channel-takes-declared-agents": "6533a10e87677d28902c4c7d85147c141a875dd9946d3135dee0d650fd3ead13"
     },
     "RK-19.6-047": {
       "orchestration/a-pipeline-serves-each-room-its-own-install": "cc5ce277f3ab4a62a3a81dee53cb81445285a17dbd844c9bf7acecd5022d234e",
@@ -9419,6 +9434,9 @@
     "RK-19.7-054": {
       "orchestration/a-close-does-not-wait-for-an-install-under-way-which-then-finds-the-room-closed": "ad1f0b66ff7cc2052f99b4353c6a72142bd41c24990fa1d7e0739c214d94f670"
     },
+    "RK-19.7-055": {
+      "orchestration/a-room-whose-strategy-fails-to-be-taken-back-is-closed-all-the-same": "2dd70a8960b2eb0c3420b9a659232122040ea01dd0f29d5661d74edc672a948f"
+    },
     "RK-19.7-056": {
       "orchestration/closing-a-room-takes-its-strategy-back-out": "775394fd1c98c1e3dfa959c3af9f3f22d774d132ca7812d4e114196ccc5fb428"
     },
@@ -9739,6 +9757,9 @@
       "orchestration/an-auto-delegating-supervisor-refines-with-its-own-instruction-and-supervises-a-sequential-team": "08a25d578bcff2b4a8d7365f5aced583603abca7a780472c6782014a41965b81",
       "orchestration/each-revision-of-a-step-starts-from-its-own-task": "08a25d578bcff2b4a8d7365f5aced583603abca7a780472c6782014a41965b81"
     },
+    "RK-19.7.3-030": {
+      "orchestration/a-supervisor-without-a-model-runs-its-sequential-team-unsupervised": "9b45cd279608df61427e47f8f0b114c976b0f605b3605761d85c2e7fb16f0699"
+    },
     "RK-19.7.3-031": {
       "orchestration/a-step-out-of-revisions-stops-the-chain-unvalidated": "f0fecf95a5fe2bb3d0f3a9433e95738bd0148de42f15411a1c24875c67aa5713",
       "orchestration/a-step-whose-worker-fails-stops-the-chain-unreviewed": "f0fecf95a5fe2bb3d0f3a9433e95738bd0148de42f15411a1c24875c67aa5713",
@@ -9926,6 +9947,9 @@
       "orchestration/a-loop-reviewer-s-refusal-approves-nothing": "6bc33ebea65674cce946bd2cb1f1178dd038489762e9fd90f9a1d78598c1d0b5",
       "orchestration/a-loop-revises-its-output-until-its-reviewer-approves": "6bc33ebea65674cce946bd2cb1f1178dd038489762e9fd90f9a1d78598c1d0b5",
       "orchestration/a-review-that-says-nothing-or-fails-approves-nothing": "6bc33ebea65674cce946bd2cb1f1178dd038489762e9fd90f9a1d78598c1d0b5"
+    },
+    "RK-19.7.4-007": {
+      "orchestration/a-declared-reviewer-whose-turns-take-no-owner-tools-approves-nothing": "80e6b133cd80295e9503f691b80c3f81236492d1dbda27b0e4f2743f0aaa86e6"
     },
     "RK-19.7.4-008": {
       "orchestration/a-loop-out-of-iterations-answers-its-last-output-not-approved": "2a457779c230580a4aa07c3df0d36f95a6b6ebb9526bccc9d7d567fc8c6ddbeb",
@@ -10174,6 +10198,9 @@
       "executors/a-committed-event-goes-to-the-executor-holding-the-room-s-state": "e8cfcd44f1a3935d9c43c29bc767bd9c92fcf7ae9021ebe1b145ba1f61a2235b",
       "executors/a-committed-event-leaves-the-room-s-previous-turn-as-it-is": "e8cfcd44f1a3935d9c43c29bc767bd9c92fcf7ae9021ebe1b145ba1f61a2235b",
       "executors/a-committed-event-reaches-the-memory-before-its-agent-s-next-turn": "e8cfcd44f1a3935d9c43c29bc767bd9c92fcf7ae9021ebe1b145ba1f61a2235b"
+    },
+    "RK-19.7.5-037": {
+      "discussion/every-agent-s-memory-is-handed-a-committed-message-at-once": "b17474d85c9f46848e41a202c5ca8c8d8373c83abee9f537d7e6c0d6e28ee3f8"
     },
     "RK-19.7.5-038": {
       "executors/a-committed-event-no-executor-takes-is-dropped": "e51ef296ef1f94a47b4fe23b2f20c70aaa66d03bb4230a9b75b72ebdb70ff6ef"
@@ -11098,11 +11125,23 @@
     "RK-19.8-002": {
       "status/a-status-reaches-the-hooks-of-the-room-it-names": "0f73469f09d2fc0ba6d38ea917e2d53b7468e37acf55513f3a6df5af52db1cf0"
     },
+    "RK-19.8-003": {
+      "status/a-post-returns-before-its-subscribers-ran-and-a-post-async-once-they-did": "aed4e8b8331b9a2c87e7d5f7c7a20fdac67559d2a239bbcc2506d5640e1ef99a"
+    },
+    "RK-19.8-004": {
+      "status/a-subscriber-is-handed-each-entry-until-it-unsubscribes": "28d6e0fafee7b1993a461cc93063788eea5e9227759fe82d75e4aba6d890a4c2"
+    },
+    "RK-19.8-005": {
+      "status/a-subscriber-is-handed-each-entry-until-it-unsubscribes": "cd77841c5b8d4ecefedb764020db496661446403a40b127f8a6fe0583491164d"
+    },
     "RK-19.8-006": {
       "status/recent-reads-the-newest-entries-by-agent-and-status": "f9ca4605ee6dc1554c7e80814d0edbe9c4dd0cf2029530ae28b8046a197c282a"
     },
     "RK-19.8-007": {
       "status/the-bus-reads-its-recent-entries-as-text": "294b12ba63709a994d5af79cf64fe4283cc02bda6516e5971a6c19196172183c"
+    },
+    "RK-19.8-008": {
+      "status/has-completed-reads-the-last-fifty-completed-entries": "f71904be7ac3e3aa790c12938d5b5849f4922cfadc5e851fe19a482f26c98b35"
     },
     "RK-19.8-010": {
       "status/a-status-reaches-the-hooks-of-the-room-it-names": "032f4721254045516555ddadae38a4a8aceb6e6ad132bdc6d31f6aa23a1bf7b7"
@@ -11437,6 +11476,9 @@
       "memory/a-summary-is-carried-into-the-next-read": "c4465be3e2d03e80045c7a77e33382ce4525f7754ab04f800675933584015996",
       "memory/a-summary-is-not-carried-into-a-room-created-again": "c4465be3e2d03e80045c7a77e33382ce4525f7754ab04f800675933584015996"
     },
+    "RK-20.3-023": {
+      "memory/a-summary-unread-for-its-cache-time-is-forgotten": "67c74e9ca2a3350bfc7279a5dec6a174cc323b8a6a7a13a11d7548e45a58b0ce"
+    },
     "RK-20.3-024": {
       "memory/a-summary-is-carried-into-the-next-read": "7c97f23e8658cc2fa486b221ccac27bec54af5ad2dcc37c916e678fed277d904"
     },
@@ -11498,6 +11540,9 @@
     },
     "RK-20.3-039": {
       "memory/a-budget-charges-an-earlier-tool-round-to-the-turn-it-belongs-to": "cb1f53c011bd8a32c6a7b8a23cce6143bacb8d2fb6ff32ebd4fb715dad18bd95"
+    },
+    "RK-20.3-040": {
+      "memory/a-turn-s-footprint-is-readable-to-its-memory-as-it-reads": "7484e6e58dc854e32827d745b58db93ee68fbb0cae6c69838c997fe3ba4d45e9"
     },
     "RK-20.3-041": {
       "memory/a-budget-counts-a-labelled-turn-as-it-is-sent": "cbc6f327619692580917a46341b51294004f3425ccf5fa3b38d55ca3568d464c",
