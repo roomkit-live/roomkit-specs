@@ -8,7 +8,7 @@
   "requirements": [
     "RK-24.3-002"
   ],
-  "notes": "Two directories are scanned in one call: each subdirectory holding a SKILL.md is a skill, a subdirectory without one and a file beside them are not. A second call returns the skills it registered, not the registry's size. The order of skill_names is not asserted: the RFC gives none.",
+  "notes": "Two directories are scanned in one call: each subdirectory holding a SKILL.md is a skill, a subdirectory without one and a file beside them are not. A second call returns the skills it registered, not the registry's size. The order of skill_names is not asserted: the RFC gives none. No skill name is read twice (two directories holding one name, one directory given twice): roomkit then counts each SKILL.md it read, roomkit-rs each skill it registered, until RMK-2260 aligns them.",
   "steps": [
     {
       "call": "skill_registry_session",
