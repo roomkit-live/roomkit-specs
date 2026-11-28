@@ -1049,6 +1049,20 @@
                 "integrator"
               ]
             },
+            "task_runner": {
+              "description": "A scripted task runner (\u00a723.1), the kit's in place of its default: with `refuses`, each submit raises the runner's own failure with that message, the task not taken (runner_failed), and the delegation ends the task itself.",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "refuses"
+              ],
+              "properties": {
+                "refuses": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
             "scoring": {
               "type": "boolean",
               "description": "Attach the implementation's turn scoring hook to this site, with a scorer that gives the default dimension a score of 1.0."
@@ -3400,6 +3414,7 @@
             "list_tasks",
             "delegate",
             "task.wait",
+            "task_runner.close",
             "host.delegate",
             "host.wait_task",
             "host.room_tasks",
@@ -3417,6 +3432,7 @@
             "delegate_handler",
             "setup_delegation",
             "delegate.handle",
+            "task_cache.put",
             "status.recent_text",
             "status.subscribe",
             "status.unsubscribe",
@@ -8562,6 +8578,22 @@
               "max_result_retries": {
                 "type": "integer",
                 "minimum": 0
+              },
+              "on_complete": {
+                "description": "A scripted completion callback the task's end runs (\u00a723.3 step 7): it holds at its gate once called, then returns; completions reads each of its calls by its name, cut or returned.",
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name"
+                ],
+                "properties": {
+                  "name": {
+                    "$ref": "#/$defs/label"
+                  },
+                  "gate": {
+                    "type": "string"
+                  }
+                }
               }
             }
           }
@@ -9034,6 +9066,47 @@
               },
               "arguments": {
                 "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "task_cache.put"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "handler",
+              "room_id",
+              "agent_id",
+              "task",
+              "result"
+            ],
+            "properties": {
+              "handler": {
+                "type": "string"
+              },
+              "room_id": {
+                "type": "string"
+              },
+              "agent_id": {
+                "type": "string"
+              },
+              "task": {
+                "type": "string"
+              },
+              "result": {
+                "type": "object"
+              },
+              "context": {
+                "type": [
+                  "object",
+                  "null"
+                ]
               }
             }
           }
@@ -11393,6 +11466,7 @@
         "needs_turn",
         "input_released",
         "idempotency_key_taken",
+        "runner_failed",
         "store_failed",
         "cleanup_incomplete",
         "channel_close_failed",
@@ -11770,6 +11844,16 @@
             "array",
             "object"
           ]
+        },
+        "completions": {
+          "description": "Per scripted completion callback (delegate's on_complete), by its name, each of its calls in the order they ended: `status`, the status of the result it was handed, and `cut`, true when it was cut before it returned (\u00a723.3, \u00a712.10.4); a call still running is not listed.",
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "array",
+              "object"
+            ]
+          }
         },
         "trace_callbacks": {
           "description": "Per callback `channel.on_trace` registered, by its name, the traces it recorded, in the order it recorded them, each the \u00a75.14 record as `hooks` reads `trace`; the runner first waits for each async callback that started to record.",

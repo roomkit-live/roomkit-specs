@@ -239,7 +239,11 @@ room callbacks of the setup are not compared.
   `RuntimeError`, roomkit-rs's `StoreError::Unavailable`), or `integrator`,
   a store the kit's close leaves open, as a pool the integrator handed in; a
   `store.<operation>` call reaches it before the kit's close and after it,
-  and the runner's own reads once the steps ran read what it holds.
+  and the runner's own reads once the steps ran read what it holds; and
+  `task_runner`, a **scripted task runner** (§23.1) the kit is built with in
+  place of its default: `refuses`, a message, makes each of its `submit`
+  calls raise the runner's own failure with that message, the task not
+  taken (`runner_failed`), so that the delegation ends the task itself.
 - `channels`: each is registered. A channel of type `host` is the
   implementation's host channel (§10.5); any other is a **scripted channel**:
   - `id`, `type` (a ChannelType: `sms`, `websocket`, `whatsapp`, `email`,
@@ -550,10 +554,13 @@ room callbacks of the setup are not compared.
   in it (§12.11); the interval between two audio levels of a voice or
   realtime session (§12.5); and the pacing of an STT stream kept across
   turns, filled with silence to stay level with the clock (§12.2.3). In
-  the core, two durations follow it: the cooldown of a channel's circuit
-  breaker, counted from its opening (§13.1), and the delay before each
-  retry of a delivery under its binding's retry policy (§13.2); the core's
-  other durations stay on real time (a rate limit, a timeout, a grace).
+  the core, these durations follow it: the cooldown of a channel's circuit
+  breaker, counted from its opening (§13.1); the delay before each retry
+  of a delivery under its binding's retry policy (§13.2); and, for the
+  delegation tool's cache (§23.4), a completed task's time to live and the
+  bound on how long the cache waits for a task to end before it keeps
+  none. The core's other durations stay on real time (a rate limit, a
+  timeout, a grace).
   An implementation's own delays on those paths (an echo
   canceller's tail once a playback ended) follow it too. Others stay on
   real time, and a scenario does not advance past them: the audio a session
@@ -1635,6 +1642,7 @@ run's own kit when absent.
 | `delegate_handler` | `handler`, the name the later calls give it; `notify`, `default_share_channels`, `cache` (true: a CompletedTaskCache of the implementation's default time to live), `serialize_per_room`, `max_conversation`, `max_result_chars`, `wait_in_task_rooms`, each the implementation's default when absent: the implementation's DelegateHandler, serving no agent yet (§23.4) | null |
 | `setup_delegation` | `agent_id`, `handler`, `targets` (each an id and its description or null: the tool `build_delegate_tool` builds; absent: the generic one): serves `delegate_task` on the agent (§23.4) | null |
 | `delegate.handle` | `handler`, `room_id`, `calling_agent_id`, `arguments`, the tool call's: the handler's `handle` (§23.4) | what the tool answers: `status`, `task_id`, `child_room_id`, `agent_id`; a repeat answered from the cache, `result` and `from_cache` too; a call run inline (`wait_in_task_rooms`), `status` the status its task ended with, and `result`; its `as` label names the task's id |
+| `task_cache.put` | `handler`, `room_id`, `agent_id`, `task`, `result` (an object), `context` (default none): the host writes a completed task into the cache of a handler `delegate_handler` made with `cache`, as the cache's `put` does (§23.4) | null |
 
 ### Video sessions and room recording
 
@@ -2193,8 +2201,9 @@ turn's host is. `current_turn_host` reads whether one is.
 | `current_turn_host` | none: an action, wherever it runs | whether a turn's host is bound there, as `current_turn_host()` reads it (§10.6.5, §21.4) |
 | `declare_host_verb` | `name`, `handler` (below), `between_turns` (default false) | null; registers the callback on the kit through its public method (§10.6.5) |
 | `host.call` | `verb`, optional `arguments` (an object or null), optional `record_keys` | the actual call's `{result, error}`; an error has its recorded `kind` and exact `message`. With `record_keys`, also reads those keys from the caller's record after the reply, or null outside the turn |
-| `delegate` | `room_id`, `agent_id`, `task`, `wait` (default false), `context`, `share_channels`, `notify`, `post_status` (default true), `brief`, `conversation` (default 0), `hand_back` (default `relay`), `require_structured_result` (default false) and `max_result_retries` (default 3), an inline run's result tool, `submit_result`, served in the child room alone (§23.3) | the task: `id`, `child_room_id`, `parent_room_id`, `agent_id`, `task`, `brief`, `description`, `hand_back`, `status` and `result`, its DelegatedTaskResult once it ended (`task_id`, `child_room_id`, `parent_room_id`, `agent_id`, `status`, `output`, `error`, `duration_ms`, `metadata`); its `as` label names the task's id |
+| `delegate` | `room_id`, `agent_id`, `task`, `wait` (default false), `context`, `share_channels`, `notify`, `post_status` (default true), `brief`, `conversation` (default 0), `hand_back` (default `relay`), `require_structured_result` (default false) and `max_result_retries` (default 3), an inline run's result tool, `submit_result`, served in the child room alone (§23.3), and `on_complete`, a **scripted completion callback** the task's end runs (§23.3 step 7): `name`, what `completions` reads it by, and `gate`, where it holds once called before it returns | the task: `id`, `child_room_id`, `parent_room_id`, `agent_id`, `task`, `brief`, `description`, `hand_back`, `status` and `result`, its DelegatedTaskResult once it ended (`task_id`, `child_room_id`, `parent_room_id`, `agent_id`, `status`, `output`, `error`, `duration_ms`, `metadata`); its `as` label names the task's id |
 | `task.wait` | `task_id`: a task `delegate` returned, named by its label | its DelegatedTaskResult, once it ended |
+| `task_runner.close` | none | null, once the kit's task runner closed (§23.1): its own `close()`, the kit left open |
 | `start_task` | `room_id`, `agent_id`, `task`, `hand_back` (default: the agent's background setup's) | the task, as `delegate` returns it, started for the agent as its `work_in_background` call would (§23.4) |
 | `setup_background` | `agent_id`, `worker`, `hand_back` (default `relay`) | null; the agent is given `work_in_background`, served by the room's owner (§23.4, §10.6.5) |
 | `setup_task_tools` | `agent_id` | null; the agent is given `task_status` and `cancel_task`, served by the room's owner (§23.4, §10.6.5) |
@@ -2353,6 +2362,7 @@ stores a simulated plan nor derives its tool result from these observations.
 | `media_resolver` | The kit's media resolver's calls, in order: `{url, room_id}` |
 | `tool_audit`, `session_audit` | The run's tool auditor's and session auditor's entries, in the order each recorded them, each entry's members (§15.8.3: a tool entry's `ts`, `agent_id`, `tool_name`, `arguments`, `result`, `status`, `duration_ms`, `metadata`; a session entry's `ts`, `type`, `role`, `content`, `duration_ms`, `metadata`); the runner also checks that the auditor's JSONL file holds one line per entry, those members, after the lines `audit_files.lines` gave it, and reads no file under `audit_files.unwritable` |
 | `own_audit` | The entries the run's own tool auditor (`own_auditor`) was handed, in order, each a tool entry's members (§15.8.3) |
+| `completions` | Per scripted completion callback (`delegate`'s `on_complete`), by its name, each of its calls in the order they ended: `status`, the status of the result it was handed, and `cut`, true when it was cut before it returned, false when it returned (§23.3, §12.10.4); a call still running is not listed |
 | `trace_callbacks` | Per callback `channel.on_trace` registered, by its name, the traces it recorded, in the order it recorded them, each the §5.14 record as `hooks` reads `trace`; the runner first waits for each async callback that started to record |
 
 An outcome is `{"result": ...}`, matched as below, or `{"error": name}` (or
@@ -2482,6 +2492,7 @@ failure.
 | `acp_connection_closed` | The ACP pipe closes while a request is waiting (§6.4) | `ConnectionError`, including its remote wrapper | `AcpError::ConnectionClosed`, relayed as `ConnectionError` |
 | `acp_setup_refused` | A new ACP session cannot apply its required configuration and is never prompted (§6.4) | ACP setup `RuntimeError` | ACP `AcpError::SetupRefused`, relayed as `RuntimeError` |
 | `already_set_up` | A handoff's tool set up again where it is declared, or an install over an agent whose handoff is set up already (§19.6); `delegate_task` set up again on an agent (§23.4) | `RuntimeError`, `setup_handoff() already called`, `setup_delegation() already called` | `RoomKitError::Runtime` |
+| `runner_failed` | A task runner's own failure, which the delegation's caller is handed: a `submit` that refused its task (§23.1, §23.3), as the scripted task runner's `refuses` makes it | `RuntimeError`, `task runner refused: …` | `RoomKitError::Runtime`, `task runner refused: …` |
 | `store_failed` | A store operation that failed, as a store fault (`store_fault`) makes it fail, or as a store the kit closed refuses it (`store_owner`), the store's own failure, which the call is handed (§14.1) | the store fault's error, raised as it is | `RoomKitError::Store` |
 | `channel_close_failed` | The kit's close once one or more of its channels failed to close, raised once the rest of its shutdown ran, and the same failure answered to every later close (§12.10.4) | `ExceptionGroup` from `RoomKit.close` | `RoomKitError::ExceptionGroup` |
 | `language_override_unsupported` | A session's STT language chosen on a voice channel whose recognizer reports `supports_language_override = false`, refused so that no language reaches it (§12.2) | `RuntimeError` from `VoiceChannel.set_stt_language` | — (no voice) |
