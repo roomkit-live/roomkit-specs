@@ -8,7 +8,7 @@
   "requirements": [
     "RK-13.1-006"
   ],
-  "notes": "The breaker's threshold and cooldown are the RFC's defaults (§13.1), the only ones both implementations have. room-1's probe holds in the channel's deliver until room-2's message was processed; the breaker is the channel's, shared by both rooms.",
+  "notes": "The breaker's threshold and cooldown are the RFC's defaults (§13.1), the only ones both implementations have. The cooldown passed (60.001 s on the virtual clock), room-1's probe holds in the channel's deliver until room-2's message was processed; the breaker is the channel's, shared by both rooms.",
   "setup": {
     "virtual_clock": true,
     "channels": [
@@ -181,7 +181,7 @@
     },
     {
       "call": "clock.advance",
-      "ms": 60000
+      "ms": 60001
     },
     {
       "call": "process_inbound",

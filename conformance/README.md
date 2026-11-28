@@ -2551,7 +2551,12 @@ or a skip to a passing result.
   assert their order only where the RFC gives one.
 - Keep timing out of it: a gate orders two calls, never a delay, and a media
   duration the virtual clock governs is better passed with `clock.advance`
-  (`virtual_clock`) than waited for. A hook's or a
+  (`virtual_clock`) than waited for. Advance past a duration, never to
+  its end, where the RFC leaves open whether the instant it ends is in or
+  out (a breaker's cooldown: 60.001 s, not 60 s). A wait the work an
+  advance resumed starts is better ended by an advance of its own, its
+  `waiters` first: a runner on several threads cannot always see that
+  work wait again before the advance ends. A hook's or a
   call's timeout, when the scenario is about it, must leave enough margin for
   any work expected to complete within the same budget, including store I/O
   and CI scheduling. Hold the worker expected to time out at a gate no step
