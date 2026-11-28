@@ -45,8 +45,8 @@ proof: a scenario can cite a unit without covering all of it.
 | [§18 Design Principles](section-18.md) | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [§19 Multi-Agent Orchestration](section-19.md) | 569 | 562 | 3 | 3 | 1 | 524 | 1963 | 0 | 28 | 0 | 2 | 26 |
 | [§20 Memory System](section-20.md) | 63 | 62 | 0 | 1 | 0 | 60 | 246 | 0 | 0 | 0 | 0 | 0 |
-| [§21 Tool Access Control](section-21.md) | 216 | 201 | 13 | 2 | 0 | 179 | 956 | 0 | 20 | 0 | 11 | 14 |
-| [§22 Delivery Strategies](section-22.md) | 144 | 130 | 5 | 8 | 1 | 93 | 291 | 0 | 29 | 0 | 11 | 19 |
+| [§21 Tool Access Control](section-21.md) | 216 | 201 | 13 | 2 | 0 | 181 | 958 | 0 | 16 | 0 | 7 | 14 |
+| [§22 Delivery Strategies](section-22.md) | 144 | 130 | 5 | 8 | 1 | 104 | 306 | 0 | 19 | 0 | 1 | 19 |
 | [§23 Task Delegation](section-23.md) | 207 | 205 | 1 | 0 | 1 | 196 | 624 | 0 | 3 | 0 | 0 | 3 |
 | [§24 Skills Framework](section-24.md) | 184 | 174 | 3 | 6 | 1 | 168 | 801 | 0 | 2 | 0 | 0 | 2 |
 | [§25 Image Generation](section-25.md) | 38 | 30 | 0 | 7 | 1 | 1 | 15 | 0 | 0 | 0 | 0 | 0 |

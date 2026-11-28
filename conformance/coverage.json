@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "8056d548f29c869136db8755bda7fd75d96b84de2c0131e9fbab67aba158624a",
-  "corpus_sha256": "e1606b3b354531457d82267813b7354297585d520a79bc607bfc1a147eb73938",
+  "corpus_sha256": "7dc3dd4230d810b8e033ba605f0a33641c6ed782ba12285f8ba51c07fcee4933",
   "python_commit": "49f123680f443c1d81841d7a194929d2f53fc03b",
-  "scenario_count": 4530,
+  "scenario_count": 4545,
   "sections": [
     {
       "section": "0",
@@ -4250,6 +4250,7 @@
         "tools/a-round-hook-s-modify-without-an-event-that-fails-open-changes-nothing",
         "tools/a-second-call-under-an-id-in-its-round-is-refused",
         "tools/a-success-that-changes-nothing-keeps-the-count",
+        "tools/a-timeout-a-handler-raises-itself-is-its-own-failure",
         "tools/a-tool-call-hook-past-its-timeout-is-reported",
         "tools/a-tool-giving-one-answer-a-third-time-says-so",
         "tools/a-tool-hook-filtered-to-another-agent-leaves-its-calls",
@@ -4446,6 +4447,9 @@
         "chain/the-hook-calls-stop-a-before-broadcast-observer-loop",
         "chain/the-hook-calls-stop-an-after-broadcast-loop",
         "chain/the-reentry-budget-stops-a-delivery-loop",
+        "delivery-strategy/a-caller-holding-a-room-s-lock-delivers-at-once-into-another-room-while-another-drains",
+        "delivery-strategy/a-caller-holding-a-room-s-lock-delivers-at-once-into-it-while-another-drains",
+        "delivery-strategy/a-caller-holding-a-room-s-lock-that-finds-no-drain-drains-as-any-caller",
         "delivery/a-blocked-event-returns-while-its-adopted-call-s-stream-is-read",
         "delivery/a-call-a-parse-awaits-before-its-commit-ends-at-its-message-s-deadline",
         "delivery/a-call-adopted-after-the-decision-ends-at-its-own-deadline",
@@ -8171,6 +8175,7 @@
         "delivery/an-answer-from-response-gets-grace-when-its-observer-closes-the-kit",
         "delivery/an-observer-refused-during-close-starts-no-due-room-timer",
         "delivery/an-observer-s-close-cuts-the-send-of-the-work-that-fired-it",
+        "delivery/the-kit-s-close-queues-again-the-item-its-worker-held",
         "delivery/the-next-event-s-turn-runs-while-the-turn-before-it-is-held",
         "discussion/a-closed-kit-refuses-regeneration-before-reading-its-store",
         "executor-close/a-turn-closing-the-kit-sees-its-close-return",
@@ -8589,6 +8594,9 @@
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
+        "delivery-strategy/a-caller-holding-a-room-s-lock-delivers-at-once-into-another-room-while-another-drains",
+        "delivery-strategy/a-caller-holding-a-room-s-lock-delivers-at-once-into-it-while-another-drains",
+        "delivery-strategy/a-caller-holding-a-room-s-lock-that-finds-no-drain-drains-as-any-caller",
         "delivery/a-delivery-the-closing-observer-placed-held-behind-another-process-s-set-is-dropped",
         "delivery/a-greeting-keeps-its-cursor-behind-its-held-delivery",
         "delivery/a-handle-s-cancel-under-the-room-lock-is-refused",
@@ -11002,7 +11010,7 @@
       },
       "decided_gaps": {
         "phase6": 8,
-        "step": 2
+        "step": 1
       },
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
@@ -11132,6 +11140,7 @@
         "tools/report-claim-previous-turn-streaming",
         "tools/report-claim-reused-id-non-streaming",
         "tools/report-claim-reused-id-streaming",
+        "tools/the-tool-context-is-empty-outside-every-turn-and-tool-call",
         "turn-config/a-turn-s-tool-handler-serves-the-host-s-tools-for-that-turn-alone"
       ]
     },
@@ -11143,9 +11152,7 @@
       "mapping": {
         "unmapped": 19
       },
-      "decided_gaps": {
-        "step": 2
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "ai-external-handler/read-stored-result-stays-local-non-streaming",
@@ -11195,7 +11202,7 @@
       },
       "decided_gaps": {
         "phase6": 1,
-        "step": 2
+        "step": 1
       },
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
@@ -11203,6 +11210,7 @@
         "inputs/a-bound-named-for-a-person-s-tool-still-cuts-its-call",
         "orchestration/a-delegation-its-call-bound-cuts-posts-the-worker-cancelled",
         "orchestration/an-audited-call-is-recorded-by-how-it-ended",
+        "tools/a-timeout-a-handler-raises-itself-is-its-own-failure",
         "tools/a-tool-left-unbounded-outlives-the-default",
         "tools/a-tool-s-own-bound-cuts-its-call",
         "tools/failure-reads-its-class",
@@ -11252,13 +11260,16 @@
       },
       "decided_gaps": {
         "phase6": 15,
-        "step": 3
+        "step": 1
       },
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "conference/a-delivery-to-the-conference-is-injected-into-its-model-with-its-intent",
         "conference/a-delivery-waiting-for-idle-waits-for-the-model-s-answer-to-reach-the-bot-track",
         "conference/a-delivery-waiting-for-idle-waits-out-the-model-s-tool-call-its-answer-and-what-it-hears",
+        "delivery-strategy/a-custom-strategy-that-returns-no-outcome-is-reported-unknown",
+        "delivery-strategy/queued-keeps-an-instruction-and-other-metadata-apart",
+        "delivery-strategy/queued-publishes-each-keyed-request-under-its-own-key",
         "delivery/a-before-broadcast-refusal-is-reported-to-the-caller-and-after-deliver",
         "delivery/a-before-deliver-refusal-is-reported-to-the-caller-and-after-deliver",
         "delivery/a-delivery-enters-the-room-as-the-framework-s-message",
@@ -11304,6 +11315,8 @@
         "delivery/wait-for-idle-on-a-text-transport-delivers-at-once",
         "discussion/a-bot-or-a-delivery-naming-an-agent-queues-it-at-the-back",
         "discussion/a-delivery-is-no-person-s-answer-and-asks-no-agent",
+        "idempotency/a-process-local-store-forgets-a-publication-key-at-its-process-s-restart",
+        "idempotency/a-shared-store-keeps-a-publication-key-across-a-restart-until-its-event-is-removed",
         "inbound/a-kit-s-inbound-rate-limit-refuses-a-proactive-delivery-past-its-bucket",
         "realtime/a-delivery-pinned-to-a-session-is-refused-once-the-session-or-its-channel-is-gone",
         "realtime/a-delivery-to-a-realtime-channel-without-a-session-or-a-connection-is-no-success",
@@ -11329,11 +11342,19 @@
         "unmapped": 31
       },
       "decided_gaps": {
-        "phase6": 4,
-        "step": 8
+        "phase6": 4
       },
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
+        "delivery-strategy/a-caller-holding-a-room-s-lock-delivers-at-once-into-another-room-while-another-drains",
+        "delivery-strategy/a-caller-holding-a-room-s-lock-delivers-at-once-into-it-while-another-drains",
+        "delivery-strategy/a-caller-holding-a-room-s-lock-that-finds-no-drain-drains-as-any-caller",
+        "delivery-strategy/each-caller-gets-its-own-outcome-one-arriving-while-a-batch-is-delivered-too",
+        "delivery-strategy/on-a-text-transport-no-strategy-waits-its-buffer",
+        "delivery-strategy/queued-keeps-an-instruction-and-other-metadata-apart",
+        "delivery-strategy/queued-keeps-requests-for-another-room-transport-or-agent-apart",
+        "delivery-strategy/queued-publishes-each-keyed-request-under-its-own-key",
+        "delivery-strategy/the-kit-s-queued-strategy-joins-the-requests-that-waited-together-with-its-separator",
         "delivery/a-delivery-enters-the-room-as-the-framework-s-message",
         "delivery/a-delivery-naming-a-chain-depth-continues-that-chain-queued-or-not",
         "delivery/a-delivery-queued-from-a-turn-carries-the-turn-s-depth",
@@ -11343,6 +11364,7 @@
         "delivery/an-after-deliver-hook-that-raises-leaves-the-queued-delivery-published-once",
         "delivery/an-invalid-request-is-refused-before-it-is-queued",
         "delivery/queued-delivers-a-lone-request-as-it-is",
+        "delivery/the-kit-s-close-queues-again-the-item-its-worker-held",
         "delivery/the-worker-does-not-retry-a-refusal",
         "delivery/the-worker-retries-an-unavailable-destination",
         "delivery/wait-for-idle-on-a-text-transport-delivers-at-once",
@@ -43255,12 +43277,7 @@
       "id": "RK-21.4-013",
       "section": "21.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1918",
-        "note": "Invoke the public tool-context accessors directly outside every turn and record their empty values."
-      }
+      "links": []
     },
     {
       "id": "RK-21.4-014",
@@ -43557,23 +43574,13 @@
       "id": "RK-21.5-014",
       "section": "21.5",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1918",
-        "note": "Configure result-store capacity per room and globally and compare eviction and read-back in rooms holding different numbers of results."
-      }
+      "links": []
     },
     {
       "id": "RK-21.5-015",
       "section": "21.5",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1918",
-        "note": "Make capacity small enough to force competing evictions, read an older stored value, and verify it survives according to its updated use."
-      }
+      "links": []
     },
     {
       "id": "RK-21.5-016",
@@ -43703,12 +43710,7 @@
       "id": "RK-21.6-015",
       "section": "21.6",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1918",
-        "note": "Make a scripted handler raise the actual native timeout before the channel deadline; a synthetic exception with the same class name does not exercise the timeout handler's classification."
-      }
+      "links": []
     },
     {
       "id": "RK-21.6-016",
@@ -43774,12 +43776,7 @@
       "id": "RK-22.1-012",
       "section": "22.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1917",
-        "note": "A custom strategy that completes with no outcome needs a fixture."
-      }
+      "links": []
     },
     {
       "id": "RK-22.1-013",
@@ -44166,12 +44163,7 @@
       "id": "RK-22.1-072",
       "section": "22.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1917",
-        "note": "The shared restart_process fixture reopens a kit on its shared store, including the in-memory test store. A fixture distinguishing durable store reopen/restart from the loss of an ephemeral store could test the different lifetimes."
-      }
+      "links": []
     },
     {
       "id": "RK-22.1-073",
@@ -44463,12 +44455,7 @@
       "id": "RK-22.2-011",
       "section": "22.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1917",
-        "note": "step: a setup member giving the kit its own delivery strategy, a Queued that every deliver naming no strategy shares (RoomKit's delivery_strategy), with its buffer and separator (family S23, the deliver arguments of WaitForIdle and Queued): both runners build a fresh strategy for each deliver naming queued, so no two calls ever share a queue or a drain and nothing is batched. Probe: the second of two queued deliveries, into another room, reaches its publication while the first's is held under its room's lock, on both runners."
-      }
+      "links": []
     },
     {
       "id": "RK-22.2-012",
@@ -44503,12 +44490,7 @@
       "id": "RK-22.2-016",
       "section": "22.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1917",
-        "note": "step: a setup member giving the kit its own delivery strategy, a Queued that every deliver naming no strategy shares (RoomKit's delivery_strategy), with its buffer and separator (family S23, the deliver arguments of WaitForIdle and Queued): both runners build a fresh strategy for each deliver naming queued, so no two calls ever share a queue or a drain and nothing is batched. Probe: the second of two queued deliveries, into another room, reaches its publication while the first's is held under its room's lock, on both runners."
-      }
+      "links": []
     },
     {
       "id": "RK-22.2-029",
@@ -44525,56 +44507,31 @@
       "id": "RK-22.2-030",
       "section": "22.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1917",
-        "note": "step: a setup member giving the kit its own delivery strategy, a Queued that every deliver naming no strategy shares (RoomKit's delivery_strategy), with its buffer and separator (family S23, the deliver arguments of WaitForIdle and Queued): both runners build a fresh strategy for each deliver naming queued, so no two calls ever share a queue or a drain and nothing is batched. Probe: the second of two queued deliveries, into another room, reaches its publication while the first's is held under its room's lock, on both runners."
-      }
+      "links": []
     },
     {
       "id": "RK-22.2-017",
       "section": "22.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1917",
-        "note": "step: a setup member giving the kit its own delivery strategy, a Queued that every deliver naming no strategy shares (RoomKit's delivery_strategy), with its buffer and separator (family S23, the deliver arguments of WaitForIdle and Queued): both runners build a fresh strategy for each deliver naming queued, so no two calls ever share a queue or a drain and nothing is batched. Probe: the second of two queued deliveries, into another room, reaches its publication while the first's is held under its room's lock, on both runners."
-      }
+      "links": []
     },
     {
       "id": "RK-22.2-018",
       "section": "22.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1917",
-        "note": "step: a setup member giving the kit its own delivery strategy, a Queued that every deliver naming no strategy shares (RoomKit's delivery_strategy), with its buffer and separator (family S23, the deliver arguments of WaitForIdle and Queued): both runners build a fresh strategy for each deliver naming queued, so no two calls ever share a queue or a drain and nothing is batched. Probe: the second of two queued deliveries, into another room, reaches its publication while the first's is held under its room's lock, on both runners."
-      }
+      "links": []
     },
     {
       "id": "RK-22.2-019",
       "section": "22.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1917",
-        "note": "step: a setup member giving the kit its own delivery strategy, a Queued that every deliver naming no strategy shares (RoomKit's delivery_strategy), with its buffer and separator (family S23, the deliver arguments of WaitForIdle and Queued): both runners build a fresh strategy for each deliver naming queued, so no two calls ever share a queue or a drain and nothing is batched. Probe: the second of two queued deliveries, into another room, reaches its publication while the first's is held under its room's lock, on both runners."
-      }
+      "links": []
     },
     {
       "id": "RK-22.2-020",
       "section": "22.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1917",
-        "note": "step: a setup member giving the kit its own delivery strategy, a Queued that every deliver naming no strategy shares (RoomKit's delivery_strategy), with its buffer and separator (family S23, the deliver arguments of WaitForIdle and Queued): both runners build a fresh strategy for each deliver naming queued, so no two calls ever share a queue or a drain and nothing is batched. Probe: the second of two queued deliveries, into another room, reaches its publication while the first's is held under its room's lock, on both runners."
-      }
+      "links": []
     },
     {
       "id": "RK-22.2-021",
@@ -44645,12 +44602,7 @@
       "id": "RK-22.2-033",
       "section": "22.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1917",
-        "note": "Hold the worker on an item, close the kit, and observe the held item on the same still-available delivery backend or through a new worker on it. The current scenario driver does not expose that backend after kit close."
-      }
+      "links": []
     },
     {
       "id": "RK-22.3-002",
