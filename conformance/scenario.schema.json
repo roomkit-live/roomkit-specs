@@ -53,7 +53,8 @@
           "source_provider",
           "call_recovery",
           "capture_source",
-          "classifier_dispatch"
+          "classifier_dispatch",
+          "serving_arguments"
         ]
       }
     },
@@ -212,6 +213,66 @@
           "requires_features": {
             "contains": {
               "const": "classifier_dispatch"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "anyOf": [
+          {
+            "required": [
+              "setup"
+            ],
+            "properties": {
+              "setup": {
+                "required": [
+                  "channels"
+                ],
+                "properties": {
+                  "channels": {
+                    "contains": {
+                      "required": [
+                        "serving"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "required": [
+              "steps"
+            ],
+            "properties": {
+              "steps": {
+                "contains": {
+                  "required": [
+                    "channel"
+                  ],
+                  "properties": {
+                    "channel": {
+                      "required": [
+                        "serving"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "required": [
+          "requires_features"
+        ],
+        "properties": {
+          "requires_features": {
+            "contains": {
+              "const": "serving_arguments"
             }
           }
         }
@@ -869,6 +930,10 @@
               "properties": {
                 "key": {
                   "type": "string"
+                },
+                "fails_on": {
+                  "description": "A metadata key: the reader fails, as a reader that raises, for an event whose metadata holds it (\u00a76.4).",
+                  "type": "string"
                 }
               }
             },
@@ -1224,7 +1289,65 @@
         "type"
       ],
       "additionalProperties": false,
+      "dependentRequired": {
+        "default_deliver_stream": [
+          "streams"
+        ],
+        "deliver_cut": [
+          "streams"
+        ],
+        "steers_room_turns": [
+          "serializes_room_turns"
+        ],
+        "serializes_room_turns": [
+          "steers_room_turns"
+        ],
+        "tool_call_intents_required": [
+          "model"
+        ],
+        "tool_call_intents_only": [
+          "model"
+        ],
+        "serving": [
+          "model"
+        ]
+      },
       "dependentSchemas": {
+        "default_deliver_stream": {
+          "properties": {
+            "streams": {
+              "const": true
+            }
+          }
+        },
+        "deliver_cut": {
+          "properties": {
+            "streams": {
+              "const": true
+            }
+          }
+        },
+        "serving": {
+          "if": {
+            "properties": {
+              "serving": {
+                "const": "both"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "router"
+            ]
+          }
+        },
+        "steers_room_turns": {
+          "not": {
+            "required": [
+              "model"
+            ]
+          }
+        },
         "addressing": {
           "not": {
             "anyOf": [
@@ -1322,6 +1445,22 @@
           "description": "Whether the channel takes a streamed response as it is written (\u00a76.1 `supports_streaming_delivery`): its `deliver_stream` reads what it is handed, each item recorded under `streamed`, to the stream's end unless a reaction stops it.",
           "type": "boolean"
         },
+        "default_deliver_stream": {
+          "description": "With `streams`: its `deliver_stream` is the implementation's default (\u00a76.1): it reads the stream itself, accumulating its text, and delivers it as one complete event through `deliver`, before a failure of the stream goes on; it records nothing under `streamed`.",
+          "const": true
+        },
+        "deliver_cut": {
+          "description": "Reactions of a streaming channel's `deliver_cut` (\u00a76.1), tried once per stream cut from outside, once the cut row is recorded under `streamed`: `gate`, `do`, then `fail`, raised as the channel's own failure.",
+          "$ref": "#/$defs/reactions"
+        },
+        "steers_room_turns": {
+          "description": "On a channel that is no scripted agent: whether it steers its room turns (\u00a76.4, \u00a710.6.2), given with `serializes_room_turns`.",
+          "type": "boolean"
+        },
+        "serializes_room_turns": {
+          "description": "On a channel that is no scripted agent: whether it serializes its room turns (\u00a76.4, \u00a710.6.2), given with `steers_room_turns`.",
+          "type": "boolean"
+        },
         "deliver_stream": {
           "description": "Reactions of a streaming channel's `deliver_stream` (\u00a76.1), tried once per stream it is handed: `stop_after` stops its reading after that text delta or piece of reasoning, `fail` raises once it stopped.",
           "$ref": "#/$defs/reactions"
@@ -1415,6 +1554,24 @@
         "tool_call_intents": {
           "description": "A scripted agent's tool_call_intents (\u00a76.4): whether its model is shown each tool's schema with `_roomkit_intent` and its loop takes a call's intent out of the call's arguments; false when absent.",
           "type": "boolean"
+        },
+        "tool_call_intents_required": {
+          "description": "A scripted agent's tool_call_intents_required (\u00a76.4): whether the schemas its model is shown list `_roomkit_intent` in their `required`; false when absent.",
+          "type": "boolean"
+        },
+        "tool_call_intents_only": {
+          "description": "A scripted agent's tool_call_intents_only (\u00a76.4): the names of the tools whose schemas carry `_roomkit_intent`; every tool when absent.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "serving": {
+          "description": "How the AI channel is given what serves its turns, which the implementation refuses as it builds it (\u00a76.4, A provider per turn): `both`, its `model` as its provider beside its `router`, or `neither`. A scenario that sets it requires `serving_arguments`.",
+          "enum": [
+            "both",
+            "neither"
+          ]
         },
         "max_tool_rounds": {
           "type": "integer",
@@ -1762,12 +1919,19 @@
               }
             },
             "turns": {
-              "description": "The model each turn's start picks, in order, the last repeating.",
+              "description": "The model each turn's start picks, in order, the last repeating; null picks none.",
               "type": "array",
               "minItems": 1,
               "items": {
-                "type": "string"
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
+            },
+            "name": {
+              "description": "The router's name, which the channel's provider_name reads (\u00a76.4); the implementation's default when absent.",
+              "type": "string"
             },
             "retries": {
               "description": "The model each retry picks, in order, the last repeating; null picks none. [null] by default.",
@@ -2145,7 +2309,8 @@
                     "not": {
                       "enum": [
                         "before_broadcast",
-                        "on_tool_call"
+                        "on_tool_call",
+                        "after_tool_round"
                       ]
                     }
                   }
@@ -2189,7 +2354,10 @@
             ],
             "properties": {
               "trigger": {
-                "const": "on_tool_call"
+                "enum": [
+                  "on_tool_call",
+                  "after_tool_round"
+                ]
               }
             }
           },
@@ -2199,7 +2367,7 @@
                 "items": {
                   "properties": {
                     "invalid_result": {
-                      "description": "On a SYNC on_tool_call hook: a MODIFY with no tool-call event alone (\u00a79.3), carrying nothing.",
+                      "description": "On a SYNC on_tool_call hook: a MODIFY with no tool-call event alone (\u00a79.3), carrying nothing; on a SYNC after_tool_round hook, a MODIFY with no round (\u00a76.4).",
                       "const": {
                         "kind": "missing_payload"
                       }
@@ -2306,6 +2474,10 @@
             "error": {
               "description": "In an `on_event` reaction: the error the channel met while producing its output, with this message (\u00a76.1, a ChannelOutput's error): the output goes on, its response events kept, and the error surfaces as a raised one's (\u00a79.3 ON_ERROR).",
               "type": "string"
+            },
+            "responded": {
+              "description": "In an `on_event` reaction: whether the channel answered the event (\u00a76.1 ChannelOutput), only then its `respond` events re-entering; whether the reaction has `respond` when absent.",
+              "type": "boolean"
             },
             "provider_result": {
               "description": "The provider receipt returned in ChannelOutput, preserved in the delivery result (\u00a75.13). A refusal is scripted with refuse instead.",
@@ -3094,6 +3266,7 @@
             "emit_protocol_trace",
             "channel.on_trace",
             "channel.trace_enabled",
+            "channel.provider",
             "process_inbound",
             "send_event",
             "post",
@@ -7362,6 +7535,25 @@
             "properties": {
               "call": {
                 "const": "channel.trace_enabled"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "channel_id"
+            ],
+            "properties": {
+              "channel_id": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "channel.provider"
               }
             }
           },
@@ -11813,6 +12005,14 @@
           "description": "Whether the scripted provider streams (default true). False uses generate() through the provider's default whole-response adapter. Stream-only round fields are refused.",
           "type": "boolean"
         },
+        "stream_text_only": {
+          "description": "Whether the model is a provider that streams text alone (\u00a76.7 supports_streaming, generate_stream) and no structured stream: a turn without tools streams through generate_stream, a turn with tools runs generate(). False when absent.",
+          "type": "boolean"
+        },
+        "refuses_images": {
+          "description": "Whether the model's provider cannot send an author's image: a request carrying one is refused before it is made, and no request is kept, with an error neither retryable nor marked as refused before any request (\u00a76.4, Content refused). False when absent.",
+          "type": "boolean"
+        },
         "fails_once_closed": {
           "type": "boolean",
           "description": "Whether every generation asked after the model's close() fails, as a vendor's client its close released; shared by every copy of the agent (a process's, an executor's build). False by default."
@@ -11881,6 +12081,70 @@
                         "required": [
                           "whole_response",
                           "refuses"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "stream_text_only": {
+                "const": true
+              }
+            },
+            "required": [
+              "stream_text_only"
+            ]
+          },
+          "then": {
+            "not": {
+              "properties": {
+                "streaming": {
+                  "const": true
+                }
+              },
+              "required": [
+                "streaming"
+              ]
+            },
+            "properties": {
+              "rounds": {
+                "items": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "thinking"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "stream"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "done"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "failure_after_calls"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "failure_after_done"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "usage_at_start"
                         ]
                       }
                     ]
@@ -12731,7 +12995,8 @@
                     "not": {
                       "enum": [
                         "before_broadcast",
-                        "on_tool_call"
+                        "on_tool_call",
+                        "after_tool_round"
                       ]
                     }
                   }
@@ -12775,7 +13040,10 @@
             ],
             "properties": {
               "trigger": {
-                "const": "on_tool_call"
+                "enum": [
+                  "on_tool_call",
+                  "after_tool_round"
+                ]
               }
             }
           },
@@ -12785,7 +13053,7 @@
                 "items": {
                   "properties": {
                     "invalid_result": {
-                      "description": "On a SYNC on_tool_call hook: a MODIFY with no tool-call event alone (\u00a79.3), carrying nothing.",
+                      "description": "On a SYNC on_tool_call hook: a MODIFY with no tool-call event alone (\u00a79.3), carrying nothing; on a SYNC after_tool_round hook, a MODIFY with no round (\u00a76.4).",
                       "const": {
                         "kind": "missing_payload"
                       }
@@ -15511,6 +15779,10 @@
           ],
           "properties": {
             "key": {
+              "type": "string"
+            },
+            "fails_on": {
+              "description": "A metadata key: the reader fails, as a reader that raises, for an event whose metadata holds it (\u00a76.4).",
               "type": "string"
             }
           }

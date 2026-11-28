@@ -133,8 +133,8 @@ alone does not make it plain.
 A scenario can list the features it needs in `requires_features`. The defined
 names are `message_session`, `protocol_trace`, `voice`, `realtime`,
 `conference`, `video`, `recording`, `executor_media`, `scoring`,
-`source_provider`, `call_recovery`, `capture_source` and
-`classifier_dispatch`.
+`source_provider`, `call_recovery`, `capture_source`, `classifier_dispatch`
+and `serving_arguments`.
 `executor_media` requires a standalone executor that accepts both host media
 readers (§10.6.2). `scoring` requires a turn scoring hook that can attach to a
 kit or a standalone executor (§10.6.6). `source_provider` requires scripted
@@ -147,7 +147,12 @@ transport that subscribes to one (§12.12, Scripted capture sources); a
 scenario that requires it also requires `realtime`. `classifier_dispatch`
 requires the implementation's classifier dispatch policy (§19.7.5 rule 18)
 over a scripted classifier (§6.8, a setup strategy's `dispatch.classifier`,
-below). Two more names are
+below). `serving_arguments` requires an AI channel built from a
+provider argument and a router argument, each of which may be given or not,
+so that one given both or neither is built and refused (§6.4, A provider per
+turn; Scripted agents, `serving`): roomkit's; roomkit-rs builds an AI channel
+with one of two constructors, a provider's and a router's, so that its types
+refuse such a channel. Two more names are
 reserved for the decided gaps that need them; no scenario uses them yet, so
 neither the schema nor a runner lists them:
 `transport_provider`, the implementation's own channel of a platform type
@@ -198,7 +203,9 @@ room callbacks of the setup are not compared.
   none, whatever the room, and recording each call under `media_resolver`
   (the media's `url`, the `room_id` of the turn), and `attached_media`, the
   kit's attached-media reader, naming as an event's media the media
-  contents (in the serialized form) its metadata lists under `key`; and
+  contents (in the serialized form) its metadata lists under `key`, and
+  failing, as a reader that raises, for an event whose metadata holds the
+  key its `fails_on` names; and
   `orchestration`, the id of a scripted strategy (below) the kit is built
   with as its default, which every room it creates takes unless the
   creation names another or none (§19.7); and for the room lock (§13.5),
@@ -277,7 +284,17 @@ room callbacks of the setup are not compared.
     `reads_loop_end`, the turn's end the stream hands last, its reason, its
     rounds and its usage (§6.4), which it skips otherwise; its
     `deliver_cut` records the end of a stream cut from outside, the row it
-    is handed (§6.1, §12.2 step 13s);
+    is handed (§6.1, §12.2 step 13s), then reacts with the first of its
+    `deliver_cut` reactions (`gate`, `do`, then `fail`, raised as its own
+    failure); with `default_deliver_stream`, its `deliver_stream` is the
+    implementation's default (§6.1): it reads the stream itself, records
+    nothing under `streamed`, and delivers the text it accumulated as one
+    complete event through its `deliver`, which `deliveries` records, before
+    a failure of the stream goes on;
+  - `steers_room_turns` and `serializes_room_turns`, given together on a
+    channel that is no scripted agent: what it declares of its room turns
+    (§6.4, §10.6.2), both false when absent; the kit refuses to register a
+    channel that steers them without serializing them (`invalid_argument`);
   - `recent_events_window` (default 0): how many of the room's latest
     events it declares it reads (§6.1), which sizes the room's context;
   - with `addresses`, its own address methods answer in place of the
@@ -569,14 +586,14 @@ left, the call does what it does by default. A reaction:
 | `raises` | In a `deliver` reaction: then raises an error of the built-in class its `kind` names, `TimeoutError`, a type that derives from `OSError`, with its `message`: an error that says nothing of whether it may be retried, which a binding's retry policy reads by its type and the types it derives from (§13.2) |
 | `refuse` | In a `deliver` or `on_event` reaction: then fails with the provider's explicit refusal (§5.13), its `error`, the `code` and `retryable` it declares, and the `provider_message_id` it names |
 | `respond` | Event templates: the turn's response events (`on_event` only) |
-| `output` | `tasks`, `observations` and `metadata_updates` of the channel's output; `provider_result`, the provider receipt (`success`, optional `provider_message_id`, `error`, `metadata`) returned in its `ChannelOutput` and preserved in the delivery result (§5.13), or null; a refusal uses `refuse`; in an `on_event` reaction, `response_metadata`, the record its turn writes (§6.4), and `error`: the error the channel met while producing it, with that message, which goes on with its responses and surfaces as a raised one's (ON_ERROR) |
+| `output` | `tasks`, `observations` and `metadata_updates` of the channel's output; `provider_result`, the provider receipt (`success`, optional `provider_message_id`, `error`, `metadata`) returned in its `ChannelOutput` and preserved in the delivery result (§5.13), or null; a refusal uses `refuse`; in an `on_event` reaction, `response_metadata`, the record its turn writes (§6.4), `error`: the error the channel met while producing it, with that message, which goes on with its responses and surfaces as a raised one's (ON_ERROR), and `responded`, whether the channel answered the event (§6.1 ChannelOutput), when absent whether the reaction has `respond`: its `respond` events re-enter only when it did |
 | `writes_record` | In a hook's reaction: first of all, before its `gate`, writes these keys on the turn's record (§6.7), on `before_ai_generation` through its context's `response_metadata`, on another trigger through `current_response_metadata()` when it answers one |
 | `stop_after` | In a `deliver_stream` reaction: the channel stops reading the stream once it was handed the text delta or the piece of reasoning this string equals |
 | `close_while_reading` | In a `deliver_stream` reaction, `{"running": gate, "closed": signal}` pulls the next item after a tool start row. Once the tool reaches `gate`, the target abandons the pending read, closes the stream and signals `signal`. |
 | `stop_after_rows` | In a `deliver_stream` reaction: the channel stops reading the stream once it was handed this many of its rows, a call's start or end |
 | `parsed` | In a `parse` reaction: a patch on the event the channel builds, what it reads off its own wire: its members replace the event's, those of its `source` the source's; its strings name what the run made (References) |
 | `result` | A hook's HookResult (§9.4). A modify's `event` is a patch on the payload: its members replace the payload's. Its injected events, tasks and observations are templates; event aliases in a room-event hook result resolve after its actions, before the result is returned |
-| `invalid_result` | A deliberate unusable return on a SYNC `before_broadcast` hook: `{ "kind": "no_result" }` returns null; `{ "kind": "missing_payload", ... }` returns an unchecked MODIFY with no event, optionally carrying `tasks`, `observations`, and `injected_events` templates. On a SYNC `on_tool_call` hook, only `{ "kind": "missing_payload" }`, carrying nothing: an unchecked MODIFY with no tool-call event (§9.3). Mutually exclusive with `result` and `fail`. A runner validates the fixture before invoking the hook; a malformed fixture is a runner failure, never a simulated hook exception |
+| `invalid_result` | A deliberate unusable return on a SYNC `before_broadcast` hook: `{ "kind": "no_result" }` returns null; `{ "kind": "missing_payload", ... }` returns an unchecked MODIFY with no event, optionally carrying `tasks`, `observations`, and `injected_events` templates. On a SYNC `on_tool_call` hook, only `{ "kind": "missing_payload" }`, carrying nothing: an unchecked MODIFY with no tool-call event (§9.3); on a SYNC `after_tool_round` hook, the same, a MODIFY with no round (§6.4). Mutually exclusive with `result` and `fail`. A runner validates the fixture before invoking the hook; a malformed fixture is a runner failure, never a simulated hook exception |
 
 An invalid return exercises the hook chain, not the model constructor. A
 `missing_payload` is constructed unchecked (Python `model_copy`, Rust struct
@@ -817,8 +834,12 @@ scripted.
   only those people.
   An `on_speak_decision` hook records its payload under `speak_decision`:
   `room_id`, `channel_id`, `event`, `decision`, `duration_ms`, `asked_again`,
-  `late`, and `thought`. A hook's modify patch contains only `decision`; the
-  fixture replaces that decision in the real payload, preserving its event.
+  `late`, and `thought`. A hook's modify patch contains `decision`, which the
+  fixture replaces in the real payload, keeping its other members; it may
+  also name `event`, a patch on the event decided on (its members replacing
+  the event's), `room_id` and `channel_id`, which the fixture writes into the
+  payload too, so that a scenario shows what the channel reads of a MODIFY
+  (§6.4, Speak policy).
   Wall-clock timing and object identity are tested natively, not inferred
   from these recorded snapshots.
 - `continuation`: a host callback `{prefix, nudge}` or `{prefix, error}`.
@@ -836,6 +857,13 @@ scripted.
   A `whole_response` cannot be combined with `fails` or `refuses` in this
   mode; script a failing round without `whole_response` instead.
   A `fallback_model` takes the same option.
+- `model.stream_text_only`: false by default. True makes the model a
+  provider that streams text alone (§6.7: `supports_streaming`, its
+  `generate_stream`) and no structured stream: the provider's default
+  adapter streams a turn without tools through `generate_stream`, the
+  round's text in its `deltas` (the model waits between two), and answers a
+  turn with tools through `generate()` (§6.4, One loop). It takes neither
+  `streaming: true` nor the stream-only fields but `deltas`.
 - `model.fails_once_closed`: false by default. True makes the model a client
   its close releases for good, as a vendor's is: every generation asked after
   its `close()` fails with a provider error, `the model was closed`. Its
@@ -889,7 +917,11 @@ scripted.
   and explicit stream calls accept it; unknown members and wrong types are refused.
   `gate` holds the round at that gate, before it writes anything, until a
   step opens it. `model.vision`: whether the model sees images (§6.4, a
-  provider's `supports_vision`), false by default. `model.response_schema`
+  provider's `supports_vision`), false by default. `model.refuses_images`:
+  true makes the model's provider one that cannot send an author's image:
+  a request carrying an image is refused before it is made, and no request
+  is kept, with a provider error neither worth another try nor marked as
+  refused before any request (§6.4, Content refused); false by default. `model.response_schema`
   and `model.response_schema_with_tools`: whether the model takes a response
   schema, and one beside tools (§6.7, a provider's `supports_response_schema`
   and `supports_response_schema_with_tools`), false by default; the model then
@@ -984,6 +1016,12 @@ scripted.
   with the provider's description and parameters; `none`, not at all. The
   servers' handlers are chained in the list's order, before the handler of
   the scripted `tools`.
+- `tool_call_intents`: whether the model is shown each tool's schema with
+  the reserved property `_roomkit_intent` and the loop takes a call's
+  intent out of its arguments (§6.4, Call intents), false by default;
+  `tool_call_intents_required`: whether the shown schemas list the property
+  in their `required` too, false by default; `tool_call_intents_only`: the
+  names of the tools whose schemas carry it, every tool when absent.
 - `tool_policy`: a ToolPolicy's `allow` and `deny` patterns (§21.1);
   `max_tool_rounds`: the loop's bound on rounds of calls (Appendix A.9,
   default 50); `max_empty_retries`: how many times a round with no call to
@@ -1093,10 +1131,17 @@ scripted.
   `model` still its own model. `models`: more scripted models by name, whose
   requests `models` holds under `<agent>/<name>`. `turns`: the model each
   turn's start picks, `retries`: the model each retry picks once a
-  generation's retries are spent (`[null]` by default, null picking none),
-  each list taken in order, its last entry repeating. A pick names a model as
-  `models` does: `<agent>` for the agent's own, `<agent>/<name>` for one of the
-  router's. What the router was asked is under `ai_routes`.
+  generation's retries are spent (`[null]` by default), null picking none
+  in either, each list taken in order, its last entry repeating. A pick
+  names a model as `models` does: `<agent>` for the agent's own,
+  `<agent>/<name>` for one of the router's. What the router was asked is
+  under `ai_routes`. `name`: the router's name, which the channel's
+  `provider_name` reads (§6.4), the implementation's default when absent.
+- `serving`: how the AI channel is given what serves its turns, which the
+  implementation refuses as it builds it (§6.4, A provider per turn):
+  `both`, its `model` as its provider beside its `router`, or `neither`, no
+  provider and no router; absent, its router when it has one, its `model`
+  otherwise. A scenario that sets it requires `serving_arguments`.
 - `max_context_events`: the window of the agent's default memory, a sliding
   window of the room's latest events (§20.3, default 50).
 - `max_author_images`: how many of the newest author images a turn sends as
@@ -1204,7 +1249,9 @@ generation, the replacement event whose context's `system_prompt`,
 whose `tools` are
 those of the context the patch names, and then each tool `define` gives
 (`name`, `description`, `parameters`) in place of the tool of its name, or
-after them; on a round, what the hook does to the
+after them, and whose messages then hold each block of `turn_notes` added to
+the turn's notes, in order, through the implementation's `add_turn_note`
+(§6.4, Turn notes); on a round, what the hook does to the
 event in place (§6.4, Between two rounds): each name of `withdrawn`
 withdrawn, each text of `messages` added.
 
@@ -1467,6 +1514,7 @@ run's own kit when absent.
 | `emit_protocol_trace` | `trace`, a §5.14 record for a registered channel; its optional `raw` is text, null, or `{"base64": "..."}` for bytes | emits through the channel; the kit supplies the timestamp and dispatches the trace to its room's hooks (§9.2) |
 | `channel.on_trace` | `channel_id`, `callback` (a name), optional `protocols` (a list of protocol names, or null), `async` (false by default) and, with `async`, `gate` | registers a callback of that name with the channel's `on_trace` (§15.6), `protocols` as given: a sync function that records each trace it is handed as it is called, or with `async`, a coroutine function, which reaches `gate` when it names one, holding there until a step opens it, then records the trace; `expect.trace_callbacks` reads what it recorded; null |
 | `channel.trace_enabled` | `channel_id` | the channel's `trace_enabled` (§15.6), a boolean |
+| `channel.provider` | `channel_id` | what the registered channel says serves it (§6.1, §6.4): `provider`, the name of the provider an AI channel was given, null for one a router serves and for a channel that is no AI channel, and `provider_name`, the channel's `provider_name` |
 | `process_inbound` | `message` (an InboundMessage; its optional `session` uses the same form as `parse_voice_session`), `room_id` | an InboundResult: `event`, `blocked`, `duplicate`, `reason`, `error` (its message), `response_metadata`, `response_events`, `unavailable_targets`, `delivery_results`, `cancellation_reason` |
 | `process_inbound` with `defer_delivery: true` | as above | the InboundResult at the commit (§10.1 step 18); its completion handle is named by the call's `as` label |
 | `delivery.cancel` | `of`, the label of a deferred `process_inbound`; `reason` (default `caller_cancelled`), `timeout_ms` (default 5000) | the handle's InboundResult once the turns it cut are over (§10.1 Explicit delivery cancellation); a handle done returns its result unchanged |
@@ -2257,7 +2305,7 @@ stores a simulated plan nor derives its tool result from these observations.
 | `speak_turns` | Per scripted AI channel, the real speaking-policy inputs, in order; `[]` proves no call. The scripted-policy protocol above defines the snapshots. |
 | `classifier_calls` | Per AI channel with a classifier policy, and per setup strategy with a classifier dispatch as `<strategy>/dispatch`, each call its scripted classifier received, in order, recorded before its gate or failure: `state`, what it was asked about, as the implementation built it, and `questions`, each by name as Scripted agents writes a question |
 | `continuations` | Per channel, exact continuation callback inputs in invocation order; `[]` proves it was not called. |
-| `models` | Per scripted agent, each generation's `method` (`generate` or `generate_structured_stream`, recorded at the actual script reservation; absent for native Rust memory summarizers), and its request as its model received it, in order: the `messages` it carries, each `{role, text, parts, round}`, `text` its text parts joined (empty for a message with none, a tool's result among them), `parts` its text and image parts in order, each `{"text": ...}` or `{"image": url, "mime_type": ...}`, null for a message whose content is a text, `round` its reasoning, text and call parts in order, each `{"thinking": ..., "signature": ..., "redacted": ...}`, `{"text": ...}` or `{"call": id, "arguments": ..., "metadata": ...}`, null for a message whose content is a text, and the `tool_results`, each `{tool_call_id, name, content, is_error, references}`, `name` the tool of its call, `content` as the model reads it (a text, or a result's text and image parts in order, written as `parts` are), `is_error` whether it reads the call as failed, its `system_prompt`, its `temperature` and `max_tokens`, its `reasoning_effort`, `thinking_budget` and `enable_thinking`, its `response_schema` (null for none), `room` (the RoomContext snapshot, null when absent), `target_capabilities` (the outgoing transports' shared capabilities, null with no target) and `target_media_types` (their shared media types, compared as an unordered set), the `deferred_tools` names held unseen, the `reopened_tools` names referenced by synthetic opening exchanges, the `tools` it declares, by name: each one's position in the declaration, so that a scenario names those it asserts, declared or `$absent`, `tool_names`: their exact ordered list (including duplicates), `tool_definitions`: each declared tool's `description` and `parameters` as the model receives them, by name, and, for a model with a `chat_dialect`, `chat_messages`: the request as that rendering writes it on the wire, its system prompt first when it has one, each message's `role`, `content`, `tool_calls`, `tool_call_id`, `name` (a tool message's, under `names_tool_results`) and its dialect's reasoning field |
+| `models` | Per scripted agent, each generation's `method` (`generate`, `generate_structured_stream`, or `generate_stream` for a model with `stream_text_only`, recorded at the actual script reservation; absent for native Rust memory summarizers), and its request as its model received it, in order: the `messages` it carries, each `{role, text, parts, round}`, `text` its text parts joined (empty for a message with none, a tool's result among them), `parts` its text and image parts in order, each `{"text": ...}` or `{"image": url, "mime_type": ...}`, null for a message whose content is a text, `round` its reasoning, text and call parts in order, each `{"thinking": ..., "signature": ..., "redacted": ...}`, `{"text": ...}` or `{"call": id, "arguments": ..., "metadata": ...}`, null for a message whose content is a text, and the `tool_results`, each `{tool_call_id, name, content, is_error, references}`, `name` the tool of its call, `content` as the model reads it (a text, or a result's text and image parts in order, written as `parts` are), `is_error` whether it reads the call as failed, its `system_prompt`, its `temperature` and `max_tokens`, its `reasoning_effort`, `thinking_budget` and `enable_thinking`, its `response_schema` (null for none), `room` (the RoomContext snapshot, null when absent), `target_capabilities` (the outgoing transports' shared capabilities, null with no target) and `target_media_types` (their shared media types, compared as an unordered set), the `deferred_tools` names held unseen, the `reopened_tools` names referenced by synthetic opening exchanges, the `tools` it declares, by name: each one's position in the declaration, so that a scenario names those it asserts, declared or `$absent`, `tool_names`: their exact ordered list (including duplicates), `tool_definitions`: each declared tool's `description` and `parameters` as the model receives them, by name, and, for a model with a `chat_dialect`, `chat_messages`: the request as that rendering writes it on the wire, its system prompt first when it has one, each message's `role`, `content`, `tool_calls`, `tool_call_id`, `name` (a tool message's, under `names_tool_results`) and its dialect's reasoning field |
 | `acp_wire` | Per ACP channel, the requests and notifications its scripted ACP agent received, in order, each `{method, params}` (Scripted ACP agents) |
 | `acp_permissions` | Per ACP channel, actual replies to awaited permission requests, each `{session_id, tool_call_id, result}` or `error` (Scripted ACP agents) |
 | `executors` | Per executor of the setup, what it did, in order: `{call, channel_id, build}`, and `room_id` for a call about a room: `built` (a copy of the channel made, `build` counting them per executor and channel), `on_event` (with its `tools`: the names of the scripted agent's own tools, its `tools`, whose handler that turn ran on the executor, in the order called: a host's tool runs where its turn does, §10.6.5), `on_room_attached`, `on_room_detached`, `channel_call` (with its `verb`) and `close`. A detach from a room this build never saw let go of nothing and is not listed |
@@ -2361,12 +2409,16 @@ fails the scenario. A runner reads a call's arguments before it makes the call,
 and an argument it cannot read (a typo in the scenario) fails the scenario: it
 is never an `invalid_argument`. Only a refusal of the implementation's own
 validators is (roomkit: a pydantic `value_error`; roomkit-rs: a value type that
-refuses its value, a `ChannelId`).
+refuses its value, a `ChannelId`). A `register_channel` call builds its
+channel inside the call: the implementation's refusal to build it, by a
+value type it is made of (a channel type, a tool's name) or by its channel's
+constructor, is the call's `invalid_argument` too, never the runner's
+failure.
 
 | Name | RFC meaning | roomkit (Python) | roomkit-rs |
 |---|---|---|---|
 | `kit_closed` | A new operation refused once the kit's shutdown started (§12.10.4) | `KitClosedError` | `RoomKitError::KitClosed` |
-| `invalid_argument` | An argument refused before anything is read or written: the visibility `internal` (§7.3), a channel id the grammar refuses (§7.3), `standalone` on another type and an instruction's refusals on a direct injection (§10.1.1), a record naming another room (§10.5), a post from a channel that is not a host channel, a message on a host channel (§10.5), a host channel bound as an intelligence channel, a reserved room metadata key (§5.1), a hook registration §9.1 refuses, a tool set up on an agent under a name it serves already (§21.1), a tool set up for a channel whose turns do not take the owner's tools (§10.6.5), a strategy for a room that holds one, or that the strategy refuses (§19.7), `listen_only` or `talk_again` for a room holding no discussion (§19.7.5), content holding a sixth composite level (§5.3), a media URL the content model refuses (§6.4), a country code that is none, a channel's or one a number is written with (§5.7), a voice channel built with a diarizing recognizer behind a VAD or in batch mode, or naming speakers from a diarization stage it lacks or in batch mode (§12.2.3), a DTMF digit outside `0`-`9`, `*`, `#`, `A`-`D` or a duration outside 1 to 10000 ms (§12.3.6), a dialogue naming more speakers than the TTS voices or one its `voices` map lacks (§12.2), a plug into a conference channel's slot that holds a provider, a recording plugged into one with no recorder (§12.10.4), a conference channel built with a synthesizer and a speech-to-speech model, or plugged with one onto the other (§12.10.12), with a recognizer and lanes holding no VAD (§12.10.4), with a recording and no recorder or a recorder and no recording (§12.10.4), with a diarizing recognizer (§12.2.3), with the SEMANTIC interruption strategy (§12.10.5), or end-to-end encrypted with a recognizer or a recording, built or plugged (§12.10.2) | `ValueError` | `InboundError::{NotAHostChannel, InboundOnHostChannel, HostAsIntelligence, StandaloneOutsideInstruction, InternalVisibility}`, `Refused` with an instruction's reason, `LifecycleError::{InternalVisibility, HostAsIntelligence, ReservedMetadataKey}`, `MutationError::OtherRoom`, `KitError::{Config, Registration}`, `RoomKitError::ToolNameCollision`, a `ChannelId` refused, `ModelError::CompositeTooDeep` from `CompositeContent::new`, a URL `MediaContent::new` refuses, `InvalidCountryCode` from `CountryCode::new` |
+| `invalid_argument` | An argument refused before anything is read or written: the visibility `internal` (§7.3), a channel id the grammar refuses (§7.3), `standalone` on another type and an instruction's refusals on a direct injection (§10.1.1), a record naming another room (§10.5), a post from a channel that is not a host channel, a message on a host channel (§10.5), a host channel bound as an intelligence channel, a reserved room metadata key (§5.1), a hook registration §9.1 refuses, a channel type outside the open-name grammar (§6.2), a tool whose name no vendor accepts (§6.7), an AI channel given two host tools under one name or one under a name it serves (§21.1), or both a provider and a router, or neither (§6.4), a channel that steers its room turns without serializing them (§6.4), a tool set up on an agent under a name it serves already (§21.1), a tool set up for a channel whose turns do not take the owner's tools (§10.6.5), a strategy for a room that holds one, or that the strategy refuses (§19.7), `listen_only` or `talk_again` for a room holding no discussion (§19.7.5), content holding a sixth composite level (§5.3), a media URL the content model refuses (§6.4), a country code that is none, a channel's or one a number is written with (§5.7), a voice channel built with a diarizing recognizer behind a VAD or in batch mode, or naming speakers from a diarization stage it lacks or in batch mode (§12.2.3), a DTMF digit outside `0`-`9`, `*`, `#`, `A`-`D` or a duration outside 1 to 10000 ms (§12.3.6), a dialogue naming more speakers than the TTS voices or one its `voices` map lacks (§12.2), a plug into a conference channel's slot that holds a provider, a recording plugged into one with no recorder (§12.10.4), a conference channel built with a synthesizer and a speech-to-speech model, or plugged with one onto the other (§12.10.12), with a recognizer and lanes holding no VAD (§12.10.4), with a recording and no recorder or a recorder and no recording (§12.10.4), with a diarizing recognizer (§12.2.3), with the SEMANTIC interruption strategy (§12.10.5), or end-to-end encrypted with a recognizer or a recording, built or plugged (§12.10.2) | `ValueError` | `InboundError::{NotAHostChannel, InboundOnHostChannel, HostAsIntelligence, StandaloneOutsideInstruction, InternalVisibility}`, `Refused` with an instruction's reason, `LifecycleError::{InternalVisibility, HostAsIntelligence, ReservedMetadataKey}`, `MutationError::OtherRoom`, `KitError::{Config, Registration}`, `RoomKitError::ToolNameCollision`, a `ChannelId` refused, a `ChannelType` refused, the `AiError` an AI channel's construction returns, `ModelError::CompositeTooDeep` from `CompositeContent::new`, a URL `MediaContent::new` refuses, `InvalidCountryCode` from `CountryCode::new` |
 | `channel_not_registered` | The channel named is not registered (§10.1 step 1, §10.5) | `ChannelNotRegisteredError` | `InboundError::UnknownChannel`, `KitError::UnknownChannel` |
 | `room_not_found` | No such room, or another organization's (§17.2) | `RoomNotFoundError` | `InboundError::{RoomNotFound, OtherOrganization}`, `LifecycleError::RoomNotFound`, `MutationError::RoomNotFound`, `RoomKitError::RoomNotFound`, `StoreError::RoomNotFound` |
 | `channel_not_bound` | The room does not bind the channel: a direct injection or a post from it (§10.5), a detach or a binding change of it (§7.2) | `ChannelNotFoundError`; `detach_channel()` answering `False` | `Refused { reason: "source_unbound" }`, `LifecycleError::ChannelNotBound` |
