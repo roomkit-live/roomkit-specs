@@ -1959,3 +1959,12 @@ class SchemaTests(unittest.TestCase):
                 candidate.setdefault("setup", {})
                 change(candidate)
                 self.assertEqual(validator.is_valid(candidate), valid)
+        for channel, valid in (
+            ({"id": "a", "type": "ai", "model": None}, False),
+            ({"id": "a", "type": "ai", "takes_owner_tools": False}, False),
+            ({"id": "a", "type": "ai", "declared": True, "takes_owner_tools": False}, True),
+        ):
+            with self.subTest(channel=channel):
+                candidate = json.loads(fixture.read_text())
+                candidate["setup"] = {"channels": [channel]}
+                self.assertEqual(validator.is_valid(candidate), valid)

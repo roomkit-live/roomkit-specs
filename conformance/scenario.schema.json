@@ -1310,6 +1310,24 @@
         ],
         "serving": [
           "model"
+        ],
+        "takes_owner_tools": [
+          "declared"
+        ]
+      },
+      "if": {
+        "required": [
+          "model"
+        ],
+        "properties": {
+          "model": {
+            "type": "null"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "agent"
         ]
       },
       "dependentSchemas": {

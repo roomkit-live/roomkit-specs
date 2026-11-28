@@ -1561,7 +1561,7 @@ run's own kit when absent.
 | `close_room`, `archive_room` | `room_id` | the room |
 | `pause_room`, `resume_room`, `reopen_room` | `room_id` | the room after the integrator's transition; a status it cannot leave, `transition_refused` (§5.1) |
 | `send_greeting` | `room_id`, optional `channel_id`, `agent_id`, `greeting` | null: the agent's greeting, or `greeting`, stored as its event and delivered (§19.1) |
-| `agent.build_identity_block` | `channel_id`, a scripted agent with an `agent` identity, optional `language` | the agent's `build_identity_block(language)` (§19.1): its identity block, in that language over its own, null for none |
+| `agent.build_identity_block` | `channel_id`, a scripted agent with an `agent` identity the kit holds live (not `declared`), optional `language` | the agent's `build_identity_block(language)` (§19.1): its identity block, in that language over its own, null for none |
 | `get_room`, `list_bindings` | `room_id` | the room, or its bindings, through the public API in any room status |
 | `get_binding` | `room_id`, `channel_id` | the binding; an unbound channel, `channel_not_bound` |
 | `list_members` | `room_id`, `include_left` (false) | ACTIVE members by default; with `include_left`, every member |

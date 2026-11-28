@@ -8,7 +8,7 @@
   "requirements": [
     "RK-19.7-055"
   ],
-  "notes": "The scripted strategy's uninstall raises (README, Setup, `strategies`, `uninstall.fail`). Cited in part: the failure is logged, which no scenario reads. Python: core/framework.py _uninstall_closed (logs the failure and goes on).",
+  "notes": "The scripted strategy's uninstall step posts a status, then raises (README, Setup, `strategies`, `uninstall.do` and `uninstall.fail`): the close took the strategy back, its step ran, and its failure leaves the room closed. Cited in part: the failure is logged, which no scenario reads. Python: core/framework.py _uninstall_closed (logs the failure and goes on).",
   "setup": {
     "channels": [
       {
@@ -31,6 +31,14 @@
       {
         "id": "s",
         "uninstall": {
+          "do": [
+            {
+              "call": "status.post",
+              "agent_id": "s",
+              "action": "uninstall",
+              "status": "info"
+            }
+          ],
           "fail": "cleanup failed"
         }
       }
@@ -60,6 +68,19 @@
           "id": "r1",
           "status": "closed"
         }
+      }
+    },
+    {
+      "call": "status.recent",
+      "agent_id": "s",
+      "expect": {
+        "result": [
+          {
+            "agent_id": "s",
+            "action": "uninstall",
+            "status": "info"
+          }
+        ]
       }
     }
   ]

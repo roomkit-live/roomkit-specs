@@ -9,7 +9,7 @@
   "requirements": [
     "RK-19.7.4-007"
   ],
-  "notes": "The reviewer is held by its declaration, which says its turns take no owner tools (README, Setup, `takes_owner_tools`), and runs on an executor. Its first review says APPROVED and its second a verdict's JSON: neither approves. Python: orchestration/strategies/loop.py (judged only for a reviewer that takes owner tools); tests/test_declared_strategies.py::test_a_reviewer_whose_turns_take_no_owner_tools_approves_nothing. Rust: crates/roomkit/tests/review_loop.rs::a_reviewer_whose_turns_take_no_owner_tools_approves_nothing.",
+  "notes": "The reviewer is held by its declaration, which says its turns take no owner tools (README, Setup, `takes_owner_tools`), and runs on an executor. It is asked once per iteration: its first review says APPROVED and its second a verdict's JSON, and neither approves. Python: orchestration/strategies/loop.py (judged only for a reviewer that takes owner tools); tests/test_declared_strategies.py::test_a_reviewer_whose_turns_take_no_owner_tools_approves_nothing. Rust: crates/roomkit/tests/review_loop.rs::a_reviewer_whose_turns_take_no_owner_tools_approves_nothing.",
   "setup": {
     "channels": [
       {
@@ -44,12 +44,6 @@
           "rounds": [
             {
               "text": "APPROVED"
-            },
-            {
-              "text": "APPROVED"
-            },
-            {
-              "text": "{\"approved\": true, \"feedback\": \"\"}"
             },
             {
               "text": "{\"approved\": true, \"feedback\": \"\"}"
