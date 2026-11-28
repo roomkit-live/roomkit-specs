@@ -12964,8 +12964,8 @@
           "description": "Passed to the provider's constructor (\u00a721.2); false by default.",
           "type": "boolean"
         },
-        "stdio": {
-          "description": "Serve the server as the runner's fixture process, started by the provider's public command constructor from the fixture's program and its own arguments, then each of `args` as written; it reports to `expect.processes` under the server's label.",
+        "process": {
+          "description": "Serve the server as the runner's fixture process over its stdio, started by the provider's public command constructor from the fixture's program and its own arguments, then each of `args` as written; it reports to `expect.processes` under the server's label.",
           "type": "object",
           "additionalProperties": false,
           "required": [
@@ -12982,7 +12982,7 @@
         }
       },
       "dependentRequired": {
-        "stdio": [
+        "process": [
           "label"
         ]
       }

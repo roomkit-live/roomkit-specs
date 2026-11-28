@@ -10,7 +10,7 @@
     "RK-21.2-022",
     "RK-21.2-030"
   ],
-  "notes": "Python: tools/mcp.py (_output_schemas) and _mcp_result.check_structured_content, tests/test_mcp_listing.py::test_a_listed_tool_that_breaks_its_output_schema_fails; roomkit-rs: roomkit-mcp structured.rs, listing.rs. Four tools, listed once at connect, two schemas: other's result would break the schema the three others were listed with, so its success shows each tool keeps its own. The server sends each result as scripted, validating nothing. What the model reads of a failure is the implementation's; that it fails, and is no refusal, is observed.",
+  "notes": "Python: tools/mcp.py (_output_schemas) and _mcp_result.check_structured_content, tests/test_mcp_listing.py::test_a_listed_tool_that_breaks_its_output_schema_fails; roomkit-rs does not implement it yet (RMK-2255). Four tools, listed once at connect, two schemas: other's result would break the schema the three others were listed with, so its success shows each tool keeps its own. The server sends each result as scripted, validating nothing. What the model reads of a failure is the implementation's; that it fails, and is no refusal, is observed.",
   "setup": {
     "channels": [
       {

@@ -25437,6 +25437,7 @@
       "acp/thinking-cancelled-prompt-closes-window": "e85668243d1c42a6ac7e584ae4105b67f60b2ced0327b59260a64832c6019fd3"
     },
     "RK-A.9.1-031": {
+      "acp/a-channel-given-a-command-spawns-its-agent-and-speaks-acp-over-its-stdio": "1ca4f409a7f8541a4c324708ab8a22edfbbfd248c723a7ce532e3c3897d35134",
       "acp/a-close-closes-the-session-of-each-room": "1ca4f409a7f8541a4c324708ab8a22edfbbfd248c723a7ce532e3c3897d35134"
     },
     "RK-A.9.1-032": {

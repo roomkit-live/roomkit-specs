@@ -8,7 +8,7 @@
   "requirements": [
     "RK-21.2-042"
   ],
-  "notes": "Python: channels/_server_instructions.py server_instructions_block, tests/test_mcp_server_instructions.py::test_a_server_that_published_nothing_adds_nothing; roomkit-rs: roomkit-ai server_instructions.rs. The agent serves docs, which publishes instructions when it connects, and the host names files with null and crm with blank text: the system prompt is the agent's own, whole.",
+  "notes": "Python: channels/_server_instructions.py server_instructions_block, tests/test_mcp_server_instructions.py::test_a_server_that_published_nothing_adds_nothing; roomkit-rs: roomkit-ai server_instructions.rs. The agent serves docs, which publishes instructions when it connects, and the host names files with null, crm with blank text and wiki with empty text: the system prompt is the agent's own, whole.",
   "setup": {
     "channels": [
       {
@@ -29,7 +29,8 @@
         "system_prompt": "You are the files agent.",
         "server_instructions": {
           "files": null,
-          "crm": "  \n  "
+          "crm": "  \n  ",
+          "wiki": ""
         },
         "mcp_servers": [
           {

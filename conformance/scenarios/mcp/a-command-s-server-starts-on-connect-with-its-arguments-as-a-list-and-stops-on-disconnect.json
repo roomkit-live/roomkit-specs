@@ -9,7 +9,7 @@
     "RK-21.2-005",
     "RK-21.2-006"
   ],
-  "notes": "Python: tools/mcp.py MCPToolProvider.from_command, tests/test_mcp_constructor.py::test_direct_stdio_copies_arguments_and_reads_the_retained_environment_on_entry; roomkit-rs: roomkit-mcp command.rs, process.rs. The server is the runner's fixture process, started once as its provider connects before the run, serving the turn's call, and ended once the provider disconnects after it. Its arguments carry what a shell would expand or split (a variable, a glob, a separator, a substitution, quotes and spaces), received as written. The grace before a stop terminates the process is RK-21.2-009's.",
+  "notes": "Python: tools/mcp.py MCPToolProvider.from_command, tests/test_mcp_constructor.py::test_direct_stdio_copies_arguments_and_reads_the_retained_environment_on_entry; roomkit-rs: roomkit-mcp command.rs, process.rs. The server is the runner's fixture process, started once, as its provider is built and connected before the run, serving the turn's call, and ended once the provider disconnects after it: a start at construction is not told apart from one at connect. Its arguments carry what a shell would expand or split (a variable, a glob, a separator, a substitution, quotes and spaces), received as written. The grace before a stop terminates the process is RK-21.2-009's.",
   "setup": {
     "channels": [
       {
@@ -41,7 +41,7 @@
         "mcp_servers": [
           {
             "label": "files",
-            "stdio": {
+            "process": {
               "args": [
                 "$HOME",
                 "two words",

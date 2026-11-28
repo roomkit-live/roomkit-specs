@@ -1047,22 +1047,22 @@ scripted.
   constructor (false by default). A tool also takes `output_schema`, the
   output schema it is listed with (none when absent), and answers with
   `content` in place of `returns`: the result's content blocks as MCP
-  writes them on the wire, each a fixture's shorthand for a long one with
-  `text_chars: n` in place of a text block's `text` (n characters `x`) or
-  `data_chars: n` in place of an image's or audio's `data` (n characters
-  `A`, a valid base64 when n is a multiple of 4); and
+  writes them on the wire, where a block may give a fixture's shorthand
+  for a long value, `text_chars: n` in place of a text block's `text` (n
+  characters `x`) or `data_chars: n` in place of an image's or audio's
+  `data` (n characters `A`, a valid base64 when n is a multiple of 4); and
   `structured_content`, the result's `structuredContent`, an object
   (none when absent), beside its `returns` or `content`. The server sends
   them as written, validating nothing.
-  `stdio: {args}` serves the server as the runner's **fixture process**,
-  which needs a `label`: a harmless process the runner ships, started by
-  the provider's public command constructor (`from_command`) from the
-  fixture's program and its own arguments, then each of `args` as
-  written, and stopped by the provider; it serves the server as above,
-  and reports to the run the arguments it received after its own, the
-  variables of its environment a scenario names, and its exit
-  (`expect.processes`, under the server's label). Without `stdio`, the
-  runner serves the server as it chooses.
+  `process: {args}` serves the server as the runner's **fixture
+  process**, which needs a `label`: a harmless process the runner ships,
+  started by the provider's public command constructor (`from_command`)
+  from the fixture's program and its own arguments, then each of `args` as
+  written, and stopped by the provider; it serves the server as above over
+  its stdio, and reports to the run the arguments it received after its
+  own and its exit (`expect.processes`, under the server's label, its
+  `env` empty). Without `process`, the runner serves the server as it
+  chooses.
   `expect.mcp_calls`, under each server's label: each `tools/call` request
   the server received, in order: `{name, arguments, _meta}`, `_meta` the
   request's as it was sent, `{}` for none.
@@ -1409,7 +1409,8 @@ that both runners check the same messages.
   what it reports. `acp.env` and `acp.inherit_env` are passed to the
   constructor, none when absent. `acp.cwd` is the process's working
   directory too, so it names a directory that exists. The `acp.agent` and
-  `acp.transport` members configure no process.
+  `acp.transport` members configure no process. A channel with `process`
+  takes no `acp_disconnect` step and no executor build.
 - `acp.reach`: what the channel's constructor is given, which it refuses
   as it builds it (§A.9.1): `both`, the fixture agent's `command` (which
   needs `process`) and the runner's transport; `neither`, no command and
@@ -1486,8 +1487,9 @@ MCP server's label): each time the process was started, in order,
 fixture's own, as it received them; `env`, each variable of its environment
 the scenario names (the keys of the channel's `env`, the names of its
 `inherit_env`), with its value, null for one it lacks; `exited`, whether it
-ended, read once the kit and the servers were closed (a runner waits 5 s at
-most for its end).
+ended on its own once its input closed, read once the kit and the servers
+were closed (a runner waits 5 s at most for its end): a fixture process
+stopped by a signal reports no end.
 
 `expect.acp_mcp_requests`, per ACP channel: exact room identifiers passed to
 its MCP callback, in invocation order before any gate. A fixed list records
@@ -2530,7 +2532,7 @@ failure.
 | Name | RFC meaning | roomkit (Python) | roomkit-rs |
 |---|---|---|---|
 | `kit_closed` | A new operation refused once the kit's shutdown started (§12.10.4) | `KitClosedError` | `RoomKitError::KitClosed` |
-| `invalid_argument` | An argument refused before anything is read or written: the visibility `internal` (§7.3), a channel id the grammar refuses (§7.3), `standalone` on another type and an instruction's refusals on a direct injection (§10.1.1), a record naming another room (§10.5), a post from a channel that is not a host channel, a message on a host channel (§10.5), a host channel bound as an intelligence channel, a reserved room metadata key (§5.1), a hook registration §9.1 refuses, a channel type outside the open-name grammar (§6.2), a tool whose name no vendor accepts (§6.7), an AI channel given two host tools under one name or one under a name it serves (§21.1), or both a provider and a router, or neither (§6.4), a channel that steers its room turns without serializing them (§6.4), a tool set up on an agent under a name it serves already (§21.1), a tool set up for a channel whose turns do not take the owner's tools (§10.6.5), a strategy for a room that holds one, or that the strategy refuses (§19.7), `listen_only` or `talk_again` for a room holding no discussion (§19.7.5), content holding a sixth composite level (§5.3), a media URL the content model refuses (§6.4), a country code that is none, a channel's or one a number is written with (§5.7), a voice channel built with a diarizing recognizer behind a VAD or in batch mode, or naming speakers from a diarization stage it lacks or in batch mode (§12.2.3), a DTMF digit outside `0`-`9`, `*`, `#`, `A`-`D` or a duration outside 1 to 10000 ms (§12.3.6), a dialogue naming more speakers than the TTS voices or one its `voices` map lacks (§12.2), a plug into a conference channel's slot that holds a provider, a recording plugged into one with no recorder (§12.10.4), a conference channel built with a synthesizer and a speech-to-speech model, or plugged with one onto the other (§12.10.12), with a recognizer and lanes holding no VAD (§12.10.4), with a recording and no recorder or a recorder and no recording (§12.10.4), with a diarizing recognizer (§12.2.3), with the SEMANTIC interruption strategy (§12.10.5), or end-to-end encrypted with a recognizer or a recording, built or plugged (§12.10.2), an MCP tool provider refused at its construction (§21.2) | `ValueError` | `InboundError::{NotAHostChannel, InboundOnHostChannel, HostAsIntelligence, StandaloneOutsideInstruction, InternalVisibility}`, `Refused` with an instruction's reason, `LifecycleError::{InternalVisibility, HostAsIntelligence, ReservedMetadataKey}`, `MutationError::OtherRoom`, `KitError::{Config, Registration}`, `RoomKitError::ToolNameCollision`, a `ChannelId` refused, a `ChannelType` refused, the `AiError` an AI channel's construction returns, the `AcpError` an ACP channel's construction returns, `ModelError::CompositeTooDeep` from `CompositeContent::new`, a URL `MediaContent::new` refuses, `InvalidCountryCode` from `CountryCode::new`, `McpError::Configuration` from an `McpToolProvider` constructor |
+| `invalid_argument` | An argument refused before anything is read or written: the visibility `internal` (§7.3), a channel id the grammar refuses (§7.3), `standalone` on another type and an instruction's refusals on a direct injection (§10.1.1), a record naming another room (§10.5), a post from a channel that is not a host channel, a message on a host channel (§10.5), a host channel bound as an intelligence channel, a reserved room metadata key (§5.1), a hook registration §9.1 refuses, a channel type outside the open-name grammar (§6.2), a tool whose name no vendor accepts (§6.7), an AI channel given two host tools under one name or one under a name it serves (§21.1), or both a provider and a router, or neither (§6.4), a channel that steers its room turns without serializing them (§6.4), a tool set up on an agent under a name it serves already (§21.1), a tool set up for a channel whose turns do not take the owner's tools (§10.6.5), a strategy for a room that holds one, or that the strategy refuses (§19.7), `listen_only` or `talk_again` for a room holding no discussion (§19.7.5), content holding a sixth composite level (§5.3), a media URL the content model refuses (§6.4), a country code that is none, a channel's or one a number is written with (§5.7), a voice channel built with a diarizing recognizer behind a VAD or in batch mode, or naming speakers from a diarization stage it lacks or in batch mode (§12.2.3), a DTMF digit outside `0`-`9`, `*`, `#`, `A`-`D` or a duration outside 1 to 10000 ms (§12.3.6), a dialogue naming more speakers than the TTS voices or one its `voices` map lacks (§12.2), a plug into a conference channel's slot that holds a provider, a recording plugged into one with no recorder (§12.10.4), a conference channel built with a synthesizer and a speech-to-speech model, or plugged with one onto the other (§12.10.12), with a recognizer and lanes holding no VAD (§12.10.4), with a recording and no recorder or a recorder and no recording (§12.10.4), with a diarizing recognizer (§12.2.3), with the SEMANTIC interruption strategy (§12.10.5), or end-to-end encrypted with a recognizer or a recording, built or plugged (§12.10.2), an MCP tool provider refused at its construction (§21.2), an AI channel given server instructions under a label that is not an identifier (§21.2), an ACP channel given both a command and a transport, or neither (§A.9.1) | `ValueError` | `InboundError::{NotAHostChannel, InboundOnHostChannel, HostAsIntelligence, StandaloneOutsideInstruction, InternalVisibility}`, `Refused` with an instruction's reason, `LifecycleError::{InternalVisibility, HostAsIntelligence, ReservedMetadataKey}`, `MutationError::OtherRoom`, `KitError::{Config, Registration}`, `RoomKitError::ToolNameCollision`, a `ChannelId` refused, a `ChannelType` refused, the `AiError` an AI channel's construction returns, the `AcpError` an ACP channel's construction returns, `ModelError::CompositeTooDeep` from `CompositeContent::new`, a URL `MediaContent::new` refuses, `InvalidCountryCode` from `CountryCode::new`, `McpError::Configuration` from an `McpToolProvider` constructor |
 | `channel_not_registered` | The channel named is not registered (§10.1 step 1, §10.5) | `ChannelNotRegisteredError` | `InboundError::UnknownChannel`, `KitError::UnknownChannel` |
 | `room_not_found` | No such room, or another organization's (§17.2) | `RoomNotFoundError` | `InboundError::{RoomNotFound, OtherOrganization}`, `LifecycleError::RoomNotFound`, `MutationError::RoomNotFound`, `RoomKitError::RoomNotFound`, `StoreError::RoomNotFound` |
 | `channel_not_bound` | The room does not bind the channel: a direct injection or a post from it (§10.5), a detach or a binding change of it (§7.2) | `ChannelNotFoundError`; `detach_channel()` answering `False` | `Refused { reason: "source_unbound" }`, `LifecycleError::ChannelNotBound` |

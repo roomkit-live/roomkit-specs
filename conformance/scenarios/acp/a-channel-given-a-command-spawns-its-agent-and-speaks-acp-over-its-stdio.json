@@ -8,9 +8,10 @@
   ],
   "requirements": [
     "RK-A.9.1-003",
-    "RK-A.9.1-004"
+    "RK-A.9.1-004",
+    "RK-A.9.1-031"
   ],
-  "notes": "Python: channels/acp_transport.py StdioACPTransport, tests/test_channels/test_acp.py; roomkit-rs: roomkit-acp stdio.rs, process.rs. The agent is the runner's fixture agent: it receives its arguments as written (a variable, a glob, a separator, a substitution, spaces), answers the prompt over its stdout, and ends once the kit closes the channel.",
+  "notes": "Python: channels/acp_transport.py StdioACPTransport, tests/test_channels/test_acp.py; roomkit-rs: roomkit-acp stdio.rs, process.rs. The agent is the runner's fixture agent: it receives its arguments as written (a variable, a glob, a separator, a substitution, spaces), answers the prompt over its stdout, and ends once the kit closes the channel, which releases its process (RK-A.9.1-031, its process part: the sessions' part is cited elsewhere).",
   "setup": {
     "channels": [
       {

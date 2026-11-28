@@ -258,7 +258,7 @@ class SchemaTests(unittest.TestCase):
                     del step[drop]
                 self.assertEqual(validator.is_valid(scenario), valid)
 
-    def test_an_mcp_tool_answers_with_returns_or_content_and_a_stdio_server_needs_a_label(
+    def test_an_mcp_tool_answers_with_returns_or_content_and_a_process_server_needs_a_label(
         self,
     ) -> None:
         schema = json.loads((ROOT / "scenario.schema.json").read_text())
