@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "8056d548f29c869136db8755bda7fd75d96b84de2c0131e9fbab67aba158624a",
-  "corpus_sha256": "e180b363a12ede412de843c2958bb54a13b8e3a36e03418dc85405097d574958",
+  "corpus_sha256": "e9683362e060bf429567057d459dc404be5e4c47a109d0bd5e6afc5348854cba",
   "python_commit": "49f123680f443c1d81841d7a194929d2f53fc03b",
-  "scenario_count": 4447,
+  "scenario_count": 4460,
   "sections": [
     {
       "section": "0",
@@ -1625,6 +1625,7 @@
         "orchestration/a-first-pass-cut-while-its-call-runs-records-on-none-of-its-rows",
         "orchestration/a-first-pass-that-wrote-no-text-records-on-none-of-its-rows",
         "orchestration/a-forged-mark-under-a-look-alike-bracket-or-a-hidden-mark-is-replaced",
+        "orchestration/a-handoff-s-summary-reaches-its-target-s-next-turn-under-the-caller-s-id",
         "orchestration/a-loop-orders-its-serialized-producer-s-generations-itself",
         "orchestration/a-loop-whose-producer-fails-after-a-tool-round-gives-its-error-not-a-cut",
         "orchestration/a-loop-whose-producer-is-cut-after-an-output-answers-that-output-not-approved",
@@ -5746,6 +5747,7 @@
         "greeting/send-greeting-speaks-for-a-declared-agent",
         "host/a-turn-s-host-leaves-the-implementation-s-own-room-keys-unwritten",
         "kit-executor/a-channel-declared-while-a-kit-turn-hook-could-fire-for-it-is-refused",
+        "orchestration/a-handoff-handler-with-no-realtime-channel-takes-declared-agents",
         "realtime/a-realtime-pipeline-refuses-an-agent-held-by-its-declaration-alone",
         "rooms/a-declared-agent-binds-as-an-intelligence-channel-only"
       ]
@@ -6047,6 +6049,7 @@
         "inputs/a-request-still-open-when-its-turn-ends-is-withdrawn",
         "inputs/a-request-whose-call-is-cut-is-withdrawn",
         "inputs/the-kit-answers-a-turn-s-request",
+        "orchestration/a-declared-reviewer-whose-turns-take-no-owner-tools-approves-nothing",
         "orchestration/a-supervisor-s-own-tools-stay-its-own",
         "permissions/work-that-leaves-a-scoped-cascade-is-not-scoped",
         "tasks/a-failed-task-keeps-the-error-its-worker-s-turn-raised",
@@ -9519,8 +9522,8 @@
         "unmapped": 40
       },
       "decided_gaps": {
-        "phase6": 2,
-        "step": 2
+        "phase6": 1,
+        "step": 1
       },
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
@@ -9556,6 +9559,8 @@
         "orchestration/a-handoff-greeting-takes-the-handler-s-event-channel",
         "orchestration/a-handoff-greeting-with-nothing-to-say-stores-nothing",
         "orchestration/a-handoff-s-language-change-writes-the-agent-s-identity-in-that-language",
+        "orchestration/a-supervisor-without-a-model-runs-its-sequential-team-unsupervised",
+        "orchestration/an-agent-builds-its-identity-block-in-the-language-it-is-given",
         "orchestration/an-agent-s-turn-prompt-ends-with-its-identity",
         "realtime/a-pipeline-session-s-prompt-ends-with-its-agent-s-identity"
       ]
@@ -9692,9 +9697,7 @@
       "mapping": {
         "unmapped": 21
       },
-      "decided_gaps": {
-        "step": 1
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "orchestration/a-conversation-pipeline-routes-each-phase-to-its-agent",
@@ -9703,6 +9706,7 @@
         "orchestration/a-pipeline-s-supervisor-is-asked-beside-each-stage",
         "orchestration/a-room-held-for-a-human-asks-no-supervisor-without-an-address",
         "orchestration/a-router-asks-its-default-agent-alone",
+        "orchestration/a-router-rule-s-custom-predicate-reads-the-event-its-context-and-the-state",
         "orchestration/a-router-s-install-hooks-at-its-priority",
         "orchestration/a-router-with-nothing-to-route-asks-every-agent",
         "orchestration/a-rule-matches-the-channels-a-message-comes-from",
@@ -9764,8 +9768,7 @@
         "unmapped": 46
       },
       "decided_gaps": {
-        "phase6": 3,
-        "step": 2
+        "phase6": 3
       },
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
@@ -9777,6 +9780,7 @@
         "orchestration/a-handoff-greeting-is-the-active-agent-s-line",
         "orchestration/a-handoff-greeting-takes-the-handler-s-event-channel",
         "orchestration/a-handoff-greeting-with-nothing-to-say-stores-nothing",
+        "orchestration/a-handoff-handler-with-no-realtime-channel-takes-declared-agents",
         "orchestration/a-handoff-hands-the-room-to-its-target",
         "orchestration/a-handoff-keeps-to-the-allowed-transitions",
         "orchestration/a-handoff-picks-its-target-and-its-phase",
@@ -9785,6 +9789,7 @@
         "orchestration/a-handoff-s-language-change-writes-the-agent-s-identity-in-that-language",
         "orchestration/a-handoff-s-language-is-the-room-s-state",
         "orchestration/a-handoff-s-record-reaches-the-room-s-transports",
+        "orchestration/a-handoff-s-summary-reaches-its-target-s-next-turn-under-the-caller-s-id",
         "orchestration/a-handoff-to-a-room-s-transport-is-refused",
         "orchestration/a-handoff-to-an-agent-in-no-stage-is-refused",
         "orchestration/a-handoff-to-an-agent-the-room-does-not-hold-is-refused",
@@ -9815,8 +9820,7 @@
         "unmapped": 65
       },
       "decided_gaps": {
-        "phase6": 2,
-        "step": 1
+        "phase6": 2
       },
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
@@ -9849,6 +9853,7 @@
         "orchestration/a-room-created-with-a-strategy-is-announced-once-it-is-installed",
         "orchestration/a-room-holds-one-strategy-at-a-time",
         "orchestration/a-room-s-handoff-tool-names-its-targets-in-that-room-alone",
+        "orchestration/a-room-whose-strategy-fails-to-be-taken-back-is-closed-all-the-same",
         "orchestration/a-router-s-install-hooks-at-its-priority",
         "orchestration/a-supervised-team-s-digest-names-who-asked-for-its-task",
         "orchestration/a-supervisor-install-refused-halfway-sets-nothing-up",
@@ -9943,9 +9948,7 @@
         "mapped_partial": 2,
         "unmapped": 55
       },
-      "decided_gaps": {
-        "step": 1
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "ai-router/a-worker-s-turn-inside-a-supervisor-s-asks-its-own-router",
@@ -9983,6 +9986,7 @@
         "orchestration/a-supervisor-s-worker-tool-hands-the-model-the-worker-s-result",
         "orchestration/a-supervisor-s-worker-tool-reads-a-failed-worker-as-failed",
         "orchestration/a-supervisor-s-workers-share-the-channels-it-names",
+        "orchestration/a-supervisor-without-a-model-runs-its-sequential-team-unsupervised",
         "orchestration/a-team-call-another-person-asks-for-within-the-window-runs-the-team-again",
         "orchestration/a-team-call-its-bound-cuts-posts-each-worker-cancelled",
         "orchestration/a-team-cut-after-announcement-reports-only-what-started",
@@ -10033,11 +10037,11 @@
         "unmapped": 31
       },
       "decided_gaps": {
-        "phase6": 11,
-        "step": 1
+        "phase6": 11
       },
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
+        "orchestration/a-declared-reviewer-whose-turns-take-no-owner-tools-approves-nothing",
         "orchestration/a-loop-leaves-its-producer-the-events-that-are-no-task",
         "orchestration/a-loop-orders-its-serialized-producer-s-generations-itself",
         "orchestration/a-loop-out-of-iterations-answers-its-last-output-not-approved",
@@ -10066,9 +10070,7 @@
         "mapped_partial": 4,
         "unmapped": 197
       },
-      "decided_gaps": {
-        "step": 1
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "discussion/a-bot-or-a-delivery-naming-an-agent-queues-it-at-the-back",
@@ -10229,6 +10231,7 @@
         "discussion/discussion-regeneration-preserves-refusal-order-in-a-loaded-room",
         "discussion/done-ends-the-discussion-before-the-next-turn",
         "discussion/each-turn-s-notes-list-the-room-s-tasks",
+        "discussion/every-agent-s-memory-is-handed-a-committed-message-at-once",
         "discussion/everyone-opens-in-the-host-s-order",
         "discussion/everyone-orders-and-bounds-the-candidates",
         "discussion/front-requests-are-served-in-the-order-they-came",
@@ -10323,9 +10326,7 @@
       "mapping": {
         "unmapped": 21
       },
-      "decided_gaps": {
-        "step": 4
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "host/a-turn-s-host-acts-for-its-room-alone",
@@ -10333,9 +10334,12 @@
         "kit-close/work-a-source-s-health-check-starts-is-no-read-once-the-kit-closed",
         "orchestration/a-review-that-says-nothing-or-fails-approves-nothing",
         "orchestration/a-supervisor-s-background-team-ends-with-the-kit-s-close",
+        "status/a-post-returns-before-its-subscribers-ran-and-a-post-async-once-they-did",
         "status/a-status-hook-s-call-is-as-deep-as-the-poster",
         "status/a-status-reaches-the-hooks-of-the-room-it-names",
+        "status/a-subscriber-is-handed-each-entry-until-it-unsubscribes",
         "status/a-task-the-close-cuts-reaches-the-status-hooks-before-the-store-is-sealed",
+        "status/has-completed-reads-the-last-fifty-completed-entries",
         "status/observers-start-in-firing-order-while-earlier-bodies-wait",
         "status/recent-reads-the-newest-entries-by-agent-and-status",
         "status/the-bus-reads-its-recent-entries-as-text",
@@ -10457,9 +10461,7 @@
         "mapped_partial": 1,
         "unmapped": 40
       },
-      "decided_gaps": {
-        "step": 2
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "instructions/a-memory-s-window-does-not-count-a-kept-instruction",
@@ -10506,6 +10508,8 @@
         "memory/a-summary-is-not-carried-into-a-room-created-again",
         "memory/a-summary-set-before-an-assistant-turn-is-one-of-the-messages-at-the-next-compaction",
         "memory/a-summary-stands-for-the-older-turns",
+        "memory/a-summary-unread-for-its-cache-time-is-forgotten",
+        "memory/a-turn-s-footprint-is-readable-to-its-memory-as-it-reads",
         "memory/an-ambiguous-input-only-compacts-new-tool-results",
         "memory/an-ambiguous-input-refuses-an-unsafe-compaction",
         "memory/an-ambiguous-input-relieves-overflow-with-new-tool-results",
@@ -38176,12 +38180,7 @@
       "id": "RK-19.1-009",
       "section": "19.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1925",
-        "note": "Expose the public identity builder with a caller-specified language; turn prompt inspection exercises its output only indirectly."
-      }
+      "links": []
     },
     {
       "id": "RK-19.1-010",
@@ -38211,12 +38210,7 @@
       "id": "RK-19.1-014",
       "section": "19.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1925",
-        "note": "step: an agent with no model in the setup: a configuration-only agent on a realtime channel accepted, making no generation call; every scripted agent has a model today."
-      }
+      "links": []
     },
     {
       "id": "RK-19.1-015",
@@ -38683,12 +38677,7 @@
       "id": "RK-19.4-013",
       "section": "19.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1925",
-        "note": "Add a configurable predicate receiving event, context and conversation state, and assert its effect on routing."
-      }
+      "links": []
     },
     {
       "id": "RK-19.4-014",
@@ -39103,12 +39092,7 @@
       "id": "RK-19.6-026",
       "section": "19.6",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1925",
-        "note": "The summary reaches the target's model through the implementation's handoff memory (HandoffMemoryProvider), which no strategy installs and no runner offers: a step family wrapping a scripted agent's memory in the handoff memory (a scripted memory member), so that handoff.handle's summary shows in the target's next request."
-      }
+      "links": []
     },
     {
       "id": "RK-19.6-027",
@@ -39238,12 +39222,7 @@
       "id": "RK-19.6-046",
       "section": "19.6",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1925",
-        "note": "Supply an agent held by declaration to the non-realtime handler and assert its acceptance; the direct handler fixture must support supplying that agent."
-      }
+      "links": []
     },
     {
       "id": "RK-19.6-047",
@@ -39646,12 +39625,7 @@
       "id": "RK-19.7-055",
       "section": "19.7",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1929",
-        "note": "Make strategy cleanup raise on room close and observe its log message and the closed room together; the shared execution surface has no application-log oracle."
-      }
+      "links": []
     },
     {
       "id": "RK-19.7-056",
@@ -40040,12 +40014,7 @@
       "id": "RK-19.7.3-030",
       "section": "19.7.3",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1929",
-        "note": "Expose a configuration-only supervisor to the shared sequential team fixture, then inspect the workers' actual inputs and order without a supervisor generation. Python tests/orchestration/test_supervisor_text_background.py::test_a_supervisor_without_a_model_lets_its_chain_run_unsupervised checks worker order natively."
-      }
+      "links": []
     },
     {
       "id": "RK-19.7.3-031",
@@ -40231,12 +40200,7 @@
       "id": "RK-19.7.4-007",
       "section": "19.7.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1929",
-        "note": "Provide a declared reviewer whose turns take no owner tools, script both APPROVED and verdict-shaped text, and inspect its declared tools and unapproved outcome. Python tests/test_declared_strategies.py::test_a_reviewer_whose_turns_take_no_owner_tools_approves_nothing and Rust crates/roomkit/tests/review_loop.rs::a_reviewer_whose_turns_take_no_owner_tools_approves_nothing test that outcome natively."
-      }
+      "links": []
     },
     {
       "id": "RK-19.7.4-008",
@@ -40651,12 +40615,7 @@
       "id": "RK-19.7.5-037",
       "section": "19.7.5",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1931",
-        "note": "Configure two independently held committed-event memory notifications and compare parallel versus sequential completion."
-      }
+      "links": []
     },
     {
       "id": "RK-19.7.5-038",
@@ -41709,34 +41668,19 @@
       "id": "RK-19.8-003",
       "section": "19.8",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1925",
-        "note": "Expose the nonwaiting post and a held bus subscriber to compare return boundaries with post_async. A gated asynchronous hook body is not a bus subscriber."
-      }
+      "links": []
     },
     {
       "id": "RK-19.8-004",
       "section": "19.8",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1925",
-        "note": "Add a StatusBus subscription callback that records each posted entry. ON_STATUS_POSTED hook registration only observes the framework bridge."
-      }
+      "links": []
     },
     {
       "id": "RK-19.8-005",
       "section": "19.8",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1925",
-        "note": "Expose a removable bus subscriber and observe that later posted entries no longer reach it."
-      }
+      "links": []
     },
     {
       "id": "RK-19.8-006",
@@ -41754,12 +41698,7 @@
       "id": "RK-19.8-008",
       "section": "19.8",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1925",
-        "note": "Expose StatusBus.has_completed and exercise the fiftieth completed-entry boundary for an optional agent."
-      }
+      "links": []
     },
     {
       "id": "RK-19.8-009",
@@ -42103,12 +42042,7 @@
       "id": "RK-20.3-023",
       "section": "20.3",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1917",
-        "note": "The built-in summarizing fixture exposes neither summary_cache_ttl_seconds nor a deterministic clock for its cache. Add a controllable expiry and compare whether the next summarizer request reuses its prior summary."
-      }
+      "links": []
     },
     {
       "id": "RK-20.3-047",
@@ -42232,12 +42166,7 @@
       "id": "RK-20.3-040",
       "section": "20.3",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1917",
-        "note": "The current_turn_footprint() tuple is observable to a custom memory. Extend the scripted memory recorder for its measured input, reply budget, and indexed replay tuples. Native tests include Python tests/test_turn_footprint.py::test_the_footprint_is_the_turn_as_round_0_sends_it and Rust crates/roomkit-ai/tests/turn_footprint.rs::the_footprint_is_the_turn_as_its_first_round_sends_it."
-      }
+      "links": []
     },
     {
       "id": "RK-20.3-041",

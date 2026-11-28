@@ -43,8 +43,8 @@ proof: a scenario can cite a unit without covering all of it.
 | [§16 Integration Surfaces](section-16.md) | 12 | 4 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [§17 Security Considerations](section-17.md) | 78 | 62 | 16 | 0 | 0 | 36 | 181 | 0 | 15 | 0 | 14 | 4 |
 | [§18 Design Principles](section-18.md) | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| [§19 Multi-Agent Orchestration](section-19.md) | 569 | 562 | 3 | 3 | 1 | 511 | 1950 | 0 | 41 | 0 | 14 | 27 |
-| [§20 Memory System](section-20.md) | 63 | 62 | 0 | 1 | 0 | 58 | 244 | 0 | 2 | 0 | 2 | 0 |
+| [§19 Multi-Agent Orchestration](section-19.md) | 569 | 562 | 3 | 3 | 1 | 524 | 1963 | 0 | 28 | 0 | 2 | 26 |
+| [§20 Memory System](section-20.md) | 63 | 62 | 0 | 1 | 0 | 60 | 246 | 0 | 0 | 0 | 0 | 0 |
 | [§21 Tool Access Control](section-21.md) | 216 | 201 | 13 | 2 | 0 | 160 | 934 | 0 | 39 | 0 | 30 | 14 |
 | [§22 Delivery Strategies](section-22.md) | 144 | 130 | 5 | 8 | 1 | 93 | 291 | 0 | 29 | 0 | 11 | 19 |
 | [§23 Task Delegation](section-23.md) | 207 | 205 | 1 | 0 | 1 | 183 | 607 | 0 | 18 | 1 | 14 | 3 |
