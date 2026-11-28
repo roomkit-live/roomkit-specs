@@ -19978,7 +19978,9 @@
       "appendix-b/b7-delete-with-fallback": "e0338748b3dfb764d0021e84c9d1a25c9031061f66c0e298042e3afbad0ea310"
     },
     "RK-6.6-029": {
-      "acp/a-catch-up-reads-each-message-by-its-text-form": "90b4a4cc73799830500df36cbf0a44349a6118d9f8afeaba384be06935754292"
+      "acp/a-catch-up-reads-each-message-by-its-text-form": "90b4a4cc73799830500df36cbf0a44349a6118d9f8afeaba384be06935754292",
+      "acp/a-catch-up-reads-no-location-and-no-template": "90b4a4cc73799830500df36cbf0a44349a6118d9f8afeaba384be06935754292",
+      "memory/a-summary-reads-a-location-and-a-template-by-their-text-form": "90b4a4cc73799830500df36cbf0a44349a6118d9f8afeaba384be06935754292"
     },
     "RK-6.6-030": {
       "discussion/an-agent-named-in-a-file-name-is-not-addressed": "805faa8845f9a075581c675c4687bbd8056f03c34daef58c1732ac01ac69b130"
