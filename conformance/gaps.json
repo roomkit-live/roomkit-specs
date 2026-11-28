@@ -391,11 +391,6 @@
       "card": "RMK-1918",
       "note": "Configure a nameless native provider tool alongside discoverable named tools and inspect the native provider declaration and discovery list."
     },
-    "RK-21.1-054": {
-      "class": "step",
-      "card": "RMK-1918",
-      "note": "step: register_channel reporting an AI channel's construction refusal of a host tool as the call's error: both runners build a scripted agent inside their reading of the call, so the refusal (two host tools under one name, one under a name the channel serves) is the runner's failure, not invalid_argument."
-    },
     "RK-21.1-056": {
       "class": "step",
       "card": "RMK-1918",
@@ -946,36 +941,6 @@
       "card": "RMK-1939",
       "note": "step: a realtime fixture skills option: no shared realtime inline_full session asserts refusal and the reason for a served entry."
     },
-    "RK-6.1-006": {
-      "class": "step",
-      "card": "RMK-1955",
-      "note": "Needs a scripted streaming channel that keeps deliver_stream's default, which the runners' streaming channels replace with their own reader."
-    },
-    "RK-6.1-007": {
-      "class": "step",
-      "card": "RMK-1955",
-      "note": "Needs a scripted streaming channel that keeps deliver_stream's default and a stream that raises, which the runners' streaming channels replace with their own reader."
-    },
-    "RK-6.1-009": {
-      "class": "step",
-      "card": "RMK-1955",
-      "note": "Needs a deliver_cut reaction that raises on the scripted streaming channel."
-    },
-    "RK-6.1-016": {
-      "class": "step",
-      "card": "RMK-1955",
-      "note": "Needs a channel built on a provider whose name the event source carries; scripted channels have no provider (feature name transport_provider proposed)."
-    },
-    "RK-6.1-018": {
-      "class": "writable",
-      "card": "RMK-1955",
-      "note": "agent.direct_prompt reads the responded flag: a channel that does not answer, its response events not re-entering."
-    },
-    "RK-6.2-009": {
-      "class": "step",
-      "card": "RMK-1955",
-      "note": "register_channel with a type outside the grammar: the Rust runner fails building the scripted channel instead of reporting the refusal as an outcome."
-    },
     "RK-6.3-003": {
       "class": "step",
       "card": "RMK-1955",
@@ -991,79 +956,10 @@
       "card": "RMK-1955",
       "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
     },
-    "RK-6.4-104": {
-      "class": "step",
-      "card": "RMK-1911",
-      "note": "Needs the scripted agent options tool_call_intents_required and tool_call_intents_only in both runners."
-    },
-    "RK-6.4-105": {
-      "class": "step",
-      "card": "RMK-1911",
-      "note": "Needs the scripted agent options tool_call_intents_required and tool_call_intents_only in both runners."
-    },
-    "RK-6.4-106": {
-      "class": "step",
-      "card": "RMK-1911",
-      "note": "Needs the scripted agent options tool_call_intents_required and tool_call_intents_only in both runners."
-    },
-    "RK-6.4-107": {
-      "class": "step",
-      "card": "RMK-1911",
-      "note": "Needs the scripted agent options tool_call_intents_required and tool_call_intents_only in both runners."
-    },
-    "RK-6.4-146": {
-      "class": "writable",
-      "card": "RMK-1911"
-    },
     "RK-6.4-208": {
       "class": "step",
       "card": "RMK-1911",
       "note": "A scenario can store the cut record through the store calls (a binding and an internal event of a voice channel) on Python today; roomkit-rs reads no cut record, so the scenario needs a requires_features name in both runners' feature tables (decision D1), which lot T-1 does not add."
-    },
-    "RK-6.4-259": {
-      "class": "step",
-      "card": "RMK-1940",
-      "note": "Needs a scripted AFTER_TOOL_ROUND hook whose MODIFY returns no event, in both runners."
-    },
-    "RK-6.4-284": {
-      "class": "step",
-      "card": "RMK-1940",
-      "note": "Needs a scripted model that refuses an image before any request leaves, in both runners."
-    },
-    "RK-6.4-287": {
-      "class": "step",
-      "card": "RMK-1940",
-      "note": "Needs a scripted BEFORE_AI_GENERATION hook that adds a block to the turn's notes, in both runners."
-    },
-    "RK-6.4-316": {
-      "class": "step",
-      "card": "RMK-1940",
-      "note": "Needs an attached-media reader that fails, in both runners."
-    },
-    "RK-6.4-399": {
-      "class": "step",
-      "card": "RMK-1940",
-      "note": "Needs a scripted model that streams text alone (generate_stream), in both runners."
-    },
-    "RK-6.4-456": {
-      "class": "step",
-      "card": "RMK-1951",
-      "note": "Needs a channel that declares it steers its room turns without serializing them, registered in both runners."
-    },
-    "RK-6.4-516": {
-      "class": "step",
-      "card": "RMK-1951",
-      "note": "Needs a channel spec that gives both a provider and a router, or neither, and a step that expects its build to fail."
-    },
-    "RK-6.4-519": {
-      "class": "step",
-      "card": "RMK-1951",
-      "note": "Needs a scripted router whose pick at a turn's start may name no model: the schema takes only a model's name in `router.turns` (a retry's pick alone may be null), though both runners would read a null pick as none."
-    },
-    "RK-6.4-525": {
-      "class": "step",
-      "card": "RMK-1951",
-      "note": "Needs a step that reads a channel's provider and provider_name."
     },
     "RK-6.5-005": {
       "class": "step",
@@ -1074,21 +970,6 @@
       "class": "step",
       "card": "RMK-1955",
       "note": "Needs a step that installs an integrator's transcoding strategy; neither implementation exposes one (suspect RMK-1952)."
-    },
-    "RK-6.7-019": {
-      "class": "step",
-      "card": "RMK-1955",
-      "note": "Needs a scripted model that streams text only (generate_stream), in both runners."
-    },
-    "RK-6.7-094": {
-      "class": "step",
-      "card": "RMK-1955",
-      "note": "A tool name is refused when the tool is defined, before any step: needs a step that defines a tool and reads the refusal."
-    },
-    "RK-6.7-110": {
-      "class": "step",
-      "card": "RMK-1955",
-      "note": "Needs a scripted model that streams text only (generate_stream), in both runners."
     },
     "RK-8.2-012": {
       "class": "step",

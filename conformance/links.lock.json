@@ -11964,6 +11964,9 @@
       "tools/extra-tools-collision-builtin-channel-stream": "b632df41503d394485f08a2b69587bc4ae9225c00d699ccee177cdf3f55c494b",
       "tools/extra-tools-collision-builtin-channel-whole": "b632df41503d394485f08a2b69587bc4ae9225c00d699ccee177cdf3f55c494b"
     },
+    "RK-21.1-054": {
+      "tools/a-host-tool-under-a-name-the-channel-holds-is-refused-at-construction": "0dcaca982b4781cbc2144ef53af2d2e66677cef5caade9d46c5aebc9bfddb39e"
+    },
     "RK-21.1-055": {
       "orchestration/a-supervisor-install-refused-halfway-sets-nothing-up": "362f509a3cebcc0392739ae457a2d63fe8ec64ccc27984dbb286a5d8184bbc30",
       "orchestration/an-install-refused-by-a-handoff-already-set-up-leaves-nothing": "362f509a3cebcc0392739ae457a2d63fe8ec64ccc27984dbb286a5d8184bbc30",
@@ -16631,8 +16634,17 @@
       "streaming/rows-reach-the-others": "6eb88ca335249d795b5da969977cd18e328ca41a669c15e0c95b3173c654d29c",
       "streaming/stream-fails-mid-answer": "6eb88ca335249d795b5da969977cd18e328ca41a669c15e0c95b3173c654d29c"
     },
+    "RK-6.1-006": {
+      "streaming/a-channel-that-keeps-the-default-reader-is-delivered-the-whole-text-once": "3c7773e1e9690d58826a58ac08d5164d176707a000036df1416f5375b28f1c3e"
+    },
+    "RK-6.1-007": {
+      "streaming/a-default-reader-is-delivered-what-it-read-before-its-stream-failed": "cded307e29cfc51486256fc32e4c210e1efdfc2f20d5a9ffb6717a4cbed1dfd3"
+    },
     "RK-6.1-008": {
       "streaming/a-stream-cut-from-outside-ends-its-reader-s-stream-with-the-cut-row": "0b2db0d7bb32f88d0568a65ff86f77528c76e5b1b50f5354369eb8eeb9040751"
+    },
+    "RK-6.1-009": {
+      "streaming/a-reader-s-failure-to-end-a-cut-stream-is-its-own": "8c6d6c431889809580bdffb00cce89c897cbfd9a7cc9e4045a8955cee545768a"
     },
     "RK-6.1-010": {
       "author-images/an-agent-attached-over-its-attachment-sends-a-refused-image-again": "109dba7593e284bb3d559d8b5a54e92d5eb0d8858a6f4f0cbba4be472ccef2b9"
@@ -16660,6 +16672,12 @@
     },
     "RK-6.1-015": {
       "media/an-inbound-session-connects-after-the-hook-allows-it": "bfe3a78bfda7107a3108b1b180d15ddb4db564b9e1d6bb177f6be208435e5c4e"
+    },
+    "RK-6.1-016": {
+      "providers/a-channel-s-provider-name-is-its-provider-s-name-or-none": "9ddeec47bc159ebf42c850f0dd3aef1599822df01f05137e3df056ac33c9ed2b"
+    },
+    "RK-6.1-018": {
+      "inbound/the-responses-of-a-channel-that-did-not-answer-do-not-re-enter": "9701b6802283204701aee77f9e0a960348552f6264421a8dcf2020f54adda5f9"
     },
     "RK-6.1-019": {
       "permissions/a-muted-agent-reads-but-its-answer-is-blocked": "64ba28daa673628fbe15ab1b47028ff7705b181f3aecd59a85ee1054e1eb3c86"
@@ -16709,6 +16727,9 @@
     },
     "RK-6.2-008": {
       "inbound/a-channel-of-a-type-no-table-lists-keeps-that-type-on-its-records": "ea4443f3697f8bf9705b4acfac2424c05c5ba6267231da2cf94cd4c6eddb26fc"
+    },
+    "RK-6.2-009": {
+      "inbound/a-channel-type-holding-a-character-outside-the-grammar-is-refused": "fe430678e5a0d673161551cf746bf3247a615afe696360d20ff64ecef5b0e9e2"
     },
     "RK-6.2-010": {
       "routing/each-channel-type-writes-its-addresses-in-its-own-form-under-its-own-keys": "a0247a8defba335364d748e0840b645fc2e7346b8734a213a5dbcc576cffa596"
@@ -17186,6 +17207,18 @@
     "RK-6.4-103": {
       "tools/each-schema-a-request-declares-asks-for-an-intent": "feefcdd7dbdf078c4508e67bf4bfc7319ce42ac267c10bbc726b159c17c5b2be"
     },
+    "RK-6.4-104": {
+      "tools/a-required-intent-is-listed-in-each-schema-s-required-list": "785b714fbbe235ee42a4920403aef71552d0379dca99cedae6bc1cb38d284895"
+    },
+    "RK-6.4-105": {
+      "tools/a-required-intent-refuses-no-call-that-comes-without-it": "fcaa826ba86cf654c1f03beef69d967ba8f5887f264f880e14d648d3dff3cf9c"
+    },
+    "RK-6.4-106": {
+      "tools/an-intents-list-shows-the-property-on-the-tools-it-names-alone": "d915071703edc3c5fd2034b5db59f1dfca4cd7e94024440a6574a28b3f269eb3"
+    },
+    "RK-6.4-107": {
+      "tools/an-intents-list-limits-what-is-shown-not-what-is-read": "423b7514f9eb25d0321d2e189c3747c09730366cc86cfd4701a714d756ece316"
+    },
     "RK-6.4-108": {
       "tools/an-intent-written-without-its-underscore-is-taken-as-the-intent": "e5334eb3d505a83336cdc04af3581659a05f0781269aa945074eea929679d440"
     },
@@ -17493,6 +17526,9 @@
       "speaking/a-hook-reads-the-previous-hooks-decision-streaming": "e70f08ed4aa5281f1160f9db942e562e53cbd618ecfe2e0831ffeee1579f1566",
       "speaking/a-hook-turns-an-offer-into-silence-non-streaming": "e70f08ed4aa5281f1160f9db942e562e53cbd618ecfe2e0831ffeee1579f1566",
       "speaking/a-hook-turns-an-offer-into-silence-streaming": "e70f08ed4aa5281f1160f9db942e562e53cbd618ecfe2e0831ffeee1579f1566"
+    },
+    "RK-6.4-146": {
+      "speaking/only-the-decision-is-read-off-a-speak-decision-modify": "13e22aead31968b6b126d89dd8c4746c7cb15f6471cfe503d5f1585cd70561b2"
     },
     "RK-6.4-147": {
       "speaking/a-block-silences-the-agent-non-streaming": "b0086d9dbe77085922d2b55c25eba57340453fab8e6fbc6d796c9ff3dd59e9cd",
@@ -18038,6 +18074,9 @@
       "tool-search/a-tool-withdrawn-after-a-round-is-neither-found-nor-listed-nor-run": "3c012193f742da406ddc90f8e3be60eea295c3b8f23115f41c00fcdab9aa8bbb",
       "tools/a-tool-withdrawn-after-a-round-is-refused": "3c012193f742da406ddc90f8e3be60eea295c3b8f23115f41c00fcdab9aa8bbb"
     },
+    "RK-6.4-259": {
+      "tools/a-round-hook-s-modify-without-an-event-is-an-unusable-result": "df5555b663d6b2744fe10434d57de31bd2b54d5dd87dc92f9a4d8580172703ba"
+    },
     "RK-6.4-260": {
       "tool-allowed-names/round-withdrawals-remove-base-and-declared-extra-tools-non-streaming": "2bb8bf0f1d080e03609994996836be032e1b052cbff80ae9c2df462e9b9f6405",
       "tool-allowed-names/round-withdrawals-remove-base-and-declared-extra-tools-streaming": "2bb8bf0f1d080e03609994996836be032e1b052cbff80ae9c2df462e9b9f6405"
@@ -18139,11 +18178,17 @@
     "RK-6.4-283": {
       "author-images/a-schema-the-model-does-not-take-refuses-no-image": "5c791784ef7a8fdb66c24686306d1b89d8b68704da8f02545a2c8af438a46bb6"
     },
+    "RK-6.4-284": {
+      "author-images/an-image-the-provider-cannot-send-is-a-refusal-of-the-content": "fbc298d247920694995b64c159315bd5030a0d78d0bb788158572133c11f0156"
+    },
     "RK-6.4-285": {
       "tools/a-tool-image-s-label-quotes-no-runtime-mark": "d6376fa6aeda6f569e829e1941ad0ab95f6be37b0ac0bb96c4bd143fb4ff012c"
     },
     "RK-6.4-286": {
       "tools/a-model-that-does-not-see-reads-a-tool-s-parts-as-text": "0bbb672b02a12c9f885ce21f5b525e2f70f16050817711844b0db2c1d81880c9"
+    },
+    "RK-6.4-287": {
+      "memory/a-block-a-generation-hook-adds-joins-the-turn-s-notes-or-opens-them": "64ea3fd57d9b618d32831442d6547212d773713c8d24b63f18e25f1c68441ed2"
     },
     "RK-6.4-288": {
       "discussion/acp-copied-notes-header": "3b50062ff1b39b68e4491436da990149a498c89c0af3d9cbe85c8868929b87f9",
@@ -18245,6 +18290,9 @@
       "author-images/an-attached-image-follows-its-event-s-words": "081ce4afcde5f46658fbb4650109cf3c57c851c211ab87c88bf8da45c70a874c",
       "author-images/attached-images-count-in-the-bound": "081ce4afcde5f46658fbb4650109cf3c57c851c211ab87c88bf8da45c70a874c",
       "author-images/the-store-and-broadcasts-keep-the-event-as-stored": "081ce4afcde5f46658fbb4650109cf3c57c851c211ab87c88bf8da45c70a874c"
+    },
+    "RK-6.4-316": {
+      "author-images/an-attached-media-reader-that-fails-names-none-for-that-event": "3758315b88aec472ce8789b1423404ec19468ba8ee007f0fe81896ed15417059"
     },
     "RK-6.4-317": {
       "author-images/the-store-and-broadcasts-keep-the-event-as-stored": "273d43f13a51fb9e66792a016f231a9c05a4ce7e6c70914b15813f4a4479397a"
@@ -18883,6 +18931,9 @@
       "reasoning/a-response-read-whole-keeps-its-signature-and-its-call-s-metadata": "ceb09738d95849d5e89cc7f31f0491e11a1ef0b8b48ebdbcf33dce6c1636edc5",
       "reasoning/a-response-read-whole-replays-its-blocks-first": "ceb09738d95849d5e89cc7f31f0491e11a1ef0b8b48ebdbcf33dce6c1636edc5"
     },
+    "RK-6.4-399": {
+      "providers/a-provider-that-streams-text-alone-streams-a-turn-without-tools-through-it": "0b09de7092fc51c10543e7059ed8df4bac5d323cceeb1d84ece9d2cba9474da6"
+    },
     "RK-6.4-400": {
       "tool-search/a-tool-the-generation-hook-added-stays-declared-and-is-never-named": "aad0253bdeade41c51041336384094fca651d47355f07bd4b1f2208d45ffeb90"
     },
@@ -19237,6 +19288,9 @@
     "RK-6.4-455": {
       "steering/a-message-during-a-tool-round-is-read-by-the-running-turn": "3f1663922d27048d2669f232750c6b814c3051864b36ae839896bd405db38d56",
       "steering/a-message-during-the-answer-is-answered-by-the-same-turn": "3f1663922d27048d2669f232750c6b814c3051864b36ae839896bd405db38d56"
+    },
+    "RK-6.4-456": {
+      "steering/a-channel-that-steers-its-room-turns-without-serializing-them-is-refused": "7cbf7543f7e8e23f73002261cdc917133d7a36f26bc97a56587b14a6a0e1ae51"
     },
     "RK-6.4-457": {
       "steering/a-message-during-a-tool-round-is-read-by-the-running-turn": "73ad0c2b4b45e63b81719d6274450984a47788b0f640dc59463cf0b9753e544e",
@@ -19794,6 +19848,9 @@
     "RK-6.4-515": {
       "discussion/acp-silent-answer-is-held-back-and-blocked": "93bda09484c3a6091f91e6a1651280c056e7f1d029c46ee3958c2d2fc6ae73a4"
     },
+    "RK-6.4-516": {
+      "ai-router/a-channel-given-both-a-provider-and-a-router-or-neither-is-refused": "9fa79e1a806c7d2e1e5466d03ac16c72bf92197d5c26731a6ecfde09088f9ca7"
+    },
     "RK-6.4-517": {
       "ai-router/the-router-picks-each-turn-s-model-and-its-rounds-stay-on-it": "1e95b0c17ebff3b39afa2eea4fe77e65516ad8838ea10ed00a05deba3c9a121c",
       "ai-router/the-turn-s-context-is-built-for-the-model-the-router-picks": "1e95b0c17ebff3b39afa2eea4fe77e65516ad8838ea10ed00a05deba3c9a121c",
@@ -19802,6 +19859,9 @@
     },
     "RK-6.4-518": {
       "ai-router/a-thought-asks-the-router-as-a-turn-s-start-does": "1720a8188ab4e185956d65772771cc5e5770c89a1825d83bcb1b700b5cba2b88"
+    },
+    "RK-6.4-519": {
+      "ai-router/a-router-that-names-no-model-for-a-turn-fails-the-turn": "8784d942bcabed986bb28cdf19b8ac6f26387ed5b57dbb24b669511a95e004f5"
     },
     "RK-6.4-520": {
       "ai-router/a-generation-that-spoke-is-not-handed-over": "a74da47b4ebf60eca3412b59f5d2170736caed65d3174f906d21644b5e79db1b",
@@ -19829,6 +19889,9 @@
       "resilience/the-fallback-answers-once-the-retries-are-spent": "6a7e3126c3d39c146df8a8af27724c3ac21be1e014d0c82fac1113856cd6b2f0",
       "resilience/without-a-retry-policy-the-fallback-is-asked-at-once": "6a7e3126c3d39c146df8a8af27724c3ac21be1e014d0c82fac1113856cd6b2f0",
       "turn-record/a-generation-back-on-its-provider-names-it-on-the-record": "6a7e3126c3d39c146df8a8af27724c3ac21be1e014d0c82fac1113856cd6b2f0"
+    },
+    "RK-6.4-525": {
+      "ai-router/with-a-router-the-channel-has-no-provider-and-names-the-router": "2a885b51cad2f894acbcd6d83ba570a8aceecd8faea0bd51b893d5a9b9577ec0"
     },
     "RK-6.4-526": {
       "executors/a-provider-the-factory-hands-every-build-outlives-a-build-let-go": "d494f264dc61bcb542ee0a66c323569c1d927be2a3cc43f056457df952e8dea4"
@@ -20036,6 +20099,9 @@
     "RK-6.7-018": {
       "turn-record/a-generation-the-fallback-served-names-it-on-the-record": "0295ccfe022f300ae55acc5153c112aa401b41167cb0693e1bbd34c4839b3d6a",
       "turn-record/a-turn-s-record-keeps-its-last-generation-its-model-and-its-provider": "0295ccfe022f300ae55acc5153c112aa401b41167cb0693e1bbd34c4839b3d6a"
+    },
+    "RK-6.7-019": {
+      "providers/a-provider-that-streams-text-alone-streams-a-turn-without-tools-through-it": "d5bfaed58af2babfa25d0f5df44c6f1c3783416666c643546ef349cba3be36cb"
     },
     "RK-6.7-020": {
       "streaming/a-generation-a-fallback-serves-names-it-on-what-it-told-and-on-its-cut": "e68ec1732bd2e07beb80b0d8a10d71b9afba5516105bcef46cc0f2628dad735d",
@@ -20273,6 +20339,9 @@
     "RK-6.7-089": {
       "response-schema/a-malformed-call-under-a-schema-is-asked-again": "13b0ce8eac62712183b3284076bf01eab04a952a763e2ed4d9bfeffd07411edb"
     },
+    "RK-6.7-094": {
+      "tools/a-tool-name-no-vendor-accepts-is-refused-when-the-tool-is-defined": "24377544248fc674cf2d14b31f84e75ada5668d26604ce3092af8031d554c1d4"
+    },
     "RK-6.7-095": {
       "mcp-host/listing-metadata": "4d9b4d7012a99c49144d0b0db54d721d82e583a4e9b80ee1da4af4d3bc93522c"
     },
@@ -20282,6 +20351,9 @@
     "RK-6.7-109": {
       "author-images/a-model-that-does-not-see-reads-a-mention": "9c99bb21c40d1036f87e8e5e1046aec82178ee1c605c4491d303aba572358361",
       "author-images/an-image-goes-after-its-caption": "9c99bb21c40d1036f87e8e5e1046aec82178ee1c605c4491d303aba572358361"
+    },
+    "RK-6.7-110": {
+      "providers/a-provider-that-streams-text-alone-streams-a-turn-without-tools-through-it": "0ecd528720c9d5eea6f21cbc36bc726513b62261bf4fccf6db219aae2e3bd66a"
     },
     "RK-6.7-111": {
       "ai-context/a-disabled-target-still-supplies-capabilities-non-streaming": "ab335ad268d5567859d212d1a0b210ce7730df871880e291c747d3d009ca7986",

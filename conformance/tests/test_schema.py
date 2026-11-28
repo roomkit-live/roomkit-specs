@@ -1810,3 +1810,87 @@ class SchemaTests(unittest.TestCase):
                 if dispatch is not None:
                     scenario["setup"]["strategies"][0]["discussion"]["dispatch"] = dispatch
                 self.assertEqual(validator.is_valid(scenario), valid)
+
+    def test_small_members_of_scripted_agents_and_channels(self) -> None:
+        schema = json.loads((ROOT / "scenario.schema.json").read_text())
+        validator = Draft202012Validator(schema)
+        agents = ROOT / "scenarios/tools/a-required-intent-is-listed-in-each-schema-s-required-list.json"
+        self.assertTrue(validator.is_valid(json.loads(agents.read_text())))
+        for members, valid in (
+            ({"tool_call_intents_only": ["shell"]}, True),
+            ({"tool_call_intents_only": "shell"}, False),
+            ({"tool_call_intents_required": "yes"}, False),
+            ({"serving": "neither"}, True),
+            ({"serving": "both"}, False),
+            ({"serving": "both", "router": {"turns": ["agent"]}}, True),
+            ({"serving": "provider"}, False),
+            ({"router": {"turns": [None], "name": "picker"}}, True),
+            ({"router": {"turns": [None], "name": 3}}, False),
+            ({"steers_room_turns": True, "serializes_room_turns": True}, False),
+        ):
+            with self.subTest(members=members):
+                scenario = json.loads(agents.read_text())
+                scenario["requires_features"] = ["serving_arguments"]
+                scenario["setup"]["channels"][1].update(members)
+                self.assertEqual(validator.is_valid(scenario), valid)
+        scenario = json.loads(agents.read_text())
+        scenario["setup"]["channels"][1]["serving"] = "neither"
+        self.assertFalse(validator.is_valid(scenario))
+        for model, valid in (
+            ({"stream_text_only": True, "rounds": [{"deltas": ["a"]}]}, True),
+            ({"stream_text_only": True, "streaming": True, "rounds": []}, False),
+            ({"stream_text_only": True, "rounds": [{"thinking": ["a"]}]}, False),
+            ({"refuses_images": True, "rounds": []}, True),
+            ({"refuses_images": "yes", "rounds": []}, False),
+        ):
+            with self.subTest(model=model):
+                scenario = json.loads(agents.read_text())
+                scenario["setup"]["channels"][1]["model"] = model
+                self.assertEqual(validator.is_valid(scenario), valid)
+        channels = ROOT / (
+            "scenarios/streaming/a-channel-that-keeps-the-default-reader-is-delivered-the-whole-"
+            "text-once.json"
+        )
+        self.assertTrue(validator.is_valid(json.loads(channels.read_text())))
+        for members, valid in (
+            ({"deliver_cut": [{"fail": "cut refused"}]}, True),
+            ({"default_deliver_stream": False}, False),
+            ({"streams": False}, False),
+            ({"steers_room_turns": True, "serializes_room_turns": False}, True),
+            ({"steers_room_turns": True}, False),
+            ({"serving": "neither"}, False),
+        ):
+            with self.subTest(members=members):
+                scenario = json.loads(channels.read_text())
+                scenario["setup"]["channels"][0].update(members)
+                self.assertEqual(validator.is_valid(scenario), valid)
+        for reader, valid in (
+            ({"key": "files", "fails_on": "broken"}, True),
+            ({"key": "files", "fails_on": 1}, False),
+        ):
+            with self.subTest(reader=reader):
+                scenario = json.loads(channels.read_text())
+                scenario["setup"]["kit"] = {"attached_media": reader}
+                self.assertEqual(validator.is_valid(scenario), valid)
+        hooked = ROOT / "scenarios/tools/a-round-hook-s-modify-without-an-event-is-an-unusable-result.json"
+        self.assertTrue(validator.is_valid(json.loads(hooked.read_text())))
+        for invalid, trigger, valid in (
+            ({"kind": "missing_payload", "tasks": []}, "after_tool_round", False),
+            ({"kind": "no_result"}, "after_tool_round", False),
+            ({"kind": "missing_payload"}, "on_ai_response", False),
+        ):
+            with self.subTest(invalid=invalid, trigger=trigger):
+                scenario = json.loads(hooked.read_text())
+                hook = scenario["setup"]["hooks"][0]
+                hook["trigger"] = trigger
+                hook["reactions"] = [{"invalid_result": invalid}]
+                self.assertEqual(validator.is_valid(scenario), valid)
+        for output, valid in (({"responded": False}, True), ({"responded": "no"}, False)):
+            with self.subTest(output=output):
+                scenario = json.loads(channels.read_text())
+                scenario["setup"]["channels"][1] = {
+                    "id": "bot",
+                    "type": "ai",
+                    "on_event": [{"respond": [], "output": output}],
+                }
+                self.assertEqual(validator.is_valid(scenario), valid)
