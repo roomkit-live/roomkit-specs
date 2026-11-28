@@ -5,6 +5,9 @@
   "rules": [
     "§24.1"
   ],
+  "requires_features": [
+    "frontmatter_lines"
+  ],
   "requirements": [
     "RK-24.1-009"
   ],

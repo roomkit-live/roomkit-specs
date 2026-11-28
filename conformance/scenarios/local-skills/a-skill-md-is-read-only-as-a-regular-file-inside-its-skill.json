@@ -10,7 +10,7 @@
     "RK-24.6-007",
     "RK-17.8-003"
   ],
-  "notes": "In part. That a SKILL.md, or a file of a skill, is read through the file its check opened, never by its name again, is a race between the check and the read, which no operation can stage: RK-24.6-007's last clause and RK-17.8-003's first item are not observed.",
+  "notes": "In part: what is observed is that a SKILL.md is read where its link leads, and only inside its skill. That it is read through the file its check opened, never by its name again, is a race between the check and the read, which no operation can stage (RK-24.6-007's last clause, RK-17.8-003's first item). That it is a regular file is not told apart either: a SKILL.md linked to a directory is refused, but a reader without that check fails on it as well.",
   "steps": [
     {
       "call": "skill_registry_session",

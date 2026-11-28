@@ -54,7 +54,8 @@
           "call_recovery",
           "capture_source",
           "classifier_dispatch",
-          "serving_arguments"
+          "serving_arguments",
+          "frontmatter_lines"
         ]
       }
     },

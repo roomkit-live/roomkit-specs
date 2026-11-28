@@ -3,7 +3,8 @@
   "id": "local-skills/register-returns-the-metadata-of-its-one-skill",
   "title": "register reads the one skill of the directory it is given and returns its metadata; a directory of skills is no skill",
   "rules": [
-    "§24.3"
+    "§24.3",
+    "§24.2"
   ],
   "requirements": [
     "RK-24.3-003"

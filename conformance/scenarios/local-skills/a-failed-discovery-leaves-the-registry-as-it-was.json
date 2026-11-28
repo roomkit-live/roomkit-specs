@@ -8,7 +8,7 @@
   "requirements": [
     "RK-24.5-010"
   ],
-  "notes": "Each snapshot after a failure equals the one before it, every member of it (the metadata, the names, the manifest). The skills the failing discovery read before its failure, alpha, a newer keep and zeta, are not there. The last discovery skips broken as it is asked to, and holds the rest, keep replaced.",
+  "notes": "Each snapshot after a failure equals the one before it, every member of it (the metadata, the names, the manifest): neither alpha, nor zeta, nor the newer keep is there. zz-broken is named to be read last, as both implementations read a directory's skills in name order, so that the failing discovery has read the skill that replaces keep first; the RFC orders no scan, and the expectation holds whatever the order. The last discovery skips zz-broken as it is asked to, and holds the rest, keep replaced.",
   "steps": [
     {
       "call": "skill_registry_session",
@@ -16,8 +16,8 @@
       "files": {
         "kept/keep/SKILL.md": "---\nname: keep\ndescription: The kept procedure\n---\nRules for keep.\n",
         "skills/alpha/SKILL.md": "---\nname: alpha\ndescription: The alpha procedure\n---\nRules for alpha.\n",
-        "skills/broken/SKILL.md": "Rules without a frontmatter.\n",
         "skills/keep/SKILL.md": "---\nname: keep\ndescription: A newer kept procedure\n---\nRules for keep.\n",
+        "skills/zz-broken/SKILL.md": "Rules without a frontmatter.\n",
         "skills/zeta/SKILL.md": "---\nname: zeta\ndescription: The zeta procedure\n---\nRules for zeta.\n",
         "more/beta/SKILL.md": "---\nname: beta\ndescription: The beta procedure\n---\nRules for beta.\n"
       },

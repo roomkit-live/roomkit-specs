@@ -17,7 +17,7 @@
         "skills/gate-map/SKILL.md": "---\nname: gate-map\ndescription: A gate held as a mapping\nallowed_tools:\n  pay: all\n---\nRules for gate-map.\n",
         "skills/needs-nested/SKILL.md": "---\nname: needs-nested\ndescription: A requirement held as a nested list\nrequires:\n  - [lookup]\n---\nRules for needs-nested.\n",
         "skills/gate-number/SKILL.md": "---\nname: gate-number\ndescription: A gate YAML reads as a number\nallowed_tools: 3\n---\nRules for gate-number.\n",
-        "skills/needs-boolean/SKILL.md": "---\nname: needs-boolean\ndescription: A requirement holding a boolean\nrequires:\n  - lookup\n  - yes\n---\nRules for needs-boolean.\n",
+        "skills/needs-boolean/SKILL.md": "---\nname: needs-boolean\ndescription: A requirement holding a boolean\nrequires:\n  - lookup\n  - true\n---\nRules for needs-boolean.\n",
         "skills/gate-quoted/SKILL.md": "---\nname: gate-quoted\ndescription: A gate quoted as a text\nallowed_tools: \"3\"\n---\nRules for gate-quoted.\n"
       },
       "operations": [

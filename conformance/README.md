@@ -133,8 +133,8 @@ alone does not make it plain.
 A scenario can list the features it needs in `requires_features`. The defined
 names are `message_session`, `protocol_trace`, `voice`, `realtime`,
 `conference`, `video`, `recording`, `executor_media`, `scoring`,
-`source_provider`, `call_recovery`, `capture_source`, `classifier_dispatch`
-and `serving_arguments`.
+`source_provider`, `call_recovery`, `capture_source`, `classifier_dispatch`,
+`serving_arguments` and `frontmatter_lines`.
 `executor_media` requires a standalone executor that accepts both host media
 readers (§10.6.2). `scoring` requires a turn scoring hook that can attach to a
 kit or a standalone executor (§10.6.6). `source_provider` requires scripted
@@ -152,7 +152,10 @@ provider argument and a router argument, each of which may be given or not,
 so that one given both or neither is built and refused (§6.4, A provider per
 turn; Scripted agents, `serving`): roomkit's; roomkit-rs builds an AI channel
 with one of two constructors, a provider's and a router's, so that its types
-refuse such a channel. Two more names are
+refuse such a channel. `frontmatter_lines` requires the line-by-line
+reading of a host's skill whose frontmatter is not YAML (§24.1, a MAY),
+which a scenario reaches by giving such a frontmatter (Local skills in a
+registry session). Two more names are
 reserved for the decided gaps that need them; no scenario uses them yet, so
 neither the schema nor a runner lists them:
 `transport_provider`, the implementation's own channel of a platform type
@@ -2805,21 +2808,26 @@ the last operation has run. Each member maps a relative path, `/`-separated
 and holding no `.` or `..` segment, to a text, written as that UTF-8 file, or
 to `{link: target}`, a symbolic link to `target`, which is read from the
 link's own directory as a relative link's target is: it may climb out of a
-skill with `..`, never out of the session's directory. The directories a
+skill with `..`, never out of the session's directory: followed through any
+link on its way, it leads to a file or a directory `files` writes. No path
+passes through a link of `files`. The directories a
 path holds are made, and nothing else is written: a skill's `SKILL.md` is the
 text the scenario gives, read by the implementation's own frontmatter readers.
 
-Local operations name a path of that directory the same way, one that is not
-there included. `discover` takes `directories`, a list, and an optional
-`strict`, the implementation's default when it is omitted, and returns its
-count. `register` takes `skill_dir` and returns the skill's metadata, as
-`snapshot` lists it. `get_metadata` (`name`) returns that metadata or null,
+Local operations name a path of that directory the same way. `discover` takes
+`directories`, a list of paths, one that is not there included, and an
+optional `strict`, the implementation's default when it is omitted, and
+returns its count. `register` takes `skill_dir`, a directory `files` makes
+(one that holds one of its paths, so that a misspelt one fails as the
+runner's own failure), and returns the skill's metadata, as `snapshot` lists
+it. `get_metadata` (`name`) returns that metadata or null,
 `get_unavailable_reason` (`name`) a text or null, and `closed_tool_names`
 (optional `activated`, a list of skill names, none by default) the patterns in
 code-point order. `read_file` reads a host's skill's reference, as it reads a
-served skill's file. A filesystem error is named `FileNotFoundError` when its
-file is not there (roomkit: `FileNotFoundError`; roomkit-rs: an I/O error of
-kind `NotFound`), and `OSError` otherwise. A skill installed on a channel
+served skill's file. A filesystem error is named `FileNotFoundError` when the
+reader finds no such file, a directory in its place included (roomkit:
+`FileNotFoundError`; roomkit-rs: an I/O error of kind `NotFound`), and
+`OSError` otherwise. A skill installed on a channel
 reads these files through the turns its `room_call`s run in the session.
 
 ### MCP host sessions

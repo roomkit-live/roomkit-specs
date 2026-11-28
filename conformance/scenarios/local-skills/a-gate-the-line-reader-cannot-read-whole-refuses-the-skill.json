@@ -1,9 +1,12 @@
 {
   "$schema": "../../scenario.schema.json",
   "id": "local-skills/a-gate-the-line-reader-cannot-read-whole-refuses-the-skill",
-  "title": "A frontmatter read line by line whose allowed_tools or requires it cannot read whole (a list spread over several lines, a block scalar, a line under the key that is not a - item) cannot be parsed; the two list forms it reads are read",
+  "title": "A frontmatter read line by line whose allowed_tools or requires it cannot read whole (a list spread over several lines, a block scalar, its content or none on the lines after it, a line under the key that is not a - item) cannot be parsed; the two list forms it reads are read",
   "rules": [
     "§24.1"
+  ],
+  "requires_features": [
+    "frontmatter_lines"
   ],
   "requirements": [
     "RK-24.1-012"
@@ -18,6 +21,7 @@
         "skills/block/SKILL.md": "---\nname: block\ndescription: Block\nsummary: Gates: payments\nallowed_tools: |\n  pay_*\n---\nRules for block.\n",
         "skills/under/SKILL.md": "---\nname: under\ndescription: Under\nsummary: Gates: payments\nallowed_tools:\n  pay_*\n---\nRules for under.\n",
         "skills/needs-folded/SKILL.md": "---\nname: needs-folded\ndescription: Folded\nsummary: Needs: lookup\nrequires: >\n  lookup\n---\nRules for needs-folded.\n",
+        "skills/block-empty/SKILL.md": "---\nname: block-empty\ndescription: Block, empty\nsummary: Gates: payments\nallowed_tools: |\n---\nRules for block-empty.\n",
         "skills/block-list/SKILL.md": "---\nname: block-list\ndescription: Block list\nsummary: Gates: payments\nallowed_tools:\n  - pay_*\n  - wire_*\n---\nRules for block-list.\n",
         "skills/flow-list/SKILL.md": "---\nname: flow-list\ndescription: Flow list\nsummary: Gates: payments\nallowed_tools: [pay_*, wire_*]\n---\nRules for flow-list.\n"
       },
@@ -40,6 +44,10 @@
         },
         {
           "method": "register",
+          "skill_dir": "skills/block-empty"
+        },
+        {
+          "method": "register",
           "skill_dir": "skills/block-list"
         },
         {
@@ -53,6 +61,10 @@
       "expect": {
         "result": {
           "results": [
+            {
+              "status": "error",
+              "error": "SkillParseError"
+            },
             {
               "status": "error",
               "error": "SkillParseError"

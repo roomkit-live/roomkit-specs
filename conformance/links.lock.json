@@ -8181,7 +8181,8 @@
       "conference/a-call-reports-presence-without-changing-room-membership": "ea7e6d0bec934386da126546e983715647ac19849b3075ed688483b31ae4f580"
     },
     "RK-17.8-002": {
-      "local-skills/a-reference-the-model-names-whose-link-leads-out-is-not-read": "ab9660cec8ffa6c51666aa6a49cf5443bb1b3e245276e3ead8d23352cd940b07"
+      "local-skills/a-reference-the-model-names-whose-link-leads-out-is-not-read": "ab9660cec8ffa6c51666aa6a49cf5443bb1b3e245276e3ead8d23352cd940b07",
+      "local-skills/a-script-whose-link-leads-out-never-reaches-the-executor": "ab9660cec8ffa6c51666aa6a49cf5443bb1b3e245276e3ead8d23352cd940b07"
     },
     "RK-17.8-003": {
       "local-skills/a-skill-md-is-read-only-as-a-regular-file-inside-its-skill": "afb277721fda706b26e2976f3f7e4583b38e1bab57588038c2245909358111fc"

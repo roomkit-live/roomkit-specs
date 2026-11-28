@@ -10,7 +10,7 @@
     "RK-17.8-002",
     "RK-24.6-003"
   ],
-  "notes": "The model asks for leak.md, a plain name whose link leads out of the skill: what it is told holds nothing of the file outside. The words of the refusal are the reference's.",
+  "notes": "The model asks for leak.md, a plain name whose link leads out of the skill: what it is told holds nothing of the file outside. Only that is asserted of the refusal, not its words.",
   "setup": {
     "channels": [
       {
