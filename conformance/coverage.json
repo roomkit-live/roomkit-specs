@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "0031a5c745614d6073c0dbe6286c1d25d25ef2743add49ce75a2b6721a0e18ff",
-  "corpus_sha256": "e4e0d48ec66e2d14572b519b38f1ebd9882760b67bb61410f5e74cd82a5e76d9",
+  "rfc_sha256": "8056d548f29c869136db8755bda7fd75d96b84de2c0131e9fbab67aba158624a",
+  "corpus_sha256": "adc3ecbabddfb73b446d62850042dbe60a08652647d843115beb95cb46d96d04",
   "python_commit": "49f123680f443c1d81841d7a194929d2f53fc03b",
-  "scenario_count": 4413,
+  "scenario_count": 4415,
   "sections": [
     {
       "section": "0",
@@ -1595,6 +1595,7 @@
         "memory/a-summarizing-memory-compacts-a-turn-past-its-threshold-between-two-calls",
         "memory/a-summarizing-memory-never-summarizes-a-returned-current-input",
         "memory/a-summary-cut-summarizes-the-turn-that-passes-it",
+        "memory/a-summary-reads-a-location-and-a-template-by-their-text-form",
         "memory/a-summary-set-before-an-assistant-turn-is-one-of-the-messages-at-the-next-compaction",
         "memory/a-summary-stands-for-the-older-turns",
         "memory/a-turn-a-memory-s-summary-joins-keeps-its-label-out-of-the-compaction-s-quote",
@@ -2491,6 +2492,7 @@
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "acp/a-catch-up-reads-each-message-by-its-text-form",
+        "acp/a-catch-up-reads-no-location-and-no-template",
         "ai-context/a-content-without-text-reads-in-later-history-as-its-turn-read-it",
         "appendix-b/b6-edit-with-fallback",
         "appendix-b/b7-delete-with-fallback",
@@ -2500,6 +2502,7 @@
         "author-images/an-image-goes-after-its-caption",
         "discussion/an-agent-named-in-a-file-name-is-not-addressed",
         "injection/a-system-content-is-stored-and-delivered-as-given",
+        "memory/a-summary-reads-a-location-and-a-template-by-their-text-form",
         "transcoding/a-composite-a-channel-takes-in-part-keeps-its-parts-in-order",
         "transcoding/a-composite-flattens-to-one-text",
         "transcoding/a-file-a-media-channel-does-not-take-reaches-it-as-its-text",
