@@ -958,7 +958,7 @@
               "minimum": 1
             },
             "lock_manager": {
-              "description": "The kit's lock manager (\u00a713.5): kind memory explicitly selects the in-memory manager. With release_error it is the scripted in-memory manager whose release can fail. Absent, the runner uses its normal manager.",
+              "description": "The kit's lock manager (\u00a713.5): kind memory explicitly selects the in-memory manager; kind recording a manager of no in-memory kind over the in-memory locks, which the kit hands every kind of lock it takes and `locks.read` reads. With release_error it is the scripted in-memory manager whose release can fail. Absent, the runner uses its normal manager.",
               "type": "object",
               "additionalProperties": false,
               "properties": {
@@ -967,8 +967,11 @@
                   "type": "string"
                 },
                 "kind": {
-                  "description": "Use the in-memory lock manager explicitly, including on a durable store, when a scenario needs a controlled FIFO wait queue.",
-                  "const": "memory"
+                  "description": "memory: the in-memory lock manager explicitly, including on a durable store, when a scenario needs a controlled FIFO wait queue; recording: a manager of no in-memory kind, which records the keys it holds (`locks.read`).",
+                  "enum": [
+                    "memory",
+                    "recording"
+                  ]
                 }
               },
               "anyOf": [
@@ -982,7 +985,19 @@
                     "release_error"
                   ]
                 }
-              ]
+              ],
+              "not": {
+                "description": "A recording manager has no scripted release.",
+                "required": [
+                  "kind",
+                  "release_error"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "recording"
+                  }
+                }
+              }
             },
             "inbound_rate_limit": {
               "description": "The kit's inbound rate limit (\u00a710.1): a token bucket per channel, full at first and holding at least one token, refilled at the most precise bound's rate; a message past it is refused, blocked with reason rate_limited, before anything is read or written. Absent, none.",
@@ -1059,6 +1074,23 @@
                 "kit",
                 "integrator"
               ]
+            },
+            "realtime": {
+              "description": "The kit built with the implementation's in-memory realtime backend (\u00a78.4).",
+              "type": "object",
+              "additionalProperties": false,
+              "minProperties": 1,
+              "properties": {
+                "max_queue_size": {
+                  "description": "The bound of each subscription's queue; the implementation's default (100) when absent.",
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "publish_gate": {
+                  "description": "A gate each publication on the backend made once the steps start holds at before it reaches it: a stuck backend until a step opens the gate.",
+                  "$ref": "#/$defs/label"
+                }
+              }
             },
             "task_runner": {
               "description": "A scripted task runner (\u00a723.1), the kit's in place of its default: with `refuses`, each submit raises the runner's own failure with that message, the task not taken (runner_failed), and the delegation ends the task itself.",
@@ -1210,6 +1242,48 @@
             "properties": {
               "id": {
                 "$ref": "#/$defs/label"
+              },
+              "verification_policy": {
+                "description": "The identity verification policy (\u00a711.7) the process's kit is built with, and the kit a restart_process step opens for it, written as kit.verification_policy.",
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "ttl_ms": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "request_ttl_ms": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "code_request_ttl_ms": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "max_attempts": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "code_length": {
+                    "type": "integer",
+                    "minimum": 6,
+                    "maximum": 12
+                  },
+                  "release_on_verify": {
+                    "type": "boolean"
+                  },
+                  "release_max_messages": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "release_max_age_ms": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "hold_unverified": {
+                    "type": "boolean"
+                  }
+                }
               }
             }
           }
@@ -1253,8 +1327,13 @@
                 "type": "integer",
                 "minimum": 1
               },
+              "max_restart_attempts": {
+                "description": "How many failed runs in a row the kit restarts before it gives the source up (source_exhausted); no bound when absent.",
+                "type": "integer",
+                "minimum": 1
+              },
               "start": {
-                "$ref": "#/$defs/reactions"
+                "$ref": "#/$defs/source_start_reactions"
               },
               "stop": {
                 "$ref": "#/$defs/reactions"
@@ -1338,6 +1417,9 @@
           "model"
         ],
         "serving": [
+          "model"
+        ],
+        "tool_loop_timeout_ms": [
           "model"
         ],
         "takes_owner_tools": [
@@ -1814,6 +1896,14 @@
         },
         "tool_search_threshold_tokens": {
           "description": "A scripted agent's tool_search_threshold_tokens: the schema tokens past which the catalogue is hidden whatever the window; null sets no cap. 8000 by default.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "tool_loop_timeout_ms": {
+          "description": "A scripted agent's bound on its whole tool loop (Appendix A.9, tool_loop_timeout_seconds), in milliseconds: a loop past it ends with the reason timeout; null bounds nothing. The implementation's default (300 s) when absent.",
           "type": [
             "integer",
             "null"
@@ -2956,6 +3046,11 @@
             "wait_for": {
               "type": "string"
             },
+            "times": {
+              "description": "How many times in all the gate must have been reached; 1 by default.",
+              "type": "integer",
+              "minimum": 1
+            },
             "after": {
               "type": "string"
             },
@@ -3383,6 +3478,7 @@
             "kit_executor.add_owner_room_hook",
             "subscribe_room",
             "publish_typing",
+            "realtime_backend.publish_to_room",
             "store.create_room",
             "store.delete_room",
             "store.add_binding",
@@ -3484,10 +3580,13 @@
             "check_verifications",
             "sender_verification",
             "cancel_delivery",
+            "locks.read",
             "delivery.cancel",
             "delivery.wait",
             "steer",
+            "channel.steer",
             "install_strategy",
+            "strategy.install",
             "uninstall_strategy",
             "claim_room_strategy",
             "room_strategy",
@@ -3514,6 +3613,8 @@
             "close",
             "enter",
             "source_health",
+            "attach_source",
+            "detach_source",
             "room_strategy_is_current",
             "pause_room",
             "resume_room",
@@ -3589,7 +3690,7 @@
           ]
         },
         "kit": {
-          "description": "The process of `setup.processes` the call runs on; the run's own kit when absent. Taken by `process_inbound`, `create_room`, `recording.start`, `attach_channel`, `add_room_hook`, `subscribe_room`, `publish_typing`, `steer`, `agent_presence`, `install_strategy`, `uninstall_strategy`, `claim_room_strategy`, `room_strategy`, `room_strategy_is_current`, `speak_queue`, `listen_only`, `talk_again` and `close`.",
+          "description": "The process of `setup.processes` the call runs on; the run's own kit when absent. Taken by `process_inbound`, `create_room`, `recording.start`, `attach_channel`, `add_room_hook`, `subscribe_room`, `publish_typing`, `steer`, `agent_presence`, `install_strategy`, `uninstall_strategy`, `claim_room_strategy`, `room_strategy`, `room_strategy_is_current`, `speak_queue`, `listen_only`, `talk_again`, `enter`, `request_verification`, `complete_verification` and `close`.",
           "$ref": "#/$defs/label"
         }
       },
@@ -9537,6 +9638,176 @@
           "if": {
             "properties": {
               "call": {
+                "const": "channel.steer"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "channel_id",
+              "directive"
+            ],
+            "properties": {
+              "channel_id": {
+                "description": "A scripted agent the kit holds live, whose own steer is called, below the kit.",
+                "type": "string"
+              },
+              "directive": {
+                "description": "A steering directive in the serialized form (\u00a721.3): `{\"type\": \"cancel\", \"reason\": ...}`, `{\"type\": \"inject_message\", \"content\": ...}` or `{\"type\": \"update_system_prompt\", \"append\": ...}`.",
+                "type": "object",
+                "required": [
+                  "type"
+                ],
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "cancel",
+                      "inject_message",
+                      "update_system_prompt"
+                    ]
+                  }
+                }
+              },
+              "loop_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "room_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "turn_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "strategy.install"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "room_id",
+              "strategy"
+            ],
+            "properties": {
+              "room_id": {
+                "type": "string"
+              },
+              "strategy": {
+                "description": "A setup strategy's id, whose own install is called, below the kit's install_strategy.",
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "attach_source"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "source"
+            ],
+            "properties": {
+              "source": {
+                "description": "A scripted source as in the setup's sources.",
+                "$ref": "#/$defs/setup/properties/sources/items"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "detach_source"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "channel_id"
+            ],
+            "properties": {
+              "channel_id": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "realtime_backend.publish_to_room"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "room_id",
+              "type",
+              "user_id"
+            ],
+            "properties": {
+              "room_id": {
+                "type": "string"
+              },
+              "type": {
+                "description": "An ephemeral event's type (\u00a78.4).",
+                "enum": [
+                  "typing_start",
+                  "typing_stop",
+                  "presence_online",
+                  "presence_away",
+                  "presence_offline",
+                  "read_receipt",
+                  "reaction",
+                  "tool_call_delta",
+                  "tool_call_start",
+                  "tool_call_end",
+                  "thinking_start",
+                  "thinking_delta",
+                  "thinking_end",
+                  "text_delta",
+                  "custom"
+                ]
+              },
+              "user_id": {
+                "type": "string"
+              },
+              "data": {
+                "type": "object"
+              },
+              "id": {
+                "description": "The event's id; a fresh one when absent.",
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
                 "const": "steer"
               }
             }
@@ -10876,6 +11147,10 @@
                 "uniqueItems": true
               },
               "gate": {
+                "$ref": "#/$defs/label"
+              },
+              "hold_gate": {
+                "description": "A gate the callback holds at after it recorded each event, until a step opens it: a slow subscriber whose queue fills meanwhile.",
                 "$ref": "#/$defs/label"
               }
             }
@@ -14783,12 +15058,108 @@
           "description": "Hold the handler at this gate until a step opens it.",
           "type": "string"
         },
+        "spawn": {
+          "description": "Once `writes_record` is written and before the reaction's gate: a task the call starts in its execution context and does not wait for (\u00a79.5.1 Reentrance), which holds at its `gate`, waits its `delay_ms`, makes its `do` actions in order and holds at its `after_do_gate`, each as a reaction's.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "gate": {
+              "type": "string"
+            },
+            "delay_ms": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "do": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/action"
+              }
+            },
+            "after_do_gate": {
+              "type": "string"
+            }
+          }
+        },
         "do": {
           "type": "array",
           "items": {
             "$ref": "#/$defs/action"
           }
         }
+      }
+    },
+    "source_start_reaction": {
+      "description": "A reaction of a scripted source's start (README, Setup, sources): it starts its spawn, holds at its gate, makes its actions, reports the source connected with connect, emits each message of emit in order, each awaited, then fails with fail, or reads until it is cut.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "when": {
+          "type": "object"
+        },
+        "repeat": {
+          "type": "boolean"
+        },
+        "spawn": {
+          "description": "Once `writes_record` is written and before the reaction's gate: a task the call starts in its execution context and does not wait for (\u00a79.5.1 Reentrance), which holds at its `gate`, waits its `delay_ms`, makes its `do` actions in order and holds at its `after_do_gate`, each as a reaction's.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "gate": {
+              "type": "string"
+            },
+            "delay_ms": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "do": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/action"
+              }
+            },
+            "after_do_gate": {
+              "type": "string"
+            }
+          }
+        },
+        "gate": {
+          "type": "string"
+        },
+        "do": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/action"
+          }
+        },
+        "connect": {
+          "description": "true: the source reports itself connected, as a source tells the kit its status, once the actions ran.",
+          "const": true
+        },
+        "emit": {
+          "description": "The InboundMessages the start emits in order through the callback the kit handed it, each as process_inbound's message, each awaited.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "channel_id",
+              "sender_id",
+              "content"
+            ]
+          }
+        },
+        "fail": {
+          "description": "The start then fails with this message: a failed run.",
+          "type": "string"
+        }
+      }
+    },
+    "source_start_reactions": {
+      "description": "A scripted source's start reactions: each run of the source takes the next.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source_start_reaction"
       }
     },
     "scripted_memory": {
