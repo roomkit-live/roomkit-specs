@@ -7429,7 +7429,8 @@
       "store/a-room-s-context-is-read-as-its-record-its-bindings-and-its-participants": "5871e0e73b8ca87c47d019880f1c60603542d11f9743a099e2b9e5d1c0eaf94f"
     },
     "RK-14.1-019": {
-      "store/a-conversation-read-takes-50-messages-by-default-a-refused-one-included": "83c2ca25cfd7458a2d4795be3c3b5e28c1ef25a38b83685171f529d2244009e2"
+      "store/a-conversation-read-takes-50-messages-by-default-a-refused-one-included": "83c2ca25cfd7458a2d4795be3c3b5e28c1ef25a38b83685171f529d2244009e2",
+      "tasks/a-re-prompted-turn-s-context-holds-the-child-room-s-conversation-alone": "83c2ca25cfd7458a2d4795be3c3b5e28c1ef25a38b83685171f529d2244009e2"
     },
     "RK-14.1-020": {
       "store/the-timeline-is-what-the-room-received-every-type-in-index-order": "270424b9968859141af0786df464495ed651387d99e12e0045243af970827248",
@@ -13315,11 +13316,20 @@
       "tasks/the-kit-cancels-a-background-task-once": "bed8ac43705a0a320f2995964e74048e6870a7b758eb7133e3b6d13e3e3a6391",
       "tasks/two-background-delegations-of-a-room-run-at-once-each-to-its-own-end": "bed8ac43705a0a320f2995964e74048e6870a7b758eb7133e3b6d13e3e3a6391"
     },
+    "RK-23.1-005": {
+      "tasks/a-task-its-runner-refuses-ends-failed-once-wherever-its-end-is-read": "d44be6d633bf62aea2cb84c1e67a8e1875af78319fafd693284a0d5a021a3699"
+    },
+    "RK-23.1-006": {
+      "tasks/a-cancelled-task-s-completion-runs-to-its-end-though-the-cancel-s-caller-was-cancelled": "09ef7502c0aa3d4e70eb55a902d31ad24b044af6b9ac893d50972dfb42319cf3"
+    },
     "RK-23.1-007": {
       "tasks/a-failed-task-with-nothing-to-say-is-handed-back-as-failed": "6191e71c0a35e2f9dc5c7c8be3a76b822b6d2f7db9ae4c74c8ad63f989254419"
     },
     "RK-23.1-008": {
       "tasks/the-kit-cancels-a-background-task-once": "26876fbb84453cc78db55cb4343ae783b9bb182a05e31523109a0736a0d3f9f6"
+    },
+    "RK-23.1-009": {
+      "tasks/the-kit-s-task-runner-closed-on-its-own-ends-its-running-task-cancelled": "dbdc48cbc8c0611bf9ecca5ba095fd0df57c8b3d0507aad22569ba084fb60a7a"
     },
     "RK-23.2-002": {
       "tasks/an-inline-delegation-runs-its-agent-in-a-child-room": "fe13dbd1a42a166a07a2a865e7fdddeed6e4b24560c6133482b5f4d6054451d4",
@@ -13844,6 +13854,10 @@
     "RK-23.3-085": {
       "tasks/the-kit-s-close-cuts-an-inline-task-and-a-background-one-and-waits-for-their-ends": "6f352b1f4cc18c2f897c0931724d610584057f866228e459f57f3c7751167995"
     },
+    "RK-23.3-086": {
+      "tasks/a-completion-callback-running-as-the-kit-closes-is-given-the-close-s-grace": "1dcb695dbe04dc4ad6a7382d951f93eed863dec27a22d83f4499ed5eab7f0cee",
+      "tasks/a-completion-callback-still-running-past-the-close-s-grace-is-cut": "1dcb695dbe04dc4ad6a7382d951f93eed863dec27a22d83f4499ed5eab7f0cee"
+    },
     "RK-23.3-087": {
       "tasks/a-task-announced-as-the-kit-s-close-began-ends-cancelled-before-it-runs": "a8d0624aea7644e909bebf55f1fc2cbf78aaf6679b0d14411dbb003d2a24327c"
     },
@@ -13866,6 +13880,15 @@
     "RK-23.3-094": {
       "tasks/a-delegation-s-span-ends-with-its-task-s-status": "ad52024caca6866c253b91395a5b014bcf8824b36f911ef287a3012aef3f0dc8"
     },
+    "RK-23.3-095": {
+      "tasks/a-task-its-runner-refuses-ends-failed-once-wherever-its-end-is-read": "04f25216064668da20c8c40cbd9880c8c8b99acbb52bf5a67b46c5ce5e7fb890"
+    },
+    "RK-23.3-096": {
+      "tasks/a-task-its-runner-refuses-ends-failed-once-wherever-its-end-is-read": "3eda5f897b1b3eeae192fed22c67704b9825dc2589cf6fc7f8385e8740b2728e"
+    },
+    "RK-23.3-097": {
+      "tasks/a-task-its-runner-refuses-ends-failed-once-wherever-its-end-is-read": "8fbab8edc154bf2fc558ba4a99cce2a60235b1eeee17a8c1de4d227f022f2326"
+    },
     "RK-23.3-098": {
       "tasks/a-failed-background-preparation-keeps-its-child-and-reports-no-task": "7c4e04ea6dad607c3a6bd45b82390d083948df67610773e49e169836016d3b06",
       "tasks/a-failed-inline-preparation-keeps-its-child-and-reports-no-task": "7c4e04ea6dad607c3a6bd45b82390d083948df67610773e49e169836016d3b06"
@@ -13887,6 +13910,20 @@
       "orchestration/a-worker-cut-before-announcement-reports-only-what-started": "eac218124a0bf4cc606a6a85e13483b3e5d161a1779fef4bf974c797b0e8f498",
       "tasks/a-failed-background-preparation-keeps-its-child-and-reports-no-task": "eac218124a0bf4cc606a6a85e13483b3e5d161a1779fef4bf974c797b0e8f498",
       "tasks/a-failed-inline-preparation-keeps-its-child-and-reports-no-task": "eac218124a0bf4cc606a6a85e13483b3e5d161a1779fef4bf974c797b0e8f498"
+    },
+    "RK-23.3-102": {
+      "tasks/a-delegation-whose-child-room-was-never-written-creates-none-to-record-its-end": "ebe4d496c5791333dd6b2ff3c3ba2b6232de63b9d709251377da2c84117d3384"
+    },
+    "RK-23.3-103": {
+      "tasks/a-cancelled-delegation-waits-for-its-child-room-s-write-then-marks-it-cancelled": "7dfe7735431a949dd36576e3f25a37e0c41cb0f9a3a4301c282c1ebe004bd2e5"
+    },
+    "RK-23.3-104": {
+      "tasks/an-unannounced-child-s-terminal-write-outlives-its-caller-and-holds-the-close": "260c54b6454ab6893b27df98b318c322b6fb736ba9a8bf8d5df06a5eb5a2a697",
+      "tasks/an-unannounced-child-s-terminal-write-still-held-past-the-close-s-grace-is-cut": "260c54b6454ab6893b27df98b318c322b6fb736ba9a8bf8d5df06a5eb5a2a697"
+    },
+    "RK-23.3-105": {
+      "tasks/a-preparation-s-child-that-cannot-be-marked-keeps-the-preparation-s-error": "862a3cf1952a634e4297466ff709bd60fb7342c816663e74fec1d098c019728f",
+      "tasks/a-preparation-s-child-that-cannot-be-read-keeps-the-preparation-s-error": "862a3cf1952a634e4297466ff709bd60fb7342c816663e74fec1d098c019728f"
     },
     "RK-23.3-106": {
       "tasks/a-delegation-whose-worker-fails-ends-failed": "7ea99a6262f740adfd4254fdb3a5f9e4ef0bdc929b72db01203203b67f6155e2",
@@ -14079,12 +14116,19 @@
     "RK-23.4-029": {
       "tasks/delegate-task-offers-the-conversation-on-the-host-s-option-alone": "8eec79c867ff233d103622b869fd6a885c70a3656f00b3937d33f9bdd1560f0b"
     },
+    "RK-23.4-030": {
+      "tasks/delegate-task-s-cache-keeps-a-task-for-its-time-to-live-from-its-end": "8dcd9bb60266495a0cf383ae92836cda05c8dc4fae63c946d4af9bb4f8d1ce3f",
+      "tasks/delegate-task-s-cache-keeps-no-task-that-ended-past-its-bound": "8dcd9bb60266495a0cf383ae92836cda05c8dc4fae63c946d4af9bb4f8d1ce3f"
+    },
     "RK-23.4-031": {
       "tasks/delegate-task-s-cache-answers-a-repeat-of-the-same-work": "0df5ee3701bccb8408f36c6fc6a0ccf287e40a56db927c9004e53edbd440cebc"
     },
     "RK-23.4-032": {
       "tasks/delegate-task-hands-its-worker-the-room-s-previous-tasks-as-data": "6867564b7101535ad864bad719449001ad1fe44f0199dac94ed3a17c296ac649",
       "tasks/delegate-task-s-cache-answers-a-repeat-of-the-same-work": "6867564b7101535ad864bad719449001ad1fe44f0199dac94ed3a17c296ac649"
+    },
+    "RK-23.4-033": {
+      "tasks/a-task-the-host-wrote-into-the-cache-answers-any-agent-the-latest-kept-winning": "a60de4572b6c7b0fd744f4189ae51b522f89064f4c8618602813d265221f9476"
     },
     "RK-23.4-034": {
       "tasks/delegate-task-hands-its-worker-the-room-s-previous-tasks-as-data": "c408177e06b67ef469f665388e25369824a245a515c6322b1dde4ed96753f5cd",

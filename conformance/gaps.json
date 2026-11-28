@@ -681,21 +681,6 @@
       "card": "RMK-1917",
       "note": "Hold the worker on an item, close the kit, and observe the held item on the same still-available delivery backend or through a new worker on it. The current scenario driver does not expose that backend after kit close."
     },
-    "RK-23.1-005": {
-      "class": "step",
-      "card": "RMK-1922",
-      "note": "Install a runner whose public submission raises without taking the task and observe exactly one completion from delegation."
-    },
-    "RK-23.1-006": {
-      "class": "step",
-      "card": "RMK-1922",
-      "note": "Cancel the caller while the runner's cancel awaits completion and observe that the original completion finishes."
-    },
-    "RK-23.1-009": {
-      "class": "step",
-      "card": "RMK-1922",
-      "note": "Create an in-memory runner directly, submit work and close it, observing its tasks cancelled and resources released independently of kit.close()."
-    },
     "RK-23.3-045": {
       "class": "phase6",
       "card": "RMK-1922",
@@ -706,70 +691,10 @@
       "card": "RMK-1922",
       "note": "step: conference model steps, a task delegated from a conference tool call: observe a conference with a realtime model receiving the private task result for its delegating or sole session."
     },
-    "RK-23.3-086": {
-      "class": "step",
-      "card": "RMK-1922",
-      "note": "Expose an instrumented task completion callback and shutdown grace/unwind observations, including the callback that persists after cancellation and its log."
-    },
-    "RK-23.3-095": {
-      "class": "step",
-      "card": "RMK-1922",
-      "note": "Install a runner that rejects submission or raises outside the turn after announcement and observe exactly one failing task end."
-    },
-    "RK-23.3-096": {
-      "class": "step",
-      "card": "RMK-1922",
-      "note": "Expose a rejected submission and its callbacks, waiters and delegation span alongside the child metadata, hooks and status bus."
-    },
-    "RK-23.3-097": {
-      "class": "step",
-      "card": "RMK-1922",
-      "note": "Provide a runner refusal and a background run raising outside its turn; separately observe the caller error and notification."
-    },
-    "RK-23.3-102": {
-      "class": "step",
-      "card": "RMK-1922",
-      "note": "Arrange a pre-creation failure and an existing child with a different task_id, observing both that no new child was made and that the unrelated child was not written."
-    },
-    "RK-23.3-103": {
-      "class": "step",
-      "card": "RMK-1922",
-      "note": "Gate the child store write separately from its post-create hooks and cancel preparation to observe cleanup ordering."
-    },
-    "RK-23.3-104": {
-      "class": "step",
-      "card": "RMK-1922",
-      "note": "Instrument terminal cleanup while issuing repeated caller cancellation and framework close under the configured budgets."
-    },
-    "RK-23.3-105": {
-      "class": "step",
-      "card": "RMK-1922",
-      "note": "Inject a store error specifically during preparation cleanup and compare the original error or cancellation, absence of announcement and logged cleanup diagnostic."
-    },
     "RK-23.4-009": {
       "class": "phase6",
       "card": "RMK-1922",
       "note": "step: setup_realtime_delegation: set up delegation on a realtime voice channel and inspect its session's declared tool and execution."
-    },
-    "RK-23.4-030": {
-      "class": "step",
-      "card": "RMK-1922",
-      "note": "Allow deterministic advancement or injection of a CompletedTaskCache clock and supply running durations around the reference expiry and maximum-run boundaries."
-    },
-    "RK-23.4-033": {
-      "class": "step",
-      "card": "RMK-1922",
-      "note": "Expose host insertion into the public task cache to compare caller-specific and host values and the most recent of both."
-    },
-    "RK-23.4-059": {
-      "class": "writable",
-      "card": "RMK-1922",
-      "note": "Keep a stale running bus entry, exceed the global ended-task retention using other rooms and then query the original task."
-    },
-    "RK-23.4-068": {
-      "class": "step",
-      "card": "RMK-1922",
-      "note": "Invoke the delegation tool itself without any current tool call and observe refusal. The delegate.handle step supplies a room explicitly and tests a different public API."
     },
     "RK-24.1-009": {
       "class": "step",

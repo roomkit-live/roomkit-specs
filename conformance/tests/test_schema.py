@@ -1742,6 +1742,48 @@ class SchemaTests(unittest.TestCase):
                 change(candidate)
                 self.assertEqual(validator.is_valid(candidate), valid)
 
+    def test_a_task_runner_a_completion_callback_and_a_cache_write_state_their_members(
+        self,
+    ) -> None:
+        schema = json.loads((ROOT / "scenario.schema.json").read_text())
+        validator = Draft202012Validator(schema)
+        fixture = (
+            ROOT
+            / "scenarios/tasks"
+            / "a-task-its-runner-refuses-ends-failed-once-wherever-its-end-is-read.json"
+        )
+        self.assertTrue(validator.is_valid(json.loads(fixture.read_text())))
+        delegate = {"call": "delegate", "room_id": "r", "agent_id": "w", "task": "t"}
+        put = {"call": "task_cache.put", "handler": "h", "room_id": "r", "agent_id": "w",
+               "task": "t", "result": {"status": "completed"}}
+        for step, valid in (
+            ({**delegate, "on_complete": {"name": "done", "gate": "ending"}}, True),
+            ({**delegate, "on_complete": {"gate": "ending"}}, False),
+            ({**delegate, "on_complete": {"name": "Done"}}, False),
+            ({**delegate, "on_complete": {"name": "done", "cut": True}}, False),
+            ({"call": "task_runner.close"}, True),
+            (put, True),
+            ({**put, "context": {"repo": "r"}}, True),
+            ({**put, "result": "done"}, False),
+            ({key: value for key, value in put.items() if key != "result"}, False),
+            ({**delegate, "expect": {"error": "runner_failed"}}, True),
+        ):
+            with self.subTest(step=step):
+                scenario = json.loads(fixture.read_text())
+                scenario["steps"].append(step)
+                self.assertEqual(validator.is_valid(scenario), valid)
+        for change, valid in (
+            (lambda s: s["setup"]["kit"].update(task_runner={"refuses": "full"}), True),
+            (lambda s: s["setup"]["kit"].update(task_runner={}), False),
+            (lambda s: s["setup"]["kit"].update(task_runner={"refuses": ""}), False),
+            (lambda s: s["setup"]["kit"].update(task_runner={"refuses": "x", "gate": "g"}), False),
+            (lambda s: s["expect"].update(completions={"done": []}), True),
+        ):
+            with self.subTest(change=change):
+                candidate = json.loads(fixture.read_text())
+                change(candidate)
+                self.assertEqual(validator.is_valid(candidate), valid)
+
     def test_a_speak_policy_is_scripted_or_the_classifier_s_and_so_is_a_dispatch(self) -> None:
         schema = json.loads((ROOT / "scenario.schema.json").read_text())
         validator = Draft202012Validator(schema)
