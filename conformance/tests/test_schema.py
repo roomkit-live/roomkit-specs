@@ -1834,6 +1834,71 @@ class SchemaTests(unittest.TestCase):
                 change(candidate)
                 self.assertEqual(validator.is_valid(candidate), valid)
 
+    def test_a_delivery_strategy_a_process_store_and_a_native_raise_state_their_members(
+        self,
+    ) -> None:
+        schema = json.loads((ROOT / "scenario.schema.json").read_text())
+        validator = Draft202012Validator(schema)
+        scenarios = ROOT / "scenarios"
+        queued = scenarios / (
+            "delivery-strategy/each-caller-gets-its-own-outcome-one-arriving-while-a-batch-"
+            "is-delivered-too.json"
+        )
+        restart = scenarios / (
+            "idempotency/a-process-local-store-forgets-a-publication-key-at-its-process-s-"
+            "restart.json"
+        )
+        timeout = scenarios / "tools/a-timeout-a-handler-raises-itself-is-its-own-failure.json"
+        for fixture in (queued, restart, timeout):
+            self.assertTrue(validator.is_valid(json.loads(fixture.read_text())))
+        deliver = {"call": "deliver", "room_id": "r", "content": "c"}
+        for step, valid in (
+            ({**deliver, "strategy": "queued", "separator": " | ", "buffer_ms": 0}, True),
+            ({**deliver, "strategy": "wait_for_idle", "playback_timeout_ms": 50}, True),
+            ({**deliver, "strategy": "wait_for_idle", "separator": " | "}, False),
+            ({**deliver, "buffer_ms": 0}, False),
+            ({**deliver, "strategy": "immediate", "buffer_ms": 0}, False),
+            ({**deliver, "kit": "p2"}, True),
+            ({"call": "tool_context.read"}, True),
+            ({"call": "delivery_backend.get_queue_depth"}, True),
+            ({"call": "delivery_backend.dequeue", "batch_size": 2, "timeout_ms": 0}, True),
+            ({"call": "delivery_backend.dequeue", "batch_size": 0}, False),
+        ):
+            with self.subTest(step=step):
+                scenario = json.loads(queued.read_text())
+                scenario["steps"].append(step)
+                self.assertEqual(validator.is_valid(scenario), valid)
+        for spec, valid in (
+            ({"kind": "queued", "separator": " | ", "buffer_ms": 0}, True),
+            ({"kind": "scripted"}, True),
+            ({"kind": "batched"}, False),
+            ({"kind": "immediate"}, False),
+            ({"separator": " | "}, False),
+            ({"kind": "wait_for_idle", "separator": " | "}, False),
+            ({"kind": "scripted", "buffer_ms": 0}, False),
+        ):
+            with self.subTest(strategy=spec):
+                candidate = json.loads(queued.read_text())
+                candidate["setup"]["kit"]["delivery_strategy"] = spec
+                self.assertEqual(validator.is_valid(candidate), valid)
+        for store, valid in (("own", True), ("shared", True), ("local", False)):
+            with self.subTest(store=store):
+                candidate = json.loads(restart.read_text())
+                candidate["setup"]["processes"][0]["store"] = store
+                self.assertEqual(validator.is_valid(candidate), valid)
+        for native, valid in (
+            ({"kind": "TimeoutError", "message": "m"}, True),
+            ({"kind": "ValueError", "message": "m"}, False),
+            ({"kind": "TimeoutError"}, False),
+        ):
+            with self.subTest(native=native):
+                candidate = json.loads(timeout.read_text())
+                candidate["setup"]["channels"][1]["tools"][0]["raises_native"] = native
+                self.assertEqual(validator.is_valid(candidate), valid)
+        candidate = json.loads(timeout.read_text())
+        candidate["setup"]["channels"][1]["tools"][0]["returns"] = "both"
+        self.assertFalse(validator.is_valid(candidate))
+
     def test_a_task_runner_a_completion_callback_and_a_cache_write_state_their_members(
         self,
     ) -> None:

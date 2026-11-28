@@ -331,11 +331,6 @@
       "card": "RMK-1918",
       "note": "step: conference.open with a handler that declines: decline every conference handler and observe the unserved outcome."
     },
-    "RK-21.4-013": {
-      "class": "step",
-      "card": "RMK-1918",
-      "note": "Invoke the public tool-context accessors directly outside every turn and record their empty values."
-    },
     "RK-21.4-015": {
       "class": "phase6",
       "card": "RMK-1918",
@@ -371,16 +366,6 @@
       "card": "RMK-1918",
       "note": "step: a read of a realtime or conference tool handler's context: read the response metadata accessor where no realtime tool call will produce a message merging it."
     },
-    "RK-21.5-014": {
-      "class": "step",
-      "card": "RMK-1918",
-      "note": "Configure result-store capacity per room and globally and compare eviction and read-back in rooms holding different numbers of results."
-    },
-    "RK-21.5-015": {
-      "class": "step",
-      "card": "RMK-1918",
-      "note": "Make capacity small enough to force competing evictions, read an older stored value, and verify it survives according to its updated use."
-    },
     "RK-21.6-003": {
       "class": "phase6",
       "card": "RMK-1918",
@@ -391,16 +376,6 @@
       "card": "RMK-1918",
       "note": "step: realtime_voice tool_timeout_ms / tool_timeouts_ms (a realtime channel's call bound, as agents and conferences have): a pipeline installs an agent's own tools on a realtime channel alone, whose bound a scenario cannot set below its default."
     },
-    "RK-21.6-015": {
-      "class": "step",
-      "card": "RMK-1918",
-      "note": "Make a scripted handler raise the actual native timeout before the channel deadline; a synthetic exception with the same class name does not exercise the timeout handler's classification."
-    },
-    "RK-22.1-012": {
-      "class": "step",
-      "card": "RMK-1917",
-      "note": "A custom strategy that completes with no outcome needs a fixture."
-    },
     "RK-22.1-050": {
       "class": "phase6",
       "card": "RMK-1917",
@@ -410,11 +385,6 @@
       "class": "phase6",
       "card": "RMK-1917",
       "note": "step: several realtime sessions per channel and across rooms: use zero, one and several active provider sessions."
-    },
-    "RK-22.1-072": {
-      "class": "step",
-      "card": "RMK-1917",
-      "note": "The shared restart_process fixture reopens a kit on its shared store, including the in-memory test store. A fixture distinguishing durable store reopen/restart from the loss of an ephemeral store could test the different lifetimes."
     },
     "RK-22.1-074": {
       "class": "phase6",
@@ -491,60 +461,20 @@
       "card": "RMK-1917",
       "note": "step: deliver playback_timeout with a held playback: exceed the media playback bound and observe delivery despite activity."
     },
-    "RK-22.2-011": {
-      "class": "step",
-      "card": "RMK-1917",
-      "note": "step: a setup member giving the kit its own delivery strategy, a Queued that every deliver naming no strategy shares (RoomKit's delivery_strategy), with its buffer and separator (family S23, the deliver arguments of WaitForIdle and Queued): both runners build a fresh strategy for each deliver naming queued, so no two calls ever share a queue or a drain and nothing is batched. Probe: the second of two queued deliveries, into another room, reaches its publication while the first's is held under its room's lock, on both runners."
-    },
     "RK-22.2-012": {
       "class": "phase6",
       "card": "RMK-1917",
       "note": "step: deliver playback_timeout with a held playback: run a queued batch during ongoing media playback or model activity and past the timeout."
-    },
-    "RK-22.2-016": {
-      "class": "step",
-      "card": "RMK-1917",
-      "note": "step: a setup member giving the kit its own delivery strategy, a Queued that every deliver naming no strategy shares (RoomKit's delivery_strategy), with its buffer and separator (family S23, the deliver arguments of WaitForIdle and Queued): both runners build a fresh strategy for each deliver naming queued, so no two calls ever share a queue or a drain and nothing is batched. Probe: the second of two queued deliveries, into another room, reaches its publication while the first's is held under its room's lock, on both runners."
-    },
-    "RK-22.2-017": {
-      "class": "step",
-      "card": "RMK-1917",
-      "note": "step: a setup member giving the kit its own delivery strategy, a Queued that every deliver naming no strategy shares (RoomKit's delivery_strategy), with its buffer and separator (family S23, the deliver arguments of WaitForIdle and Queued): both runners build a fresh strategy for each deliver naming queued, so no two calls ever share a queue or a drain and nothing is batched. Probe: the second of two queued deliveries, into another room, reaches its publication while the first's is held under its room's lock, on both runners."
-    },
-    "RK-22.2-018": {
-      "class": "step",
-      "card": "RMK-1917",
-      "note": "step: a setup member giving the kit its own delivery strategy, a Queued that every deliver naming no strategy shares (RoomKit's delivery_strategy), with its buffer and separator (family S23, the deliver arguments of WaitForIdle and Queued): both runners build a fresh strategy for each deliver naming queued, so no two calls ever share a queue or a drain and nothing is batched. Probe: the second of two queued deliveries, into another room, reaches its publication while the first's is held under its room's lock, on both runners."
-    },
-    "RK-22.2-019": {
-      "class": "step",
-      "card": "RMK-1917",
-      "note": "step: a setup member giving the kit its own delivery strategy, a Queued that every deliver naming no strategy shares (RoomKit's delivery_strategy), with its buffer and separator (family S23, the deliver arguments of WaitForIdle and Queued): both runners build a fresh strategy for each deliver naming queued, so no two calls ever share a queue or a drain and nothing is batched. Probe: the second of two queued deliveries, into another room, reaches its publication while the first's is held under its room's lock, on both runners."
-    },
-    "RK-22.2-020": {
-      "class": "step",
-      "card": "RMK-1917",
-      "note": "step: a setup member giving the kit its own delivery strategy, a Queued that every deliver naming no strategy shares (RoomKit's delivery_strategy), with its buffer and separator (family S23, the deliver arguments of WaitForIdle and Queued): both runners build a fresh strategy for each deliver naming queued, so no two calls ever share a queue or a drain and nothing is batched. Probe: the second of two queued deliveries, into another room, reaches its publication while the first's is held under its room's lock, on both runners."
     },
     "RK-22.2-029": {
       "class": "phase6",
       "card": "RMK-1917",
       "note": "step: several realtime sessions per channel and across rooms: select different live sessions on the same real-time transport for two queued requests; assert individual injections."
     },
-    "RK-22.2-030": {
-      "class": "step",
-      "card": "RMK-1917",
-      "note": "step: a setup member giving the kit its own delivery strategy, a Queued that every deliver naming no strategy shares (RoomKit's delivery_strategy), with its buffer and separator (family S23, the deliver arguments of WaitForIdle and Queued): both runners build a fresh strategy for each deliver naming queued, so no two calls ever share a queue or a drain and nothing is batched. Probe: the second of two queued deliveries, into another room, reaches its publication while the first's is held under its room's lock, on both runners."
-    },
     "RK-22.2-031": {
       "class": "phase6",
       "card": "RMK-1917",
       "note": "step: several realtime sessions per channel and across rooms: queue and retry an explicitly selected real-time session, then assert the worker injects only into that session."
-    },
-    "RK-22.2-033": {
-      "class": "step",
-      "card": "RMK-1917",
-      "note": "Hold the worker on an item, close the kit, and observe the held item on the same still-available delivery backend or through a new worker on it. The current scenario driver does not expose that backend after kit close."
     },
     "RK-23.3-045": {
       "class": "phase6",

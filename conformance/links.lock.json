@@ -12599,6 +12599,9 @@
       "tool-structured/a-handler-copy-reaches-the-hook-and-row-streaming": "f42940deb4e8a8322722e4df10226456aceec33b22f2069614d8300d19fc6a9c",
       "tool-structured/parallel-calls-keep-their-own-structured-copies": "f42940deb4e8a8322722e4df10226456aceec33b22f2069614d8300d19fc6a9c"
     },
+    "RK-21.4-013": {
+      "tools/the-tool-context-is-empty-outside-every-turn-and-tool-call": "457bfd951d7656e3b2b62f816a3c45fb7db3c4115d2f1dd88f78bea81154da6e"
+    },
     "RK-21.4-014": {
       "executors/a-hook-on-an-executor-fired-by-an-acp-agent-between-prompts-reads-the-last-turn-s-context-and-changes-nothing": "b52b7efdeb5bd080d5a3e4cc7f113ed79955d449208a3c9edf18b3318856de07"
     },
@@ -12902,6 +12905,9 @@
       "turn-tool-timeouts/waiting-tool-stream": "ca854e5c535ae7eb3425425880060294fa76f309957b76cd84131baff752b34e",
       "turn-tool-timeouts/waiting-tool-whole": "ca854e5c535ae7eb3425425880060294fa76f309957b76cd84131baff752b34e"
     },
+    "RK-21.6-015": {
+      "tools/a-timeout-a-handler-raises-itself-is-its-own-failure": "47fbe725d8ae300fd1be8d9b3b542052e154b81fa866e51d2a49ac06635087a0"
+    },
     "RK-21.6-016": {
       "tools/a-tool-left-unbounded-outlives-the-default": "226f91dcc15645b29dbdc55cfa8e6d0514d05a4dc4eb485c1b71cf1afd6ebf6e",
       "turn-tool-timeouts/absent-name-stream": "226f91dcc15645b29dbdc55cfa8e6d0514d05a4dc4eb485c1b71cf1afd6ebf6e",
@@ -12943,6 +12949,12 @@
       "delivery/the-worker-does-not-retry-a-refusal": "fde49dfad48370f8ff19ce084f1d9d7ab3e9d7a7b86fe1aa95728e67fde8b483",
       "delivery/wait-for-idle-on-a-text-transport-delivers-at-once": "fde49dfad48370f8ff19ce084f1d9d7ab3e9d7a7b86fe1aa95728e67fde8b483",
       "inbound/a-kit-s-inbound-rate-limit-refuses-a-proactive-delivery-past-its-bucket": "fde49dfad48370f8ff19ce084f1d9d7ab3e9d7a7b86fe1aa95728e67fde8b483"
+    },
+    "RK-22.1-011": {
+      "delivery-strategy/a-custom-strategy-that-returns-no-outcome-is-reported-unknown": "837ffc154591f88c3d181bfec4e03b9baacc76a0e2707f31a56f2c19a7aec4f2"
+    },
+    "RK-22.1-012": {
+      "delivery-strategy/a-custom-strategy-that-returns-no-outcome-is-reported-unknown": "c997f10a0403c1d2230e9b0eea236df9df7bd8b060499597ac26abe2124090af"
     },
     "RK-22.1-013": {
       "delivery/a-before-deliver-refusal-is-reported-to-the-caller-and-after-deliver": "971be3d9ce0aa6fe03977750d8864f4d5ab0ef1630db9504d79eb8de1a816ad2",
@@ -13203,6 +13215,10 @@
       "delivery/a-keyed-delivery-is-one-publication": "f13e993320a6cfa1ef87d2a6c66fa4f476fba312ac37973986ca7700f9f26187",
       "delivery/a-replay-is-reported-as-the-original-publication": "f13e993320a6cfa1ef87d2a6c66fa4f476fba312ac37973986ca7700f9f26187"
     },
+    "RK-22.1-072": {
+      "idempotency/a-process-local-store-forgets-a-publication-key-at-its-process-s-restart": "0ad23184ebbaae5dadad3c724ec6ccdbf43dda65672cda2c03debc6083586da8",
+      "idempotency/a-shared-store-keeps-a-publication-key-across-a-restart-until-its-event-is-removed": "0ad23184ebbaae5dadad3c724ec6ccdbf43dda65672cda2c03debc6083586da8"
+    },
     "RK-22.1-075": {
       "realtime/a-keyed-injection-is-one-per-room-channel-and-session": "af56e9b4e78d8999e0999ecf384795a44d67d327d412ee88bf16d28438bc9177"
     },
@@ -13261,13 +13277,34 @@
       "realtime/a-delivery-waiting-for-idle-waits-out-a-tool-call-the-answer-and-the-user-s-speech": "072a9cb3b9fb6efa3ac474d2bd4e6e8361f4074b248fa884c3c537bb89e243a4"
     },
     "RK-22.2-008": {
+      "delivery-strategy/on-a-text-transport-no-strategy-waits-its-buffer": "cee552dbf8a4ed461221ef80839282c1cd9db89ccc1d03810801a51b543f4f8a",
       "delivery/wait-for-idle-on-a-text-transport-delivers-at-once": "cee552dbf8a4ed461221ef80839282c1cd9db89ccc1d03810801a51b543f4f8a"
+    },
+    "RK-22.2-011": {
+      "delivery-strategy/each-caller-gets-its-own-outcome-one-arriving-while-a-batch-is-delivered-too": "8a57a82fcae9e9287235414362aac68b6a8c6ec73760f412145e75563f953dc0",
+      "delivery-strategy/the-kit-s-queued-strategy-joins-the-requests-that-waited-together-with-its-separator": "8a57a82fcae9e9287235414362aac68b6a8c6ec73760f412145e75563f953dc0"
     },
     "RK-22.2-014": {
       "realtime/a-delivery-waiting-for-idle-waits-out-a-tool-call-the-answer-and-the-user-s-speech": "17a38f24103c7edb174d84e9ea169a78fc807fa671c43c5dda9b37d51300f375"
     },
     "RK-22.2-015": {
       "voice/a-delivery-waiting-for-idle-waits-for-the-room-s-playback-to-finish": "ea1e5285810d500ac7ab55e227e4682ff473cd7fb305d17668f5271135c725e9"
+    },
+    "RK-22.2-016": {
+      "delivery-strategy/queued-keeps-requests-for-another-room-transport-or-agent-apart": "13572654d763e710fced6b1ef771f1e3efcde16c3af81e295eb1b86e223e5b15"
+    },
+    "RK-22.2-017": {
+      "delivery-strategy/queued-publishes-each-keyed-request-under-its-own-key": "bd3c8d39afaf615e95df99c30bd6405396296919d4a5ab4c63037bae2ddb5fe9"
+    },
+    "RK-22.2-018": {
+      "delivery-strategy/each-caller-gets-its-own-outcome-one-arriving-while-a-batch-is-delivered-too": "08513e5caa6de046c58907fd9bbbe307d76dceacce3ebc59811d24461cf6c8c9"
+    },
+    "RK-22.2-019": {
+      "delivery-strategy/a-caller-holding-a-room-s-lock-delivers-at-once-into-another-room-while-another-drains": "1dca0ef9fa980399d1bc6ba0c04e2600df538ce589b83c066310e3cc30363d23",
+      "delivery-strategy/a-caller-holding-a-room-s-lock-delivers-at-once-into-it-while-another-drains": "1dca0ef9fa980399d1bc6ba0c04e2600df538ce589b83c066310e3cc30363d23"
+    },
+    "RK-22.2-020": {
+      "delivery-strategy/a-caller-holding-a-room-s-lock-that-finds-no-drain-drains-as-any-caller": "0b90083b420ab23cde54b1ac3c7451f181d420344fe68e9799038e590488c502"
     },
     "RK-22.2-021": {
       "delivery/a-queued-delivery-is-executed-by-the-worker": "b94a702d8e0ceb12e01dd0419e954e2427d3a662988c9dff7a17ab642bf63a2d",
@@ -13304,8 +13341,14 @@
     "RK-22.2-028": {
       "delivery/a-queued-delivery-is-executed-by-the-worker": "7d92ac3c22642d2f03d6d5e03daab872fbf26add445cfa239331c88376856e72"
     },
+    "RK-22.2-030": {
+      "delivery-strategy/queued-keeps-an-instruction-and-other-metadata-apart": "a6532dcad80ae0813dfc0aa5634c4ca0ab340ee3d0b80cd0be3351b1bfde7419"
+    },
     "RK-22.2-032": {
       "delivery/a-queued-instruction-is-still-an-instruction-when-the-worker-retries-it": "b40ed9680412d50df4e09630275ca1f33ec4f1e8162f5db4f137211ea314de60"
+    },
+    "RK-22.2-033": {
+      "delivery/the-kit-s-close-queues-again-the-item-its-worker-held": "70eabb47e68063c6076bbfb1256807ac79c708345805c4620277a9c2149646af"
     },
     "RK-22.3-002": {
       "delivery/a-before-deliver-refusal-is-reported-to-the-caller-and-after-deliver": "35124713dcb41edb814ee35c3286f942ca356098d3a8bfba1b7fd075401558b1",
