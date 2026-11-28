@@ -321,50 +321,10 @@
       "card": "RMK-1918",
       "note": "step: a strategy's own install on a room it is installed in (Python's Orchestration.install(kit, room_id)): install_strategy refuses a room that holds a strategy (invalid_argument) before the strategy installs again (a Discussion takes the place of one, but sets up no tools), and no other call installs one."
     },
-    "RK-21.2-005": {
-      "class": "step",
-      "card": "RMK-1918",
-      "note": "Observe process start and exit across connect and close of a public command-backed provider."
-    },
-    "RK-21.2-006": {
-      "class": "step",
-      "card": "RMK-1918",
-      "note": "Capture the argument vector of a harmless fixture process as launched by the public stdio provider."
-    },
-    "RK-21.2-010": {
-      "class": "step",
-      "card": "RMK-1918",
-      "note": "Pass a selected URL into the constructor and capture construction errors independently of opening a scripted peer."
-    },
-    "RK-21.2-011": {
-      "class": "step",
-      "card": "RMK-1918",
-      "note": "Pass invalid header configurations and capture the public constructor's rejection before a connection attempt."
-    },
-    "RK-21.2-012": {
-      "class": "step",
-      "card": "RMK-1918",
-      "note": "Capture validation of server labels at public construction and compare a valid host label with the different identity announced at handshake."
-    },
     "RK-21.2-019": {
       "class": "phase6",
       "card": "RMK-1918",
       "note": "step: a read of a realtime or conference tool handler's context: inspect tool-handler policy on a realtime session and its delegated reasoning agent using a labelled provider."
-    },
-    "RK-21.2-022": {
-      "class": "step",
-      "card": "RMK-1918",
-      "note": "step: an MCP tool listed with an output schema and answering structured content: neither mcp_session (call_tool reports no error for a result that breaks its schema, which the runners read as their own failure) nor mcp_servers (tools list no output schema and answer text only) can script it."
-    },
-    "RK-21.2-030": {
-      "class": "step",
-      "card": "RMK-1918",
-      "note": "step: an MCP tool listed with an output schema and answering structured content, missing or breaking it: neither mcp_session (call_tool reports no error for a result that breaks its schema, which the runners read as their own failure) nor mcp_servers (tools list no output schema and answer text only) can script it."
-    },
-    "RK-21.2-033": {
-      "class": "step",
-      "card": "RMK-1918",
-      "note": "Read the public instructions property from a handshake that publishes optional instructions. The peer can supply instructions but the session fixture lacks this observation."
     },
     "RK-21.2-035": {
       "class": "step",
@@ -375,36 +335,6 @@
       "class": "phase6",
       "card": "RMK-1918",
       "note": "step: realtime.read of the session configuration, MCP host instructions: inspect host-labelled MCP instructions on the reasoning agent and tool-enabled realtime prompt."
-    },
-    "RK-21.2-037": {
-      "class": "step",
-      "card": "RMK-1918",
-      "note": "Capture channel construction with invalid instruction labels independently from provider labels."
-    },
-    "RK-21.2-038": {
-      "class": "step",
-      "card": "RMK-1918",
-      "note": "Configure host-labelled server instructions and inspect the model prompt between room-specific instructions and the skill preamble."
-    },
-    "RK-21.2-039": {
-      "class": "step",
-      "card": "RMK-1918",
-      "note": "Configure server instructions and compare the prompt prefix across discovery, result eviction and history compaction."
-    },
-    "RK-21.2-040": {
-      "class": "step",
-      "card": "RMK-1918",
-      "note": "Supply host-labelled server instructions and inspect the label, framing and authority wording of the composed prompt."
-    },
-    "RK-21.2-041": {
-      "class": "step",
-      "card": "RMK-1918",
-      "note": "Supply overlength instructions to the channel, observing its truncated prompt and named warning."
-    },
-    "RK-21.2-042": {
-      "class": "step",
-      "card": "RMK-1918",
-      "note": "Configure omitted labels and empty instructions then inspect the composed model prompt."
     },
     "RK-21.2-043": {
       "class": "phase6",
@@ -431,25 +361,10 @@
       "card": "RMK-1918",
       "note": "Supply MCP handler image results to a model and inspect the bounded result for that call."
     },
-    "RK-21.2-053": {
-      "class": "step",
-      "card": "RMK-1918",
-      "note": "Expose mixed text and image from the MCP handler to verify truncated text, notes and their exact text budget."
-    },
-    "RK-21.2-054": {
-      "class": "step",
-      "card": "RMK-1918",
-      "note": "Configure an MCP handler returning multiple supported images and inspect the count, total encoded data URL budget and omitted-image notes in the model copy."
-    },
     "RK-21.2-055": {
       "class": "phase6",
       "card": "RMK-1918",
       "note": "step: a read of a realtime or conference tool handler's context: inspect tool-handler policy on a conference call using a labelled provider."
-    },
-    "RK-21.2-057": {
-      "class": "step",
-      "card": "RMK-2229",
-      "note": "Needs the MCP host fixture to send a request under the kit's current span, with a telemetry provider that names its spans: it drives a provider outside any kit today."
     },
     "RK-21.3-012": {
       "class": "step",
@@ -1085,26 +1000,6 @@
       "class": "step",
       "card": "RMK-1961",
       "note": "No runner key sets tool_loop_timeout_seconds, and its 300-second default cannot be waited out under the suite's time rule. The audit's suspect on the configuration list is RMK-1962."
-    },
-    "RK-A.9.1-003": {
-      "class": "step",
-      "card": "RMK-1961",
-      "note": "Needs a real stdio launch of an agent process, which the runners' scripted agents do not perform (as RK-6.4-486)."
-    },
-    "RK-A.9.1-004": {
-      "class": "step",
-      "card": "RMK-1961",
-      "note": "Needs a real agent launch from an argument vector, which the runners' scripted agents do not perform."
-    },
-    "RK-A.9.1-011": {
-      "class": "step",
-      "card": "RMK-1961",
-      "note": "The runners build every ACP channel over a transport, their scripted agent behind it; no runner key sets a command, or both. The text follows both implementations, command or transport, one of the two: Python tests/test_channels/test_acp.py::TestACPChannel::test_command_and_transport_are_mutually_exclusive, roomkit-rs crates/roomkit-acp/tests/acp/channel.rs::the_channel_takes_a_command_or_a_transport_and_an_absolute_cwd."
-    },
-    "RK-A.9.1-014": {
-      "class": "step",
-      "card": "RMK-1961",
-      "note": "No runner key sets env, inherit_env or authentication_method on an ACP channel. The text follows both implementations' channel options (Python roomkit.ACPChannel in tests/public_api_signatures.json, roomkit-rs AcpChannelOptions), which refuse env and inherit_env beside a transport: Python tests/test_channels/test_acp.py::TestACPChannel::test_spawn_only_options_are_rejected_with_a_transport, roomkit-rs crates/roomkit-acp/tests/acp/channel.rs::the_channel_takes_a_command_or_a_transport_and_an_absolute_cwd."
     }
   }
 }

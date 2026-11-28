@@ -258,6 +258,49 @@ class SchemaTests(unittest.TestCase):
                     del step[drop]
                 self.assertEqual(validator.is_valid(scenario), valid)
 
+    def test_an_mcp_tool_answers_with_returns_or_content_and_a_stdio_server_needs_a_label(
+        self,
+    ) -> None:
+        schema = json.loads((ROOT / "scenario.schema.json").read_text())
+        validator = Draft202012Validator(schema)
+        fixture = (
+            ROOT
+            / "scenarios/mcp"
+            / "a-command-s-server-starts-on-connect-with-its-arguments-as-a-list-and-stops-on-disconnect.json"
+        )
+        for answer, label, valid in (
+            ({"returns": "found"}, True, True),
+            ({"content": [{"type": "text", "text_chars": 3}]}, True, True),
+            ({"returns": "found", "content": []}, True, False),
+            ({}, True, False),
+            ({"returns": "found"}, False, False),
+        ):
+            with self.subTest(answer=answer, label=label):
+                scenario = json.loads(fixture.read_text())
+                server = scenario["setup"]["channels"][1]["mcp_servers"][0]
+                tool = server["tools"][0]
+                tool.pop("returns")
+                tool.update(answer)
+                if not label:
+                    server.pop("label")
+                self.assertEqual(validator.is_valid(scenario), valid)
+
+    def test_an_acp_channel_given_both_reaches_needs_its_process(self) -> None:
+        schema = json.loads((ROOT / "scenario.schema.json").read_text())
+        validator = Draft202012Validator(schema)
+        fixture = ROOT / "scenarios/acp/a-channel-takes-a-command-or-a-transport-never-both.json"
+        for acp, valid in (
+            ({"cwd": "/", "process": {"args": [], "says": "x"}, "reach": "both"}, True),
+            ({"cwd": "/", "agent": {}, "reach": "both"}, False),
+            ({"cwd": "/", "agent": {}, "reach": "neither"}, True),
+            ({"cwd": "/"}, False),
+            ({"cwd": "/", "process": {"args": []}}, False),
+        ):
+            with self.subTest(acp=acp):
+                scenario = json.loads(fixture.read_text())
+                scenario["steps"][0]["channel"]["acp"] = acp
+                self.assertEqual(validator.is_valid(scenario), valid)
+
     def test_an_mcp_tool_says_is_error_with_a_boolean(self) -> None:
         schema = json.loads((ROOT / "scenario.schema.json").read_text())
         validator = Draft202012Validator(schema)

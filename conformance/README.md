@@ -494,6 +494,11 @@ room callbacks of the setup are not compared.
   Each executor can take `media_resolver` and `attached_media` using the
   same shapes as the kit. The readers belong to the site that configured them.
   The kit and each executor can set `telemetry: true` to record spans locally.
+  The kit can also set `injects_context: true` with it: its recording
+  provider's `inject_context` then names the span it is handed to another
+  process, each of `traceparent`, `tracestate`, `baggage` and `span` mapped
+  to the span's id (an empty mapping otherwise, as a provider whose spans
+  stay in its process gives).
   At either site, `scoring: true` attaches the implementation's scoring hook
   with a scorer that gives each response a score of 1.0 on the `default`
   dimension. The observation reaches the room owner through the turn host.
@@ -1035,6 +1040,36 @@ scripted.
   with the provider's description and parameters; `none`, not at all. The
   servers' handlers are chained in the list's order, before the handler of
   the scripted `tools`.
+  A server also takes `server_name`, the name it gives itself in its
+  handshake (its label when absent, `scripted` without one);
+  `instructions`, what it publishes when it connects (§21.2, none when
+  absent); and `propagate_trace_context`, passed to the provider's
+  constructor (false by default). A tool also takes `output_schema`, the
+  output schema it is listed with (none when absent), and answers with
+  `content` in place of `returns`: the result's content blocks as MCP
+  writes them on the wire, each a fixture's shorthand for a long one with
+  `text_chars: n` in place of a text block's `text` (n characters `x`) or
+  `data_chars: n` in place of an image's or audio's `data` (n characters
+  `A`, a valid base64 when n is a multiple of 4); and
+  `structured_content`, the result's `structuredContent`, an object
+  (none when absent), beside its `returns` or `content`. The server sends
+  them as written, validating nothing.
+  `stdio: {args}` serves the server as the runner's **fixture process**,
+  which needs a `label`: a harmless process the runner ships, started by
+  the provider's public command constructor (`from_command`) from the
+  fixture's program and its own arguments, then each of `args` as
+  written, and stopped by the provider; it serves the server as above,
+  and reports to the run the arguments it received after its own, the
+  variables of its environment a scenario names, and its exit
+  (`expect.processes`, under the server's label). Without `stdio`, the
+  runner serves the server as it chooses.
+  `expect.mcp_calls`, under each server's label: each `tools/call` request
+  the server received, in order: `{name, arguments, _meta}`, `_meta` the
+  request's as it was sent, `{}` for none.
+- `server_instructions`: the instructions of the MCP servers whose tools the
+  agent serves, as its host hands them to its constructor (§21.2): an
+  object of the host's labels, in order, each mapped to that server's text
+  or null.
 - `tool_call_intents`: whether the model is shown each tool's schema with
   the reserved property `_roomkit_intent` and the loop takes a call's
   intent out of its arguments (§6.4, Call intents), false by default;
@@ -1356,8 +1391,31 @@ that both runners check the same messages.
   absent), and `mcp_capabilities` (`http`/`sse` booleans sent as
   `agentCapabilities.mcpCapabilities`). Declare support when supplying URL servers.
 - Its `session/new` answers are `session-1`, `session-2`... in the order it
-  is asked, with no config option; `session/close` is answered `{}`;
-  `session/cancel` is taken.
+  is asked, with no config option; `session/close` and `authenticate` are
+  answered `{}`; `session/cancel` is taken.
+- `acp.authentication_method`: passed to the channel's constructor (§A.9.1),
+  none when absent.
+- `acp.process: {args, says}`: the channel spawns the runner's **fixture
+  agent**, a harmless process the runner ships, from its `command`: the
+  fixture's program and its own arguments, then each of `args` as written.
+  It speaks ACP over the process's stdio, with no transport, and the
+  scripted agent above is not served: the fixture answers `initialize`
+  with the client's protocol version, `authenticate`, `session/new`
+  (`session-1`, `session-2`...) and `session/close` as the scripted agent
+  does, and each `session/prompt` with one `agent_message_chunk` update of
+  `says`, then `end_turn`; it takes `session/cancel` and answers any other
+  request `method_not_found`. `expect.acp_wire` reads what it received, as
+  for the scripted agent, and `expect.processes`, under the channel's id,
+  what it reports. `acp.env` and `acp.inherit_env` are passed to the
+  constructor, none when absent. `acp.cwd` is the process's working
+  directory too, so it names a directory that exists. The `acp.agent` and
+  `acp.transport` members configure no process.
+- `acp.reach`: what the channel's constructor is given, which it refuses
+  as it builds it (§A.9.1): `both`, the fixture agent's `command` (which
+  needs `process`) and the runner's transport; `neither`, no command and
+  no transport; absent, the command when `process` is present, the
+  transport otherwise. `env` and `inherit_env` go to the constructor
+  whatever it is given.
 - `acp.agent.prompts`: its answer to its n-th `session/prompt` of the run:
   held at its `gate` first when it names one, then each of its `updates`
   sent as a `session/update` of the prompt's session, in order, optionally held
@@ -1421,6 +1479,15 @@ client's `clientInfo.version` is its implementation's own.
 boundary, before forwarding or refusal, as `{session_id, event_id, text}`.
 `text` concatenates the prompt's text blocks. Counts span reconnects; the
 agent's `prompts` count only calls actually forwarded to the wire.
+
+`expect.processes`, per fixture process by its name (an ACP channel's id, an
+MCP server's label): each time the process was started, in order,
+`{argv, env, exited}`. `argv` holds the arguments it received after the
+fixture's own, as it received them; `env`, each variable of its environment
+the scenario names (the keys of the channel's `env`, the names of its
+`inherit_env`), with its value, null for one it lacks; `exited`, whether it
+ended, read once the kit and the servers were closed (a runner waits 5 s at
+most for its end).
 
 `expect.acp_mcp_requests`, per ACP channel: exact room identifiers passed to
 its MCP callback, in invocation order before any gate. A fixed list records
@@ -2350,6 +2417,8 @@ stores a simulated plan nor derives its tool result from these observations.
 | `models` | Per scripted agent, each generation's `method` (`generate`, `generate_structured_stream`, or `generate_stream` for a model with `stream_text_only`, recorded at the actual script reservation; absent for native Rust memory summarizers), and its request as its model received it, in order: the `messages` it carries, each `{role, text, parts, round}`, `text` its text parts joined (empty for a message with none, a tool's result among them), `parts` its text and image parts in order, each `{"text": ...}` or `{"image": url, "mime_type": ...}`, null for a message whose content is a text, `round` its reasoning, text and call parts in order, each `{"thinking": ..., "signature": ..., "redacted": ...}`, `{"text": ...}` or `{"call": id, "arguments": ..., "metadata": ...}`, null for a message whose content is a text, and the `tool_results`, each `{tool_call_id, name, content, is_error, references}`, `name` the tool of its call, `content` as the model reads it (a text, or a result's text and image parts in order, written as `parts` are), `is_error` whether it reads the call as failed, its `system_prompt`, its `temperature` and `max_tokens`, its `reasoning_effort`, `thinking_budget` and `enable_thinking`, its `response_schema` (null for none), `room` (the RoomContext snapshot, null when absent), `target_capabilities` (the outgoing transports' shared capabilities, null with no target) and `target_media_types` (their shared media types, compared as an unordered set), the `deferred_tools` names held unseen, the `reopened_tools` names referenced by synthetic opening exchanges, the `tools` it declares, by name: each one's position in the declaration, so that a scenario names those it asserts, declared or `$absent`, `tool_names`: their exact ordered list (including duplicates), `tool_definitions`: each declared tool's `description` and `parameters` as the model receives them, by name, and, for a model with a `chat_dialect`, `chat_messages`: the request as that rendering writes it on the wire, its system prompt first when it has one, each message's `role`, `content`, `tool_calls`, `tool_call_id`, `name` (a tool message's, under `names_tool_results`) and its dialect's reasoning field |
 | `acp_wire` | Per ACP channel, the requests and notifications its scripted ACP agent received, in order, each `{method, params}` (Scripted ACP agents) |
 | `acp_permissions` | Per ACP channel, actual replies to awaited permission requests, each `{session_id, tool_call_id, result}` or `error` (Scripted ACP agents) |
+| `processes` | Per fixture process, each time it was started: `{argv, env, exited}` (Scripted ACP agents; Scripted agents, `mcp_servers`) |
+| `mcp_calls` | Per MCP server of an agent, by its label, each `tools/call` request it received, in order: `{name, arguments, _meta}` (Scripted agents, `mcp_servers`) |
 | `executors` | Per executor of the setup, what it did, in order: `{call, channel_id, build}`, and `room_id` for a call about a room: `built` (a copy of the channel made, `build` counting them per executor and channel), `on_event` (with its `tools`: the names of the scripted agent's own tools, its `tools`, whose handler that turn ran on the executor, in the order called: a host's tool runs where its turn does, §10.6.5), `on_room_attached`, `on_room_detached`, `channel_call` (with its `verb`) and `close`. A detach from a room this build never saw let go of nothing and is not listed |
 | `turn_ends` | Per channel with `holds_end`, each of its turns its owner cut, in the order cut: `room_id`, `cut`, the first of `close` and `cancel` the owner sent the turn's executor, and `read`, whether the owner read the turn's `end` once the gate opened: false when it had let go of the turn first, dropping its later frames (§10.6.8) |
 | `reserved_turns` | Per executor an `executor.reserve` step reserved, each turn the kit submitted to it, in order: `room_id`, `error`, the reason the submission failed with (`no_executor`, `executor_lost`), null when it returned the turn's link, and `handed`, whether the request was marked handed once the submission returned (§10.6.2, §10.6.7) |
@@ -2461,7 +2530,7 @@ failure.
 | Name | RFC meaning | roomkit (Python) | roomkit-rs |
 |---|---|---|---|
 | `kit_closed` | A new operation refused once the kit's shutdown started (§12.10.4) | `KitClosedError` | `RoomKitError::KitClosed` |
-| `invalid_argument` | An argument refused before anything is read or written: the visibility `internal` (§7.3), a channel id the grammar refuses (§7.3), `standalone` on another type and an instruction's refusals on a direct injection (§10.1.1), a record naming another room (§10.5), a post from a channel that is not a host channel, a message on a host channel (§10.5), a host channel bound as an intelligence channel, a reserved room metadata key (§5.1), a hook registration §9.1 refuses, a channel type outside the open-name grammar (§6.2), a tool whose name no vendor accepts (§6.7), an AI channel given two host tools under one name or one under a name it serves (§21.1), or both a provider and a router, or neither (§6.4), a channel that steers its room turns without serializing them (§6.4), a tool set up on an agent under a name it serves already (§21.1), a tool set up for a channel whose turns do not take the owner's tools (§10.6.5), a strategy for a room that holds one, or that the strategy refuses (§19.7), `listen_only` or `talk_again` for a room holding no discussion (§19.7.5), content holding a sixth composite level (§5.3), a media URL the content model refuses (§6.4), a country code that is none, a channel's or one a number is written with (§5.7), a voice channel built with a diarizing recognizer behind a VAD or in batch mode, or naming speakers from a diarization stage it lacks or in batch mode (§12.2.3), a DTMF digit outside `0`-`9`, `*`, `#`, `A`-`D` or a duration outside 1 to 10000 ms (§12.3.6), a dialogue naming more speakers than the TTS voices or one its `voices` map lacks (§12.2), a plug into a conference channel's slot that holds a provider, a recording plugged into one with no recorder (§12.10.4), a conference channel built with a synthesizer and a speech-to-speech model, or plugged with one onto the other (§12.10.12), with a recognizer and lanes holding no VAD (§12.10.4), with a recording and no recorder or a recorder and no recording (§12.10.4), with a diarizing recognizer (§12.2.3), with the SEMANTIC interruption strategy (§12.10.5), or end-to-end encrypted with a recognizer or a recording, built or plugged (§12.10.2) | `ValueError` | `InboundError::{NotAHostChannel, InboundOnHostChannel, HostAsIntelligence, StandaloneOutsideInstruction, InternalVisibility}`, `Refused` with an instruction's reason, `LifecycleError::{InternalVisibility, HostAsIntelligence, ReservedMetadataKey}`, `MutationError::OtherRoom`, `KitError::{Config, Registration}`, `RoomKitError::ToolNameCollision`, a `ChannelId` refused, a `ChannelType` refused, the `AiError` an AI channel's construction returns, `ModelError::CompositeTooDeep` from `CompositeContent::new`, a URL `MediaContent::new` refuses, `InvalidCountryCode` from `CountryCode::new` |
+| `invalid_argument` | An argument refused before anything is read or written: the visibility `internal` (§7.3), a channel id the grammar refuses (§7.3), `standalone` on another type and an instruction's refusals on a direct injection (§10.1.1), a record naming another room (§10.5), a post from a channel that is not a host channel, a message on a host channel (§10.5), a host channel bound as an intelligence channel, a reserved room metadata key (§5.1), a hook registration §9.1 refuses, a channel type outside the open-name grammar (§6.2), a tool whose name no vendor accepts (§6.7), an AI channel given two host tools under one name or one under a name it serves (§21.1), or both a provider and a router, or neither (§6.4), a channel that steers its room turns without serializing them (§6.4), a tool set up on an agent under a name it serves already (§21.1), a tool set up for a channel whose turns do not take the owner's tools (§10.6.5), a strategy for a room that holds one, or that the strategy refuses (§19.7), `listen_only` or `talk_again` for a room holding no discussion (§19.7.5), content holding a sixth composite level (§5.3), a media URL the content model refuses (§6.4), a country code that is none, a channel's or one a number is written with (§5.7), a voice channel built with a diarizing recognizer behind a VAD or in batch mode, or naming speakers from a diarization stage it lacks or in batch mode (§12.2.3), a DTMF digit outside `0`-`9`, `*`, `#`, `A`-`D` or a duration outside 1 to 10000 ms (§12.3.6), a dialogue naming more speakers than the TTS voices or one its `voices` map lacks (§12.2), a plug into a conference channel's slot that holds a provider, a recording plugged into one with no recorder (§12.10.4), a conference channel built with a synthesizer and a speech-to-speech model, or plugged with one onto the other (§12.10.12), with a recognizer and lanes holding no VAD (§12.10.4), with a recording and no recorder or a recorder and no recording (§12.10.4), with a diarizing recognizer (§12.2.3), with the SEMANTIC interruption strategy (§12.10.5), or end-to-end encrypted with a recognizer or a recording, built or plugged (§12.10.2), an MCP tool provider refused at its construction (§21.2) | `ValueError` | `InboundError::{NotAHostChannel, InboundOnHostChannel, HostAsIntelligence, StandaloneOutsideInstruction, InternalVisibility}`, `Refused` with an instruction's reason, `LifecycleError::{InternalVisibility, HostAsIntelligence, ReservedMetadataKey}`, `MutationError::OtherRoom`, `KitError::{Config, Registration}`, `RoomKitError::ToolNameCollision`, a `ChannelId` refused, a `ChannelType` refused, the `AiError` an AI channel's construction returns, the `AcpError` an ACP channel's construction returns, `ModelError::CompositeTooDeep` from `CompositeContent::new`, a URL `MediaContent::new` refuses, `InvalidCountryCode` from `CountryCode::new`, `McpError::Configuration` from an `McpToolProvider` constructor |
 | `channel_not_registered` | The channel named is not registered (§10.1 step 1, §10.5) | `ChannelNotRegisteredError` | `InboundError::UnknownChannel`, `KitError::UnknownChannel` |
 | `room_not_found` | No such room, or another organization's (§17.2) | `RoomNotFoundError` | `InboundError::{RoomNotFound, OtherOrganization}`, `LifecycleError::RoomNotFound`, `MutationError::RoomNotFound`, `RoomKitError::RoomNotFound`, `StoreError::RoomNotFound` |
 | `channel_not_bound` | The room does not bind the channel: a direct injection or a post from it (§10.5), a detach or a binding change of it (§7.2) | `ChannelNotFoundError`; `detach_channel()` answering `False` | `Refused { reason: "source_unbound" }`, `LifecycleError::ChannelNotBound` |
@@ -2770,7 +2839,8 @@ JSON (default) or SSE replies. The HTTP peer uses an ephemeral loopback port,
 closes every connection and bounds each request body to 4 MiB.
 
 Operations name `connect`, `close`, `connected`, `tool_names`, `tool_meta`,
-`server_info`, `server_extensions`, `request` or `read_resource`. Request
+`server_info`, `server_extensions`, `instructions`, `request` or
+`read_resource`. Request
 uses `name` for its method and optional `params`; resource reads take `uri`.
 Both accept `timeout_ms`, passed to the public deadline option; 0 gives a
 call no time at all. Snapshot
@@ -2809,7 +2879,12 @@ or `"from_url"` (the default), and `transport: "sse"` for legacy SSE or
 `"streamable_http"` (the default). Legacy SSE opens a GET stream, reads its
 announced POST endpoint and receives JSON-RPC replies on that stream; it is
 distinct from the existing peer's `framing: "sse"` Streamable HTTP replies.
-`headers`, `label` and `connect_timeout_ms` are passed to public construction.
+`headers`, `label` and `connect_timeout_ms` are passed to public construction,
+and `url`, a text, in place of the peer's URL (the peer still runs, and a
+provider built on another URL never reaches it). A refusal at public
+construction is the call's `invalid_argument` (Errors), never the runner's
+failure: no operation runs. The `instructions` operation reads the provider's
+public `instructions` (§21.2), null for none.
 `headers_after_construction` requires `headers` and replaces the original
 mapping's contents before connection, exposing retention of a nonempty map
 and replacement of an empty map. No provider private state is inspected.

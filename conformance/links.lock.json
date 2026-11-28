@@ -12212,6 +12212,12 @@
       "mcp-host/tool-dictionaries-sse": "0a3e6019cf9427cf81afe458f2a9f577780aba0910c02af42e9ef617356d1cd6",
       "mcp-host/tool-dictionaries-without-discovery": "0a3e6019cf9427cf81afe458f2a9f577780aba0910c02af42e9ef617356d1cd6"
     },
+    "RK-21.2-005": {
+      "mcp/a-command-s-server-starts-on-connect-with-its-arguments-as-a-list-and-stops-on-disconnect": "2e881815e64b2c8ace48bc004e46a51f1287e1b6bbfea148a7740578bf761b8c"
+    },
+    "RK-21.2-006": {
+      "mcp/a-command-s-server-starts-on-connect-with-its-arguments-as-a-list-and-stops-on-disconnect": "cc75bf4afdbd5cabf544e325776e5bd3437c96a4e1c2701c971108133a02f7d4"
+    },
     "RK-21.2-007": {
       "mcp-construction/direct-sse-timeout-endpoint": "68f1413b5b796e34a30d99f60f6af705a98103e78ba6e7e7ee44a8d3ebaa5ab2",
       "mcp-construction/direct-sse-timeout-listing": "68f1413b5b796e34a30d99f60f6af705a98103e78ba6e7e7ee44a8d3ebaa5ab2",
@@ -12224,6 +12230,16 @@
       "mcp-construction/from-url-sse-timeout-endpoint": "b281d6b070595f2e01cacd57c052593ebaa41eab9b08fb52bf0001a6de4a774e",
       "mcp-construction/from-url-sse-timeout-listing": "b281d6b070595f2e01cacd57c052593ebaa41eab9b08fb52bf0001a6de4a774e",
       "mcp-host/a-server-of-2026-07-28-is-reached-by-discovery": "b281d6b070595f2e01cacd57c052593ebaa41eab9b08fb52bf0001a6de4a774e"
+    },
+    "RK-21.2-010": {
+      "mcp-host/a-url-the-transports-cannot-reach-as-given-is-refused-at-construction": "d88d008868ab2855a31925ea33f23ba05499a0bc0a8aa16a82389f84b3aeb80e"
+    },
+    "RK-21.2-011": {
+      "mcp-host/a-header-the-transport-writes-or-cannot-send-is-refused-at-construction": "86ae1cf1c00b90c8ead4ce1bd7d4063ffc7cdd64e7338c347dd92e2c7b552454"
+    },
+    "RK-21.2-012": {
+      "mcp-host/a-label-that-cannot-name-its-server-in-an-alias-is-refused-at-construction": "91e0c57d234e24da9fc87f3d22c51be8069454681f2c606658638aa5c47ce32d",
+      "mcp/an-alias-reads-the-host-s-label-never-the-name-the-server-gives-itself": "91e0c57d234e24da9fc87f3d22c51be8069454681f2c606658638aa5c47ce32d"
     },
     "RK-21.2-013": {
       "mcp/a-catalogue-of-aliases-holds-a-policy-that-names-a-server": "12a942f54596e2c72cc81d9c153ad089a19949a2a783d4c4b3f2b8d8efc5287f"
@@ -12283,6 +12299,9 @@
       "mcp-host/tool-dictionaries-json": "b76ba61215992b6221fd416e598767f81049eb02a2450badcf1cf0545535c1c9",
       "mcp-host/tool-dictionaries-sse": "b76ba61215992b6221fd416e598767f81049eb02a2450badcf1cf0545535c1c9"
     },
+    "RK-21.2-022": {
+      "mcp/a-tool-listed-with-an-output-schema-fails-a-result-that-breaks-it-or-carries-none": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362"
+    },
     "RK-21.2-023": {
       "mcp/a-tool-description-reaches-the-model-as-the-server-wrote-it": "d5d32619d71f3b18d6daeb392a00a4388756caf8c48fb3be06f087db9df918b6",
       "mcp/a-tool-listed-twice-is-declared-once": "d5d32619d71f3b18d6daeb392a00a4388756caf8c48fb3be06f087db9df918b6"
@@ -12317,6 +12336,9 @@
       "mcp-construction/from-url-sse-resource-only-empty-headers": "5e661120c9233852418a47148773b4a3e04611317ab97ffc410f4d70716c16e4",
       "mcp-construction/from-url-sse-resource-only-retained-headers": "5e661120c9233852418a47148773b4a3e04611317ab97ffc410f4d70716c16e4"
     },
+    "RK-21.2-030": {
+      "mcp/a-tool-listed-with-an-output-schema-fails-a-result-that-breaks-it-or-carries-none": "ed9f15d15d6af61f16752744b7e15d9d31b68d406480f8e0cf7883a473f4cc29"
+    },
     "RK-21.2-031": {
       "mcp-construction/direct-sse-resource-only-empty-headers": "cbfbda3664278dea6dafb3f2258dced18f51b513c791a682bdc6242b7a37daa5",
       "mcp-construction/direct-sse-resource-only-retained-headers": "cbfbda3664278dea6dafb3f2258dced18f51b513c791a682bdc6242b7a37daa5",
@@ -12334,12 +12356,34 @@
       "role-policy/an-alias-must-pass-both-role-names-non-streaming": "b6ab0637b72b535a786a227734a6272825ad92863af9ebd0da22fd9562d0209d",
       "role-policy/an-alias-must-pass-both-role-names-streaming": "b6ab0637b72b535a786a227734a6272825ad92863af9ebd0da22fd9562d0209d"
     },
+    "RK-21.2-033": {
+      "mcp-host/the-instructions-a-server-publishes-are-kept-from-the-negotiated-result": "2cd943e554a5fcf124ebd4149144d628180baad681c051404ae10904a0301631"
+    },
     "RK-21.2-034": {
       "mcp-host/a-server-of-2026-07-28-is-reached-by-discovery": "497781a35824041c4a8b13eee9f57b0476fd2a4e5d3506af202e1c9d287286ec",
       "mcp-host/a-server-refusing-discovery-over-http-is-reached-by-the-handshake": "497781a35824041c4a8b13eee9f57b0476fd2a4e5d3506af202e1c9d287286ec",
       "mcp-host/handshake-copies": "497781a35824041c4a8b13eee9f57b0476fd2a4e5d3506af202e1c9d287286ec",
       "mcp-host/reconnect-snapshots": "497781a35824041c4a8b13eee9f57b0476fd2a4e5d3506af202e1c9d287286ec",
-      "mcp-host/server-info-icon-nulls": "497781a35824041c4a8b13eee9f57b0476fd2a4e5d3506af202e1c9d287286ec"
+      "mcp-host/server-info-icon-nulls": "497781a35824041c4a8b13eee9f57b0476fd2a4e5d3506af202e1c9d287286ec",
+      "mcp-host/the-instructions-a-server-publishes-are-kept-from-the-negotiated-result": "497781a35824041c4a8b13eee9f57b0476fd2a4e5d3506af202e1c9d287286ec"
+    },
+    "RK-21.2-037": {
+      "server-instructions/a-label-that-is-not-an-identifier-fails-the-channel-s-construction": "847e9ed82719312463f2f2eeec1bd1abbb5e685645fd4e7b45eaadd4b05ee4a3"
+    },
+    "RK-21.2-038": {
+      "server-instructions/they-follow-the-turn-s-prompt-and-come-before-the-skills": "5f563724e7046b8581690e122e0e6d5592d3d8a0309e1f861277c06e16a9b0c5"
+    },
+    "RK-21.2-039": {
+      "server-instructions/they-stay-in-every-prompt-through-tool-search-eviction-and-compaction": "a21bc49816e740ac25da8077700aa7fb38203a53cbeea98d9e7e52e287568ee3"
+    },
+    "RK-21.2-040": {
+      "server-instructions/each-server-s-sits-in-a-block-under-its-label-beneath-the-heading": "d4eb5a6dbabefe3b0847ba2ac09c461fe246c4abdf76092b0e03ef7a20d1793f"
+    },
+    "RK-21.2-041": {
+      "server-instructions/a-server-s-text-past-8192-characters-is-cut": "4b52a08b9d79883a11734ec18113422ce2dcc46abb6a84eb84ab11a74bd2bf1f"
+    },
+    "RK-21.2-042": {
+      "server-instructions/a-server-the-host-does-not-name-or-names-with-no-text-adds-nothing": "169186e59b8a7c789d2236b10a2bcb4f5b286e2eefb89be5f11416e2b9ef71a5"
     },
     "RK-21.2-045": {
       "mcp-host/extension-container-validation": "6766e9c764e79a34bab08ea7ef9af25d6bb414d319f5fa69eab597f565697650",
@@ -12385,6 +12429,12 @@
     "RK-21.2-051": {
       "mcp-host/a-content-the-model-is-not-shown-reads-as-a-note-of-its-kind-and-type": "dbdad2c21669687939588ac7b9034de58fb52a73ebf5c3f3fdcfea8465623e9c"
     },
+    "RK-21.2-053": {
+      "mcp/a-result-the-model-sees-an-image-of-holds-its-texts-within-100000-characters": "be9a7af919770a7ea4bf6c982535842aa35cb196a22a94510939eeaad8fac2af"
+    },
+    "RK-21.2-054": {
+      "mcp/a-result-shows-the-model-four-images-at-most-each-past-as-its-note": "cf0b781b869e98a7b818b060721db8e2d07851c343583727ba3ab6a8ffc1cd81"
+    },
     "RK-21.2-056": {
       "mcp-construction/direct-sse-discovery-empty-headers": "0a69530750619a6868e86e6e44dcc9fd41e7adbc06309cd2fa9ef4c2da554453",
       "mcp-construction/from-url-sse-discovery-empty-headers": "0a69530750619a6868e86e6e44dcc9fd41e7adbc06309cd2fa9ef4c2da554453",
@@ -12393,6 +12443,10 @@
       "mcp-host/a-server-refusing-discovery-over-http-is-reached-by-the-handshake": "0a69530750619a6868e86e6e44dcc9fd41e7adbc06309cd2fa9ef4c2da554453",
       "mcp-host/a-tool-call-on-2026-07-28-mirrors-its-annotated-arguments-into-headers": "0a69530750619a6868e86e6e44dcc9fd41e7adbc06309cd2fa9ef4c2da554453",
       "mcp-host/handshake-copies": "0a69530750619a6868e86e6e44dcc9fd41e7adbc06309cd2fa9ef4c2da554453"
+    },
+    "RK-21.2-057": {
+      "mcp/a-request-carries-no-trace-context-the-kit-s-telemetry-does-not-give": "643f7388fb5e4d975ad9505c5e5868922ef25821bcfa4d8ba5f38d335320de41",
+      "mcp/a-request-carries-the-kit-s-current-span-as-its-telemetry-names-it": "643f7388fb5e4d975ad9505c5e5868922ef25821bcfa4d8ba5f38d335320de41"
     },
     "RK-21.3-004": {
       "steering/a-cancel-aborts-a-generation-its-provider-holds": "d945d22457d5d6f02dfd0ec6ba46c83f2baa8f94e24f0400ed35c9ce5833b173"
@@ -25233,6 +25287,12 @@
     "RK-A.9.1-002": {
       "acp/a-message-is-prompted-and-the-agents-text-answers-it": "c2d0bc3ba6b9d14826b4fa3f8418ce32fd5e209ff9250625c62ddc8461a45dac"
     },
+    "RK-A.9.1-003": {
+      "acp/a-channel-given-a-command-spawns-its-agent-and-speaks-acp-over-its-stdio": "2b3839ddbe6505b40e0392353a09e84d640ecb97e79da7e4e2318ca7701499c7"
+    },
+    "RK-A.9.1-004": {
+      "acp/a-channel-given-a-command-spawns-its-agent-and-speaks-acp-over-its-stdio": "549b414b16d9b792459a66866b3e2c6deedee12f4c870ea48279274df2a4b71e"
+    },
     "RK-A.9.1-005": {
       "acp/a-message-is-prompted-and-the-agents-text-answers-it": "3df81c34c399bd52d20849072fb38615f056b3ba86e30eecd86c44f40b324fe4",
       "acp/each-room-has-its-own-session": "3df81c34c399bd52d20849072fb38615f056b3ba86e30eecd86c44f40b324fe4"
@@ -25260,6 +25320,9 @@
     "RK-A.9.1-010": {
       "acp/a-room-s-second-prompt-waits-for-the-first-to-be-answered": "e166fc8f5adf96ef57f5662ac9b5458e732cd9b7f291e3b64347a3ff3f4965e9"
     },
+    "RK-A.9.1-011": {
+      "acp/a-channel-takes-a-command-or-a-transport-never-both": "9e66b2404bd4cf14cc3246428f3d16779a90a3a57eb50bea9beb587d42f12ea1"
+    },
     "RK-A.9.1-012": {
       "acp/directories-normalize-lexically": "f2b07120e0e647b6d73519e77926919ee6a6cb72c1f648cb67036909ad55914a",
       "acp/directories-shared-by-room": "f2b07120e0e647b6d73519e77926919ee6a6cb72c1f648cb67036909ad55914a"
@@ -25273,6 +25336,10 @@
       "acp/directories-reapplied-after-reconnect": "72bb3ec484e659b1316cef8bfd5489d5eeb3da0e0d13d4f4d9af387f109ec1d1",
       "acp/directories-shared-by-room": "72bb3ec484e659b1316cef8bfd5489d5eeb3da0e0d13d4f4d9af387f109ec1d1",
       "acp/standalone-declares-room-servers-and-directories": "72bb3ec484e659b1316cef8bfd5489d5eeb3da0e0d13d4f4d9af387f109ec1d1"
+    },
+    "RK-A.9.1-014": {
+      "acp/a-spawned-agent-gets-the-variables-the-channel-adds-and-the-host-s-it-names": "6700e76cfbbc6ca62c49f288bdf4a7ed6f78eb7b5ef8883292a5b2b72061d878",
+      "acp/an-authentication-method-is-sent-after-initialize": "6700e76cfbbc6ca62c49f288bdf4a7ed6f78eb7b5ef8883292a5b2b72061d878"
     },
     "RK-A.9.1-015": {
       "acp/mcp-fixed-list": "dcd28e3d30c1c553a0090d04e920be6df8406287c30c6fb19bac886a6b5888f6",

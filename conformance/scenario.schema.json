@@ -789,6 +789,16 @@
                   "const": true
                 }
               }
+            },
+            "injects_context": {
+              "required": [
+                "telemetry"
+              ],
+              "properties": {
+                "telemetry": {
+                  "const": true
+                }
+              }
             }
           },
           "properties": {
@@ -1070,6 +1080,10 @@
             "telemetry": {
               "type": "boolean",
               "description": "Install a recording telemetry provider at this site."
+            },
+            "injects_context": {
+              "type": "boolean",
+              "description": "With `telemetry`: the recording provider's `inject_context` names the span it is handed, each of `traceparent`, `tracestate`, `baggage` and `span` mapped to the span's id."
             },
             "error_classes": {
               "type": "array",
@@ -1561,6 +1575,16 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/scripted_tool"
+          }
+        },
+        "server_instructions": {
+          "description": "The instructions of the MCP servers whose tools the agent serves, as its host hands them to its constructor (\u00a721.2): the host's labels, in order, each mapped to its server's text or null.",
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "tool_policy": {
@@ -10802,6 +10826,10 @@
               "label": {
                 "type": "string"
               },
+              "url": {
+                "description": "Passed to public construction in place of the peer's URL; a refusal there is the call's `invalid_argument`.",
+                "type": "string"
+              },
               "connect_timeout_ms": {
                 "type": "integer",
                 "minimum": 1
@@ -11865,6 +11893,26 @@
             ]
           }
         },
+        "processes": {
+          "description": "Per fixture process, by its name (an ACP channel's id, an MCP server's label), each time it was started: `{argv, env, exited}` (README, \"Scripted ACP agents\").",
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "array",
+              "object"
+            ]
+          }
+        },
+        "mcp_calls": {
+          "description": "Per MCP server of an agent, by its label, each `tools/call` request it received, in order: `{name, arguments, _meta}` (README, \"Scripted agents\", `mcp_servers`).",
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "array",
+              "object"
+            ]
+          }
+        },
         "acp_wire": {
           "description": "Per ACP channel, the requests and notifications its scripted agent received, in order: each `{method, params}`, `params` as the client wrote them (README, \"Scripted ACP agents\").",
           "type": "object",
@@ -12903,15 +12951,59 @@
           "items": {
             "$ref": "#/$defs/mcp_tool"
           }
+        },
+        "server_name": {
+          "description": "The name the server gives itself in its handshake; its label when absent, `scripted` without one.",
+          "type": "string"
+        },
+        "instructions": {
+          "description": "What the server publishes when it connects (\u00a721.2); none when absent.",
+          "type": "string"
+        },
+        "propagate_trace_context": {
+          "description": "Passed to the provider's constructor (\u00a721.2); false by default.",
+          "type": "boolean"
+        },
+        "stdio": {
+          "description": "Serve the server as the runner's fixture process, started by the provider's public command constructor from the fixture's program and its own arguments, then each of `args` as written; it reports to `expect.processes` under the server's label.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "args"
+          ],
+          "properties": {
+            "args": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
         }
+      },
+      "dependentRequired": {
+        "stdio": [
+          "label"
+        ]
       }
     },
     "mcp_tool": {
-      "description": "A tool the server lists, as it writes it, answering every call with `returns`, a text; with `is_error`, a result that says isError.",
+      "description": "A tool the server lists, as it writes it, answering every call with `returns`, a text, or `content`, content blocks as MCP writes them; with `is_error`, a result that says isError; with `structured_content`, a result carrying it.",
       "type": "object",
       "required": [
-        "name",
-        "returns"
+        "name"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "returns"
+          ]
+        },
+        {
+          "required": [
+            "content"
+          ]
+        }
       ],
       "additionalProperties": false,
       "properties": {
@@ -12931,6 +13023,31 @@
         "is_error": {
           "description": "Whether the result says isError (\u00a79.3): the tool ran and failed, its text `returns`; false by default.",
           "type": "boolean"
+        },
+        "output_schema": {
+          "description": "The output schema the tool is listed with (`outputSchema`); none when absent.",
+          "type": "object"
+        },
+        "content": {
+          "description": "The result's content blocks as MCP writes them on the wire, sent as written; a text block may give `text_chars: n` in place of `text` (n characters `x`), an image or audio block `data_chars: n` in place of `data` (n characters `A`).",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text_chars": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "data_chars": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "structured_content": {
+          "description": "The result's `structuredContent`, sent as written; none when absent.",
+          "type": "object"
         }
       }
     },
@@ -15687,11 +15804,83 @@
       "description": "The channel is the implementation's ACP agent channel (\u00a76.4), RoomKit the ACP client, over a scripted ACP agent the runner serves in its own process on a pipe, at the wire's level (README, \"Scripted ACP agents\"). The channel's `type` is `ai`.",
       "type": "object",
       "required": [
-        "cwd",
-        "agent"
+        "cwd"
       ],
+      "anyOf": [
+        {
+          "required": [
+            "agent"
+          ]
+        },
+        {
+          "required": [
+            "process"
+          ]
+        }
+      ],
+      "dependentSchemas": {
+        "reach": {
+          "if": {
+            "properties": {
+              "reach": {
+                "const": "both"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "process"
+            ]
+          }
+        }
+      },
       "additionalProperties": false,
       "properties": {
+        "process": {
+          "description": "The channel spawns the runner's fixture agent from its command: the fixture's program and its own arguments, then each of `args` as written; it answers each prompt with one agent message chunk of `says`, then `end_turn` (README, \"Scripted ACP agents\").",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "args",
+            "says"
+          ],
+          "properties": {
+            "args": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "says": {
+              "type": "string"
+            }
+          }
+        },
+        "reach": {
+          "description": "What the constructor is given: `both`, the fixture agent's command and the runner's transport; `neither`, no command and no transport; absent, the command when `process` is present, the transport otherwise.",
+          "enum": [
+            "both",
+            "neither"
+          ]
+        },
+        "env": {
+          "description": "Passed to the constructor: variables added to a spawned agent's environment.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "inherit_env": {
+          "description": "Passed to the constructor: the names of the host's variables a spawned agent is given.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "authentication_method": {
+          "description": "Passed to the constructor; the agent is then sent `authenticate` after `initialize`.",
+          "type": "string"
+        },
         "cwd": {
           "description": "The channel's `cwd`, an absolute path, declared in each `session/new`.",
           "type": "string"
@@ -16891,6 +17080,18 @@
           "properties": {
             "method": {
               "const": "connected"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "method"
+          ],
+          "properties": {
+            "method": {
+              "const": "instructions"
             }
           }
         },
