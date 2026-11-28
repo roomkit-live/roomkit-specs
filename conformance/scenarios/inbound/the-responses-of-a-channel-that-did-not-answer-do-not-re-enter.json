@@ -8,7 +8,7 @@
   "requirements": [
     "RK-6.1-018"
   ],
-  "notes": "Python: core/event_router.py (response events only when output.responded); roomkit-rs: roomkit-core ops/inbound/delivery.rs. The second room's channel answers, its response re-entering, as the first's would with responded left to its default.",
+  "notes": "Python: core/event_router.py (response events only when output.responded); roomkit-rs: roomkit-core ops/inbound/delivery.rs. The second room's channel answers, its response re-entering. RK-6.1-018 is cited in part: ChannelOutput's default, false, is not observed, a scripted channel saying responded at each turn.",
   "setup": {
     "channels": [
       {

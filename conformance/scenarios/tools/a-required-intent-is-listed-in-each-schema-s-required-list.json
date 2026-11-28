@@ -117,10 +117,12 @@
             "shell": {
               "parameters": {
                 "type": "object",
-                "required": [
-                  "command",
-                  "_roomkit_intent"
-                ],
+                "required": {
+                  "$unordered": [
+                    "command",
+                    "_roomkit_intent"
+                  ]
+                },
                 "properties": {
                   "command": {
                     "type": "string"

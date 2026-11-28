@@ -11,7 +11,7 @@
     "RK-6.7-019",
     "RK-6.7-110"
   ],
-  "notes": "Python: providers/ai/base.py AIProvider.generate_structured_stream (the default adapter: generate_stream where the provider streams text and the turn has no tools, generate() otherwise); roomkit-rs: roomkit-ai provider/mod.rs. RK-6.7-110 is cited in part: that supports_streaming says whether generate_stream is implemented is a provider's own; the scenario shows its default, false, never asked for generate_stream.",
+  "notes": "Python: providers/ai/base.py AIProvider.generate_structured_stream (the default adapter: generate_stream where the provider streams text and the turn has no tools, generate() otherwise); roomkit-rs: roomkit-ai provider/mod.rs. The provider of the agent whole keeps the contract's supports_streaming, false by default, and is never asked for generate_stream. RK-6.7-110 is cited in part: that the flag says whether generate_stream is implemented is each provider's own.",
   "setup": {
     "channels": [
       {

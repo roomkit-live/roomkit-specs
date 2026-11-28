@@ -1855,6 +1855,8 @@ class SchemaTests(unittest.TestCase):
         for members, valid in (
             ({"deliver_cut": [{"fail": "cut refused"}]}, True),
             ({"default_deliver_stream": False}, False),
+            ({"reads_usage": True}, False),
+            ({"deliver_stream": [{"stop_after": "a"}]}, False),
             ({"streams": False}, False),
             ({"steers_room_turns": True, "serializes_room_turns": False}, True),
             ({"steers_room_turns": True}, False),

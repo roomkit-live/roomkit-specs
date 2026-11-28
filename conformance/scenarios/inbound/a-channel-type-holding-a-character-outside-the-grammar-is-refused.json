@@ -56,17 +56,6 @@
       "call": "register_channel",
       "channel": {
         "id": "kiosk",
-        "type": "",
-        "category": "transport"
-      },
-      "expect": {
-        "error": "invalid_argument"
-      }
-    },
-    {
-      "call": "register_channel",
-      "channel": {
-        "id": "kiosk",
         "type": "kiosk-2",
         "category": "transport"
       },

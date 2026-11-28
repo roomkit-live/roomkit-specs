@@ -290,7 +290,8 @@ room callbacks of the setup are not compared.
     implementation's default (§6.1): it reads the stream itself, records
     nothing under `streamed`, and delivers the text it accumulated as one
     complete event through its `deliver`, which `deliveries` records, before
-    a failure of the stream goes on;
+    a failure of the stream goes on; it takes no `deliver_stream` reactions,
+    `reads_usage` or `reads_loop_end`;
   - `steers_room_turns` and `serializes_room_turns`, given together on a
     channel that is no scripted agent: what it declares of its room turns
     (§6.4, §10.6.2), both false when absent; the kit refuses to register a

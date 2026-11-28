@@ -124,6 +124,9 @@
             "reader": {
               "parameters": {
                 "type": "object",
+                "required": {
+                  "$absent": true
+                },
                 "properties": {
                   "path": {
                     "type": "string"

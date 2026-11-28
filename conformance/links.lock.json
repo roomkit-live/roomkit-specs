@@ -18075,7 +18075,8 @@
       "tools/a-tool-withdrawn-after-a-round-is-refused": "3c012193f742da406ddc90f8e3be60eea295c3b8f23115f41c00fcdab9aa8bbb"
     },
     "RK-6.4-259": {
-      "tools/a-round-hook-s-modify-without-an-event-is-an-unusable-result": "df5555b663d6b2744fe10434d57de31bd2b54d5dd87dc92f9a4d8580172703ba"
+      "tools/a-round-hook-s-modify-without-an-event-is-an-unusable-result": "df5555b663d6b2744fe10434d57de31bd2b54d5dd87dc92f9a4d8580172703ba",
+      "tools/a-round-hook-s-modify-without-an-event-that-fails-open-changes-nothing": "df5555b663d6b2744fe10434d57de31bd2b54d5dd87dc92f9a4d8580172703ba"
     },
     "RK-6.4-260": {
       "tool-allowed-names/round-withdrawals-remove-base-and-declared-extra-tools-non-streaming": "2bb8bf0f1d080e03609994996836be032e1b052cbff80ae9c2df462e9b9f6405",

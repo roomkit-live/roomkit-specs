@@ -9,7 +9,7 @@
   "requirements": [
     "RK-6.4-259"
   ],
-  "notes": "Python: core/hooks.py (a MODIFY that carries no payload is an unusable result, which blocks when the hook fails closed), turns/_wiring.py build_after_tool_round_hook. RK-6.4-259 is cited in part: the hook acting on its event in place is observed by steering/ and tools/ scenarios on withdrawn and messages; this one observes the MODIFY that returns none. A block between two rounds changes nothing of the round, which ran.",
+  "notes": "Python: core/hooks.py (a MODIFY that carries no payload is an unusable result, which blocks when the hook fails closed), turns/_wiring.py build_after_tool_round_hook. RK-6.4-259 is cited in part: the hook acting on its event in place is observed by steering/ and tools/ scenarios on withdrawn and messages; this one observes the MODIFY that returns none. A block between two rounds changes nothing of the round, which ran; the same hook failing open (tools/a-round-hook-s-modify-without-an-event-that-fails-open-changes-nothing) tells an unusable result from a block.",
   "setup": {
     "channels": [
       {

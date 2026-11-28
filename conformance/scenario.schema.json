@@ -1318,6 +1318,25 @@
             "streams": {
               "const": true
             }
+          },
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "deliver_stream"
+                ]
+              },
+              {
+                "required": [
+                  "reads_usage"
+                ]
+              },
+              {
+                "required": [
+                  "reads_loop_end"
+                ]
+              }
+            ]
           }
         },
         "deliver_cut": {

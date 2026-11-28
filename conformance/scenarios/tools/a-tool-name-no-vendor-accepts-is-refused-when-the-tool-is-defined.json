@@ -8,7 +8,7 @@
   "requirements": [
     "RK-6.7-094"
   ],
-  "notes": "Python: providers/ai/base.py AITool (some_vendor_accepts_tool_name); roomkit-rs: roomkit-ai provider/tool_declaration.rs some_vendor_accepts_tool_name, AiTool::new. The last registration, of a name of every accepted kind, shows the refused ones left nothing registered.",
+  "notes": "Python: providers/ai/base.py AITool (some_vendor_accepts_tool_name); roomkit-rs: roomkit-ai provider/tool_declaration.rs some_vendor_accepts_tool_name, AiTool::new. The last registration, of a name of every accepted kind, shows the refused ones left nothing registered. RK-6.7-094 is cited in part: that the name is refused as the tool is defined, rather than as the channel holding it is built, which refuses it too, is not told apart.",
   "setup": {
     "channels": [
       {
