@@ -2210,6 +2210,17 @@ class SchemaTests(unittest.TestCase):
             ({"event": "ai_response", "reactions": [{"spawn": {"gate": "late", "do": []}}]}, True),
             ({"event": "ai_response", "reactions": [{"spawn": {"fail": "no"}}]}, False),
             ({"event": "ai_response", "reactions": [{"fail": "no"}]}, False),
+            (
+                {
+                    "event": "ai_response",
+                    "reactions": [
+                        {"registers": [{"event": "ai_response", "reactions": [{"do": []}]}]}
+                    ],
+                },
+                True,
+            ),
+            ({"event": "ai_response", "reactions": [{"registers": [{"event": "ai_response"}]}]}, False),
+            ({"event": "ai_response", "reactions": [{"registers": {"event": "ai_response"}}]}, False),
         ):
             with self.subTest(handler=handler):
                 scenario = json.loads(sources.read_text())

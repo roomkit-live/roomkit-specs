@@ -15771,7 +15771,7 @@
       }
     },
     "event_handler_reaction": {
-      "description": "A reaction of a framework-event handler: holds at its `gate`, then makes its actions in order, in the handler's execution context.",
+      "description": "A reaction of a framework-event handler: registers its `registers`, holds at its `gate`, then makes its actions in order, in the handler's execution context.",
       "type": "object",
       "additionalProperties": false,
       "properties": {
@@ -15789,6 +15789,13 @@
         },
         "repeat": {
           "type": "boolean"
+        },
+        "registers": {
+          "description": "Framework-event handlers the reaction registers on the kit, in order, before its `spawn`, its gate and its actions (§8.2).",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/event_handler"
+          }
         },
         "gate": {
           "description": "Hold the handler at this gate until a step opens it.",
