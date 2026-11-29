@@ -31,21 +31,6 @@
       "card": "RMK-1979",
       "note": "step: a read of the metrics the runner's telemetry mock records, beside telemetry.spans: the RECOMMENDED voice metric names, Python emitting two of them as named (suspect RMK-1977)."
     },
-    "RK-15.6-015": {
-      "class": "phase6",
-      "card": "RMK-1979",
-      "note": "step: a voice backend or realtime transport that emits a protocol trace: a voice or realtime voice channel bridging its backend's or transport's traces."
-    },
-    "RK-15.6-016": {
-      "class": "phase6",
-      "card": "RMK-1979",
-      "note": "step: a voice backend or realtime transport that emits a protocol trace: the voice trace bridge activated once trace_enabled becomes true."
-    },
-    "RK-15.6-018": {
-      "class": "phase6",
-      "card": "RMK-1979",
-      "note": "step: a voice backend or realtime transport that emits a protocol trace: the session-binding fallback, which a voice channel resolves."
-    },
     "RK-15.8.1-015": {
       "class": "step",
       "card": "RMK-1979",
@@ -66,20 +51,15 @@
       "card": "RMK-1986",
       "note": "step: a consent mode on recording.start: a recording started only once the parties its mode names consented; no implementation offers consent modes (suspect RMK-1985)."
     },
-    "RK-17.6-023": {
-      "class": "phase6",
-      "card": "RMK-1986",
-      "note": "step: voice.read of the TTS call, voice.open TTS options: under DTMF redaction, a user turn with detected DTMF keeps no context audio."
-    },
     "RK-17.6-032": {
       "class": "phase6",
       "card": "RMK-1986",
-      "note": "step: voice.open DTMF redaction: configurable DTMF redaction in stored events and logs."
+      "note": "step: voice.open DTMF redaction: configurable DTMF redaction in stored events and logs. The framework stores and logs no detected digit, so no scenario observes the masking; Python's voice transports log a sent digit in clear whatever the redaction: HITL 94379930."
     },
     "RK-17.6-033": {
       "class": "phase6",
       "card": "RMK-1986",
-      "note": "step: voice.open DTMF redaction: under DTMF redaction, no raw digit in raw_payload, transcripts or log output."
+      "note": "step: voice.open DTMF redaction: under DTMF redaction, no raw digit in raw_payload, transcripts or log output. The framework writes no detected digit into a raw_payload, a transcript or a log line; Python's voice transports log a sent digit in clear whatever the redaction: HITL 94379930."
     },
     "RK-19.7-027": {
       "class": "phase6",
@@ -231,25 +211,10 @@
       "card": "RMK-1955",
       "note": "Needs a step that installs an integrator's transcoding strategy; neither implementation exposes one (suspect RMK-1952)."
     },
-    "RK-A.10-007": {
-      "class": "phase6",
-      "card": "RMK-1961",
-      "note": "step: voice.open legacy barge_in_threshold_ms and interruption: barge_in_threshold_ms, legacy, 200 by default, mapped to allow_during_first_ms of the IMMEDIATE strategy and used only when no InterruptionConfig is given."
-    },
-    "RK-A.10-008": {
-      "class": "phase6",
-      "card": "RMK-1961",
-      "note": "step: voice.open TTS streaming option: supports_streaming_delivery, true when the TTS takes streaming input and a backend is configured."
-    },
     "RK-A.10-012": {
       "class": "phase6",
       "card": "RMK-1961",
-      "note": "step: AudioContent to a voice channel with scripted outbound stages: the standard delivery path of AudioContent: postprocessors, recorder, resampler, transport, and the AEC reference."
-    },
-    "RK-A.15-005": {
-      "class": "phase6",
-      "card": "RMK-1961",
-      "note": "step: conference.open options: pipeline, the lane stages, null meaning the default VAD and format contract (the planned vision on video and screen tracks folded in)."
+      "note": "step: AudioContent to a voice channel with scripted outbound stages: the standard delivery path of AudioContent: postprocessors, recorder, resampler, transport, and the AEC reference. Python plays no AudioContent delivered to a voice binding (VoiceChannel.deliver): HITL 59fe5fe3."
     }
   }
 }

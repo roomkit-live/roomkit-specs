@@ -7846,8 +7846,19 @@
     "RK-15.6-014": {
       "media/an-async-trace-callback-runs-as-a-task-and-holds-up-no-emitter": "8c963ed1f3df90fbccb2af2a85016f7b17957fcc476083eafe7252d62ed0035c"
     },
+    "RK-15.6-015": {
+      "media/a-realtime-transport-s-trace-reaches-the-room-of-its-session": "df081dd5278c0d63b3ad8bea4669e7a5b30caab59d63620c59a6400857634c76",
+      "media/a-voice-transport-s-trace-reaches-the-room-of-its-session": "df081dd5278c0d63b3ad8bea4669e7a5b30caab59d63620c59a6400857634c76"
+    },
+    "RK-15.6-016": {
+      "media/a-voice-transport-s-trace-reaches-the-room-of-its-session": "91eb9cc0c84938a89f57704f587591d927fe0c63a50c61f3645a481ff6d92640"
+    },
     "RK-15.6-017": {
       "media/an-emitted-protocol-trace-reaches-its-room-observer": "00c120ba265e88d12b5256e986145d213df3f274a59b2108c80ba621b8ac6f05"
+    },
+    "RK-15.6-018": {
+      "media/a-realtime-transport-s-trace-reaches-the-room-of-its-session": "81abc85419976ea784b2300925240f1801508884bbb2ff6a31dd65a85aab5895",
+      "media/a-voice-transport-s-trace-reaches-the-room-of-its-session": "81abc85419976ea784b2300925240f1801508884bbb2ff6a31dd65a85aab5895"
     },
     "RK-15.6-019": {
       "media/an-emitted-protocol-trace-reaches-its-room-observer": "c587cfb4725ee30b633539c70491f0087c90e7ebd1a4800436ab8d658b6e22d4"
@@ -8232,6 +8243,9 @@
     },
     "RK-17.6-022": {
       "voice/a-redacted-transcript-reaches-the-context-without-its-audio": "cb6c1c25ea8d2688d3312a814308d9a2083bede8499ed0b92d8a682756712c46"
+    },
+    "RK-17.6-023": {
+      "voice/under-dtmf-redaction-a-user-turn-a-tone-was-detected-in-keeps-no-audio": "605f1ab7b9a9a1cc704e55d4e40dd89f9e88f25cd7535fe147887838e4a806e8"
     },
     "RK-17.6-030": {
       "voice/a-synthesized-pcm-reply-reaches-the-transport-as-synthesized": "9e8f5c0f3c998c627b9de8c7bc095ed7f674f60c71099ffc4d1c27c89a0b6235",
@@ -25318,6 +25332,14 @@
     "RK-A.10-002": {
       "voice/a-voice-and-a-realtime-channel-bind-as-bidirectional-transports-of-audio-and-text": "8bb57b54c52dbfe7fde0936081c9b7fea43c3223fbaa83bbd63ebfca9d2bca3d"
     },
+    "RK-A.10-007": {
+      "voice/given-an-interruption-config-the-legacy-threshold-holds-no-barge-in-back": "a7f616b6fff66f6a4407c544379624bbb9736dd6971318567c018bbb65991d5b",
+      "voice/with-no-interruption-config-a-barge-in-at-the-reply-s-start-cuts-nothing": "a7f616b6fff66f6a4407c544379624bbb9736dd6971318567c018bbb65991d5b",
+      "voice/with-no-interruption-config-a-legacy-threshold-of-zero-lets-a-barge-in-cut": "a7f616b6fff66f6a4407c544379624bbb9736dd6971318567c018bbb65991d5b"
+    },
+    "RK-A.10-008": {
+      "voice/an-agent-s-answer-reaches-a-tts-without-streaming-input-whole-once-stored": "238b9f454d2b32b40d8b3a900eaee654c57f14e4d0eb311d28a357ae1c533046"
+    },
     "RK-A.10-009": {
       "voice/a-streamed-reply-checks-each-sentence-before-synthesis": "466e7839a5e91e64c7dc47980842053d15e621104154b811487e14b49c876ac7"
     },
@@ -25423,6 +25445,9 @@
     },
     "RK-A.15-004": {
       "conference/a-synthesizer-and-a-speech-model-are-never-held-together": "1884adf6343bcc2c567369c1c1cfe280a08d347bdb64a056dbc4d54c579ea8ed"
+    },
+    "RK-A.15-005": {
+      "conference/a-lane-with-no-pipeline-delimits-each-utterance-and-hands-it-on-at-16-khz": "c6b1d48d144250c8522bf8eedb10c8b28bd51937b6ba1b35884926831d078c3d"
     },
     "RK-A.15-007": {
       "conference/a-recording-and-its-recorder-are-refused-apart": "0e9fafc53c6c4b9cecc5d7353700965dd941c6cdd8fbfe14a40007e17ecadce4"
