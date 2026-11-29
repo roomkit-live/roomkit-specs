@@ -333,6 +333,28 @@
                 }
               }
             }
+          },
+          {
+            "required": ["steps"],
+            "properties": {
+              "steps": {
+                "contains": {
+                  "required": ["call"],
+                  "properties": {
+                    "call": {
+                      "enum": [
+                        "websocket.register_connection",
+                        "websocket.subscribe",
+                        "websocket.unsubscribe",
+                        "websocket.unregister_connection",
+                        "connect_websocket",
+                        "disconnect_websocket"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
           }
         ]
       },
@@ -8127,7 +8149,8 @@
               "room_id": {"type": "string"},
               "send_fn": {"$ref": "#/$defs/connection_reactions"},
               "stream_send_fn": {"$ref": "#/$defs/connection_reactions"},
-              "record_as": {"description": "The name the registration's functions record their calls under in `websocket_sends`; its `connection_id` when absent.", "type": "string"}
+              "record_as": {"description": "The name the registration's functions record their calls under in `websocket_sends`; its `connection_id` when absent.", "type": "string"},
+              "stream_record_as": {"description": "The name the registration's stream function records its calls under in `websocket_sends`, in place of `record_as`.", "type": "string"}
             }
           }
         },
@@ -12393,7 +12416,7 @@
           }
         },
         "websocket_sends": {
-          "description": "Per `websocket` channel and recording name (a registration's `record_as`, its connection id when absent), what the functions its registrations handed were handed, in order, failed calls included (Appendix A.8): `{event}` for a send, `{stream: start}`, `{stream: delta, text}`, `{stream: end, event}` and `{stream: error, error}` for a stream message.",
+          "description": "Per `websocket` channel and recording name (a registration's `record_as`, its connection id when absent, or its `stream_record_as` for its stream function), what the functions its registrations handed were handed, in order, failed calls included (Appendix A.8): `{event}` for a send, `{stream: start}`, `{stream: delta, text}`, `{stream: end, event}` and `{stream: error, error}` for a stream message.",
           "type": "object",
           "additionalProperties": {
             "type": "object",
