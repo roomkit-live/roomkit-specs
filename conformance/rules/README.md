@@ -30,7 +30,7 @@ proof: a scenario can cite a unit without covering all of it.
 | [§3 Architecture Overview](section-3.md) | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [§4 Core Concepts](section-4.md) | 11 | 0 | 0 | 0 | 11 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [§5 Data Models](section-5.md) | 184 | 171 | 9 | 4 | 0 | 169 | 677 | 0 | 0 | 0 | 0 | 0 |
-| [§6 Channel System](section-6.md) | 661 | 644 | 7 | 10 | 0 | 589 | 2882 | 0 | 0 | 0 | 2 | 0 |
+| [§6 Channel System](section-6.md) | 661 | 644 | 7 | 10 | 0 | 589 | 2883 | 0 | 0 | 0 | 2 | 0 |
 | [§7 Permission Model](section-7.md) | 85 | 84 | 0 | 1 | 0 | 83 | 346 | 0 | 0 | 0 | 0 | 0 |
 | [§8 Event System](section-8.md) | 178 | 177 | 1 | 0 | 0 | 174 | 1278 | 0 | 0 | 0 | 0 | 0 |
 | [§9 Hook System](section-9.md) | 350 | 343 | 3 | 4 | 0 | 333 | 1343 | 0 | 0 | 0 | 0 | 0 |
@@ -51,4 +51,4 @@ proof: a scenario can cite a unit without covering all of it.
 | [§24 Skills Framework](section-24.md) | 184 | 174 | 3 | 6 | 1 | 168 | 801 | 0 | 2 | 0 | 0 | 2 |
 | [§25 Image Generation](section-25.md) | 38 | 30 | 0 | 7 | 1 | 1 | 15 | 0 | 0 | 0 | 0 | 0 |
 | [§26 Conformance Levels](section-26.md) | 24 | 21 | 0 | 0 | 3 | 20 | 229 | 0 | 0 | 0 | 0 | 0 |
-| [Appendix A: Channel Reference](appendix-A.md) | 203 | 201 | 0 | 2 | 0 | 172 | 355 | 0 | 7 | 0 | 3 | 4 |
+| [Appendix A: Channel Reference](appendix-A.md) | 203 | 201 | 0 | 2 | 0 | 175 | 359 | 0 | 4 | 0 | 0 | 4 |

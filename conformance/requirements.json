@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "rfc_sha256": "8f3379a0dc9c6403a26aba4efbbe237ec7d449b04df54c6610ba4eaf1de2dfa6",
+  "rfc_sha256": "f36b8629c5ee66502484ac760609447aaea417b94bedda5a650f418b8d5a5977",
   "sections": [
     {
       "section": "0",
@@ -2121,7 +2121,7 @@
       "section": "A.4",
       "title": "WhatsApp Personal Channel",
       "line": 25631,
-      "sha256": "c8083c73d00b7282ac4306e5e31a7848bf4508d01842b1ebc0ba9ad2a3b79e3e",
+      "sha256": "d9a1012805462d2315e94ee8ea26d29c344b1690e7f8cefa967189aa10e41123",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": []
     },
@@ -2145,14 +2145,14 @@
       "section": "A.7",
       "title": "RCS Channel",
       "line": 25776,
-      "sha256": "4b8aa28fa259e385ac0063feffcf1a8f9351fffc391d1179c59a3d3e07409122",
+      "sha256": "0c2ae7689dfcec279b714b607b85e9291314c8a122e75a3a394bd91e291ca2cf",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": []
     },
     {
       "section": "A.8",
       "title": "WebSocket Channel",
-      "line": 25822,
+      "line": 25825,
       "sha256": "fbfa7c8f419cbfbdc6502407d86145c5d5e6c837f16e7687ece54a7f46f02f3c",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": []
@@ -2160,7 +2160,7 @@
     {
       "section": "A.9",
       "title": "AI Channel",
-      "line": 25907,
+      "line": 25910,
       "sha256": "963613d27655ca05f32abdeb59a498e38c10033081110de171e12261bfcd866a",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": []
@@ -2168,7 +2168,7 @@
     {
       "section": "A.9.1",
       "title": "ACP Agent Channel",
-      "line": 26117,
+      "line": 26120,
       "sha256": "3afcd6a7ffd68d560f4a1b00743450d8656a8f61485d36c7d6812f0fa04bf824",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": []
@@ -2176,7 +2176,7 @@
     {
       "section": "A.10",
       "title": "Voice Channel",
-      "line": 26318,
+      "line": 26321,
       "sha256": "8265a11f3b5a02f2aa32735fa2529fd7f61611e1ee2570631f099380e9e8f228",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": []
@@ -2184,7 +2184,7 @@
     {
       "section": "A.11",
       "title": "Realtime Voice Channel",
-      "line": 26417,
+      "line": 26420,
       "sha256": "15d3b9acb3dbd4bc63aa9c2fa96d3f7626ca751434780241b0004add7f282569",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": []
@@ -2192,7 +2192,7 @@
     {
       "section": "A.12",
       "title": "Video Channel",
-      "line": 26480,
+      "line": 26483,
       "sha256": "0cf7faff4ee756a8386c0b3482098b8fdcffd537c1a20572b75a9d6cd392af06",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": []
@@ -2200,7 +2200,7 @@
     {
       "section": "A.13",
       "title": "Telegram Channel",
-      "line": 26569,
+      "line": 26572,
       "sha256": "e0105fd50db14090d24efcefcd4fcb424cd5e420507cd37cbe4debe38315ccf5",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": []
@@ -2208,7 +2208,7 @@
     {
       "section": "A.14",
       "title": "CLI Channel",
-      "line": 26621,
+      "line": 26624,
       "sha256": "3565362681136e8af5dffcf90289ada5f00521494705a296d328861c8853d023",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": []
@@ -2216,7 +2216,7 @@
     {
       "section": "A.14.1",
       "title": "Host Channel",
-      "line": 26643,
+      "line": 26646,
       "sha256": "d05964beafadc8b2243ecd3fd6b731db17690e7b91612fa01e1a939846b8520c",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": []
@@ -2224,7 +2224,7 @@
     {
       "section": "A.15",
       "title": "Conference Channel",
-      "line": 26677,
+      "line": 26680,
       "sha256": "81a3c02f5ecd62fb4bbad4e09985f941814486b92d51d4b6cee6f0e7ae44efa9",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": []
@@ -2232,25 +2232,22 @@
     {
       "section": "B",
       "title": "Complete Event Flow Examples",
-      "line": 26838,
+      "line": 26841,
       "sha256": "960b4e386cbdc5a3b262f44af32a4aa737bf50fb310b85ec193865b5d092893d",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": [
-        26840,
-        26841,
-        26842
+        26843,
+        26844,
+        26845
       ]
     },
     {
       "section": "B.1",
       "title": "Customer (SMS) + AI — Basic Conversation",
-      "line": 26844,
+      "line": 26847,
       "sha256": "02ecdfd46777ce12b34f1960cb1ce3a918c028ca09ddf82b2faa2a5d6663c409",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": [
-        26846,
-        26847,
-        26848,
         26849,
         26850,
         26851,
@@ -2294,19 +2291,19 @@
         26889,
         26890,
         26891,
-        26892
+        26892,
+        26893,
+        26894,
+        26895
       ]
     },
     {
       "section": "B.2",
       "title": "Sensitivity Scanning — Block and Inject",
-      "line": 26894,
+      "line": 26897,
       "sha256": "a2bc38a8165812aaed634fd9835fd45f5f058c416e1c71a12fa5f7eef234870b",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": [
-        26896,
-        26897,
-        26898,
         26899,
         26900,
         26901,
@@ -2345,19 +2342,19 @@
         26934,
         26935,
         26936,
-        26937
+        26937,
+        26938,
+        26939,
+        26940
       ]
     },
     {
       "section": "B.3",
       "title": "Ambiguous Identity — Shared Family Phone",
-      "line": 26939,
+      "line": 26942,
       "sha256": "0d59e7eb1f548fe986df21c6c9ddc1a9f39b4f732c770bcce8f7a967b05a23b5",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": [
-        26941,
-        26942,
-        26943,
         26944,
         26945,
         26946,
@@ -2394,23 +2391,23 @@
         26977,
         26978,
         26979,
-        26980
+        26980,
+        26981,
+        26982,
+        26983
       ]
     },
     {
       "section": "B.4",
       "title": "AI ↔ AI Multi-Agent with Chain Depth",
-      "line": 26982,
+      "line": 26985,
       "sha256": "3551b6c238cd6e3ff199387d186e07ca38081929ee8bf69e96573a0e35fd0779",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": [
-        26984,
-        26985,
-        26986,
         26987,
+        26988,
         26989,
         26990,
-        26991,
         26992,
         26993,
         26994,
@@ -2443,59 +2440,59 @@
         27021,
         27022,
         27023,
+        27024,
         27025,
         27026,
-        27027
+        27028,
+        27029,
+        27030
       ]
     },
     {
       "section": "B.5",
       "title": "Dynamic Channel Management — Advisor Joins",
-      "line": 27029,
+      "line": 27032,
       "sha256": "3b58db7e25ebb1a9686e376d182c1b216afc1de4e34e47ec373313f20534a2eb",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": [
-        27031,
-        27032,
         27034,
         27035,
-        27036,
         27037,
+        27038,
         27039,
         27040,
         27042,
         27043,
-        27044,
         27045,
+        27046,
         27047,
         27048,
-        27049,
         27050,
         27051,
         27052,
+        27053,
         27054,
         27055,
         27057,
         27058,
-        27059,
         27060,
+        27061,
         27062,
         27063,
-        27064,
         27065,
-        27066
+        27066,
+        27067,
+        27068,
+        27069
       ]
     },
     {
       "section": "B.6",
       "title": "Message Edit — Cross-Channel with Fallback",
-      "line": 27068,
+      "line": 27071,
       "sha256": "c285aa712a940319cfc73f788b0246ba8e1c3c4810204d8b4585f1d7399be864",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": [
-        27070,
-        27071,
-        27072,
         27073,
         27074,
         27075,
@@ -2543,19 +2540,19 @@
         27117,
         27118,
         27119,
-        27120
+        27120,
+        27121,
+        27122,
+        27123
       ]
     },
     {
       "section": "B.7",
       "title": "Message Delete — Cross-Channel with Fallback",
-      "line": 27122,
+      "line": 27125,
       "sha256": "0bf21f50cc9bcb67459dfc304dbcf9c61f768420d7a3e9216f54537a1f5fbc88",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": [
-        27124,
-        27125,
-        27126,
         27127,
         27128,
         27129,
@@ -2603,19 +2600,19 @@
         27171,
         27172,
         27173,
-        27174
+        27174,
+        27175,
+        27176,
+        27177
       ]
     },
     {
       "section": "B.8",
       "title": "SIP Call → Unified process_inbound with Protocol Traces",
-      "line": 27176,
+      "line": 27179,
       "sha256": "0062d2b2955038a52fb827fe4ed92fb1f30128890d0b10c76f055e65f031d0d9",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": [
-        27178,
-        27179,
-        27180,
         27181,
         27182,
         27183,
@@ -2695,19 +2692,19 @@
         27257,
         27258,
         27259,
-        27260
+        27260,
+        27261,
+        27262,
+        27263
       ]
     },
     {
       "section": "B.9",
       "title": "Multi-Agent Pipeline — Triage → Specialist → Resolution",
-      "line": 27262,
+      "line": 27265,
       "sha256": "c701ba4a3f44cad2dc4cb3cde35f84865d7d9a25f5bc8d92bb07a3f8b35389d8",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": [
-        27264,
-        27265,
-        27266,
         27267,
         27268,
         27269,
@@ -2783,7 +2780,10 @@
         27339,
         27340,
         27341,
-        27345
+        27342,
+        27343,
+        27344,
+        27348
       ]
     }
   ],
@@ -56656,12 +56656,12 @@
     {
       "id": "RK-A.4-005",
       "kind": "structural",
-      "applies": "§A.4 WhatsApp Personal Channel, where an implementation offers one (Level 2, §26.3): the WhatsAppPersonalProvider interface: send_message, send_image, send_audio, send_video, send_document, send_location and send_reaction, addressed by jid (audio and video here are message content, not the media pipeline of §12). Enclosing capability conditions and §26 levels still apply.",
+      "applies": "§A.4 WhatsApp Personal Channel, where an implementation offers one (Level 2, §26.3): its provider, the WhatsAppPersonalProvider, implements the WhatsAppProvider interface of §A.3: send(event, to), to a phone number or a jid, which sends each content (text, media, audio, video, location) through the client of the connection its source holds, addressed by jid (audio and video here are message content, not the media pipeline of §12); send_template(to, template_name, params?), which it refuses, the channel declaring no templates; and send_reaction(chat, sender, message_id, emoji), which returns nothing. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.4",
       "line": 25662,
-      "text": "```\n├── provider_interface: WhatsAppPersonalProvider\n│   ├── send_message(jid, text) → ProviderResult\n│   ├── send_image(jid, data, caption) → ProviderResult\n│   ├── send_audio(jid, data, ptt) → ProviderResult\n│   ├── send_video(jid, data, caption) → ProviderResult\n│   ├── send_document(jid, data, filename) → ProviderResult\n│   ├── send_location(jid, lat, lon, name, address) → ProviderResult\n│   └── send_reaction(chat, sender, message_id, emoji) → ProviderResult\n```",
-      "sha256": "c7a8b2b21b5e5e7adc715d6cf0fcef4d555c2586a7d5571e701993b9e07b82f8"
+      "text": "```\n├── provider_interface: WhatsAppProvider (A.3), as WhatsAppPersonalProvider\n│   ├── send(event, to) → ProviderResult\n│   │   # to: a phone number or a jid; each content (text, media, audio,\n│   │   # video, location) sent through the client of the connection its\n│   │   # source holds (above), addressed by jid\n│   ├── send_template(to, template_name, params?) → ProviderResult\n│   │   # refused: the channel declares no templates\n│   └── send_reaction(chat, sender, message_id, emoji) → void\n```",
+      "sha256": "e18542b2ef83e0c97e72131ed4c8429790e2095b7981fa713b06ff08ce39982d"
     },
     {
       "id": "RK-A.4-006",
@@ -56806,12 +56806,12 @@
     {
       "id": "RK-A.7-004",
       "kind": "structural",
-      "applies": "§A.7 RCS Channel, where an implementation offers one (Level 2, §26.3): the RCSProvider interface: send(event, to), returning an RCSDeliveryResult that includes channel_used and the fallback flag, and check_capability(phone). Enclosing capability conditions and §26 levels still apply.",
+      "applies": "§A.7 RCS Channel, where an implementation offers one (Level 2, §26.3): the RCSProvider interface: send(event, to, fallback?), fallback the channel's setting (its configuration below), on unless the channel is built with it off, which the channel hands with each send, a send that names none allowing the fallback; the RCSDeliveryResult it returns, which includes channel_used and the fallback flag; and check_capability(phone_number). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.7",
       "line": 25801,
-      "text": "```\n├── provider_interface: RCSProvider\n│   ├── send(event, to) → RCSDeliveryResult\n│   ├── check_capability(phone) → bool\n│   └── RCSDeliveryResult includes: channel_used, fallback flag\n```",
-      "sha256": "07b8eaae95c57180fd318665bff86012759d9ba41ebda6725322575c974ba18a"
+      "text": "```\n├── provider_interface: RCSProvider\n│   ├── send(event, to, fallback?) → RCSDeliveryResult\n│   │   # fallback: the channel's setting (configuration, below), on unless\n│   │   # the channel is built with it off, handed with each send; a send\n│   │   # that names none allows the fallback\n│   ├── check_capability(phone_number) → bool\n│   └── RCSDeliveryResult includes: channel_used, fallback flag\n```",
+      "sha256": "24ecafa058b22438091b254737d8aeb18262bada1120fb91893f9638009e7229"
     },
     {
       "id": "RK-A.7-005",
@@ -56819,7 +56819,7 @@
       "applies": "§A.7 RCS Channel, where an implementation offers one (Level 2, §26.3): its recipient, written under the binding metadata key phone_number (§5.7). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.7",
-      "line": 25809,
+      "line": 25812,
       "text": "```\n├── binding_metadata:\n│   └── phone_number: string (recipient)\n```",
       "sha256": "bc597d9bfe0e5e522af9e5a5cc527919595cb4c3f1247569f57e66468096fba5"
     },
@@ -56829,7 +56829,7 @@
       "applies": "§A.7 RCS Channel, where an implementation offers one (Level 2, §26.3): the fallback setting, which falls back to SMS when RCS is unavailable. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.7",
-      "line": 25815,
+      "line": 25818,
       "text": "```\n└── configuration:\n    └── fallback: bool (auto-fallback to SMS when RCS unavailable)\n```",
       "sha256": "8fc7a4a419fc27d2609a70070faaf0d38b76a929183eee34f6f365294965565e"
     },
@@ -56839,7 +56839,7 @@
       "applies": "§A.8 WebSocket Channel, where an implementation offers one (Level 1, §26.2): its type WEBSOCKET, category TRANSPORT, direction BIDIRECTIONAL and media types TEXT, RICH, MEDIA, AUDIO, VIDEO and LOCATION (content types, not the media pipeline of §12). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.8",
-      "line": 25824,
+      "line": 25827,
       "text": "```\nWebSocketChannel\n├── type: WEBSOCKET\n├── category: TRANSPORT\n├── direction: BIDIRECTIONAL\n├── media_types: [TEXT, RICH, MEDIA, AUDIO, VIDEO, LOCATION]\n```",
       "sha256": "bc6d092938dbe91109f8cf686bd853bf2d3621869a4c029f043f415a01e039ba"
     },
@@ -56849,7 +56849,7 @@
       "applies": "§A.8 WebSocket Channel, where an implementation offers one (Level 1, §26.2): its default capabilities: no length limit; typing, read receipts, reactions, buttons, cards, quick replies, audio, video, media, edit and delete supported. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.8",
-      "line": 25833,
+      "line": 25836,
       "text": "```\n├── capabilities:\n│   ├── max_length: null (unlimited)\n│   ├── supports_typing: true\n│   ├── supports_read_receipts: true\n│   ├── supports_reactions: true\n│   ├── supports_buttons: true\n│   ├── supports_cards: true\n│   ├── supports_quick_replies: true\n│   ├── supports_audio: true\n│   ├── supports_video: true\n│   ├── supports_media: true\n│   ├── supports_edit: true\n│   └── supports_delete: true\n```",
       "sha256": "8353212d70aef6720f634fd5f3d55a7bd625d3c1c6cdc625dc17a16d453dc32a"
     },
@@ -56859,7 +56859,7 @@
       "applies": "§A.8 WebSocket Channel, where an implementation offers one (Level 1, §26.2): the connection registry; register_connection() subscribes the connection to its room, and with a stream_send_fn the connection also receives streamed responses as they are produced. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.8",
-      "line": 25850,
+      "line": 25853,
       "text": "```\n├── connection_registry: map<connection_id, send_function>\n│   ├── register_connection(id, send_fn, room_id,\n│   │       stream_send_fn: function | null,\n│   │       organization_id: string | null) → void\n│   │       # Subscribes the connection to room_id; with stream_send_fn\n│   │       # it also receives streamed responses as they are produced.\n```",
       "sha256": "99755f738555d8972151e1bf42ff9c4aee0421188c921c1b2ed66e49f190fa98"
     },
@@ -56869,7 +56869,7 @@
       "applies": "§A.8 WebSocket Channel, where an implementation offers one (Level 1, §26.2): register_connection() with an organization_id registers the connection as that organization's, refused for an id held for another organization or for none (§17.2). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.8",
-      "line": 25860,
+      "line": 25863,
       "text": "```\n│   │       # With organization_id the connection is that organization's:\n│   │       # refused for an id held for another organization or for none\n│   │       # (§17.2)\n```",
       "sha256": "add4668787bab92dd7e66f78a831ae2174263c74f9fa7d3ad731e252c0ead0e8"
     },
@@ -56879,7 +56879,7 @@
       "applies": "§A.8 WebSocket Channel, where an implementation offers one (Level 1, §26.2): subscribe() also delivers the room's events to the connection; scoped, it reaches only the organization's connection. One unit: no sentence of the code block starts at a line. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.8",
-      "line": 25867,
+      "line": 25870,
       "text": "```\n│   ├── subscribe(id, room_id, organization_id: string | null) → void\n│   │       # Also deliver room_id's events; scoped: only the\n│   │       # organization's connection\n```",
       "sha256": "7a516d2f3ac9fef5acfd40727458583d1a87c2d64d2e72dae009ffb9869eeac8"
     },
@@ -56889,7 +56889,7 @@
       "applies": "§A.8 WebSocket Channel, where an implementation offers one (Level 1, §26.2): unsubscribe() stops delivering the room's events to the connection, scoped as subscribe(). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.8",
-      "line": 25874,
+      "line": 25877,
       "text": "```\n│   ├── unsubscribe(id, room_id, organization_id: string | null) → void\n│   │       # Stop delivering room_id's events; scoped as subscribe\n```",
       "sha256": "1a7c95aa19b3eb7a019a35e03c2ff4e34fa6df45842bcf36e8cea6d85522364d"
     },
@@ -56899,7 +56899,7 @@
       "applies": "§A.8 WebSocket Channel, where an implementation offers one (Level 1, §26.2): unregister_connection() also drops the connection's subscriptions; scoped, it is refused for a connection not registered for the organization, nothing changed. One unit: no sentence of the code block starts at a line. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.8",
-      "line": 25880,
+      "line": 25883,
       "text": "```\n│   └── unregister_connection(id, organization_id: string | null) → void\n│           # Also drops its subscriptions; scoped: refused for a\n│           # connection not registered for the organization, nothing changed\n```",
       "sha256": "f20dbb677a611e3e082d1166e319d9b35efb57ed62578b46eee75664f836600d"
     },
@@ -56909,7 +56909,7 @@
       "applies": "§A.8 WebSocket Channel, where an implementation offers one (Level 1, §26.2): delivery sends to the connections subscribed to the event's room, none registered for another organization than the room's (§17.2); a streamed delivery goes only to the registrations present when the stream started, checked as each send starts; a connection without stream_send_fn reads each handed row once and nothing more; the end a stream_send_fn connection reads carries no text a handed row does not; a stream cut from outside ends with the row deliver_cut is handed (§12.2 step 13s), read in its end by the stream_send_fn connections and once by the others. One unit: no sentence of the delivery entry starts at a line. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.8",
-      "line": 25887,
+      "line": 25890,
       "text": "```\n└── delivery: sends to the connections subscribed to the event's room,\n    none registered for another organization than the room's (§17.2);\n    a stream sends only to the registrations present when it started,\n    checked as each send starts; a connection without stream_send_fn\n    reads each row the stream hands, once, and nothing more; the end a\n    connection with stream_send_fn reads carries no text a handed row\n    does not carry; a stream cut from outside ends with the row\n    deliver_cut is handed (§12.2 step 13s), which the connections with\n    stream_send_fn read in its end, and the others once\n```",
       "sha256": "085b86f89ec76ade111cc5bad6efdaa726babd81c6e2c20e7a9643791f0be06b"
     },
@@ -56919,7 +56919,7 @@
       "applies": "§A.8 WebSocket Channel, where an implementation offers one (Level 1, §26.2): a connection whose sends fail three times in a row, a send that succeeds starting the count again, is evicted, unregistered as unregister_connection() unregisters it (§17.2). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.8",
-      "line": 25900,
+      "line": 25903,
       "text": "A connection whose sends fail three times in a row, its send function's or\nits stream_send_fn's, a send that succeeds starting the count again, is\nevicted: the channel unregisters it as `unregister_connection()` does\n(Section 17.2).",
       "sha256": "6b1bd1a3bc69795eb7a04d8a6d36560751eb41a5125203a22f66228691698eb2"
     },
@@ -56929,7 +56929,7 @@
       "applies": "§A.9 AI Channel (Level 1, §26.2): its type AI, category INTELLIGENCE, direction BIDIRECTIONAL and media types TEXT, RICH and MEDIA. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9",
-      "line": 25909,
+      "line": 25912,
       "text": "```\nAIChannel\n├── type: AI\n├── category: INTELLIGENCE\n├── direction: BIDIRECTIONAL\n├── media_types: [TEXT, RICH, MEDIA]\n```",
       "sha256": "f9cd1fdda397ed74322d9fc3084755b19aa01ab7fd4731783f4d4b40662a750b"
     },
@@ -56939,7 +56939,7 @@
       "applies": "§A.9 AI Channel (Level 1, §26.2): its capabilities: rich text supported (provider-dependent), no edit and no delete. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9",
-      "line": 25918,
+      "line": 25921,
       "text": "```\n├── capabilities:\n│   ├── supports_rich_text: true (provider-dependent)\n│   ├── supports_edit: false\n│   └── supports_delete: false\n```",
       "sha256": "cf65ac1db92912cfb4afa6b31faf0961b666ff2088f79304868abc088936ff40"
     },
@@ -56949,7 +56949,7 @@
       "applies": "§A.9 AI Channel (Level 1, §26.2): the channel's provider, which serves every turn, or its router, which picks each turn's provider (Section 6.4), one of the two. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9",
-      "line": 25926,
+      "line": 25929,
       "text": "```\n├── configuration:\n│   ├── provider: AIProvider | null         # Serves every turn; one of provider and router\n│   ├── router: AIRouter | null             # Picks each turn's provider (Section 6.4)\n```",
       "sha256": "cfbafb5ed586757f517e85d6078fc73676582f592fc71e3cb3b10fe09e44e574"
     },
@@ -56959,7 +56959,7 @@
       "applies": "§A.9 AI Channel (Level 1, §26.2): the channel's own value of each per-turn setting (system_prompt, temperature, max_tokens, thinking_budget, enable_thinking, reasoning_effort, response_schema) and max_context_events, each a value or null. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9",
-      "line": 25933,
+      "line": 25936,
       "text": "```\n│   ├── system_prompt: string | null\n│   ├── temperature: float | null\n│   ├── max_tokens: int | null\n│   ├── max_context_events: int | null\n│   ├── thinking_budget: int | null         # Token budget for extended thinking/reasoning\n│   ├── enable_thinking: bool | null        # Reasoning switch, after thinking_budget (Section 6.7)\n│   ├── reasoning_effort: string | null     # How much the model reasons (Section 6.7)\n│   ├── response_schema: map | null         # Each turn answers in this JSON Schema (Section 6.7)\n```",
       "sha256": "1216eb59b9be16af1cf18068f7aa175e5f08ce0a2fe0a208a4a611550762283c"
     },
@@ -56969,7 +56969,7 @@
       "applies": "§A.9 AI Channel (Level 1, §26.2): max_tool_rounds, the most rounds of tool calls in one generation's loop, 50 by default. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9",
-      "line": 25945,
+      "line": 25948,
       "text": "```\n│   ├── max_tool_rounds: int (default 50)   # Maximum tool call iterations per generation\n```",
       "sha256": "6de640916f23f9016b2ac078e13527ec595e9eba382bceaee7b4d3f35fc16901"
     },
@@ -56979,7 +56979,7 @@
       "applies": "§A.9 AI Channel (Level 1, §26.2): max_empty_retries, the tries an empty round and the continuation share, 1 by default. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9",
-      "line": 25950,
+      "line": 25953,
       "text": "```\n│   ├── max_empty_retries: int (default 1)  # Tries an empty round and the continuation share\n```",
       "sha256": "ffd05ded0f1dd5217ea4a81fd2db4afbc4757bf71d2cec19e6daee89485e9a34"
     },
@@ -56989,7 +56989,7 @@
       "applies": "§A.9 AI Channel (Level 1, §26.2): the continuation policy, which goes on an answer that did not act, and the turn budgets, the billed tokens a turn may spend and what it may cost at the catalogue price (Section 6.4), each null by default. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9",
-      "line": 25955,
+      "line": 25958,
       "text": "```\n│   ├── continuation: policy | null         # Goes on an answer that did not act (Section 6.4)\n│   ├── turn_budget_tokens: int | null      # Billed tokens a turn may spend (Section 6.4)\n│   ├── turn_budget_usd: float | null       # What a turn may cost at the catalogue price\n```",
       "sha256": "7a8ceda3f2776e57f12f99aa2913f79db04ed3c923e83c624e017943ced1ffe6"
     },
@@ -56999,7 +56999,7 @@
       "applies": "§A.9 AI Channel (Level 1, §26.2): tool_loop_timeout_seconds, the timeout of the whole tool loop, 300 seconds by default. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9",
-      "line": 25962,
+      "line": 25965,
       "text": "```\n│   ├── tool_loop_timeout_seconds: float | null (default 300)  # Timeout for entire tool loop\n```",
       "sha256": "736894d69b4045568d06918dcf110cc0271b77c01d9c9ff5263cbe62ae961490"
     },
@@ -57009,7 +57009,7 @@
       "applies": "§A.9 AI Channel (Level 1, §26.2): retry_policy, which tries a generation again (Section 6.4), or null. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9",
-      "line": 25967,
+      "line": 25970,
       "text": "```\n│   ├── retry_policy: RetryPolicy | null    # Tries a generation again (Section 6.4)\n```",
       "sha256": "a223c8ea253f13980afb1f9b4657a3edf27ccf939320abf608a987854d4e9447"
     },
@@ -57019,7 +57019,7 @@
       "applies": "§A.9 AI Channel (Level 1, §26.2): evict_threshold_tokens, the token threshold for context eviction, 5000 by default. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9",
-      "line": 25972,
+      "line": 25975,
       "text": "```\n│   ├── evict_threshold_tokens: int (default 5000)  # Token threshold for context eviction\n```",
       "sha256": "6b1ff0665657e99ce6d24b10d47768c9c2ad256238fedca9f0ef8ed76953a7f1"
     },
@@ -57029,7 +57029,7 @@
       "applies": "§A.9 AI Channel (Level 1, §26.2): memory, the pluggable context construction (Section 20), and describe_empty_event, what an event with no content reads as, each a value or null. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9",
-      "line": 25977,
+      "line": 25980,
       "text": "```\n│   ├── memory: MemoryProvider | null       # Pluggable context construction (Section 20)\n│   ├── describe_empty_event: callable | null # What an event with no content reads as\n```",
       "sha256": "61dbafd1d0f05b706d794e42169d5609780a50d63cfd2417331b0722b160e90f"
     },
@@ -57039,7 +57039,7 @@
       "applies": "§A.9 AI Channel (Level 1, §26.2): max_author_images, how many of the newest author images a turn sends (Section 6.4), 4 by default. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9",
-      "line": 25983,
+      "line": 25986,
       "text": "```\n│   ├── max_author_images: int | null (default 4)  # Newest author images a turn sends (Section 6.4)\n```",
       "sha256": "5282af73cf745e0b3b762908825708433201ab39f49d2393ec1634091a4c6715"
     },
@@ -57049,7 +57049,7 @@
       "applies": "§A.9 AI Channel (Level 1, §26.2): publish_thinking_text, the reasoning text on the realtime channel (Section 8.4), false by default. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9",
-      "line": 25988,
+      "line": 25991,
       "text": "```\n│   ├── publish_thinking_text: bool (default false)  # Reasoning text on the realtime channel (Section 8.4)\n```",
       "sha256": "cf841a25192a9100d2756339a3156f1abb7606c3c443115530e1cd246b892c27"
     },
@@ -57059,7 +57059,7 @@
       "applies": "§A.9 AI Channel (Level 1, §26.2): publish_tool_call_text, tool calls' arguments and results on the realtime channel (Section 8.4), false by default. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9",
-      "line": 25993,
+      "line": 25996,
       "text": "```\n│   ├── publish_tool_call_text: bool (default false)  # Tool calls' arguments and results on it (Section 8.4)\n```",
       "sha256": "7db095dde88443eda69135ca833835157731d78bb09ad9e4e78f8b03231ad269"
     },
@@ -57069,7 +57069,7 @@
       "applies": "§A.9 AI Channel (Level 1, §26.2): tool_policy, the tool access control (Section 21), and skills, the available skills (Section 24), each a value or null. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9",
-      "line": 25998,
+      "line": 26001,
       "text": "```\n│   ├── tool_policy: ToolPolicy | null      # Tool access control (Section 21)\n│   └── skills: SkillRegistry | null        # Available skills (Section 24)\n```",
       "sha256": "9a0800dcd3f24545c0270f22c8c853f789b81881365c3b40efffa1f6ae365c7b"
     },
@@ -57079,7 +57079,7 @@
       "applies": "§A.9 AI Channel (Level 1, §26.2): the settings a room's binding metadata overrides: system_prompt, temperature, max_tokens, thinking_budget, enable_thinking, reasoning_effort, response_schema, turn_budget_tokens, turn_budget_usd and tools. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9",
-      "line": 26004,
+      "line": 26007,
       "text": "```\n├── per_room_overrides (via binding metadata):\n│   ├── system_prompt\n│   ├── temperature\n│   ├── max_tokens\n│   ├── thinking_budget\n│   ├── enable_thinking\n│   ├── reasoning_effort\n│   ├── response_schema\n│   ├── turn_budget_tokens\n│   ├── turn_budget_usd\n│   └── tools\n```",
       "sha256": "6dac84bf56171fb0ba7c45a1c3ba0e0d27ff8331f5981b464a588d4bafd4ee9f"
     },
@@ -57089,7 +57089,7 @@
       "applies": "§A.9 AI Channel (Level 1, §26.2): the content parts of the AIMessages a turn's conversation is built from and its tool loop extends (Section 6.7): text, image, thinking (kept in history), tool call and tool result. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9",
-      "line": 26019,
+      "line": 26022,
       "text": "```\n├── ai_message_parts:\n│   │   # AIMessage content parts (AIContentPart, Section 6.7), in the\n│   │   # conversation a turn is built from and its tool loop extends:\n│   ├── AITextPart                          # Text content\n│   ├── AIImagePart                         # Image content\n│   ├── AIThinkingPart                      # Chain-of-thought reasoning (preserved in history)\n│   ├── AIToolCallPart                      # Function call with name and arguments\n│   └── AIToolResultPart                    # Tool execution result\n```",
       "sha256": "7d0d87d4f69253363e27e96f753c65e3552374018616dc2a8441ad3e8947bc1c"
     },
@@ -57099,7 +57099,7 @@
       "applies": "§A.9 AI Channel (Level 1, §26.2): on_event() builds the conversation history and the target capabilities (Section 6.4). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9",
-      "line": 26031,
+      "line": 26034,
       "text": "```\n└── behavior:\n    ├── on_event() builds conversation history + target capabilities\n```",
       "sha256": "61256f432d7f69cdb613640c7686c041afd69897799e6a212f694355231eebd2"
     },
@@ -57109,7 +57109,7 @@
       "applies": "§A.9 AI Channel (Level 1, §26.2): the channel reads the provider's generate_structured_stream(), generate() wrapped when the provider does not stream (Section 6.7). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9",
-      "line": 26037,
+      "line": 26040,
       "text": "```\n    ├── Reads provider.generate_structured_stream(context) (generate() wrapped when it does not stream)\n```",
       "sha256": "697f1307905196ab04f349e0142f71e1b5c164090b19fb4c2082d1ed4e1c89a0"
     },
@@ -57119,7 +57119,7 @@
       "applies": "§A.9 AI Channel (Level 1, §26.2): the channel runs one tool loop, generate, call the tools, feed the results and generate again, up to max_tool_rounds (Section 6.4). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9",
-      "line": 26042,
+      "line": 26045,
       "text": "```\n    ├── Runs one tool loop: generate → call tools → feed results → re-generate (up to max_tool_rounds)\n```",
       "sha256": "af917ef06bad1a56309f6456f0b48517dbcae2acddd966d17457f3708a900e4a"
     },
@@ -57129,7 +57129,7 @@
       "applies": "§A.9 AI Channel (Level 1, §26.2): the channel skips the events it produced itself (loop prevention). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9",
-      "line": 26047,
+      "line": 26050,
       "text": "```\n    ├── Skips events from self (loop prevention)\n```",
       "sha256": "78889f1e427fda2b45c46fba2cc111175189c065cdcee0a31d1d53bb23d2ca51"
     },
@@ -57139,7 +57139,7 @@
       "applies": "§A.9 AI Channel (Level 1, §26.2): the channel returns a ChannelOutput with a response stream, which the framework delivers with deliver_stream() and stores segment by segment. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9",
-      "line": 26052,
+      "line": 26055,
       "text": "```\n    └── Returns ChannelOutput with a response stream, which the framework\n        delivers with deliver_stream() and stores segment by segment\n```",
       "sha256": "a6c87a443137bf88997663cee848304678ccb05011dbcbf4a0a80fc65dcd947b"
     },
@@ -57149,7 +57149,7 @@
       "applies": "§A.9 AI Channel (Level 1, §26.2), per-turn settings: each per-turn setting resolves from the binding metadata, then the channel's per-turn configuration, then the channel default. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9",
-      "line": 26059,
+      "line": 26062,
       "text": "**Per-turn settings.** Each per-turn setting (`system_prompt`, `temperature`,\n`max_tokens`, `thinking_budget`, `enable_thinking`, `reasoning_effort`,\n`response_schema`, `turn_budget_tokens`, `turn_budget_usd`) resolves from the\nbinding metadata, then the channel's per-turn configuration, then the channel\ndefault.",
       "sha256": "18ef8a1cda280ef73b8eec9e3c11385ee2266b414a272e1d10ad56f1dc4485f7"
     },
@@ -57159,7 +57159,7 @@
       "applies": "§A.9 AI Channel (Level 1, §26.2), per-turn settings: a level that does not set a setting, its key absent or null, defers to the next; null never clears a setting at either level. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9",
-      "line": 26064,
+      "line": 26067,
       "text": "A level that does not set it, its key absent or `null`, defers to the\nnext: `null` never clears a setting, at either level, so an integrator that\nserializes an empty form field as `null` keeps the next level's value.",
       "sha256": "5e17821cd0a9cb6acd2076cc39ffcc191dcaef3804ba29e8ab87407202c19401"
     },
@@ -57169,7 +57169,7 @@
       "applies": "§A.9 AI Channel (Level 1, §26.2), per-turn settings: a setting is lifted for one room only by an explicit value that states off (thinking_budget 0, enable_thinking false, reasoning_effort \"none\", system_prompt \"\"). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9",
-      "line": 26066,
+      "line": 26069,
       "text": "A\nsetting is lifted for one room only by an explicit value that states off\n(`thinking_budget: 0`, `enable_thinking: false`, `reasoning_effort: \"none\"`,\n`system_prompt: \"\"`).",
       "sha256": "dccc723b814eeeed6cc5c9807924f067526071aa12dc66b5851032e554f9fbc7"
     },
@@ -57179,7 +57179,7 @@
       "applies": "§A.9 AI Channel (Level 1, §26.2), per-turn settings: the reasoning switch read across enable_thinking and thinking_budget (Section 6.7): an enable_thinking false at a level turns reasoning off over a less specific level's budget, a budget at the same or a more specific level still states the switch. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9",
-      "line": 26069,
+      "line": 26072,
       "text": "The reasoning switch is read across two keys (Section\n6.7): an `enable_thinking: false` set at a level turns reasoning off whatever\n`thinking_budget` a less specific level set, while a budget set at the same or\na more specific level still states the switch.",
       "sha256": "ca6fc3485ccc25c217943c95c4d1c4de72d88737691e74f2253989a5699c8675"
     },
@@ -57189,7 +57189,7 @@
       "applies": "§A.9 AI Channel (Level 1, §26.2), per-turn settings: a setting with no value that states off (temperature, max_tokens, response_schema, the turn budgets of Section 6.4) cannot be lifted for a room once a less specific level sets it, only replaced. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9",
-      "line": 26072,
+      "line": 26075,
       "text": "A setting with no value that\nstates off (`temperature`, `max_tokens`, `response_schema`, and the turn\nbudgets of Section 6.4) cannot be lifted for a room once a less specific level\nsets it, only replaced.",
       "sha256": "5e3a121585ee18d1dfa1cc450fd780939d45390f0e4d8e7247a7fe0e8be69775"
     },
@@ -57199,7 +57199,7 @@
       "applies": "§A.9 AI Channel (Level 1, §26.2), per-turn settings: the binding's tools are a toolset of their own, and a null there declares none, like an absent key. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9",
-      "line": 26075,
+      "line": 26078,
       "text": "The binding's `tools` is a toolset of its own, and a\n`null` there declares none, like an absent key.",
       "sha256": "2afa82da4ef6a5b811c96da5bb21dfb69bd061cba77c2fca49f58bba24e6ae93"
     },
@@ -57209,7 +57209,7 @@
       "applies": "§A.9 AI Channel (Level 1, §26.2), per-turn settings: the per-turn configuration's tools, when it gives them, replace the binding's for that turn. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9",
-      "line": 26076,
+      "line": 26079,
       "text": "The per-turn configuration's\n`tools`, when it gives them, replace the binding's for that turn.",
       "sha256": "7b49a61de71d3735a39b59adedbce5d5f34a847446695c4e7cbf8e2b1efa912b"
     },
@@ -57219,7 +57219,7 @@
       "applies": "§A.9 AI Channel (Level 1, §26.2), per-turn settings: either toolset is declared before the tools the channel was built with, and none of its tools under the name of one of those, of a tool the channel provides or of one the room's setup serves it (Section 21.1) is declared: that tool stands. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9",
-      "line": 26077,
+      "line": 26080,
       "text": "Either\ntoolset is declared before the tools the channel was built with, and none of\nits tools under the name of one of those, of a tool the channel provides or of\none the room's setup serves it (Section 21.1) is declared: that tool stands.",
       "sha256": "0b9f89993029458c7d81578f0eb7a9348bc8ce58c50862010ccbc6e210838fdc"
     },
@@ -57229,7 +57229,7 @@
       "applies": "§A.9 AI Channel (Level 1, §26.2), per-turn settings: a binding's value read as its setting's type reads one of another kind (a number written as a text, a whole float or a whole number's text for an integer, a boolean for a number). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9",
-      "line": 26080,
+      "line": 26083,
       "text": "A\nbinding's value is read as its setting's type reads one of another kind: a\nnumber written as a text, a whole float or a whole number's text for an integer, a boolean for a number\n(`\"0.3\"` reads 0.3, `64.0` and `\"100\"` read 64 and 100).",
       "sha256": "22716e7f383fd317966f7dfd96ee9c808edf9145e78ff3b65ec62f0bf203572a"
     },
@@ -57239,7 +57239,7 @@
       "applies": "§A.9 AI Channel (Level 1, §26.2), per-turn settings: a binding value that does not read so fails the turn before its model is asked, its error naming every setting refused, and so does a turn_budget_tokens that is not a positive integer or a turn_budget_usd that is not a positive number, the budgets read strictly. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9",
-      "line": 26083,
+      "line": 26086,
       "text": "One that does not read\nso (a `temperature` of `\"hot\"`, a `max_tokens` of `1.5`, a `system_prompt` that\nis no text) fails the turn before its model is asked, its error naming every\nsetting refused, and so does a `turn_budget_tokens` that is not a positive\ninteger or a `turn_budget_usd` that is not a positive number, the budgets read\nstrictly (a text or a boolean refused): a binding written wrong shows at its\nfirst turn, never replaced by the next level's value.",
       "sha256": "7a1cdb674fbe6dfcf0af41f19f37e2e6dfd7855dc4dc7b294573f5e878b0b5a5"
     },
@@ -57249,7 +57249,7 @@
       "applies": "§A.9 AI Channel (Level 1, §26.2), per-turn configuration: a skill registry of the turn's own (Section 24.3), no binding setting, replaces the channel's registry for that turn alone; a turn that gives none reads the channel's. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9",
-      "line": 26092,
+      "line": 26095,
       "text": "The per-turn configuration may also give the turn a skill registry of its own\n(Section 24.3). It is not a binding setting: it replaces the channel's registry\nfor that turn alone, and a turn that gives none reads the channel's.",
       "sha256": "fee3b8497a1f3fdbf5a5944080132a93607c6000d1ff5035157781560473e962"
     },
@@ -57259,7 +57259,7 @@
       "applies": "§A.9 AI Channel (Level 1, §26.2), per-turn configuration: a tool handler of the turn's own serves the host's tools for that turn in place of the channel's handler, the channel's self-serving tools included; a turn that gives none, the next one included, reads the channel's. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9",
-      "line": 26095,
+      "line": 26098,
       "text": "It may give the turn a tool handler of its own the same way: it serves the\nhost's tools for that turn in place of the channel's handler, the tools the\nchannel was built with that serve themselves included, and a turn that gives\nnone, the next one included, reads the channel's.",
       "sha256": "5933c1e8f8e208d81df770b333f20045456a73f9f37d3aecea8071402f7b91dd"
     },
@@ -57269,7 +57269,7 @@
       "applies": "§A.9 AI Channel (Level 1, §26.2), per-turn configuration: the bounds of the turn's tool calls (Section 21.6), above the channel's own bounds per tool name, for that turn alone. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9",
-      "line": 26099,
+      "line": 26102,
       "text": "It may give the bounds of the turn's tool calls the same way (Section 21.6):\nabove the channel's own bounds per tool name, for that turn alone.",
       "sha256": "6ac8fec98e457d72d58b61ac6e6583a639eaf44fdfe19b4bbb1a8be1e151aa71"
     },
@@ -57279,7 +57279,7 @@
       "applies": "§A.9 AI Channel (Level 1, §26.2), constrained turn: a turn's response_schema resolves like the other per-turn settings. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9",
-      "line": 26104,
+      "line": 26107,
       "text": "**Constrained turn.** A turn's `response_schema` resolves like the other\nper-turn settings.",
       "sha256": "b165e100aaebeb29d7e8616c1f13bab3f8691087f6b3ac4b576b6634de3eceb1"
     },
@@ -57289,7 +57289,7 @@
       "applies": "§A.9 AI Channel (Level 1, §26.2), constrained turn: with a response_schema set, none of the answer's text is delivered or stored before the provider's check has passed (Section 6.7): a streamed answer is held until the done event, and a failed check fails the turn with its ResponseSchemaError, leaving nothing in the room. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9",
-      "line": 26106,
+      "line": 26109,
       "text": "When it is set, the channel MUST NOT\ndeliver or store any of the answer's text before the provider's check has\npassed (Section 6.7): a streamed answer is held until the done event, and a\nfailed check fails the turn with its `ResponseSchemaError`, leaving nothing in\nthe room.",
       "sha256": "e462f07c47ed2cba0689d6631f920a1db8d724ad6939e5d329d983cb94b444ea"
     },
@@ -57299,7 +57299,7 @@
       "applies": "§A.9 AI Channel (Level 1, §26.2), constrained turn: a turn whose tool loop stops before a final answer (its round cap, its deadline, its spending budget, a stop, or the provider interrupting it after a round) fails with truncated. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9",
-      "line": 26110,
+      "line": 26113,
       "text": "A turn whose tool loop stops before a final answer, on its round cap,\nits deadline or its spending budget, because it was stopped, or because the provider interrupted it\nafter a round, has no document to deliver and fails with `truncated`.",
       "sha256": "cd3186a033b39932ce15e3aa2faec718310041b00f369b27fcf31f713190a2c9"
     },
@@ -57309,7 +57309,7 @@
       "applies": "§A.9 AI Channel (Level 1, §26.2), constrained turn: the turn's tools include those the channel adds itself (skills, sandbox, planning, orchestration), so a schema on a channel that adds any needs a provider whose supports_response_schema_with_tools is true. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9",
-      "line": 26112,
+      "line": 26115,
       "text": "The turn's tools include those the channel adds itself\n(skills, sandbox, planning, orchestration), so a schema on a channel that adds\nany needs a provider whose `supports_response_schema_with_tools` is true.",
       "sha256": "785ddab21392a59fbc0f50ef0788fa8f4dadae5d9de846f0ae53be2176bae404"
     },
@@ -57319,7 +57319,7 @@
       "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3): its type AI, category INTELLIGENCE, direction BIDIRECTIONAL and media types TEXT and RICH. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9.1",
-      "line": 26119,
+      "line": 26122,
       "text": "```\nACPChannel\n├── type: AI\n├── category: INTELLIGENCE\n├── direction: BIDIRECTIONAL\n├── media_types: [TEXT, RICH]\n```",
       "sha256": "c2d0bc3ba6b9d14826b4fa3f8418ce32fd5e209ff9250625c62ddc8461a45dac"
     },
@@ -57329,7 +57329,7 @@
       "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3): the channel is the ACP client, the external coding agent the ACP server. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9.1",
-      "line": 26128,
+      "line": 26131,
       "text": "```\n├── protocol side: ACP client (external coding agent is the ACP server)\n```",
       "sha256": "dd4f5806ef1c3993fd8f5995e2bfc2bfaaac64f95851b43ab6f3cca7e21f92b6"
     },
@@ -57339,7 +57339,7 @@
       "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3): stdio, the stable default transport. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9.1",
-      "line": 26133,
+      "line": 26136,
       "text": "```\n├── transport:\n│   ├── stable default: stdio\n```",
       "sha256": "2b3839ddbe6505b40e0392353a09e84d640ecb97e79da7e4e2318ca7701499c7"
     },
@@ -57349,7 +57349,7 @@
       "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3): the agent's command, an argument vector never shell-expanded. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9.1",
-      "line": 26139,
+      "line": 26142,
       "text": "```\n│   ├── command: argument vector (never shell-expanded)\n```",
       "sha256": "549b414b16d9b792459a66866b3e2c6deedee12f4c870ea48279274df2a4b71e"
     },
@@ -57359,7 +57359,7 @@
       "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3): the protocol version the channel asks for, the stable ACP version. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9.1",
-      "line": 26144,
+      "line": 26147,
       "text": "```\n│   └── protocol_version: stable ACP version\n```",
       "sha256": "3df81c34c399bd52d20849072fb38615f056b3ba86e30eecd86c44f40b324fe4"
     },
@@ -57369,7 +57369,7 @@
       "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3): one ACP connection per channel instance. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9.1",
-      "line": 26149,
+      "line": 26152,
       "text": "```\n├── sessions:\n│   ├── one ACP connection per channel instance\n```",
       "sha256": "5a05519c3ecc49f308e21ff75b40b9f8be130bf2ee67f57f6dfc49c5f5d8044f"
     },
@@ -57379,7 +57379,7 @@
       "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3): one ACP session per room. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9.1",
-      "line": 26155,
+      "line": 26158,
       "text": "```\n│   ├── one ACP session per Room\n```",
       "sha256": "c0ad93a219c2566efa6a2b576321809150b082b193e295449729df72eea5d77d"
     },
@@ -57389,7 +57389,7 @@
       "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3): a standalone turn has its own session, declared as the turn's (§10.1.1). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9.1",
-      "line": 26160,
+      "line": 26163,
       "text": "```\n│   ├── a standalone turn: its own session, declared as the turn's (§10.1.1)\n```",
       "sha256": "4d59dba017885f560dabf0bbb78aa356bc5ac918c6cff5e3484d68b888097025"
     },
@@ -57399,7 +57399,7 @@
       "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3): the setup on every session open: the room's mcp_servers, session_config, then the values the host set on the room; a refused value fails the open. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9.1",
-      "line": 26165,
+      "line": 26168,
       "text": "```\n│   ├── setup on every open: mcp_servers for the Room, session_config, then the\n│   │   values the host set on the Room; a refused value fails the open\n```",
       "sha256": "eb6beab3ce8f0e16b6252decdf7abc4685dfc3e390c09ad250e45c11a2130b6a"
     },
@@ -57409,7 +57409,7 @@
       "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3): prompts serialized per session. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9.1",
-      "line": 26171,
+      "line": 26174,
       "text": "```\n│   └── prompts serialized per session\n```",
       "sha256": "e166fc8f5adf96ef57f5662ac9b5458e732cd9b7f291e3b64347a3ff3f4965e9"
     },
@@ -57419,7 +57419,7 @@
       "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3): the configuration's command, a list of strings or null, which spawns the agent, and its transport, an ACPTransport or null, which reaches an agent the channel does not spawn: one of the two, never both. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9.1",
-      "line": 26176,
+      "line": 26179,
       "text": "```\n├── configuration:\n│   ├── command: list<string> | null     # spawns the agent\n│   ├── transport: ACPTransport | null   # reaches an agent the channel does not\n│   │                                    # spawn; one of the two, never both\n```",
       "sha256": "9e66b2404bd4cf14cc3246428f3d16779a90a3a57eb50bea9beb587d42f12ea1"
     },
@@ -57429,7 +57429,7 @@
       "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3): the configuration's cwd, an absolute path. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9.1",
-      "line": 26184,
+      "line": 26187,
       "text": "```\n│   ├── cwd: absolute path\n```",
       "sha256": "f2b07120e0e647b6d73519e77926919ee6a6cb72c1f648cb67036909ad55914a"
     },
@@ -57439,7 +57439,7 @@
       "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3): the configuration's additional_directories, a list of absolute paths. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9.1",
-      "line": 26189,
+      "line": 26192,
       "text": "```\n│   ├── additional_directories: list<absolute path>\n```",
       "sha256": "72bb3ec484e659b1316cef8bfd5489d5eeb3da0e0d13d4f4d9af387f109ec1d1"
     },
@@ -57449,7 +57449,7 @@
       "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3): the configuration's env, a map of strings or null, the variables added to a spawned agent's environment; inherit_env, a list of strings or null, the names of the host's variables a spawned agent is given; and authentication_method, a string or null. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9.1",
-      "line": 26194,
+      "line": 26197,
       "text": "```\n│   ├── env: map<string, string> | null  # added to a spawned agent's environment\n│   ├── inherit_env: list<string> | null # host variables a spawned agent gets\n│   ├── authentication_method: string | null\n```",
       "sha256": "6700e76cfbbc6ca62c49f288bdf4a7ed6f78eb7b5ef8883292a5b2b72061d878"
     },
@@ -57459,7 +57459,7 @@
       "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3): the configuration's mcp_servers, a list of ACP MCP servers or a function of the room id returning one. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9.1",
-      "line": 26201,
+      "line": 26204,
       "text": "```\n│   ├── mcp_servers: list<ACP MCPServer> | (room_id) → list<ACP MCPServer>\n```",
       "sha256": "dcd28e3d30c1c553a0090d04e920be6df8406287c30c6fb19bac886a6b5888f6"
     },
@@ -57469,7 +57469,7 @@
       "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3): the configuration's session_config, set on every session opened. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9.1",
-      "line": 26206,
+      "line": 26209,
       "text": "```\n│   ├── session_config: map<string, string | bool> | null  # set on every session opened\n```",
       "sha256": "b521a5df96237d5db5c8b031040a54a3e419b682c5765221aad2e27781611f58"
     },
@@ -57479,7 +57479,7 @@
       "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3): the configuration's publish_tool_call_text, the room's tool notifications' text (§8.4), false by default. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9.1",
-      "line": 26211,
+      "line": 26214,
       "text": "```\n│   ├── publish_tool_call_text: bool (default false)  # room tool notifications (§8.4)\n```",
       "sha256": "062273d1a5127a1a56f93676e17f2e731ad6c7ab49c18f28c17ec71c17da27b6"
     },
@@ -57489,7 +57489,7 @@
       "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3): the configuration's external_tool_handler, or null. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9.1",
-      "line": 26216,
+      "line": 26219,
       "text": "```\n│   ├── external_tool_handler: ExternalToolHandler | null\n```",
       "sha256": "859c73eb2616e9762ae1d93b7432d27c495096aa8039074001069c9de015ef05"
     },
@@ -57499,7 +57499,7 @@
       "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3): the configuration's name, role and description, its identity as an Agent's (§6.4). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9.1",
-      "line": 26221,
+      "line": 26224,
       "text": "```\n│   ├── name, role, description: string | null  # its identity, as an Agent's (§6.4)\n```",
       "sha256": "7a505b9b010e9ba14f4ed850d4c16e1683ce0c2fb448ec0592f2f191d511f125"
     },
@@ -57509,7 +57509,7 @@
       "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3): the configuration's instructions, sent once per session (§6.4). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9.1",
-      "line": 26226,
+      "line": 26229,
       "text": "```\n│   └── instructions: string | null             # sent once per session (§6.4)\n```",
       "sha256": "1457f03138757c098fec087d872ddf25900640311dcb656adcb41d39e684f5eb"
     },
@@ -57519,7 +57519,7 @@
       "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3): an agent_message_chunk update maps to a text stream delta. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9.1",
-      "line": 26231,
+      "line": 26234,
       "text": "```\n├── update_mapping:\n│   ├── agent_message_chunk → text stream delta\n```",
       "sha256": "29a70921f95d9a2dd7940da2ecdd7de6084922b0feddacce41924759a7edd292"
     },
@@ -57529,7 +57529,7 @@
       "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3): an agent_thought_chunk update maps to a thinking stream marker and an ephemeral event. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9.1",
-      "line": 26237,
+      "line": 26240,
       "text": "```\n│   ├── agent_thought_chunk → thinking stream marker + ephemeral event\n```",
       "sha256": "3acd9ee4cc3976d9316e66680bb10ded508c97637e0f0365f689cf12f54485e7"
     },
@@ -57539,7 +57539,7 @@
       "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3): tool call start and progress updates map to tool-call markers and ephemeral events. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9.1",
-      "line": 26242,
+      "line": 26245,
       "text": "```\n│   ├── tool_call_start/progress → tool-call markers + ephemeral events\n```",
       "sha256": "62b856407f6fab5346ca21870e52ae828ea41fb0c889d06cca9baefc0270a636"
     },
@@ -57549,7 +57549,7 @@
       "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3): an agent_plan_update maps to an ephemeral custom event. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9.1",
-      "line": 26247,
+      "line": 26250,
       "text": "```\n│   └── agent_plan_update → ephemeral custom event\n```",
       "sha256": "13432569ce6ee9098c02b73fe95206af90798ea2248415ed2f1010c635afb5cf"
     },
@@ -57559,7 +57559,7 @@
       "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3): a completed turn fires ON_AI_RESPONSE with its text, tool count, duration and usage. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9.1",
-      "line": 26252,
+      "line": 26255,
       "text": "```\n├── end_of_turn:\n│   ├── completed turn → ON_AI_RESPONSE (text, tool count, duration, usage)\n```",
       "sha256": "7a4678157b16b622a0a48bb9208f68c503c86d9cff785bc837b05599cf1d9e2d"
     },
@@ -57569,7 +57569,7 @@
       "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3): an errored or abandoned turn fires no trigger. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9.1",
-      "line": 26258,
+      "line": 26261,
       "text": "```\n│   ├── errored or abandoned turn → no trigger\n```",
       "sha256": "0a80849c8aa058b6b61782745e461b325200ff8f5e0756181270345ef1d92181"
     },
@@ -57579,7 +57579,7 @@
       "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3): a turn's usage: the agent's token counters relayed unaltered, plus context and cost. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9.1",
-      "line": 26263,
+      "line": 26266,
       "text": "```\n│   └── usage: agent's token counters relayed unaltered, plus context and cost\n```",
       "sha256": "05355d45c94fb330b6c60fe7b9942a106d34ce573748bd74e776204f404d69f2"
     },
@@ -57589,7 +57589,7 @@
       "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3): the filesystem and terminal client capabilities are disabled by default. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9.1",
-      "line": 26268,
+      "line": 26271,
       "text": "```\n└── safety:\n    ├── filesystem/terminal client capabilities disabled by default\n```",
       "sha256": "431c2883fa51ab2c43745710c42e30ac62a0eaaa3ad3dc7338a2ccf0f941738b"
     },
@@ -57599,7 +57599,7 @@
       "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3): permission requests are denied by default. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9.1",
-      "line": 26274,
+      "line": 26277,
       "text": "```\n    ├── permission requests denied by default\n```",
       "sha256": "fd8d9f98f82c4e90ccfa1361161c8cc5f7a939f1518331dc6de47348ab18c207"
     },
@@ -57609,7 +57609,7 @@
       "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3): a cancellation is forwarded to the ACP session. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9.1",
-      "line": 26279,
+      "line": 26282,
       "text": "```\n    ├── cancellation forwarded to ACP session\n```",
       "sha256": "e85668243d1c42a6ac7e584ae4105b67f60b2ced0327b59260a64832c6019fd3"
     },
@@ -57619,7 +57619,7 @@
       "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3): close releases the sessions and the process transport. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9.1",
-      "line": 26284,
+      "line": 26287,
       "text": "```\n    └── close releases sessions and process transport\n```",
       "sha256": "1ca4f409a7f8541a4c324708ab8a22edfbbfd248c723a7ce532e3c3897d35134"
     },
@@ -57629,7 +57629,7 @@
       "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3), usage metadata: a response observation may include usage_metadata beside the numeric usage map. Enclosing capability conditions and §26 levels still apply.",
       "level": "may",
       "section": "A.9.1",
-      "line": 26290,
+      "line": 26293,
       "text": "ACP response observations MAY include optional `usage_metadata` alongside the\nexisting numeric `usage` map.",
       "sha256": "8ac5239152d9f2d05b85bceb7ef0ce7cf73cac8e84eb93117626a70fa30afffd"
     },
@@ -57639,7 +57639,7 @@
       "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3), usage metadata, where an implementation offers it: it identifies the native session, the measurement source and the scope, apart from the host's room, channel and request. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9.1",
-      "line": 26292,
+      "line": 26295,
       "text": "This metadata identifies the native session,\nmeasurement source and scope, separately from the host room/channel/request.",
       "sha256": "d40153ca0a2bf6e9d5eec0600f5d417eab7ef261a6817b1cf09780b7dae001fa"
     },
@@ -57649,7 +57649,7 @@
       "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3), usage: a session cost stays a cumulative observation, not a prompt cost, and context occupancy or capacity is never read as consumed-token counters. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9.1",
-      "line": 26293,
+      "line": 26296,
       "text": "A session cost MUST remain a cumulative observation, not a prompt cost; context\noccupancy/capacity MUST NOT be treated as consumed-token counters.",
       "sha256": "ced42b2e47289396a68388d30a6e1bdbd7d654ba1e0bad5d6a9dc07091063bb6"
     },
@@ -57659,7 +57659,7 @@
       "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3), usage: a missing measurement stays absent and a reported zero stays zero. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9.1",
-      "line": 26295,
+      "line": 26298,
       "text": "Missing\nmeasurements MUST remain absent and reported zero MUST remain zero.",
       "sha256": "330af91efa3ffeafd459c54780b4df54f191760309fcc4e5444f10be9cbd818e"
     },
@@ -57669,7 +57669,7 @@
       "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3), usage: the identities and timestamps the transport provides for reports, sessions and results are preserved across recovery and replay when available. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9.1",
-      "line": 26299,
+      "line": 26302,
       "text": "Transport-provided report/session/result identities and timestamps MUST be\npreserved across recovery and replay when available.",
       "sha256": "ab0535da34a5eb17a6dcc79e307533e6494e109fe7d7e992aa879ae67644ed99"
     },
@@ -57679,7 +57679,7 @@
       "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3), usage: a recovered terminal snapshot is never combined with live observations from another session. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9.1",
-      "line": 26301,
+      "line": 26304,
       "text": "A recovered terminal\nsnapshot MUST NOT be combined with live observations from another session.",
       "sha256": "e8ade427cec02cc890fd52cde44e6ba6f1a6d133862554ff3719a84883b07a15"
     },
@@ -57689,7 +57689,7 @@
       "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3), usage: an observation without a source prompt identity is never assigned one from the currently active prompt. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9.1",
-      "line": 26302,
+      "line": 26305,
       "text": "An observation without a source prompt identity MUST NOT be assigned one from\nthe currently active prompt.",
       "sha256": "e898dc5ac547369653c00185ef34b94ad4e8973857641d31dd5931841f074a8c"
     },
@@ -57699,7 +57699,7 @@
       "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3), usage: a locally assigned receipt identity is marked local and implies no durable continuity across resets. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9.1",
-      "line": 26304,
+      "line": 26307,
       "text": "Locally assigned receipt identities MUST be\nidentified as local and MUST NOT imply durable continuity across resets.",
       "sha256": "6b585489fb0c2a28910f67120a14a09363d9d4734febec6adf97f962e8629993"
     },
@@ -57709,7 +57709,7 @@
       "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3), usage: a model observed at prompt start or report receipt is never claimed as the model responsible for a whole cumulative session cost. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9.1",
-      "line": 26305,
+      "line": 26308,
       "text": "A model observed at prompt start or report receipt MUST NOT be claimed as the\nmodel responsible for a whole cumulative session cost.",
       "sha256": "4901c8c4ad86e0fa881911e081ab3ada9c837d0d900dfd7be9f7f642b4ce9b7f"
     },
@@ -57719,7 +57719,7 @@
       "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3), end of turn: the end-of-turn trigger is unchanged: a consumed prompt response, even with a non-success stop reason, still fires it; an exception or an abandoned stream is not a response. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9.1",
-      "line": 26310,
+      "line": 26313,
       "text": "The end-of-turn trigger remains unchanged: a consumed prompt response can\nreport a non-success stop reason; an exception or abandoned stream is not a\nresponse.",
       "sha256": "5ce3eaeac5f7dca661a0bc1e2a17515bb23f011775fa7d407b29ae7317f4990e"
     },
@@ -57729,7 +57729,7 @@
       "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3), end of turn: intermediate usage observations, which an implementation may keep observable as ephemeral events when the turn errs or is abandoned, establish neither a successful completion nor durable accounting (the note that no tariff, credit policy or cost delta is specified folded in). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.9.1",
-      "line": 26313,
+      "line": 26316,
       "text": "Intermediate usage observations MAY remain observable as ephemeral\nevents in those cases, but do not establish successful completion or durable\naccounting. No tariff, credit policy or inferred cost delta is specified here.",
       "sha256": "6bb61e8b263a12128eec3c7e8624aaadba39730a313a21dfec819be2b4cdba3b"
     },
@@ -57739,7 +57739,7 @@
       "applies": "§A.10 Voice Channel (media feature voice; Level 3, §26.4): its type VOICE, category TRANSPORT, direction BIDIRECTIONAL and media types AUDIO and TEXT (a message delivered to it is spoken). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.10",
-      "line": 26320,
+      "line": 26323,
       "text": "```\nVoiceChannel\n├── type: VOICE\n├── category: TRANSPORT\n├── direction: BIDIRECTIONAL\n├── media_types: [AUDIO, TEXT]               # a message delivered to it is spoken\n```",
       "sha256": "8bb57b54c52dbfe7fde0936081c9b7fea43c3223fbaa83bbd63ebfca9d2bca3d"
     },
@@ -57749,7 +57749,7 @@
       "applies": "§A.10 Voice Channel (media feature voice; Level 3, §26.4): the channel takes an STT provider, a TTS provider, a voice backend and an audio pipeline configuration, each optional at construction (§12.2, RK-12.2-090). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.10",
-      "line": 26329,
+      "line": 26332,
       "text": "```\n├── takes (each optional at construction, Section 12.2):\n│   ├── stt: STTProvider | null\n│   ├── tts: TTSProvider | null\n│   ├── backend: VoiceBackend | null\n│   └── audio_pipeline: AudioPipelineConfig | null\n```",
       "sha256": "3d9dbf9ecd645396ff09bbc25852bb69c73a86d8a560ff8de652132996087079"
     },
@@ -57759,7 +57759,7 @@
       "applies": "§A.10 Voice Channel (media feature voice; Level 3, §26.4): streaming, true by default. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.10",
-      "line": 26338,
+      "line": 26341,
       "text": "```\n├── configuration:\n│   ├── streaming: bool (default true)\n```",
       "sha256": "c5934a081bc905fb7bbc7269f2677c7f8bc6e34d8a877f97c52b2bfc83472fb7"
     },
@@ -57769,7 +57769,7 @@
       "applies": "§A.10 Voice Channel (media feature voice; Level 3, §26.4): interruption, an InterruptionConfig or null, the current interruption surface (Section 12.6). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.10",
-      "line": 26344,
+      "line": 26347,
       "text": "```\n│   ├── interruption: InterruptionConfig | null   # Section 12.6 — the current surface\n```",
       "sha256": "e5ebd4dc0abf85798c604292ccef676b39b4f591864b741f341e007407a03624"
     },
@@ -57779,7 +57779,7 @@
       "applies": "§A.10 Voice Channel (media feature voice; Level 3, §26.4): enable_barge_in, legacy, true by default, superseded by interruption. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.10",
-      "line": 26349,
+      "line": 26352,
       "text": "```\n│   ├── enable_barge_in: bool (default true)      # legacy; superseded by interruption\n```",
       "sha256": "268fb27992e986fceb4a2638322a9610f566bd362a096c8734ecb4dbdb210088"
     },
@@ -57789,7 +57789,7 @@
       "applies": "§A.10 Voice Channel (media feature voice; Level 3, §26.4): barge_in_threshold_ms, legacy, 200 by default, mapped to allow_during_first_ms of the IMMEDIATE strategy and used only when no InterruptionConfig is given. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.10",
-      "line": 26354,
+      "line": 26357,
       "text": "```\n│   └── barge_in_threshold_ms: int (default 200)  # legacy; maps to allow_during_first_ms\n│                                                 # (IMMEDIATE strategy; used only when\n│                                                 # no InterruptionConfig is given)\n```",
       "sha256": "a7f616b6fff66f6a4407c544379624bbb9736dd6971318567c018bbb65991d5b"
     },
@@ -57799,7 +57799,7 @@
       "applies": "§A.10 Voice Channel (media feature voice; Level 3, §26.4): supports_streaming_delivery, true when the TTS takes streaming input and a backend is configured. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.10",
-      "line": 26361,
+      "line": 26364,
       "text": "```\n├── streaming_delivery:\n│   ├── supports_streaming_delivery: bool\n│   │   # True when TTS supports streaming input AND backend is configured\n```",
       "sha256": "238b9f454d2b32b40d8b3a900eaee654c57f14e4d0eb311d28a357ae1c533046"
     },
@@ -57809,7 +57809,7 @@
       "applies": "§A.10 Voice Channel (media feature voice; Level 3, §26.4): deliver_stream() pipes the text stream through the sentence splitter and synthesize_stream_input() to the outbound pipeline and the transport. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.10",
-      "line": 26368,
+      "line": 26371,
       "text": "```\n│   └── deliver_stream(text_stream, event, binding, context) → ChannelOutput\n│       # Pipes text stream → sentence_splitter → synthesize_stream_input → outbound → transport\n```",
       "sha256": "466e7839a5e91e64c7dc47980842053d15e621104154b811487e14b49c876ac7"
     },
@@ -57819,7 +57819,7 @@
       "applies": "§A.10 Voice Channel (media feature voice; Level 3, §26.4): deliver_stream() fires the AFTER_TTS hook after the stream completes. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.10",
-      "line": 26374,
+      "line": 26377,
       "text": "```\n│       # Fires AFTER_TTS hook after stream completes\n```",
       "sha256": "e66619dc893d7ff7788634ea6fdd6316db5b94b2812d99749fd2634f7fdc70b7"
     },
@@ -57829,7 +57829,7 @@
       "applies": "§A.10 Voice Channel (media feature voice; Level 3, §26.4): bind_session(session, room_id, binding) and unbind_session(session). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.10",
-      "line": 26379,
+      "line": 26382,
       "text": "```\n├── session_management:\n│   ├── bind_session(session, room_id, binding)\n│   └── unbind_session(session)\n```",
       "sha256": "788cf85936be80994074706f1c585d3952eac98bae161988aa0f2b99da383394"
     },
@@ -57839,7 +57839,7 @@
       "applies": "§A.10 Voice Channel (media feature voice; Level 3, §26.4): the standard delivery path of AudioContent: postprocessors, recorder, resampler, transport, and the AEC reference. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.10",
-      "line": 26386,
+      "line": 26389,
       "text": "```\n└── delivery:\n    ├── Standard path:\n    │   ├── AudioContent → [postprocessors] → [recorder] → [resampler] → transport → [AEC ref †]\n```",
       "sha256": "a69d68bd0173a5b813e1aea9655cd140590e71a434dd2faef6dc74c8f78702fb"
     },
@@ -57849,7 +57849,7 @@
       "applies": "§A.10 Voice Channel (media feature voice; Level 3, §26.4): the standard delivery path of TextContent: TTS, an AudioChunk stream, the outbound pipeline, the transport and the AEC reference. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.10",
-      "line": 26393,
+      "line": 26396,
       "text": "```\n    │   ├── TextContent → TTS → AudioChunk stream → outbound pipeline → transport → [AEC ref †]\n```",
       "sha256": "8e168f1798d77fc9b52d74ed858d936feea761f584bf12e58a693f955c759cba"
     },
@@ -57859,7 +57859,7 @@
       "applies": "§A.10 Voice Channel (media feature voice; Level 3, §26.4): other content (system, tool-call, a composite keeping a part that is neither text nor audio) is not spoken, with no delivery error. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.10",
-      "line": 26398,
+      "line": 26401,
       "text": "```\n    │   └── Other (system, tool-call, a composite keeping a part that is\n    │       neither text nor audio) → not spoken, no delivery error\n```",
       "sha256": "7efd70469eba23080491c079e31539b7895d5c2de8e5ff330013ccc4723eac84"
     },
@@ -57869,7 +57869,7 @@
       "applies": "§A.10 Voice Channel (media feature voice; Level 3, §26.4): the framework-native streaming path: the framework pipes an AI channel's response stream into deliver_stream(), the sentence splitter, synthesize_stream_input(), the outbound pipeline and the transport. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.10",
-      "line": 26404,
+      "line": 26407,
       "text": "```\n    ├── Streaming AI → TTS path (framework-native):\n    │   └── Framework pipes AIChannel.response_stream → deliver_stream()\n    │       → sentence_splitter → synthesize_stream_input() → outbound pipeline → transport\n```",
       "sha256": "ee238c8843b4e47ef8acbe100aeb90aa5c050b23f88ee498868a8c7d999eb8b3"
     },
@@ -57879,7 +57879,7 @@
       "applies": "§A.10 Voice Channel (media feature voice; Level 3, §26.4): the AEC reference fed at transport level (local hardware) or at pipeline level (network), as Section 12.3.4 says. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.10",
-      "line": 26411,
+      "line": 26414,
       "text": "```\n    └── † AEC ref fed at transport level (local hw) or pipeline level (network) — see 12.3.4\n```",
       "sha256": "53e8126aceaaee8e21581e09f89ae8430c778d24b8294afef50fab35ac37a13b"
     },
@@ -57889,7 +57889,7 @@
       "applies": "§A.11 Realtime Voice Channel (media feature realtime; Level 3, §26.4): its type REALTIME_VOICE, category TRANSPORT, direction BIDIRECTIONAL and media types AUDIO and TEXT (text delivered to it enters its session). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.11",
-      "line": 26419,
+      "line": 26422,
       "text": "```\nRealtimeVoiceChannel\n├── type: REALTIME_VOICE\n├── category: TRANSPORT\n├── direction: BIDIRECTIONAL\n├── media_types: [AUDIO, TEXT]               # text delivered to it enters its session\n```",
       "sha256": "49a4450c9d03be601c5eb4c92a9d767ef46303cabba9fac6c0cac62e028b55a1"
     },
@@ -57899,7 +57899,7 @@
       "applies": "§A.11 Realtime Voice Channel (media feature realtime; Level 3, §26.4): the channel requires a RealtimeVoiceProvider and a VoiceBackend as its transport (§12.4). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.11",
-      "line": 26428,
+      "line": 26431,
       "text": "```\n├── requires:\n│   ├── provider: RealtimeVoiceProvider\n│   ├── transport: VoiceBackend\n```",
       "sha256": "e06ffb04d81b5868c9647f9a8d67bf165c7012f9512ba73fc8d696de2e6941d0"
     },
@@ -57909,7 +57909,7 @@
       "applies": "§A.11 Realtime Voice Channel (media feature realtime; Level 3, §26.4): an optional reasoning_backend, which serves integrator-side reasoning delegation (Section 12.4.1); the channel works with or without it. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.11",
-      "line": 26435,
+      "line": 26438,
       "text": "```\n│   ├── reasoning_backend: ReasoningBackend | null  # OPTIONAL: serves integrator-side reasoning delegation (Section 12.4.1)\n```",
       "sha256": "59fb73739cd892fca79da332dc807af3287245fcd6d65425fb068635239ee15d"
     },
@@ -57919,7 +57919,7 @@
       "applies": "§A.11 Realtime Voice Channel (media feature realtime; Level 3, §26.4): an audio pipeline configuration, optional in speech-to-speech mode. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.11",
-      "line": 26440,
+      "line": 26443,
       "text": "```\n│   └── audio_pipeline: AudioPipelineConfig | null  # OPTIONAL in speech-to-speech mode\n```",
       "sha256": "b46c37f59a222dc9a146d68085d2b3a362bc7d8e223f601bc017374e25fa6b2b"
     },
@@ -57929,7 +57929,7 @@
       "applies": "§A.11 Realtime Voice Channel (media feature realtime; Level 3, §26.4): the configuration: system_prompt, voice, tools, temperature, input and output sample rates, reasoning_timeout_s (the bound on one delegation's run, Section 12.4.1) and emit_transcription_events. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.11",
-      "line": 26445,
+      "line": 26448,
       "text": "```\n├── configuration:\n│   ├── system_prompt: string | null\n│   ├── voice: string | null\n│   ├── tools: list<ToolDefinition>\n│   ├── temperature: float | null\n│   ├── input_sample_rate: int\n│   ├── output_sample_rate: int\n│   ├── reasoning_timeout_s: float              # Bound on one delegation's run (Section 12.4.1)\n│   └── emit_transcription_events: bool\n```",
       "sha256": "f57a98834bb548111c9fce20e2abccfbb729d7e7835fa4f405db8af84cd88cb8"
     },
@@ -57939,7 +57939,7 @@
       "applies": "§A.11 Realtime Voice Channel (media feature realtime; Level 3, §26.4): start_session(room_id, participant_id, connection, metadata, organization_id) and end_session(session). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.11",
-      "line": 26458,
+      "line": 26461,
       "text": "```\n├── session_management:\n│   ├── start_session(room_id, participant_id, connection, metadata, organization_id)\n│   └── end_session(session)\n```",
       "sha256": "eae9dbd16a821cfeee5c774c1e3a7409f544cffe84d9837bfe64662564b69fe0"
     },
@@ -57949,7 +57949,7 @@
       "applies": "§A.11 Realtime Voice Channel (media feature realtime; Level 3, §26.4): a tool call goes to the async handler function first, and to the ON_TOOL_CALL hook as the fallback. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.11",
-      "line": 26465,
+      "line": 26468,
       "text": "```\n├── tool_handling:\n│   ├── async handler function (priority)\n│   └── ON_TOOL_CALL hook (fallback)\n```",
       "sha256": "0102f7883048aca21f5b6b9117d2723da60e0f49750c4f40523fef7dae52a4a2"
     },
@@ -57959,7 +57959,7 @@
       "applies": "§A.11 Realtime Voice Channel (media feature realtime; Level 3, §26.4): delegation (Section 12.4.1): a hosted backend's function calls go through the tool handling; an integrator backend runs through reasoning_backend, its outputs returned through submit_delegation_output. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.11",
-      "line": 26472,
+      "line": 26475,
       "text": "```\n└── delegation_handling:                            # Section 12.4.1\n    ├── hosted backend → its function calls go through tool_handling\n    └── integrator backend → reasoning_backend, outputs returned via submit_delegation_output\n```",
       "sha256": "cea2ed8247efbdb496436e3a02acdd21304e4b0d30873239af85323cd8d61a31"
     },
@@ -57969,7 +57969,7 @@
       "applies": "§A.12 Video Channel (media feature video; Level 3, §26.4): its channel type VIDEO, category TRANSPORT, direction BIDIRECTIONAL and media type VIDEO. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.12",
-      "line": 26482,
+      "line": 26485,
       "text": "```\nVideoChannel\n├── channel_type: VIDEO\n├── category: TRANSPORT\n├── direction: BIDIRECTIONAL\n├── media_types: [VIDEO]\n```",
       "sha256": "d157bfefc4830dc3fce7b6cf25d5612535a2cdaefa43a4eb4e8a274a74db42c7"
     },
@@ -57979,7 +57979,7 @@
       "applies": "§A.12 Video Channel (media feature video; Level 3, §26.4): the channel requires a VideoBackend; a VisionProvider is optional, the channel working with or without it. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.12",
-      "line": 26491,
+      "line": 26494,
       "text": "```\n├── requires:\n│   ├── backend: VideoBackend\n│   ├── vision: VisionProvider | null     # OPTIONAL\n```",
       "sha256": "947700698c7829f4d83291739581edbd2edccb6cfea69a95c654811a3fac24e0"
     },
@@ -57989,7 +57989,7 @@
       "applies": "§A.12 Video Channel (media feature video; Level 3, §26.4): vision_interval_ms, 2000 by default. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.12",
-      "line": 26498,
+      "line": 26501,
       "text": "```\n│   └── vision_interval_ms: int           # default 2000\n```",
       "sha256": "c214645892d0d18c4f458818df000023b69fb2285e3acfac263cf0c11a3234c3"
     },
@@ -57999,7 +57999,7 @@
       "applies": "§A.12 Video Channel (media feature video; Level 3, §26.4): the session lifecycle: connect_video(), bind_session(), unbind_session() and disconnect_video(). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.12",
-      "line": 26503,
+      "line": 26506,
       "text": "```\n├── session_lifecycle:\n│   ├── connect_video(room_id, participant_id, channel_id)\n│   ├── bind_session(session, room_id, binding)\n│   ├── unbind_session(session)\n│   └── disconnect_video(session)\n```",
       "sha256": "0b9f30ddcd9433ba73d6cfea23c631f4a8aa0fc5737880ee227692334dd9a886"
     },
@@ -58009,7 +58009,7 @@
       "applies": "§A.12 Video Channel (media feature video; Level 3, §26.4): ON_VIDEO_SESSION_STARTED, with a SessionStartedEvent. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.12",
-      "line": 26512,
+      "line": 26515,
       "text": "```\n├── hooks:\n│   ├── ON_VIDEO_SESSION_STARTED — SessionStartedEvent\n```",
       "sha256": "6d0ec393a86424c6877ed2bab95d8c0b6bf45aba29c0c9353e92560766e9307a"
     },
@@ -58019,7 +58019,7 @@
       "applies": "§A.12 Video Channel (media feature video; Level 3, §26.4): ON_VIDEO_SESSION_ENDED, with a SessionStartedEvent, the same type as the start's. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.12",
-      "line": 26518,
+      "line": 26521,
       "text": "```\n│   ├── ON_VIDEO_SESSION_ENDED — SessionStartedEvent (same type as STARTED)\n```",
       "sha256": "fec655b76858b24f3c29e111ee97ed2757639878208577d63a827e90e2d36998"
     },
@@ -58029,7 +58029,7 @@
       "applies": "§A.12 Video Channel (media feature video; Level 3, §26.4): the ON_VISION_RESULT and ON_VIDEO_DETECTION hooks. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.12",
-      "line": 26523,
+      "line": 26526,
       "text": "```\n│   ├── ON_VISION_RESULT, ON_VIDEO_DETECTION\n```",
       "sha256": "de7fbf3da62b45d62c35fd77f8f4be2f29d16cb9db3b712abb94b9bff8edcc1f"
     },
@@ -58039,7 +58039,7 @@
       "applies": "§A.12 Video Channel (media feature video; Level 3, §26.4): the BEFORE_BRIDGE_VIDEO hook (Section 12.8.11). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.12",
-      "line": 26528,
+      "line": 26531,
       "text": "```\n│   └── BEFORE_BRIDGE_VIDEO (Section 12.8.11)\n```",
       "sha256": "dd3b1a63110ad9b801aa13d469d0cdcd25899af64b1027a51d976d278d67ee2c"
     },
@@ -58049,7 +58049,7 @@
       "applies": "§A.12 Video Channel (media feature video; Level 3, §26.4): the framework event video_session_started. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.12",
-      "line": 26533,
+      "line": 26536,
       "text": "```\n├── framework_events:\n│   ├── video_session_started\n```",
       "sha256": "2b07c1ec63f0dbcdfd4522eeb33d7b00d6d444e480ade0ca5153339f7725949f"
     },
@@ -58059,7 +58059,7 @@
       "applies": "§A.12 Video Channel (media feature video; Level 3, §26.4): the framework event video_session_ended. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.12",
-      "line": 26539,
+      "line": 26542,
       "text": "```\n│   ├── video_session_ended\n```",
       "sha256": "7e5de067ef12ec63f852035455113b17d0207e8abeb5d9a89c485751f7b61676"
     },
@@ -58069,7 +58069,7 @@
       "applies": "§A.12 Video Channel (media feature video; Level 3, §26.4): the framework event video_vision_result, with description, labels, confidence, text and faces. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.12",
-      "line": 26544,
+      "line": 26547,
       "text": "```\n│   └── video_vision_result (description, labels, confidence, text, faces)\n```",
       "sha256": "d0dc34e5042e4492b892ec8aaaa2824ef27182bc62fa1b96c94ce8025bf0054b"
     },
@@ -58079,7 +58079,7 @@
       "applies": "§A.12 Video Channel (media feature video; Level 3, §26.4): vision results reach the AI turns as a <vision> block (Section 12.8.7); setup_video_vision() is deprecated and wires nothing. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.12",
-      "line": 26549,
+      "line": 26552,
       "text": "```\n├── ai_integration:\n│   └── vision results reach the AI turns as a `<vision>` block\n│       (Section 12.8.7); setup_video_vision() is deprecated, wires nothing\n```",
       "sha256": "51b6fd9324c6db57664f5906d32b7a1bfb4b414960c3aa4322ee2ec1549cd07c"
     },
@@ -58089,7 +58089,7 @@
       "applies": "§A.12 Video Channel (media feature video; Level 3, §26.4): the backend MockVideoBackend (unit testing with call tracking). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.12",
-      "line": 26556,
+      "line": 26559,
       "text": "```\n└── backends:\n    ├── MockVideoBackend — Unit testing with call tracking\n```",
       "sha256": "a400f36aa6e6f1c3fcdad4c2c74904d60fbfbd0ec196b784687e7d280d5e17eb"
     },
@@ -58099,7 +58099,7 @@
       "applies": "§A.12 Video Channel (media feature video; Level 3, §26.4): optional local camera, screen capture, WebRTC, RTP, SIP video and WebSocket backends. Enclosing capability conditions and §26 levels still apply.",
       "level": "may",
       "section": "A.12",
-      "line": 26562,
+      "line": 26565,
       "text": "```\n    └── optional (MAY): local camera, screen capture, WebRTC, RTP, SIP video,\n        WebSocket backends\n```",
       "sha256": "d3487020f99a10789c1d9b15aef92663e218977c1f4b7fd2804affd818cbf3b5"
     },
@@ -58109,7 +58109,7 @@
       "applies": "§A.13 Telegram Channel, where an implementation offers one (Level 2, §26.3): its type TELEGRAM, category TRANSPORT, direction BIDIRECTIONAL and media types TEXT, RICH, MEDIA, AUDIO, VIDEO and LOCATION (content types, not the media pipeline of §12). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.13",
-      "line": 26571,
+      "line": 26574,
       "text": "```\nTelegramChannel\n├── type: TELEGRAM\n├── category: TRANSPORT\n├── direction: BIDIRECTIONAL\n├── media_types: [TEXT, RICH, MEDIA, AUDIO, VIDEO, LOCATION]\n```",
       "sha256": "4ce088c39b0eb066e08776ece966c65a0e0ca8d3157f47baef2c0802af31075a"
     },
@@ -58119,7 +58119,7 @@
       "applies": "§A.13 Telegram Channel, where an implementation offers one (Level 2, §26.3): its default capabilities: max_length the platform's limit (stated in the implementation's documentation), rich text (an HTML subset), buttons (inline keyboards), edit, delete and typing supported. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.13",
-      "line": 26580,
+      "line": 26583,
       "text": "```\n├── capabilities:\n│   ├── max_length: int (the platform's limit, in the implementation's documentation)\n│   ├── supports_rich_text: true (HTML subset)\n│   ├── supports_buttons: true (inline keyboards)\n│   ├── supports_edit: true\n│   ├── supports_delete: true\n│   └── supports_typing: true\n```",
       "sha256": "8bab0575f0c19a634f0a56b5be2e1aea5e14c83e8918a1e3920a770fb92cfa75"
     },
@@ -58129,7 +58129,7 @@
       "applies": "§A.13 Telegram Channel, where an implementation offers one (Level 2, §26.3): the TelegramBotProvider: its config, holding bot_token (a secret) and webhook_secret (a secret, or null), verify_signature(payload, signature) and send(event, to); the webhook's parsing, parse_telegram_webhook(payload, channel_id) returning a list of InboundMessage, a function beside the provider, not one of its members. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.13",
-      "line": 26591,
+      "line": 26594,
       "text": "```\n├── provider: TelegramBotProvider\n│   ├── config: TelegramConfig\n│   │   ├── bot_token: string (secret)\n│   │   └── webhook_secret: string | null (secret)\n│   ├── verify_signature(payload, signature) → bool\n│   └── send(event, to) → ProviderResult\n├── webhook parsing: a function beside the provider, not one of its members\n│   └── parse_telegram_webhook(payload, channel_id) → list<InboundMessage>\n```",
       "sha256": "127eda9db56ec64ee3cc2308e198a8d878bf301038f5fb3087b4b25d00441b9a"
     },
@@ -58139,7 +58139,7 @@
       "applies": "§A.13 Telegram Channel, where an implementation offers one (Level 2, §26.3): its recipient, the chat, under the binding metadata key telegram_chat_id, a string or an integer, the framework writing a string (§5.7). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.13",
-      "line": 26603,
+      "line": 26606,
       "text": "```\n├── binding_metadata:\n│   └── telegram_chat_id: string | int (recipient: the chat, §5.7; the\n│       framework writes a string)\n```",
       "sha256": "5d0257652dfeb944343ebbe52296d814820315bdab47e0e7ebc60f7e8843d396"
     },
@@ -58149,7 +58149,7 @@
       "applies": "§A.13 Telegram Channel, where an implementation offers one (Level 2, §26.3): its chat key chat_id (§5.7). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.13",
-      "line": 26610,
+      "line": 26613,
       "text": "```\n├── chat_key: chat_id\n```",
       "sha256": "3021172583608e355a88e330d5b84f97fc2cd56231b6086292b3d079728e1d73"
     },
@@ -58159,7 +58159,7 @@
       "applies": "§A.13 Telegram Channel, where an implementation offers one (Level 2, §26.3): delivery through the platform's bot API (its message and photo sends). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.13",
-      "line": 26615,
+      "line": 26618,
       "text": "```\n└── delivery: through the platform's bot API (its message and photo sends)\n```",
       "sha256": "f09eed281e07d2909cd72e54713a71008a310565921c4dc73e359c1981a81b16"
     },
@@ -58169,7 +58169,7 @@
       "applies": "§A.14 CLI Channel, where an implementation offers one: its type CLI, category TRANSPORT, direction BIDIRECTIONAL and media type TEXT. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.14",
-      "line": 26623,
+      "line": 26626,
       "text": "```\nCLIChannel\n├── type: CLI\n├── category: TRANSPORT\n├── direction: BIDIRECTIONAL\n├── media_types: [TEXT]\n```",
       "sha256": "fd1e4d88cf18d56f17be0a6391c6a2fe322efee58e2b54ffc12f4eb25be5ca71"
     },
@@ -58179,7 +58179,7 @@
       "applies": "§A.14 CLI Channel, where an implementation offers one: its capabilities: no length limit and no rich text (its purpose, development and testing on a terminal's stdin and stdout, folded in). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.14",
-      "line": 26632,
+      "line": 26635,
       "text": "```\n├── capabilities:\n│   ├── max_length: null (unlimited)\n│   └── supports_rich_text: false\n└── purpose: Development and testing via terminal stdin/stdout\n```",
       "sha256": "cf1cbe47e9c212ffcc3498b52499833e850a8f90e870a0fd204fb071944a509e"
     },
@@ -58189,7 +58189,7 @@
       "applies": "§A.14.1 Host Channel (§10.5): its type HOST and category TRANSPORT. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.14.1",
-      "line": 26645,
+      "line": 26648,
       "text": "```\nHostChannel\n├── type: HOST\n├── category: TRANSPORT\n```",
       "sha256": "2273285de1336ea8578c85a104ef62af27c3b00bf35c6fff7281573dd47f1386"
     },
@@ -58199,7 +58199,7 @@
       "applies": "§A.14.1 Host Channel (§10.5): its direction INBOUND: it brings the host's words in and is never delivered to. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.14.1",
-      "line": 26652,
+      "line": 26655,
       "text": "```\n├── direction: INBOUND             # brings the host's words in; never delivered to\n```",
       "sha256": "1235c3a79173f77922907513f56e8b1f2fe69fec4d95b04e57ee08760a541a4d"
     },
@@ -58209,7 +58209,7 @@
       "applies": "§A.14.1 Host Channel (§10.5): its media types, every type: post() injects any content, transcoded per transport (§6.6). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.14.1",
-      "line": 26657,
+      "line": 26660,
       "text": "```\n├── media_types: every type        # post() injects any content, transcoded per transport (§6.6)\n```",
       "sha256": "c1f6c28a528894dbe13516f3709eb84665d50558ad6bf17791a33c1d88f13e71"
     },
@@ -58219,7 +58219,7 @@
       "applies": "§A.14.1 Host Channel (§10.5): it narrows nothing: an answer carries what the transports that send carry (§10.5). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.14.1",
-      "line": 26662,
+      "line": 26665,
       "text": "```\n├── narrows: nothing               # an answer carries what the transports that send carry (§10.5)\n```",
       "sha256": "8781a94c8efc03410d2a34666582be149a516712b640b113a14cd54ac2d35338"
     },
@@ -58229,7 +58229,7 @@
       "applies": "§A.14.1 Host Channel (§10.5): it receives nothing, no external payload: post() and send_event inject (its purpose, the host writing to a room's people in its own name through post(), folded in). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.14.1",
-      "line": 26667,
+      "line": 26670,
       "text": "```\n├── receives: nothing              # no external payload: post() and send_event inject\n└── purpose: The host application writing to a room's people in its own\n             name, through post() (§10.5)\n```",
       "sha256": "a72e0b4d66fec0832fe4a71d0acfa2ab232928ff2e3bbbd33bec9eff884d88cb"
     },
@@ -58239,7 +58239,7 @@
       "applies": "§A.15 Conference Channel (media feature conference; Level 3, §26.4): its channel type CONFERENCE, category TRANSPORT, direction BIDIRECTIONAL and media type AUDIO. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.15",
-      "line": 26679,
+      "line": 26682,
       "text": "```\nConferenceChannel\n├── channel_type: CONFERENCE\n├── category: TRANSPORT\n├── direction: BIDIRECTIONAL\n├── media_types: [AUDIO]\n```",
       "sha256": "f24f8685f8a1a4e0beb3a3d57dd22ed35dbddc8b605610b2d57be3c69153e2ea"
     },
@@ -58249,7 +58249,7 @@
       "applies": "§A.15 Conference Channel (media feature conference; Level 3, §26.4): the channel requires a ConferenceBackend, and takes an STT provider (per-track transcription) and a TTS provider (AI voice through the bot track), each or null. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.15",
-      "line": 26688,
+      "line": 26691,
       "text": "```\n├── requires:\n│   ├── backend: ConferenceBackend\n│   ├── stt: STTProvider | null           # Per-track transcription\n│   ├── tts: TTSProvider | null           # AI voice via bot track\n```",
       "sha256": "bae6a527e977476aaa5249be4d3c5f6cb1e314fba848c3181f57922787ae018f"
     },
@@ -58259,7 +58259,7 @@
       "applies": "§A.15 Conference Channel (media feature conference; Level 3, §26.4): an optional speech-to-speech realtime configuration, which excludes tts. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.15",
-      "line": 26696,
+      "line": 26699,
       "text": "```\n│   ├── realtime: ConferenceRealtimeConfig | null  # OPTIONAL — speech-to-speech; excludes tts\n```",
       "sha256": "1884adf6343bcc2c567369c1c1cfe280a08d347bdb64a056dbc4d54c579ea8ed"
     },
@@ -58269,7 +58269,7 @@
       "applies": "§A.15 Conference Channel (media feature conference; Level 3, §26.4): pipeline, the lane stages, null meaning the default VAD and format contract (the planned vision on video and screen tracks folded in). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.15",
-      "line": 26701,
+      "line": 26704,
       "text": "```\n│   ├── pipeline: AudioPipelineConfig | null       # Lane stages; null = default VAD and format contract\n│   ├── vision: VisionProvider | null     # Planned — video/screen tracks\n```",
       "sha256": "c6b1d48d144250c8522bf8eedb10c8b28bd51937b6ba1b35884926831d078c3d"
     },
@@ -58279,7 +58279,7 @@
       "applies": "§A.15 Conference Channel (media feature conference; Level 3, §26.4): interruption, a ConferenceInterruptionConfig, and recording, a ConferenceRecordingConfig or null. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.15",
-      "line": 26707,
+      "line": 26710,
       "text": "```\n│   ├── interruption: ConferenceInterruptionConfig\n│   ├── recording: ConferenceRecordingConfig | null\n```",
       "sha256": "32d84ce1840ef0b6b50a9770bfa3dba7e11c7bc6d7e3afbbd1fac23942bff2dd"
     },
@@ -58289,7 +58289,7 @@
       "applies": "§A.15 Conference Channel (media feature conference; Level 3, §26.4): recorder, required with recording and refused without it. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.15",
-      "line": 26713,
+      "line": 26716,
       "text": "```\n│   ├── recorder: MediaRecorder | null    # Required with recording, refused without it\n```",
       "sha256": "0e9fafc53c6c4b9cecc5d7353700965dd941c6cdd8fbfe14a40007e17ecadce4"
     },
@@ -58299,7 +58299,7 @@
       "applies": "§A.15 Conference Channel (media feature conference; Level 3, §26.4): bot_identity, the bot's display identity. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.15",
-      "line": 26718,
+      "line": 26721,
       "text": "```\n│   ├── bot_identity: string              # Bot's display identity\n```",
       "sha256": "f882c870c121fc2d801c70f52cd7a88d24d58e9ddecf7630b82dc8160a4bcc74"
     },
@@ -58309,7 +58309,7 @@
       "applies": "§A.15 Conference Channel (media feature conference; Level 3, §26.4): bot_grants, explicit grants for join_as_bot(), derived when null. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.15",
-      "line": 26723,
+      "line": 26726,
       "text": "```\n│   ├── bot_grants: ConferenceGrants | null  # Explicit grants for join_as_bot(); null = derived\n```",
       "sha256": "9926dc1b61c5e31d71e7ce190cdb179d9448b4501a49218e0b80f3b0162ccd55"
     },
@@ -58319,7 +58319,7 @@
       "applies": "§A.15 Conference Channel (media feature conference; Level 3, §26.4): default_grants, the grants minted for participants. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.15",
-      "line": 26728,
+      "line": 26731,
       "text": "```\n│   ├── default_grants: ConferenceGrants  # Grants minted for participants\n```",
       "sha256": "c03f0b4aa6f75ace8fe517e6882f615c25bf2dd36646661cbd51ab80658a65d2"
     },
@@ -58329,7 +58329,7 @@
       "applies": "§A.15 Conference Channel (media feature conference; Level 3, §26.4): e2ee, false by default, which requires the backend's E2EE capability. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.15",
-      "line": 26733,
+      "line": 26736,
       "text": "```\n│   ├── e2ee: bool                        # default false — requires E2EE cap\n```",
       "sha256": "45a97a04184e1c7926b5db52f8f9f2c92dc26084e460045941db95d69c6ea780"
     },
@@ -58339,7 +58339,7 @@
       "applies": "§A.15 Conference Channel (media feature conference; Level 3, §26.4): close_room_on_detach, false by default. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.15",
-      "line": 26738,
+      "line": 26741,
       "text": "```\n│   ├── close_room_on_detach: bool        # default false\n```",
       "sha256": "2126c8605c17e65850f14944e3b6bb43973da803bfdd1a6023ab71cee915b86d"
     },
@@ -58349,7 +58349,7 @@
       "applies": "§A.15 Conference Channel (media feature conference; Level 3, §26.4): speak_text_events, false by default. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.15",
-      "line": 26743,
+      "line": 26746,
       "text": "```\n│   └── speak_text_events: bool           # default false\n```",
       "sha256": "5a66fdd9c48fbd85d4fab046b256500a407bce8eb7ded366cc40922dfef173fa"
     },
@@ -58359,7 +58359,7 @@
       "applies": "§A.15 Conference Channel (media feature conference; Level 3, §26.4): an attach ensures the SFU room, and joins the bot lazily with bot_grants. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.15",
-      "line": 26748,
+      "line": 26751,
       "text": "```\n├── lifecycle:\n│   ├── attach → ensure_room() [+ lazy join_as_bot(…, bot_grants)]\n```",
       "sha256": "1ccd2134d94b4a686a5c87be661731a6b5f04f72a179f722a2b9557ea8770e47"
     },
@@ -58369,7 +58369,7 @@
       "applies": "§A.15 Conference Channel (media feature conference; Level 3, §26.4): a participant joining makes a Participant record and fires the hook, the bot excluded. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.15",
-      "line": 26754,
+      "line": 26757,
       "text": "```\n│   ├── on_participant_joined → Participant record + hook (bot excluded)\n```",
       "sha256": "61ec8ce5f42d71906021e1202ced4ded9fc3d8e0599d7c266659a934c9590ccd"
     },
@@ -58379,7 +58379,7 @@
       "applies": "§A.15 Conference Channel (media feature conference; Level 3, §26.4): a track published is subscribed when consumed, into a pipeline lane. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.15",
-      "line": 26759,
+      "line": 26762,
       "text": "```\n│   ├── on_track_published → subscribe_track() if consumed → pipeline lane\n```",
       "sha256": "718350574c069ed2e7840d9870787c7a52bb9a54ac8349f431746b4da2b22a61"
     },
@@ -58389,7 +58389,7 @@
       "applies": "§A.15 Conference Channel (media feature conference; Level 3, §26.4): a track unpublished tears its lane down and is unsubscribed. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.15",
-      "line": 26764,
+      "line": 26767,
       "text": "```\n│   ├── on_track_unpublished → lane teardown + unsubscribe_track()\n```",
       "sha256": "c51870916ae486f06968abf3ac993a52ce32f6350c503bbd03595153dcf0e95f"
     },
@@ -58399,7 +58399,7 @@
       "applies": "§A.15 Conference Channel (media feature conference; Level 3, §26.4): a detach leaves the SFU room, and closes it when close_room_on_detach. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.15",
-      "line": 26769,
+      "line": 26772,
       "text": "```\n│   └── detach → leave() [+ close_room() if close_room_on_detach]\n```",
       "sha256": "79e20412f0a7cd71bb2a1bbd1e493ad2f1d72267b14fbb5ab449de03a4d48936"
     },
@@ -58409,7 +58409,7 @@
       "applies": "§A.15 Conference Channel (media feature conference; Level 3, §26.4): the ON_CONFERENCE_PARTICIPANT_JOINED and ON_CONFERENCE_PARTICIPANT_LEFT hooks. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.15",
-      "line": 26774,
+      "line": 26777,
       "text": "```\n├── hooks:\n│   ├── ON_CONFERENCE_PARTICIPANT_JOINED / LEFT\n```",
       "sha256": "616ba953fad0e7378266c70d0b9e92e2f7340091dc857ea283ec62f842d1aa9c"
     },
@@ -58419,7 +58419,7 @@
       "applies": "§A.15 Conference Channel (media feature conference; Level 3, §26.4): the ON_CONFERENCE_TRACK_PUBLISHED and ON_CONFERENCE_TRACK_UNPUBLISHED hooks. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.15",
-      "line": 26780,
+      "line": 26783,
       "text": "```\n│   ├── ON_CONFERENCE_TRACK_PUBLISHED / UNPUBLISHED\n```",
       "sha256": "c415efaf44077ba6579b80fb942a37ecf7e3d401900d7ec3d443e0b0109a759b"
     },
@@ -58429,7 +58429,7 @@
       "applies": "§A.15 Conference Channel (media feature conference; Level 3, §26.4): the ON_CONFERENCE_TRACK_MUTED and ON_CONFERENCE_TRACK_UNMUTED hooks. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.15",
-      "line": 26785,
+      "line": 26788,
       "text": "```\n│   ├── ON_CONFERENCE_TRACK_MUTED / UNMUTED\n```",
       "sha256": "6b655de7926eec1a35e581b7a178746fe32d59a1f05f1299807f270b853a430f"
     },
@@ -58439,7 +58439,7 @@
       "applies": "§A.15 Conference Channel (media feature conference; Level 3, §26.4): the ON_ACTIVE_SPEAKER_CHANGED hook. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.15",
-      "line": 26790,
+      "line": 26793,
       "text": "```\n│   ├── ON_ACTIVE_SPEAKER_CHANGED\n```",
       "sha256": "a623b3d8dac418a63a797e3f5ca4bab0a802036fec4a032ae687617267613094"
     },
@@ -58449,7 +58449,7 @@
       "applies": "§A.15 Conference Channel (media feature conference; Level 3, §26.4): the ON_CONNECTION_QUALITY_CHANGED hook. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.15",
-      "line": 26795,
+      "line": 26798,
       "text": "```\n│   ├── ON_CONNECTION_QUALITY_CHANGED\n```",
       "sha256": "6582f3079e2b58963b5e32e7771727ec9aecabbf81410feec641cbc4ebfa12f4"
     },
@@ -58459,7 +58459,7 @@
       "applies": "§A.15 Conference Channel (media feature conference; Level 3, §26.4): the ON_SCREEN_SHARE_STARTED and ON_SCREEN_SHARE_STOPPED hooks. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.15",
-      "line": 26800,
+      "line": 26803,
       "text": "```\n│   ├── ON_SCREEN_SHARE_STARTED / STOPPED\n```",
       "sha256": "4608bea9ae3aac6b8de583ea30b96ed309cc963df010d3d2d66d83ed8c1f1948"
     },
@@ -58469,7 +58469,7 @@
       "applies": "§A.15 Conference Channel (media feature conference; Level 3, §26.4): the ON_TRANSCRIPTION hook, per track and attributed to its participant. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.15",
-      "line": 26805,
+      "line": 26808,
       "text": "```\n│   └── ON_TRANSCRIPTION — per track, participant-attributed\n```",
       "sha256": "28aae5d2f10cdbe7a94193d35117bc27e464306ec23088206b0bb3ca6b441f8a"
     },
@@ -58479,7 +58479,7 @@
       "applies": "§A.15 Conference Channel (media feature conference; Level 3, §26.4): the framework events conference_started and conference_ended. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.15",
-      "line": 26810,
+      "line": 26813,
       "text": "```\n├── framework_events:\n│   ├── conference_started / conference_ended\n```",
       "sha256": "7c512dac51a58ab8436b2d3dcca89e0403e2ac690b9444cb2e0e53cce2c96388"
     },
@@ -58489,7 +58489,7 @@
       "applies": "§A.15 Conference Channel (media feature conference; Level 3, §26.4): the framework events conference_participant_joined and conference_participant_left. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.15",
-      "line": 26816,
+      "line": 26819,
       "text": "```\n│   ├── conference_participant_joined / conference_participant_left\n```",
       "sha256": "a13e2057ac4ddb62a6f6e2bd3a1344ccf6054d21de851e0a9be221ad76da8b2e"
     },
@@ -58499,7 +58499,7 @@
       "applies": "§A.15 Conference Channel (media feature conference; Level 3, §26.4): the framework event conference_bot_grants_changed. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.15",
-      "line": 26821,
+      "line": 26824,
       "text": "```\n│   └── conference_bot_grants_changed\n```",
       "sha256": "9f985aa9c429448af62880bd0d802a8a2186215b731275521a45005208804b1b"
     },
@@ -58509,7 +58509,7 @@
       "applies": "§A.15 Conference Channel (media feature conference; Level 3, §26.4): the MockConferenceBackend, for unit testing with scripted event sequences. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.15",
-      "line": 26826,
+      "line": 26829,
       "text": "```\n└── backends:\n    ├── MockConferenceBackend — unit testing with scripted event sequences\n```",
       "sha256": "efea061e9fc62507e2bfbc672b9c5381c44b7d34cffa6fc4a085bbd699a1ef18"
     },
@@ -58519,7 +58519,7 @@
       "applies": "§A.15 Conference Channel (media feature conference; Level 3, §26.4): SFU provider backends. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.15",
-      "line": 26832,
+      "line": 26835,
       "text": "```\n    └── SFU providers (e.g., LiveKit)\n```",
       "sha256": "c8e3905ba0b9cc500f962fa2973dee8e37a1992cd598ca58b143047ab9e1a9e3"
     }
