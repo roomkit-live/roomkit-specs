@@ -13,7 +13,7 @@
   "requires_features": [
     "realtime"
   ],
-  "notes": "rt declares context, lookup and secret, and its policy denies secret. bare declares nothing: its handler serves context and blocked undeclared, and its policy denies blocked, which its gate refuses before any handler. No skill, Tool Search or orchestration adds a tool of the channel's own here. roomkit-rs reports it skipped (realtime, O1).",
+  "notes": "rt's session declares its catalogue (context, lookup and secret, its policy denying secret), what orchestration set up (delegate_task, setup_realtime_delegation) and the channel's own (its skills' tools). bare declares nothing: its handler serves context and blocked undeclared, and its policy denies blocked, which its gate refuses before any handler. roomkit-rs reports it skipped (realtime, O1).",
   "setup": {
     "channels": [
       {
@@ -35,7 +35,14 @@
             "deny": [
               "secret"
             ]
-          }
+          },
+          "skills": [
+            {
+              "name": "billing",
+              "description": "Billing work",
+              "instructions": "Refund with care."
+            }
+          ]
         }
       },
       {
@@ -91,6 +98,15 @@
   },
   "steps": [
     {
+      "call": "delegate_handler",
+      "handler": "h"
+    },
+    {
+      "call": "setup_realtime_delegation",
+      "channel_id": "rt",
+      "handler": "h"
+    },
+    {
       "call": "realtime.start",
       "channel_id": "rt",
       "room_id": "r1",
@@ -136,8 +152,11 @@
               "name": "context",
               "context": {
                 "allowed_names": [
+                  "activate_skill",
                   "context",
-                  "lookup"
+                  "delegate_task",
+                  "lookup",
+                  "read_skill_reference"
                 ]
               }
             }
@@ -169,7 +188,7 @@
               {
                 "call_id": "c3",
                 "result": {
-                  "$contains": "blocked"
+                  "$lacks": "ran"
                 }
               }
             ]

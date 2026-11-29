@@ -12,7 +12,7 @@
   "requires_features": [
     "realtime"
   ],
-  "notes": "The task is delegated from the room of the call, whose ON_TASK_DELEGATED and ON_TASK_COMPLETED fire. roomkit-rs reports it skipped (realtime, O1).",
+  "notes": "The tool is built from a list of one agent (targets): a call naming it delegates its task from the room of the call, whose ON_TASK_DELEGATED and ON_TASK_COMPLETED fire; a call naming helper, an agent the kit holds outside the list, is answered with an error and starts nothing. roomkit-rs reports it skipped (realtime, O1).",
   "setup": {
     "channels": [
       {
@@ -31,6 +31,17 @@
           "rounds": [
             {
               "text": "Order 42 shipped."
+            }
+          ]
+        }
+      },
+      {
+        "id": "helper",
+        "type": "ai",
+        "model": {
+          "rounds": [
+            {
+              "text": "Helped."
             }
           ]
         }
@@ -70,7 +81,13 @@
     {
       "call": "setup_realtime_delegation",
       "channel_id": "rt",
-      "handler": "h"
+      "handler": "h",
+      "targets": [
+        [
+          "worker",
+          "Finds orders."
+        ]
+      ]
     },
     {
       "call": "realtime.start",
@@ -86,6 +103,19 @@
       "arguments": {
         "agent": "worker",
         "task": "Find the order."
+      }
+    },
+    {
+      "idle": true
+    },
+    {
+      "call": "realtime.tool_call",
+      "channel_id": "rt",
+      "call_id": "c2",
+      "name": "delegate_task",
+      "arguments": {
+        "agent": "helper",
+        "task": "Find it."
       }
     },
     {
@@ -108,6 +138,12 @@
               "call_id": "c1",
               "result": {
                 "$contains": "worker"
+              }
+            },
+            {
+              "call_id": "c2",
+              "result": {
+                "$contains": "error"
               }
             }
           ]

@@ -8914,7 +8914,8 @@
       "realtime/a-pipeline-session-serves-the-channel-s-skills-human-input-and-server-instructions": "ef603eda4919449b8bfcbe984d0d79c3429f402937fc58f7bf508366038df347"
     },
     "RK-19.5-034": {
-      "realtime/a-realtime-pipeline-refuses-the-agents-human-input": "5077156607989d82342ba1f28159e314367f7823d84153944bbc78db64b68f81"
+      "realtime/a-realtime-pipeline-refuses-the-agents-human-input": "5077156607989d82342ba1f28159e314367f7823d84153944bbc78db64b68f81",
+      "realtime/a-realtime-pipeline-serves-the-channel-s-server-instructions-never-an-agent-s": "5077156607989d82342ba1f28159e314367f7823d84153944bbc78db64b68f81"
     },
     "RK-19.5-035": {
       "realtime/a-reasoning-backend-s-agent-is-refused-for-what-a-session-never-serves": "320f71190fe14f9cd41cb1573b2a6a416d6a398e70a7a7f9394025f3a09300cc",

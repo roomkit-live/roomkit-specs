@@ -14,7 +14,7 @@
     "realtime",
     "video"
   ],
-  "notes": "Two sessions of the audio-video channel in one room; the handler of the call made in the second delegates the task, notifying the channel. roomkit-rs reports it skipped (realtime, video, O1).",
+  "notes": "Two sessions of the audio-video channel in r1: the handler of the call made in the second delegates the task, notifying the channel, and the result goes into that session. r2 holds one session of the channel: a delegation made there outside a call notifies the channel, and the result goes into that session. roomkit-rs reports it skipped (realtime, video, O1).",
   "setup": {
     "channels": [
       {
@@ -44,6 +44,9 @@
           "rounds": [
             {
               "text": "Order 42 shipped."
+            },
+            {
+              "text": "Stock is fine."
             }
           ]
         }
@@ -52,6 +55,17 @@
     "rooms": [
       {
         "id": "r1",
+        "bindings": [
+          {
+            "channel_id": "src"
+          },
+          {
+            "channel_id": "av"
+          }
+        ]
+      },
+      {
+        "id": "r2",
         "bindings": [
           {
             "channel_id": "src"
@@ -86,12 +100,29 @@
       "session_id": "s2"
     },
     {
+      "call": "realtime.start",
+      "channel_id": "av",
+      "room_id": "r2",
+      "participant_id": "carol",
+      "session_id": "s3"
+    },
+    {
       "call": "realtime.tool_call",
       "channel_id": "av",
       "call_id": "c1",
       "name": "find_order",
       "arguments": {},
       "session_id": "s2"
+    },
+    {
+      "idle": true
+    },
+    {
+      "call": "delegate",
+      "room_id": "r2",
+      "agent_id": "worker",
+      "task": "Check the stock.",
+      "notify": "av"
     },
     {
       "idle": true
@@ -117,6 +148,16 @@
                 ]
               },
               "role": "system"
+            },
+            {
+              "session_id": "s3",
+              "text": {
+                "$contains": [
+                  "Check the stock.",
+                  "Stock is fine."
+                ]
+              },
+              "role": "system"
             }
           ]
         }
@@ -130,11 +171,17 @@
           "event": {
             "type": "instruction"
           }
+        },
+        {
+          "event": {
+            "type": "instruction"
+          }
         }
       ]
     },
     "timeline": {
-      "r1": []
+      "r1": [],
+      "r2": []
     }
   }
 }

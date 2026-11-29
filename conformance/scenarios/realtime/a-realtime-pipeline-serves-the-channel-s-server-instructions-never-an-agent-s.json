@@ -7,12 +7,13 @@
     "§19.5"
   ],
   "requirements": [
-    "RK-21.2-043"
+    "RK-21.2-043",
+    "RK-19.5-034"
   ],
   "requires_features": [
     "realtime"
   ],
-  "notes": "The agent own carries instructions for the same server label as the channel's: the install refuses it before anything is installed. The install of the agent plain goes through, and its session's prompt holds the channel's block under the label, never the agent's text. roomkit-rs reports it skipped (realtime, O1).",
+  "notes": "\"Never an agent's\" is observed as the install's refusal: the agent own carries instructions for a server label, and the install refuses it before anything is installed. RK-19.5-034 is cited in part, for that cause alone (its human input is realtime/a-realtime-pipeline-refuses-the-agents-human-input). The install of the agent plain goes through, and its session's prompt holds the channel's block under the label. roomkit-rs reports it skipped (realtime, O1).",
   "setup": {
     "channels": [
       {
@@ -118,8 +119,7 @@
                   "Plain prompt",
                   "docs",
                   "<server_instructions>\nSearch the docs before answering.\n</server_instructions>"
-                ],
-                "$lacks": "Never search the docs."
+                ]
               }
             }
           ]

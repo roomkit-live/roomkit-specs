@@ -13,7 +13,7 @@
   "requires_features": [
     "realtime"
   ],
-  "notes": "The provider takes no reconfiguration in a session (supports_mid_session_reconfigure false) and keeps what a tool result delivered (supports_context_preservation true); the session loads a skill's body when it is activated (on_demand). The body sits in a <skill> block, beside the label and the URI it was read from. roomkit-rs reports it skipped (realtime, O1).",
+  "notes": "The provider takes no reconfiguration in a session (supports_mid_session_reconfigure false) and keeps what a tool result delivered (supports_context_preservation true); the session loads a skill's body when it is activated (on_demand). The body sits in a <skill> block, beside the label and the URI it was read from and the note that the content is the server's data. roomkit-rs reports it skipped (realtime, O1).",
   "setup": {
     "channels": [
       {
@@ -162,7 +162,8 @@
                         "$contains": [
                           "\"instructions\": \"<skill>\\nFollow the steps.\\n</skill>\"",
                           "\"origin\": \"docs\"",
-                          "\"uri\": \"skill://guide/SKILL.md\""
+                          "\"uri\": \"skill://guide/SKILL.md\"",
+                          "\"origin_note\": "
                         ]
                       }
                     }
