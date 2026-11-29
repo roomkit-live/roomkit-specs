@@ -164,15 +164,23 @@
           ],
           "declared": [
             {
-              "book": 0,
-              "handoff_conversation": 1,
+              "book": {
+                "$present": true
+              },
+              "handoff_conversation": {
+                "$present": true
+              },
               "refund": {
                 "$absent": true
               }
             },
             {
-              "refund": 0,
-              "handoff_conversation": 1,
+              "refund": {
+                "$present": true
+              },
+              "handoff_conversation": {
+                "$present": true
+              },
               "book": {
                 "$absent": true
               }

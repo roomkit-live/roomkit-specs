@@ -12,7 +12,7 @@
   "requires_features": [
     "realtime"
   ],
-  "notes": "ask_quietly is a name the channel's human input serves without declaring it. Each name is read at one position: an agent's copy declared beside the channel's would move it. The channel's Tool Search pins lookup and book, so that both stay declared. Python: orchestration/_realtime_pipeline.py _carried_tool_names. roomkit-rs reports it skipped (realtime, O1).",
+  "notes": "ask_quietly is a name the channel's human input serves without declaring it. The channel's Tool Search pins lookup, book, ask_person and ask_quietly, so that an agent's copy of any of them would be declared: each name is read at one position, which such a copy beside the channel's would move, and ask_quietly would appear. The positions are Python's order, which the RFC does not set. Cited in part: Tool Search's and the skills' tools are reserved while the session declares them; a name reserved while it is not declared (Tool Search under its threshold) is not observed. Python: orchestration/_realtime_pipeline.py _carried_tool_names. roomkit-rs reports it skipped (realtime, O1).",
   "setup": {
     "channels": [
       {
@@ -46,7 +46,9 @@
           "tool_search": true,
           "tool_search_pinned": [
             "lookup",
-            "book"
+            "book",
+            "ask_person",
+            "ask_quietly"
           ]
         }
       },

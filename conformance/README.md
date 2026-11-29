@@ -486,8 +486,8 @@ room callbacks of the setup are not compared.
   `agents`, the same, each handing off to the next, and `supervisor_id`;
   `voice_channel_id`, the voice channel its agents speak on, a channel of
   the setup or one `voice.open` registered before the install, and with
-  it `greet_on_handoff` (default false), `greeting_prompt` and
-  `farewell_prompt`, each the implementation's default when absent.
+  it `greet_on_handoff` (default false), and with that `greeting_prompt`
+  and `farewell_prompt`, each the implementation's default when absent.
   A strategy with a `discussion` is the implementation's **Discussion**
   (§19.7.5): `agents`, the channel ids of scripted agents, its `handles`,
   `people`, `addressed_only`, `everyone`, `max_turns`, `max_depth`,
@@ -644,8 +644,8 @@ room callbacks of the setup are not compared.
   in it (§12.11); the interval between two audio levels of a voice or
   realtime session (§12.5); the pacing of an STT stream kept across
   turns, filled with silence to stay level with the clock (§12.2.3); and
-  the bound on how long an agent's delivery waits at a voice session's
-  greeting gate (§19.1). In
+  the bound, the implementation's own, on how long an agent's delivery
+  waits at the greeting gate of a voice session (§19.1 names the gate). In
   the core, these durations follow it: the cooldown of a channel's circuit
   breaker, counted from its opening (§13.1); the delay before each retry
   of a delivery under its binding's retry policy (§13.2); and, for the

@@ -113,10 +113,18 @@
           ],
           "declared": [
             {
-              "activate_skill": 0,
-              "read_skill_reference": 1,
-              "handoff_conversation": 2,
-              "ask_person": 3
+              "activate_skill": {
+                "$present": true
+              },
+              "read_skill_reference": {
+                "$present": true
+              },
+              "handoff_conversation": {
+                "$present": true
+              },
+              "ask_person": {
+                "$present": true
+              }
             }
           ]
         }
