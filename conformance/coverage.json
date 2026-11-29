@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "bf5155631f4c9b133517ffa537c6d326869c0da6060c81346d5bfa2d11387c1e",
-  "corpus_sha256": "209821bf908d70f22f07480aba7ef69d8789ba0832466ac764754c3b02f15cf6",
+  "rfc_sha256": "c19409e827ddb0531d690760ec8beafc22ec7da1670d76e6461934291280421a",
+  "corpus_sha256": "4decddc903899c08bab670e280e3600fd96d18c03cc0bf4cb3054ede1613739b",
   "python_commit": "49f123680f443c1d81841d7a194929d2f53fc03b",
-  "scenario_count": 4646,
+  "scenario_count": 4647,
   "sections": [
     {
       "section": "0",
@@ -10019,7 +10019,8 @@
         "tenancy/a-deleted-room-s-strategy-does-not-run-in-the-room-another-process-creates-again",
         "tenancy/a-strategy-installed-directly-claims-a-room-whatever-its-organization",
         "tool-search/the-preamble-comes-before-an-agent-s-identity",
-        "tools/a-turn-tells-its-tools-who-asked-when-several-people-take-part"
+        "tools/a-turn-tells-its-tools-who-asked-when-several-people-take-part",
+        "voice/a-pipeline-s-agents-speak-with-their-own-voices-in-every-room-its-voice-channel-serves"
       ]
     },
     {
@@ -10047,6 +10048,7 @@
         "orchestration/an-inbound-after-a-handoff-to-a-human-asks-no-agent",
         "orchestration/an-uninstalled-pipeline-takes-its-router-and-its-tools-back",
         "realtime/a-pipeline-agent-s-own-tool-is-cut-at-the-realtime-channel-s-bound",
+        "voice/a-pipeline-s-agents-speak-with-their-own-voices-in-every-room-its-voice-channel-serves",
         "voice/a-pipeline-s-handoff-greets-with-the-new-agent-after-the-farewell-in-its-room-alone",
         "voice/a-pipeline-s-voice-channel-speaks-each-agent-with-the-agent-s-voice"
       ]
