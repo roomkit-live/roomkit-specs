@@ -401,11 +401,6 @@
       "card": "RMK-1912",
       "note": "Needs WebSocket connection registry steps; roomkit-rs lacks the helpers."
     },
-    "RK-8.3-021": {
-      "class": "step",
-      "card": "RMK-1912",
-      "note": "Needs a framework-event handler reaction that spawns a task."
-    },
     "RK-A.10-007": {
       "class": "phase6",
       "card": "RMK-1961",

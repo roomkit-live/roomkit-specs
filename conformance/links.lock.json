@@ -22333,6 +22333,9 @@
       "verification/a-release-from-a-hook-that-closes-the-room-is-answered-by-no-agent": "376c47ba439e7bb5fe8e47a5fe8b6a6d47d05778779ba952cff88d1482a9ea76",
       "verification/a-release-whose-pass-goes-on-before-a-later-hook-closes-the-room-is-answered-by-no-agent": "376c47ba439e7bb5fe8e47a5fe8b6a6d47d05778779ba952cff88d1482a9ea76"
     },
+    "RK-8.2-065": {
+      "hooks/an-event-s-handlers-run-one-after-another-in-the-order-registered": "8c6a83449722ec094050e40cb153e5953261009700c262e1a37d1804d914704e"
+    },
     "RK-8.3-004": {
       "tasks/a-delegated-agent-s-failed-stream-fails-its-task-once-every-stream-is-kept": "adec36f2f03b12014065d81074e80193e2b0b9fe1e0153175faf3e8959efa84b",
       "tasks/every-agent-s-stream-in-a-delegated-room-is-read-and-the-delegated-agent-answers": "adec36f2f03b12014065d81074e80193e2b0b9fe1e0153175faf3e8959efa84b"
@@ -22400,6 +22403,9 @@
       "reentrancy/an-ai-response-handler-posting-after-a-slower-on-ai-response-hook-stops-at-the-depth-limit": "d05ede80bbd715a255026ba9461f1c72e20a510c7c124cd6a3b6f2c99b38a35d",
       "reentrancy/an-ai-response-handler-posting-after-each-answer-stops-at-the-depth-limit": "d05ede80bbd715a255026ba9461f1c72e20a510c7c124cd6a3b6f2c99b38a35d",
       "reentrancy/an-ai-response-handler-sends-as-deep-as-the-turn": "d05ede80bbd715a255026ba9461f1c72e20a510c7c124cd6a3b6f2c99b38a35d"
+    },
+    "RK-8.3-021": {
+      "reentrancy/a-task-an-event-handler-starts-calls-at-its-own-depth-once-the-handler-returned": "8e50c9db6204518785880a6c407587bb58a1ed574d877c826ca1076ccb864c33"
     },
     "RK-8.3-022": {
       "appendix-b/b4-agent-chain": "c31a180d7b8062ac29cb5769208c5c67ddb4949b581ab242cf2e0833b3fcd049",
