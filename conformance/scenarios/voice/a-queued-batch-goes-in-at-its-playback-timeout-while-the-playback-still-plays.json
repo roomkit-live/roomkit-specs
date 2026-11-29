@@ -1,0 +1,106 @@
+{
+  "$schema": "../../scenario.schema.json",
+  "id": "voice/a-queued-batch-goes-in-at-its-playback-timeout-while-the-playback-still-plays",
+  "title": "The kit's Queued strategy waits for a voice channel's playback as WaitForIdle does, and once its playback timeout passed delivers the batch of the requests that waited, the playback still playing",
+  "rules": [
+    "§22.2",
+    "§12.2"
+  ],
+  "requirements": [
+    "RK-22.2-012"
+  ],
+  "requires_features": [
+    "voice"
+  ],
+  "notes": "The reply's playback holds at its gate past the strategy's 100 ms playback timeout, and is still held once both callers have their outcome.",
+  "setup": {
+    "kit": {
+      "delivery_strategy": {
+        "kind": "queued",
+        "buffer_ms": 0,
+        "playback_timeout_ms": 100
+      }
+    },
+    "rooms": [
+      {
+        "id": "r1"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "call": "voice.open",
+      "channel_id": "phone",
+      "room_id": "r1",
+      "participants": [
+        "alice"
+      ],
+      "playback_gate": "playing"
+    },
+    {
+      "call": "voice.say",
+      "channel_id": "phone",
+      "participant_id": "alice",
+      "text": "One moment please.",
+      "background": true,
+      "as": "reply"
+    },
+    {
+      "wait_for": "playing"
+    },
+    {
+      "call": "deliver",
+      "room_id": "r1",
+      "content": "First.",
+      "channel_id": "phone",
+      "background": true,
+      "as": "d1"
+    },
+    {
+      "call": "deliver",
+      "room_id": "r1",
+      "content": "Second.",
+      "channel_id": "phone",
+      "background": true,
+      "as": "d2"
+    },
+    {
+      "await": "d1",
+      "expect": {
+        "result": {
+          "status": "sent"
+        }
+      }
+    },
+    {
+      "await": "d2",
+      "expect": {
+        "result": {
+          "status": "sent"
+        }
+      }
+    },
+    {
+      "wait_for": "playing",
+      "pending": "reply"
+    },
+    {
+      "open": "playing"
+    },
+    {
+      "await": "reply"
+    }
+  ],
+  "expect": {
+    "timeline": {
+      "r1": [
+        {
+          "content": {
+            "type": "text",
+            "body": "First.\n\nSecond."
+          }
+        }
+      ]
+    }
+  }
+}

@@ -131,11 +131,6 @@
       "card": "RMK-1925",
       "note": "Needs a barrier on an agent's delivery held at a voice session's greeting gate: a message for the agent alone, its answer for a text channel, is held by the gate only, and no step waits for a delivery held there (the gate's bound is on the real clock, not the kit's). With the voice channel among the message's targets, its playback of the greeting holds the agent's answer as well, so that no scenario shows the gate."
     },
-    "RK-19.3-017": {
-      "class": "step",
-      "card": "RMK-1925",
-      "note": "Needs a realtime session's id a step can name (realtime.start returning it, or the fixture fixing it, as voice.open's session_ids does): deliver's session_id targets a session that hosts a realtime model only, a voice session's is refused with session_requires_realtime."
-    },
     "RK-19.5-021": {
       "class": "phase6",
       "card": "RMK-1925",
@@ -151,11 +146,6 @@
       "card": "RMK-1925",
       "note": "step: realtime.read of the session configuration: channel reservations include host, human-input, search and skill tools even when hidden, without refusing the agent's other tools."
     },
-    "RK-19.5-031": {
-      "class": "phase6",
-      "card": "RMK-1925",
-      "note": "step: realtime.read of the session configuration, per-participant role policies on a realtime session: handoff applies the new agent policy per participant across the room before declaring its tools."
-    },
     "RK-19.5-033": {
       "class": "phase6",
       "card": "RMK-1925",
@@ -170,11 +160,6 @@
       "class": "phase6",
       "card": "RMK-1925",
       "note": "step: a handoff handler given its agents: set_language on a realtime channel whose active agent is held by its declaration alone is refused before the room's language is written."
-    },
-    "RK-19.6-052": {
-      "class": "phase6",
-      "card": "RMK-1925",
-      "note": "step: several realtime sessions per channel and across rooms: the addressed realtime channel delivers the handler's greeting to each of its sessions."
     },
     "RK-19.7-027": {
       "class": "phase6",
@@ -366,16 +351,6 @@
       "card": "RMK-1918",
       "note": "step: realtime_voice tool_timeout_ms / tool_timeouts_ms (a realtime channel's call bound, as agents and conferences have): a pipeline installs an agent's own tools on a realtime channel alone, whose bound a scenario cannot set below its default."
     },
-    "RK-22.1-050": {
-      "class": "phase6",
-      "card": "RMK-1917",
-      "note": "step: several realtime sessions per channel and across rooms: observe the exact selected destination with multiple live sessions."
-    },
-    "RK-22.1-051": {
-      "class": "phase6",
-      "card": "RMK-1917",
-      "note": "step: several realtime sessions per channel and across rooms: use zero, one and several active provider sessions."
-    },
     "RK-22.1-074": {
       "class": "phase6",
       "card": "RMK-1917",
@@ -391,80 +366,20 @@
       "card": "RMK-1917",
       "note": "step: a store read of a voice injection reservation: race two attempts and reject an expired owner completing another attempt."
     },
-    "RK-22.1-080": {
-      "class": "phase6",
-      "card": "RMK-1917",
-      "note": "step: a queued delivery redelivered after its acknowledgement: redeliver the acknowledged queue item and observe durable deduplication."
-    },
-    "RK-22.1-081": {
-      "class": "phase6",
-      "card": "RMK-1917",
-      "note": "step: restart_process with a realtime fixture per process: contrast session-claim persistence across restart and deletion for durable and process-local stores."
-    },
-    "RK-22.1-082": {
-      "class": "phase6",
-      "card": "RMK-1917",
-      "note": "step: a store without reservation support: run the same keyed injection with no reservation support; assert the provider is untouched."
-    },
     "RK-22.1-083": {
       "class": "step",
       "card": "RMK-1917",
       "note": "step: an attempt left unresolved needs a fault on the store's voice-delivery reservation (the get, claim and complete operations of a keyed voice injection, which §14.1 and the schema's store_operation do not name), and an expiry a clock on the claim. The reuse of an uncertain outcome is RK-22.1-076's rule, cited by realtime/a-repeated-keyed-injection-reuses-its-outcome-unless-nothing-was-sent-and-retry-is-allowed."
-    },
-    "RK-22.1-085": {
-      "class": "phase6",
-      "card": "RMK-1917",
-      "note": "step: scripted realtime injection outcomes: hold an attempt past the wait, assert unknown and a single provider call."
     },
     "RK-22.1-086": {
       "class": "phase6",
       "card": "RMK-1917",
       "note": "step: scripted realtime injection outcomes: cancel or fail submission and fail final persistence; assert conservative unknown."
     },
-    "RK-22.1-088": {
-      "class": "phase6",
-      "card": "RMK-1917",
-      "note": "step: scripted realtime injection outcomes: retry the provider after definitive non-submission only."
-    },
-    "RK-22.1-093": {
-      "class": "phase6",
-      "card": "RMK-1917",
-      "note": "step: several realtime sessions per channel and across rooms: return mixed statuses including duplicates, failures and unknown for different sessions."
-    },
-    "RK-22.1-094": {
-      "class": "phase6",
-      "card": "RMK-1917",
-      "note": "step: several realtime sessions per channel and across rooms: retry multi-session work with some prior successful or unresolved reservations."
-    },
-    "RK-22.1-095": {
-      "class": "phase6",
-      "card": "RMK-1917",
-      "note": "step: several realtime sessions per channel and across rooms: attach or replace sessions between enqueue and execution; observe the selected sessions at execution."
-    },
     "RK-22.1-103": {
       "class": "phase6",
       "card": "RMK-1917",
       "note": "step: several realtime sessions per channel and across rooms: assert the IDs of sessions actually injected in a proactive real-time delivery, including more than one destination."
-    },
-    "RK-22.2-009": {
-      "class": "phase6",
-      "card": "RMK-1917",
-      "note": "step: deliver playback_timeout with a held playback: exceed the media playback bound and observe delivery despite activity."
-    },
-    "RK-22.2-012": {
-      "class": "phase6",
-      "card": "RMK-1917",
-      "note": "step: deliver playback_timeout with a held playback: run a queued batch during ongoing media playback or model activity and past the timeout."
-    },
-    "RK-22.2-029": {
-      "class": "phase6",
-      "card": "RMK-1917",
-      "note": "step: several realtime sessions per channel and across rooms: select different live sessions on the same real-time transport for two queued requests; assert individual injections."
-    },
-    "RK-22.2-031": {
-      "class": "phase6",
-      "card": "RMK-1917",
-      "note": "step: several realtime sessions per channel and across rooms: queue and retry an explicitly selected real-time session, then assert the worker injects only into that session."
     },
     "RK-23.3-045": {
       "class": "phase6",

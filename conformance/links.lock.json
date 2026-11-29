@@ -8540,6 +8540,9 @@
       "delivery/an-address-names-who-acts-and-stays-on-the-event": "093077bdc89ec637488db21be5406b7264a02d0ac7f8db459ac4b9eb30a7a811",
       "tasks/a-background-delegation-relays-its-result-to-the-notified-agent": "093077bdc89ec637488db21be5406b7264a02d0ac7f8db459ac4b9eb30a7a811"
     },
+    "RK-19.3-017": {
+      "realtime/a-session-target-is-a-transport-selection-that-addresses-no-agent": "8d80a07bcd86d627225636a5e00aafbc229003b6643ce0e472c5c0e23d8081bd"
+    },
     "RK-19.3.1-002": {
       "addressing/an-address-names-the-agents-asked": "959bf458a2e00b023501755ded708923c42db1e550e4a207ad236a90b423272d",
       "addressing/set-agent-response-policy-stops-an-agent-s-answer-asking-the-others": "959bf458a2e00b023501755ded708923c42db1e550e4a207ad236a90b423272d",
@@ -8823,6 +8826,9 @@
       "realtime/the-channel-s-and-the-active-agent-s-policies-both-hold-on-a-pipeline-session-for-its-participant": "8535108d0b452a3bef4cd878b01a58eefb25d315a9bc7508b6cb3a6bba866be5",
       "realtime/tool-search-on-a-pipeline-session-lists-no-tool-either-policy-denies": "8535108d0b452a3bef4cd878b01a58eefb25d315a9bc7508b6cb3a6bba866be5"
     },
+    "RK-19.5-031": {
+      "realtime/a-handoff-applies-the-next-agent-s-policy-to-each-session-of-the-room-for-its-participant": "84995a3c482c66ade4a01301bdc0e0bfca8cd232d0e9e2d8b2915d7827e3ec6e"
+    },
     "RK-19.5-032": {
       "realtime/a-pipeline-call-is-judged-by-the-agent-the-room-talks-to-when-it-arrives": "b624196838ba3f3aa0c1170b2b5cd6ca645ddcd0432afa27080e3b237a4ae960"
     },
@@ -9063,6 +9069,9 @@
     },
     "RK-19.6-051": {
       "orchestration/a-handoff-greeting-with-nothing-to-say-stores-nothing": "510bb89a69ad30941107da60aebb68bb5854966f8c7fbe66fa63ecc0d2284533"
+    },
+    "RK-19.6-052": {
+      "realtime/a-greeting-reaches-each-session-of-the-realtime-channel-it-names": "5e5cba9a8d7cb78eafc3a6a85d4c0fc9bb4c0695f217f88e7666048e4a4365a1"
     },
     "RK-19.6-053": {
       "orchestration/a-handoff-greeting-is-the-active-agent-s-line": "040e5d0b8cc604bcc6dd20e8795f5d64b53baabd150414f5b5a4ad02b43122cc",
@@ -13123,6 +13132,12 @@
       "tasks/a-before-deliver-hook-s-block-keeps-a-hand-back-from-its-agent": "3571f90eefaf143ab38a7333b57761c6754534bca9d22a42cf5c9637f0dd1908",
       "tasks/a-relayed-task-result-names-its-worker-by-the-discussion-handle": "3571f90eefaf143ab38a7333b57761c6754534bca9d22a42cf5c9637f0dd1908"
     },
+    "RK-22.1-050": {
+      "realtime/an-explicit-session-takes-its-delivery-alone-and-a-channel-named-alone-needs-one-session": "360d869deea4350f424548404e877492a2adb4c1ca1b9c4e72fe99bf6d187329"
+    },
+    "RK-22.1-051": {
+      "realtime/an-explicit-session-takes-its-delivery-alone-and-a-channel-named-alone-needs-one-session": "c379a8392225dc19bdbd8d67c7c0804c6a7e88c9cd087b1b02ca7182949a64e4"
+    },
     "RK-22.1-052": {
       "realtime/a-delivery-pinned-to-a-session-is-refused-once-the-session-or-its-channel-is-gone": "ba415fe6884d1fcc7358b5ccb0c58685aca5ca40c87e6b731bab4907e2f8d287"
     },
@@ -13234,6 +13249,22 @@
     "RK-22.1-077": {
       "realtime/a-keyed-injection-repeated-with-other-text-is-a-conflict-a-keyed-publication-is-not": "ea7e7d615861ef20adffd120f738d201d5c886002231f40fc90d7996ccd19191"
     },
+    "RK-22.1-080": {
+      "realtime/a-voice-reservation-outlives-the-acknowledgement-of-its-queued-delivery": "63d03fd96a01363828ba4df2f208fc02a5d8f5e44da11f009cb8e6d8cf0e4edf"
+    },
+    "RK-22.1-081": {
+      "idempotency/a-process-local-store-forgets-a-voice-reservation-at-its-process-s-restart": "80e97b33cb7d8b312506de6512a57fecbb1606741bff7c41609d71c7b13ef59f",
+      "idempotency/a-shared-store-keeps-a-voice-reservation-across-a-restart-until-its-room-is-deleted": "80e97b33cb7d8b312506de6512a57fecbb1606741bff7c41609d71c7b13ef59f"
+    },
+    "RK-22.1-082": {
+      "realtime/a-store-without-voice-reservations-refuses-a-keyed-injection-before-sending": "b7fb3b6b38edf66d93ef49316832712746e5707ae264a85c7a085566db9e976b"
+    },
+    "RK-22.1-085": {
+      "realtime/a-queued-injection-is-retried-only-after-an-explicit-retryable-not-sent": "d1682bf5a4cbb14b125d1cbfaa55c846c00a90dfd9be55096c3f52c9afaab977"
+    },
+    "RK-22.1-088": {
+      "realtime/a-queued-injection-is-retried-only-after-an-explicit-retryable-not-sent": "6fff0e3e6e48192d816ab4546516f9c8864c02cff08dae4742dd3c9df0d75a1c"
+    },
     "RK-22.1-089": {
       "realtime/an-injection-reports-what-the-provider-knows-of-its-sending": "991fa1331f09419daf94cf0832ae0f48452c844f6a613d9c963571427483b3a3"
     },
@@ -13242,6 +13273,15 @@
     },
     "RK-22.1-091": {
       "realtime/an-injection-reports-what-the-provider-knows-of-its-sending": "efbe93b56be6a200bc23a3896bad9334a045027e485c716ab9baf8de17904b98"
+    },
+    "RK-22.1-093": {
+      "realtime/a-delivery-to-every-session-reports-each-one-s-outcome-and-its-retry-injects-only-where-nothing-was-sent": "b04281942181a5b3b55104cbd0aa18604d47f35a7c2e459b3a8327b9d751be8a"
+    },
+    "RK-22.1-094": {
+      "realtime/a-delivery-to-every-session-reports-each-one-s-outcome-and-its-retry-injects-only-where-nothing-was-sent": "49934b83a43f82328e889a9b633532595a781d8e3ef9bbdf0e3e7fb83189cdb4"
+    },
+    "RK-22.1-095": {
+      "realtime/a-delivery-naming-no-session-selects-its-session-when-its-worker-runs-it": "31f44c78491b3928f5a04879022eccab61a75636edc153fd7950f67cdec48114"
     },
     "RK-22.1-100": {
       "delivery/the-worker-retries-an-unavailable-destination": "6ea53bafddb83248c22fbe38de12ce266715894de0dc8d7b187f746812481647"
@@ -13286,9 +13326,15 @@
       "delivery-strategy/on-a-text-transport-no-strategy-waits-its-buffer": "cee552dbf8a4ed461221ef80839282c1cd9db89ccc1d03810801a51b543f4f8a",
       "delivery/wait-for-idle-on-a-text-transport-delivers-at-once": "cee552dbf8a4ed461221ef80839282c1cd9db89ccc1d03810801a51b543f4f8a"
     },
+    "RK-22.2-009": {
+      "voice/a-delivery-waiting-for-idle-goes-in-at-its-playback-timeout-while-the-playback-still-plays": "1984a7d3662c6ab84b322f6f2ac303583963cffe0981589114e7fc39bbbdafe3"
+    },
     "RK-22.2-011": {
       "delivery-strategy/each-caller-gets-its-own-outcome-one-arriving-while-a-batch-is-delivered-too": "8a57a82fcae9e9287235414362aac68b6a8c6ec73760f412145e75563f953dc0",
       "delivery-strategy/the-kit-s-queued-strategy-joins-the-requests-that-waited-together-with-its-separator": "8a57a82fcae9e9287235414362aac68b6a8c6ec73760f412145e75563f953dc0"
+    },
+    "RK-22.2-012": {
+      "voice/a-queued-batch-goes-in-at-its-playback-timeout-while-the-playback-still-plays": "61a28c858e94ec8472d091874023ba035dbe278e56b5fcd5cf88f64749017fcb"
     },
     "RK-22.2-014": {
       "realtime/a-delivery-waiting-for-idle-waits-out-a-tool-call-the-answer-and-the-user-s-speech": "17a38f24103c7edb174d84e9ea169a78fc807fa671c43c5dda9b37d51300f375"
@@ -13347,8 +13393,14 @@
     "RK-22.2-028": {
       "delivery/a-queued-delivery-is-executed-by-the-worker": "7d92ac3c22642d2f03d6d5e03daab872fbf26add445cfa239331c88376856e72"
     },
+    "RK-22.2-029": {
+      "realtime/queued-requests-for-two-sessions-of-one-room-are-injected-apart": "0e8dfac3ebec461a55f24d1948e63294567a153acf023c07b48ee6ded94c0abe"
+    },
     "RK-22.2-030": {
       "delivery-strategy/queued-keeps-an-instruction-and-other-metadata-apart": "a6532dcad80ae0813dfc0aa5634c4ca0ab340ee3d0b80cd0be3351b1bfde7419"
+    },
+    "RK-22.2-031": {
+      "realtime/a-queued-delivery-keeps-its-session-across-the-worker-s-retry": "b51894594450ea819aef2749ee8c733603296fd321672db27641f11d21bcaffb"
     },
     "RK-22.2-032": {
       "delivery/a-queued-instruction-is-still-an-instruction-when-the-worker-retries-it": "b40ed9680412d50df4e09630275ca1f33ec4f1e8162f5db4f137211ea314de60"

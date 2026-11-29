@@ -1899,6 +1899,73 @@ class SchemaTests(unittest.TestCase):
         candidate["setup"]["channels"][1]["tools"][0]["returns"] = "both"
         self.assertFalse(validator.is_valid(candidate))
 
+    def test_named_sessions_an_injection_script_and_voice_reservations_state_their_members(
+        self,
+    ) -> None:
+        schema = json.loads((ROOT / "scenario.schema.json").read_text())
+        validator = Draft202012Validator(schema)
+        scenarios = ROOT / "scenarios"
+        retried = scenarios / (
+            "realtime/a-queued-injection-is-retried-only-after-an-explicit-retryable-not-sent.json"
+        )
+        unsupported = scenarios / (
+            "realtime/a-store-without-voice-reservations-refuses-a-keyed-injection-before-"
+            "sending.json"
+        )
+        for fixture in (retried, unsupported):
+            self.assertTrue(validator.is_valid(json.loads(fixture.read_text())))
+        start = {"call": "realtime.start", "channel_id": "rt", "room_id": "r1",
+                 "participant_id": "alice"}
+        record = {"room_id": "r1", "channel_id": "rt", "session_id": "s1",
+                  "idempotency_key": "k", "content_hash": "h"}
+        for step, valid in (
+            ({**start, "session_id": "s9"}, True),
+            ({**start, "session_id": ""}, False),
+            ({"call": "realtime.end", "channel_id": "rt", "session_id": "s1"}, True),
+            ({**start, "session_id": "s9", "kit": "p2"}, True),
+            ({"call": "store.get_voice_delivery", "room_id": "r1", "channel_id": "rt",
+              "session_id": "s1", "idempotency_key": "k"}, True),
+            ({"call": "store.get_voice_delivery", "room_id": "r1", "key_hash": "x"}, False),
+            ({"call": "store.claim_voice_delivery", "record": record}, True),
+            ({"call": "store.claim_voice_delivery", "record": {**record, "key": "k"}}, False),
+            ({"call": "store.complete_voice_delivery",
+              "record": {**record, "attempt_id": "a1", "outcome": {"status": "sent"}}}, True),
+            ({"call": "store.complete_voice_delivery", "record": record}, False),
+            ({"store_fault": "claim_voice_delivery", "gate": "g"}, True),
+            ({"store_fault": "complete_voice_delivery", "fail": "lost"}, True),
+            ({"store_fault": "reserve_voice_delivery", "fail": "lost"}, False),
+        ):
+            with self.subTest(step=step):
+                scenario = json.loads(retried.read_text())
+                scenario["steps"].append(step)
+                self.assertEqual(validator.is_valid(scenario), valid)
+        for script, valid in (
+            ([{"gate": "g", "fails": "lost"}, {"result": {"status": "unknown"}}, {}], True),
+            ([{"result": None}], True),
+            ([], False),
+            ([{"result": {"status": "sent"}, "fails": "lost"}], False),
+            ([{"result": {"status": "queued"}}], False),
+            ([{"fails": ""}], False),
+            ([{"delay_ms": 5}], False),
+        ):
+            with self.subTest(script=script):
+                candidate = json.loads(retried.read_text())
+                candidate["setup"]["channels"][0]["realtime"]["inject_script"] = script
+                self.assertEqual(validator.is_valid(candidate), valid)
+        candidate = json.loads(retried.read_text())
+        candidate["setup"]["channels"][0]["realtime"]["inject_result"] = {"status": "sent"}
+        self.assertFalse(validator.is_valid(candidate))
+        for kit, valid in (
+            ({"store_voice_reservations": False}, True),
+            ({"store_voice_reservations": True}, False),
+            ({"delivery_backend": {"redelivers_acknowledged": True}}, True),
+            ({"delivery_backend": {"redelivers_acknowledged": False}}, False),
+        ):
+            with self.subTest(kit=kit):
+                candidate = json.loads(unsupported.read_text())
+                candidate["setup"]["kit"] = kit
+                self.assertEqual(validator.is_valid(candidate), valid)
+
     def test_a_task_runner_a_completion_callback_and_a_cache_write_state_their_members(
         self,
     ) -> None:
