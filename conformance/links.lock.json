@@ -3665,6 +3665,12 @@
     "RK-11.6-008": {
       "identity/a-caller-s-message-under-the-framework-s-name-is-still-resolved": "d52824d7ced52fc1a3834ccb791986d9f09d2b93809181c46c9dd62b1e10fb4c"
     },
+    "RK-11.6-010": {
+      "identity/a-platform-channel-reading-its-senders-off-the-wire-has-them-resolved": "747397c3d66121ab57387da774842d3466a3c08c92180d2ebdf861e979955ecc"
+    },
+    "RK-11.6-011": {
+      "identity/a-terminal-channel-names-its-sender-and-is-not-asked-about": "8bab2c3ba9f978b8b2ff734cdefc673ff965830dd3164045f10659a1f664a1dc"
+    },
     "RK-11.6-013": {
       "identity/a-pending-sender-cannot-take-an-identity-s-record": "12190deb01cc0f30efb7f6b077112a67b3bc8e5ec72a8676cf7fe68143a963ea",
       "identity/a-sender-the-room-identified-is-not-asked-about": "12190deb01cc0f30efb7f6b077112a67b3bc8e5ec72a8676cf7fe68143a963ea"
@@ -17011,11 +17017,20 @@
     "RK-6.2-012": {
       "hooks/a-channel-types-filter-naming-a-type-no-table-lists-runs-for-its-events": "8d7fcb32aac3f74674bcedb164908230c9d51a83080b4caf0ac2bd58555392cb"
     },
+    "RK-6.3-003": {
+      "transports/a-platform-channel-declares-its-row-of-the-reference-capabilities": "a11d5f0ef75775e7a7b30caf2dec300fae860a74c8b6f5e3fcb284b83c6d69a8"
+    },
     "RK-6.3-004": {
       "voice/a-voice-and-a-realtime-channel-bind-as-transports-of-audio-and-text": "4b166cb4ac8e9126eb3a4b4f045abd45d26aebbed550d24520ff2f4e895b25fb"
     },
+    "RK-6.3-005": {
+      "transports/a-platform-channel-declares-its-row-of-the-reference-capabilities": "352689be1ab637b45e7c786e8027e39ec4cb019ab759e47368d89fa8e461ff6f"
+    },
     "RK-6.3-006": {
       "video/a-video-an-audio-video-and-a-conference-channel-bind-as-transports-of-their-media": "3d7ee55a88f1737c04160e32ab259d9acf582e04640ce59ba5b1496690ad5efe"
+    },
+    "RK-6.3-007": {
+      "transports/a-platform-channel-declares-its-row-of-the-reference-capabilities": "eeff0f9867ab20b8065d0fbd2e8d770f9b6ab7109457c5b03a82c9f9a436f58d"
     },
     "RK-6.3-008": {
       "transcoding/a-long-text-is-cut-with-a-marker": "cb9d00c34b1e7a83044743adf4f01540da7a600e21bb5234e8ab335b04ebc51f"
@@ -25074,6 +25089,16 @@
     "RK-9.6-007": {
       "hooks/a-block-stops-the-chain": "7a23003e1fade363c999cbb7c63bbde9de233662f8b8f4976db9670a4ea97596"
     },
+    "RK-A.1-002": {
+      "transports/a-platform-channel-declares-its-type-category-direction-and-media-types": "ea7105ea92f4d70f9fe9015d2eebdd6f75f369c3ec5f6987ca25d1b089bd8267"
+    },
+    "RK-A.1-003": {
+      "transports/a-platform-channel-declares-its-type-s-default-capabilities": "8421746e323cc27eec90ce5ba891d8705fa5b4b5525574052f41a289f2e54011"
+    },
+    "RK-A.1-004": {
+      "transports/a-channel-with-no-sender-or-subject-hands-its-provider-none": "827a8170f6327557196ca03e29e04d288cd5b1cfc84774a5d49006554a608005",
+      "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient": "827a8170f6327557196ca03e29e04d288cd5b1cfc84774a5d49006554a608005"
+    },
     "RK-A.1-005": {
       "routing/each-channel-type-writes-its-addresses-in-its-own-form-under-its-own-keys": "35428ee9a0e4024adb03fd9622a3dd71a9c560f7b0aee3e751b43aac1e986946"
     },
@@ -25139,6 +25164,12 @@
     "RK-A.12-013": {
       "video/a-vision-result-rides-the-turn-of-the-room-s-agent": "51b6fd9324c6db57664f5906d32b7a1bfb4b414960c3aa4322ee2ec1549cd07c"
     },
+    "RK-A.13-002": {
+      "transports/a-platform-channel-declares-its-type-category-direction-and-media-types": "4ce088c39b0eb066e08776ece966c65a0e0ca8d3157f47baef2c0802af31075a"
+    },
+    "RK-A.13-004": {
+      "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient": "127eda9db56ec64ee3cc2308e198a8d878bf301038f5fb3087b4b25d00441b9a"
+    },
     "RK-A.13-005": {
       "routing/a-chat-id-written-as-an-integer-is-recorded-as-a-string": "5d0257652dfeb944343ebbe52296d814820315bdab47e0e7ebc60f7e8843d396",
       "routing/a-chat-message-without-its-chat-has-no-address": "5d0257652dfeb944343ebbe52296d814820315bdab47e0e7ebc60f7e8843d396",
@@ -25147,6 +25178,12 @@
     "RK-A.13-006": {
       "routing/a-chat-id-written-as-an-integer-is-recorded-as-a-string": "3021172583608e355a88e330d5b84f97fc2cd56231b6086292b3d079728e1d73",
       "routing/each-channel-type-writes-its-addresses-in-its-own-form-under-its-own-keys": "3021172583608e355a88e330d5b84f97fc2cd56231b6086292b3d079728e1d73"
+    },
+    "RK-A.14-002": {
+      "transports/a-platform-channel-declares-its-type-category-direction-and-media-types": "fd1e4d88cf18d56f17be0a6391c6a2fe322efee58e2b54ffc12f4eb25be5ca71"
+    },
+    "RK-A.14-003": {
+      "transports/a-platform-channel-declares-its-type-s-default-capabilities": "cf1cbe47e9c212ffcc3498b52499833e850a8f90e870a0fd204fb071944a509e"
     },
     "RK-A.14.1-002": {
       "ai-context/a-host-channel-narrows-nothing-an-agent-may-answer-with": "2273285de1336ea8578c85a104ef62af27c3b00bf35c6fff7281573dd47f1386",
@@ -25232,12 +25269,41 @@
     "RK-A.15-028": {
       "conference/a-grant-change-applied-in-place-is-announced": "9f985aa9c429448af62880bd0d802a8a2186215b731275521a45005208804b1b"
     },
+    "RK-A.2-002": {
+      "transports/a-platform-channel-declares-its-type-category-direction-and-media-types": "f77ba77ef1a06c5a41b35a77f0508ec3b10d2af6917a80706d82502c82935c47"
+    },
+    "RK-A.2-003": {
+      "transports/a-platform-channel-declares-its-type-s-default-capabilities": "8771e14103416429345e5101e57d5f4a688878d0c2e82568c3867e1abdae4b69"
+    },
+    "RK-A.2-004": {
+      "transports/a-channel-with-no-sender-or-subject-hands-its-provider-none": "9722a3f3bd2a53399ebc243389b94f2471bbfcf204f4f91563ac57b7460626d9",
+      "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient": "9722a3f3bd2a53399ebc243389b94f2471bbfcf204f4f91563ac57b7460626d9"
+    },
     "RK-A.2-005": {
       "routing/an-email-address-is-read-lower-case-without-its-display-name": "68b0883a3566616898897b555f793ae6b3108c70a3116bb780e6639ac2c2a973",
       "routing/each-channel-type-writes-its-addresses-in-its-own-form-under-its-own-keys": "68b0883a3566616898897b555f793ae6b3108c70a3116bb780e6639ac2c2a973"
     },
+    "RK-A.2-006": {
+      "transports/a-channel-with-no-sender-or-subject-hands-its-provider-none": "d2a9458b332ecf438d717b80f31c0a9a1c4f4fa474d6adb04ff29a88d688fe71",
+      "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient": "d2a9458b332ecf438d717b80f31c0a9a1c4f4fa474d6adb04ff29a88d688fe71"
+    },
+    "RK-A.3-002": {
+      "transports/a-platform-channel-declares-its-type-category-direction-and-media-types": "7acbe24324f2ca927e43b177aac3195049b592f8518b1cae5c0475bd30c04fe4"
+    },
+    "RK-A.3-003": {
+      "transports/a-platform-channel-declares-its-type-s-default-capabilities": "53432ff448a07cdae7d9885ba5c26953c7c3da8fe01309a1bd0f0ab98c873ad5"
+    },
+    "RK-A.3-004": {
+      "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient": "afbe83688d080c1bd215599946cb1183cab15fa69250b1b4e928674e4e6cc485"
+    },
     "RK-A.3-005": {
       "routing/each-channel-type-writes-its-addresses-in-its-own-form-under-its-own-keys": "5174f06453ae38c0cda4a72f85301043ad2a7ec094230f76a82de9868883e80a"
+    },
+    "RK-A.4-002": {
+      "transports/a-platform-channel-declares-its-type-category-direction-and-media-types": "e737fb61c55b74ad3cb19d797a6ddabde87d8658e94407bfbbef4e4400bc31ac"
+    },
+    "RK-A.4-003": {
+      "transports/a-platform-channel-declares-its-type-s-default-capabilities": "075996661b440c2907b01aa911b320bd249c7ab51230cb9b204afdfe50f4d1f9"
     },
     "RK-A.4-006": {
       "routing/a-chat-key-holding-no-chat-is-no-chat": "5417d629985dae2252c6400a71f2d816a36e08b8baae662d62af154b8b146c40",
@@ -25247,14 +25313,41 @@
       "routing/a-chat-key-holding-no-chat-is-no-chat": "0a60d9a45ec37dd0b36bb8a9d5991b12c75177f54773542012ba50b67ed64152",
       "routing/each-channel-type-writes-its-addresses-in-its-own-form-under-its-own-keys": "0a60d9a45ec37dd0b36bb8a9d5991b12c75177f54773542012ba50b67ed64152"
     },
+    "RK-A.5-002": {
+      "transports/a-platform-channel-declares-its-type-category-direction-and-media-types": "5af5c6dfa5cd0d5d36028ee30171469e76b10932ceab2ba74c6c119702d3b253"
+    },
+    "RK-A.5-003": {
+      "transports/a-platform-channel-declares-its-type-s-default-capabilities": "27f66f4eb784d1bb772f021f1bfc784725be1067e2f5e73ea3062ced2b2264e4"
+    },
+    "RK-A.5-004": {
+      "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient": "5738d560414cf88868471534fe28014214005e3aefd6b5a457732afa3e29e27e"
+    },
     "RK-A.5-005": {
       "routing/each-channel-type-writes-its-addresses-in-its-own-form-under-its-own-keys": "8b7fef6a011dd7284d7ad602a31656ba6458c01d01ab64e70520a4bc79910c8f"
+    },
+    "RK-A.6-002": {
+      "transports/a-platform-channel-declares-its-type-category-direction-and-media-types": "30cb5367c8dbb90399a5e1b7a83039777d3cd756054d1254451ab8f5ebcf5238"
+    },
+    "RK-A.6-003": {
+      "transports/a-platform-channel-declares-its-type-s-default-capabilities": "24998ca7931025cf464cfef45f406b0bc0a9dc516946fef164d857fcf056b30f"
+    },
+    "RK-A.6-004": {
+      "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient": "90a57d48343d702f331e546b9a708982e5f722b52df4be264f69ebba3e45d467"
     },
     "RK-A.6-006": {
       "routing/each-channel-type-writes-its-addresses-in-its-own-form-under-its-own-keys": "040a64260ab1763d2907788d23453c13379ae0b1b5b3c0a4e254a07b2762d3f3"
     },
     "RK-A.6-007": {
       "routing/each-channel-type-writes-its-addresses-in-its-own-form-under-its-own-keys": "c95ade9e30a6eb30faa6964a704ab4fcf78fe726d0963dee7ea2aeaf6cca4191"
+    },
+    "RK-A.7-002": {
+      "transports/a-platform-channel-declares-its-type-category-direction-and-media-types": "51be9a26b33191fe0e190376f04e33d5a77d8cbe1deec371cbf6571d8158e9c3"
+    },
+    "RK-A.7-003": {
+      "transports/a-platform-channel-declares-its-type-s-default-capabilities": "eabe3efbdd1fb418e70ba9cae738283596d2470b8666a7cf4eacb621da7c4800"
+    },
+    "RK-A.7-004": {
+      "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient": "07b8eaae95c57180fd318665bff86012759d9ba41ebda6725322575c974ba18a"
     },
     "RK-A.7-005": {
       "routing/each-channel-type-writes-its-addresses-in-its-own-form-under-its-own-keys": "bc597d9bfe0e5e522af9e5a5cc527919595cb4c3f1247569f57e66468096fba5"

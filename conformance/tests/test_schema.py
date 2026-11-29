@@ -2252,3 +2252,65 @@ class SchemaTests(unittest.TestCase):
                 candidate = json.loads(fixture.read_text())
                 candidate["setup"] = {"channels": [channel]}
                 self.assertEqual(validator.is_valid(candidate), valid)
+
+    def test_platform_channels_their_read_and_their_provider_sends_state_their_members(
+        self,
+    ) -> None:
+        schema = json.loads((ROOT / "scenario.schema.json").read_text())
+        validator = Draft202012Validator(schema)
+        fixture = ROOT / (
+            "scenarios/transports/"
+            "a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient.json"
+        )
+        self.assertTrue(validator.is_valid(json.loads(fixture.read_text())))
+        for channel, valid in (
+            ({"id": "sms", "type": "sms", "platform": {"from_number": "+15550000001"}}, True),
+            ({"id": "mail", "type": "email", "platform": {"from_address": "a@example.com"}}, True),
+            ({"id": "rcs", "type": "rcs", "platform": {}}, True),
+            ({"id": "rcs", "type": "rcs", "platform": {"fallback": False}}, False),
+            ({"id": "cli", "type": "cli", "platform": {}}, True),
+            ({"id": "hook", "type": "webhook", "platform": {}}, True),
+            ({"id": "sms", "type": "sms", "platform": {"from_address": "a@example.com"}}, False),
+            ({"id": "mail", "type": "email", "platform": {"fallback": True}}, False),
+            ({"id": "ws", "type": "websocket", "platform": {}}, False),
+            ({"id": "ai", "type": "ai", "platform": {}}, False),
+            ({"id": "sms", "type": "sms", "platform": {"provider": "mock"}}, False),
+            ({"id": "sms", "type": "sms", "platform": {}, "category": "transport"}, False),
+            ({"id": "sms", "type": "sms", "platform": {}, "capabilities": {}}, False),
+            ({"id": "sms", "type": "sms", "platform": {}, "deliver": [{"fail": "no"}]}, False),
+        ):
+            with self.subTest(channel=channel):
+                candidate = json.loads(fixture.read_text())
+                candidate["setup"]["channels"].append(channel)
+                self.assertEqual(validator.is_valid(candidate), valid)
+        candidate = json.loads(fixture.read_text())
+        del candidate["requires_features"]
+        self.assertFalse(validator.is_valid(candidate))
+        candidate["setup"]["channels"] = [{"id": "ws", "type": "websocket"}]
+        candidate["setup"]["rooms"] = []
+        del candidate["expect"]
+        self.assertTrue(validator.is_valid(candidate))
+        candidate["steps"] = [
+            {"call": "register_channel", "channel": {"id": "sms", "type": "sms", "platform": {}}}
+        ]
+        self.assertFalse(validator.is_valid(candidate))
+        candidate["requires_features"] = ["transport_provider"]
+        self.assertTrue(validator.is_valid(candidate))
+        for step, valid in (
+            ({"call": "channel.read", "channel_id": "sms"}, True),
+            ({"call": "channel.read"}, False),
+            ({"call": "channel.read", "channel_id": 3}, False),
+        ):
+            with self.subTest(step=step):
+                candidate = json.loads(fixture.read_text())
+                candidate["steps"].append(step)
+                self.assertEqual(validator.is_valid(candidate), valid)
+        for sends, valid in (
+            ({"room-1": {"sms": [{"to": "+15550000002", "from": ""}]}}, True),
+            ({"room-1": {"sms": "none"}}, False),
+            ({"room-1": []}, False),
+        ):
+            with self.subTest(sends=sends):
+                candidate = json.loads(fixture.read_text())
+                candidate["expect"] = {"provider_sends": sends}
+                self.assertEqual(validator.is_valid(candidate), valid)

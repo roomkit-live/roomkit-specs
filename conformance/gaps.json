@@ -1,16 +1,6 @@
 {
   "version": 1,
   "units": {
-    "RK-11.6-010": {
-      "class": "step",
-      "card": "RMK-1942",
-      "note": "Needs one of the implementation's own wire channels in the runners, which build scripted channels only (feature name transport_provider proposed)."
-    },
-    "RK-11.6-011": {
-      "class": "step",
-      "card": "RMK-1942",
-      "note": "Needs the implementation's interactive terminal channel in the runners; roomkit-rs has none, and no feature name is proposed for it."
-    },
     "RK-11.6-012": {
       "class": "step",
       "card": "RMK-1942",
@@ -501,21 +491,6 @@
       "card": "RMK-1939",
       "note": "step: a realtime fixture skills option: no shared realtime inline_full session asserts refusal and the reason for a served entry."
     },
-    "RK-6.3-003": {
-      "class": "step",
-      "card": "RMK-1955",
-      "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
-    },
-    "RK-6.3-005": {
-      "class": "step",
-      "card": "RMK-1955",
-      "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed. Python's channel of this row declares its buttons (RMK-2190)."
-    },
-    "RK-6.3-007": {
-      "class": "step",
-      "card": "RMK-1955",
-      "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
-    },
     "RK-6.4-208": {
       "class": "step",
       "card": "RMK-1911",
@@ -541,21 +516,6 @@
       "card": "RMK-1912",
       "note": "Needs a framework-event handler reaction that spawns a task."
     },
-    "RK-A.1-002": {
-      "class": "step",
-      "card": "RMK-1961",
-      "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
-    },
-    "RK-A.1-003": {
-      "class": "step",
-      "card": "RMK-1961",
-      "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
-    },
-    "RK-A.1-004": {
-      "class": "step",
-      "card": "RMK-1961",
-      "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed. The text follows Python's SMSProvider, from and timestamp optional, pinned in tests/public_api_signatures.json."
-    },
     "RK-A.10-007": {
       "class": "phase6",
       "card": "RMK-1961",
@@ -571,135 +531,25 @@
       "card": "RMK-1961",
       "note": "step: AudioContent to a voice channel with scripted outbound stages: the standard delivery path of AudioContent: postprocessors, recorder, resampler, transport, and the AEC reference."
     },
-    "RK-A.13-002": {
-      "class": "step",
-      "card": "RMK-1961",
-      "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
-    },
     "RK-A.13-003": {
       "class": "step",
       "card": "RMK-1961",
-      "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
-    },
-    "RK-A.13-004": {
-      "class": "step",
-      "card": "RMK-1961",
-      "note": "Its send needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed. The rest is the provider's, as Python has it: its config, its verify_signature(payload, signature) and the webhook's parsing function beside it, pinned in tests/public_api_signatures.json (roomkit.providers.telegram.TelegramConfig, roomkit.providers.telegram.TelegramProvider, roomkit.providers.telegram.parse_telegram_webhook) and checked by tests/test_public_api.py::TestPublicAPI::test_no_signature_change_breaks_a_caller; a provider proves them in its own tests, outside roomkit's conformance."
-    },
-    "RK-A.14-002": {
-      "class": "step",
-      "card": "RMK-1961",
-      "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
-    },
-    "RK-A.14-003": {
-      "class": "step",
-      "card": "RMK-1961",
-      "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
+      "note": "The platform channel of its type is built (transport_provider), but Python's declares neither rich text nor typing, which the text lists (HITL 57bf5a65)."
     },
     "RK-A.15-005": {
       "class": "phase6",
       "card": "RMK-1961",
       "note": "step: conference.open options: pipeline, the lane stages, null meaning the default VAD and format contract (the planned vision on video and screen tracks folded in)."
     },
-    "RK-A.2-002": {
-      "class": "step",
-      "card": "RMK-1961",
-      "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
-    },
-    "RK-A.2-003": {
-      "class": "step",
-      "card": "RMK-1961",
-      "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
-    },
-    "RK-A.2-004": {
-      "class": "step",
-      "card": "RMK-1961",
-      "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed. The text follows Python's EmailProvider, from and subject optional, pinned in tests/public_api_signatures.json."
-    },
-    "RK-A.2-006": {
-      "class": "step",
-      "card": "RMK-1961",
-      "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
-    },
-    "RK-A.3-002": {
-      "class": "step",
-      "card": "RMK-1961",
-      "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
-    },
-    "RK-A.3-003": {
-      "class": "step",
-      "card": "RMK-1961",
-      "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
-    },
-    "RK-A.3-004": {
-      "class": "step",
-      "card": "RMK-1961",
-      "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed. The text follows Python's provider interface, send_template(to, template_name, params?) and send_reaction(chat, sender, message_id, emoji) returning nothing, pinned in tests/public_api_signatures.json."
-    },
-    "RK-A.4-002": {
-      "class": "step",
-      "card": "RMK-1961",
-      "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
-    },
-    "RK-A.4-003": {
-      "class": "step",
-      "card": "RMK-1961",
-      "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
-    },
     "RK-A.4-005": {
       "class": "step",
       "card": "RMK-1961",
-      "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
-    },
-    "RK-A.5-002": {
-      "class": "step",
-      "card": "RMK-1961",
-      "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
-    },
-    "RK-A.5-003": {
-      "class": "step",
-      "card": "RMK-1961",
-      "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
-    },
-    "RK-A.5-004": {
-      "class": "step",
-      "card": "RMK-1961",
-      "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed. The text follows Python: send(event, to), the webhook parsed by a function beside the interface, pinned in tests/public_api_signatures.json."
-    },
-    "RK-A.6-002": {
-      "class": "step",
-      "card": "RMK-1961",
-      "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
-    },
-    "RK-A.6-003": {
-      "class": "step",
-      "card": "RMK-1961",
-      "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
-    },
-    "RK-A.6-004": {
-      "class": "step",
-      "card": "RMK-1961",
-      "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed. The text follows Python: send(event, to) and process_inbound, the webhook parsed by a function beside the interface, pinned in tests/public_api_signatures.json."
-    },
-    "RK-A.7-002": {
-      "class": "step",
-      "card": "RMK-1961",
-      "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
-    },
-    "RK-A.7-003": {
-      "class": "step",
-      "card": "RMK-1961",
-      "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
-    },
-    "RK-A.7-004": {
-      "class": "step",
-      "card": "RMK-1961",
-      "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed. The text differs from Python's signature (RMK-1966)."
+      "note": "The platform channel of its type is built (transport_provider), but the text names sends by jid that Python's provider does not have: it implements the WhatsApp provider interface (A.3), its sends by jid its platform client's (HITL 91cb4e72)."
     },
     "RK-A.7-006": {
       "class": "step",
       "card": "RMK-1961",
-      "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
+      "note": "The platform channel of its type is built (transport_provider), and its setting reaches its provider with each send, send(event, to, fallback): an argument the text's send(event, to) does not name (HITL 2f5033f1)."
     },
     "RK-A.8-002": {
       "class": "step",
