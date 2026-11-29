@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "f36b8629c5ee66502484ac760609447aaea417b94bedda5a650f418b8d5a5977",
-  "corpus_sha256": "bfd08f4f666d5df5ae002dd2e9a9983b2eefd7a343fcc97467c640dfdbbd50e8",
+  "rfc_sha256": "4a2bdced2205307c83c2d0771ffd840067b17aa3f39e72b878786a42dafb0699",
+  "corpus_sha256": "27d0dda031cdb378e9b7a2ae31f408d69a9f6124623de1161cbc694b58c7912c",
   "python_commit": "49f123680f443c1d81841d7a194929d2f53fc03b",
-  "scenario_count": 4616,
+  "scenario_count": 4619,
   "sections": [
     {
       "section": "0",
@@ -1051,6 +1051,7 @@
         "acp/a-catch-up-reads-each-message-by-its-text-form",
         "acp/a-channel-given-a-command-spawns-its-agent-and-speaks-acp-over-its-stdio",
         "acp/a-close-closes-the-session-of-each-room",
+        "acp/a-context-contributor-reads-the-room-whole-and-the-catch-up-the-agent-s-view",
         "acp/a-copy-of-the-room-context-lines-is-replaced-and-the-runtime-s-are-kept",
         "acp/a-finished-handler-turn-reports-its-complete-answer",
         "acp/a-message-is-prompted-and-the-agents-text-answers-it",
@@ -2896,6 +2897,7 @@
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
+        "acp/a-context-contributor-reads-the-room-whole-and-the-catch-up-the-agent-s-view",
         "appendix-b/b2-block-and-inject",
         "binding-update/mute-callback-refusal",
         "binding-update/mute-changed",
@@ -2922,6 +2924,7 @@
         "discussion/an-answer-to-an-ask-goes-only-to-the-askers-it-reaches",
         "discussion/an-unaddressed-message-asks-only-the-agents-it-reaches",
         "discussion/the-recent-conversation-withholds-what-a-delete-removed",
+        "executors/a-hook-on-an-executor-fired-between-prompts-reads-a-refused-row-and-one-hidden-from-the-agent",
         "executors/a-turn-on-another-executor-reads-none-of-the-rows-a-delete-removed",
         "greeting/a-greeting-runs-no-before-broadcast-hook",
         "greeting/a-greeting-takes-no-source-check",
@@ -3075,9 +3078,9 @@
       "section": "8.2",
       "title": "Framework Events",
       "review": "normative",
-      "requirements": 64,
+      "requirements": 65,
       "mapping": {
-        "unmapped": 64
+        "unmapped": 65
       },
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
@@ -3090,6 +3093,7 @@
         "executors/a-turn-apart-emits-its-framework-events",
         "hooks/a-failing-fail-closed-hook-blocks",
         "hooks/a-failing-hook-lets-the-event-through",
+        "hooks/a-handler-registered-while-its-event-s-handlers-run-runs-from-the-next-event",
         "hooks/a-hook-modifying-without-a-payload-fails-closed",
         "hooks/a-hook-modifying-without-a-payload-fails-open",
         "hooks/a-hook-past-its-timeout",
@@ -6003,6 +6007,7 @@
         "executor-close/a-turn-closing-the-kit-sees-its-close-return",
         "executors/a-chain-of-turns-apart-sending-through-their-host-stops-at-the-depth-limit",
         "executors/a-declared-agent-s-delegate-task-is-kept-by-the-owner-for-each-build",
+        "executors/a-hook-on-an-executor-fired-between-prompts-reads-a-refused-row-and-one-hidden-from-the-agent",
         "executors/a-hook-on-an-executor-fired-by-an-acp-agent-between-prompts-reads-the-last-turn-s-context-and-changes-nothing",
         "executors/a-later-turn-on-another-executor-replays-the-instruction-it-read",
         "executors/a-turn-apart-asks-a-person-through-the-room-owner",
@@ -6123,6 +6128,7 @@
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "executors/a-committed-event-goes-to-one-executor-that-would-take-the-room-s-turns",
+        "executors/a-hook-on-an-executor-fired-between-prompts-reads-a-refused-row-and-one-hidden-from-the-agent",
         "executors/a-hook-on-an-executor-fired-by-an-acp-agent-between-prompts-reads-the-last-turn-s-context-and-changes-nothing",
         "executors/a-hook-on-an-executor-reads-the-room-when-it-fires",
         "executors/a-hook-on-an-executor-whose-context-the-owner-fails-to-build-does-not-run",
@@ -9732,6 +9738,7 @@
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
+        "acp/a-context-contributor-reads-the-room-whole-and-the-catch-up-the-agent-s-view",
         "acp/a-copy-of-the-room-context-lines-is-replaced-and-the-runtime-s-are-kept",
         "acp/context-all-history-hidden",
         "acp/context-closed-session",
@@ -20073,6 +20080,12 @@
     },
     {
       "id": "RK-8.2-065",
+      "section": "8.2",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-8.2-066",
       "section": "8.2",
       "mapping": "unmapped",
       "links": []
