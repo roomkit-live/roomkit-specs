@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "4a2bdced2205307c83c2d0771ffd840067b17aa3f39e72b878786a42dafb0699",
-  "corpus_sha256": "27d0dda031cdb378e9b7a2ae31f408d69a9f6124623de1161cbc694b58c7912c",
+  "corpus_sha256": "4b99b2b28aae9f697d5aff66e73cb6dc5da133793d80da5f6b89a1b483c6b526",
   "python_commit": "49f123680f443c1d81841d7a194929d2f53fc03b",
-  "scenario_count": 4619,
+  "scenario_count": 4627,
   "sections": [
     {
       "section": "0",
@@ -6865,6 +6865,7 @@
         "voice/a-voice-session-announces-its-start-its-live-audio-and-its-end",
         "voice/after-tts-reports-the-sentences-before-tts-let-through",
         "voice/an-after-tts-hook-posts-at-the-depth-of-the-answer-it-spoke",
+        "voice/an-agent-s-answer-reaches-a-tts-without-streaming-input-whole-once-stored",
         "voice/an-agent-s-streamed-answer-is-synthesized-sentence-by-sentence",
         "voice/an-audio-tts-without-include-audio-receives-the-text-only",
         "voice/an-echo-verdict-ends-with-its-utterance-s-final",
@@ -6930,7 +6931,8 @@
         "voice/a-tts-consuming-text-receives-both-roles-of-the-session-s-dialogue",
         "voice/an-audio-tts-without-include-audio-receives-the-text-only",
         "voice/an-ended-session-s-context-is-released",
-        "voice/each-session-s-context-holds-its-own-dialogue"
+        "voice/each-session-s-context-holds-its-own-dialogue",
+        "voice/under-dtmf-redaction-a-user-turn-a-tone-was-detected-in-keeps-no-audio"
       ]
     },
     {
@@ -7597,7 +7599,10 @@
         "voice/confirmed-speech-shorter-than-min-speech-ms-leaves-the-reply-playing",
         "voice/confirmed-speech-that-lasts-min-speech-ms-cuts-the-reply",
         "voice/disabled-speech-during-playback-waits-for-the-reply-to-end",
-        "voice/speech-that-cuts-the-reply-is-the-user-s-turn"
+        "voice/given-an-interruption-config-the-legacy-threshold-holds-no-barge-in-back",
+        "voice/speech-that-cuts-the-reply-is-the-user-s-turn",
+        "voice/with-no-interruption-config-a-barge-in-at-the-reply-s-start-cuts-nothing",
+        "voice/with-no-interruption-config-a-legacy-threshold-of-zero-lets-a-barge-in-cut"
       ]
     },
     {
@@ -8098,6 +8103,7 @@
         "conference/a-lane-s-speech-edges-name-the-participant-and-track",
         "conference/a-lane-s-utterance-is-one-room-event-attributed-to-its-publisher",
         "conference/a-lane-that-falls-behind-bounds-its-backlog-and-counts-the-loss",
+        "conference/a-lane-with-no-pipeline-delimits-each-utterance-and-hands-it-on-at-16-khz",
         "conference/a-leave-the-sfu-refuses-fails-the-close-for-good-and-the-session-stays-reported",
         "conference/a-loss-under-a-closed-collection-gate-starts-no-rejoin",
         "conference/a-lost-bot-rejoins-with-no-new-event",
@@ -9134,15 +9140,15 @@
       "mapping": {
         "unmapped": 15
       },
-      "decided_gaps": {
-        "phase6": 3
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
+        "media/a-realtime-transport-s-trace-reaches-the-room-of-its-session",
         "media/a-registered-channel-s-trace-is-enabled-by-the-framework-s-handler",
         "media/a-trace-callback-is-handed-the-traces-its-protocols-allow",
         "media/a-trace-for-a-room-not-yet-created-reaches-its-observer-once-the-room-exists",
         "media/a-trace-naming-only-a-session-reaches-a-room-through-a-voice-channel-alone",
+        "media/a-voice-transport-s-trace-reaches-the-room-of-its-session",
         "media/an-async-trace-callback-runs-as-a-task-and-holds-up-no-emitter"
       ]
     },
@@ -9514,7 +9520,7 @@
         "unmapped": 28
       },
       "decided_gaps": {
-        "phase6": 4
+        "phase6": 3
       },
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
@@ -9524,7 +9530,8 @@
         "voice/a-context-s-text-is-the-transcript-the-room-stored",
         "voice/a-session-s-context-is-released-and-dropped-when-it-leaves",
         "voice/a-synthesized-pcm-reply-reaches-the-transport-as-synthesized",
-        "voice/a-transcript-is-redacted-by-the-hook-that-redacts-a-message"
+        "voice/a-transcript-is-redacted-by-the-hook-that-redacts-a-message",
+        "voice/under-dtmf-redaction-a-user-turn-a-tone-was-detected-in-keeps-no-audio"
       ]
     },
     {
@@ -13060,14 +13067,18 @@
         "unmapped": 15
       },
       "decided_gaps": {
-        "phase6": 3
+        "phase6": 1
       },
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "voice/a-text-delivered-to-a-voice-binding-is-synthesized-processed-played-and-fed-back",
         "voice/a-voice-and-a-realtime-channel-bind-as-bidirectional-transports-of-audio-and-text",
+        "voice/an-agent-s-answer-reaches-a-tts-without-streaming-input-whole-once-stored",
         "voice/an-agent-s-streamed-answer-is-synthesized-sentence-by-sentence",
-        "voice/other-content-delivered-to-a-voice-binding-is-not-spoken-and-fails-nothing"
+        "voice/given-an-interruption-config-the-legacy-threshold-holds-no-barge-in-back",
+        "voice/other-content-delivered-to-a-voice-binding-is-not-spoken-and-fails-nothing",
+        "voice/with-no-interruption-config-a-barge-in-at-the-reply-s-start-cuts-nothing",
+        "voice/with-no-interruption-config-a-legacy-threshold-of-zero-lets-a-barge-in-cut"
       ]
     },
     {
@@ -13155,14 +13166,13 @@
       "mapping": {
         "unmapped": 29
       },
-      "decided_gaps": {
-        "phase6": 1
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "conference/a-conference-channel-binds-as-a-bidirectional-transport-of-audio",
         "conference/a-conference-is-unencrypted-unless-e2ee-asks-it-of-a-backend-that-can",
         "conference/a-detach-leaves-the-room-and-closes-it-only-with-close-room-on-detach",
+        "conference/a-lane-with-no-pipeline-delimits-each-utterance-and-hands-it-on-at-16-khz",
         "conference/an-attach-ensures-the-room-and-the-bot-joins-later-with-its-explicit-or-derived-grants"
       ]
     },
@@ -37319,23 +37329,13 @@
       "id": "RK-15.6-015",
       "section": "15.6",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1979",
-        "note": "step: a voice backend or realtime transport that emits a protocol trace: a voice or realtime voice channel bridging its backend's or transport's traces."
-      }
+      "links": []
     },
     {
       "id": "RK-15.6-016",
       "section": "15.6",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1979",
-        "note": "step: a voice backend or realtime transport that emits a protocol trace: the voice trace bridge activated once trace_enabled becomes true."
-      }
+      "links": []
     },
     {
       "id": "RK-15.6-017",
@@ -37347,12 +37347,7 @@
       "id": "RK-15.6-018",
       "section": "15.6",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1979",
-        "note": "step: a voice backend or realtime transport that emits a protocol trace: the session-binding fallback, which a voice channel resolves."
-      }
+      "links": []
     },
     {
       "id": "RK-15.6-019",
@@ -38054,12 +38049,7 @@
       "id": "RK-17.6-023",
       "section": "17.6",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1986",
-        "note": "step: voice.read of the TTS call, voice.open TTS options: under DTMF redaction, a user turn with detected DTMF keeps no context audio."
-      }
+      "links": []
     },
     {
       "id": "RK-17.6-024",
@@ -38117,7 +38107,7 @@
       "gap": {
         "class": "phase6",
         "card": "RMK-1986",
-        "note": "step: voice.open DTMF redaction: configurable DTMF redaction in stored events and logs."
+        "note": "step: voice.open DTMF redaction: configurable DTMF redaction in stored events and logs. The framework stores and logs no detected digit, so no scenario observes the masking; Python's voice transports log a sent digit in clear whatever the redaction: HITL 94379930."
       }
     },
     {
@@ -38128,7 +38118,7 @@
       "gap": {
         "class": "phase6",
         "card": "RMK-1986",
-        "note": "step: voice.open DTMF redaction: under DTMF redaction, no raw digit in raw_payload, transcripts or log output."
+        "note": "step: voice.open DTMF redaction: under DTMF redaction, no raw digit in raw_payload, transcripts or log output. The framework writes no detected digit into a raw_payload, a transcript or a log line; Python's voice transports log a sent digit in clear whatever the redaction: HITL 94379930."
       }
     },
     {
@@ -48302,23 +48292,13 @@
       "id": "RK-A.10-007",
       "section": "A.10",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1961",
-        "note": "step: voice.open legacy barge_in_threshold_ms and interruption: barge_in_threshold_ms, legacy, 200 by default, mapped to allow_during_first_ms of the IMMEDIATE strategy and used only when no InterruptionConfig is given."
-      }
+      "links": []
     },
     {
       "id": "RK-A.10-008",
       "section": "A.10",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1961",
-        "note": "step: voice.open TTS streaming option: supports_streaming_delivery, true when the TTS takes streaming input and a backend is configured."
-      }
+      "links": []
     },
     {
       "id": "RK-A.10-009",
@@ -48346,7 +48326,7 @@
       "gap": {
         "class": "phase6",
         "card": "RMK-1961",
-        "note": "step: AudioContent to a voice channel with scripted outbound stages: the standard delivery path of AudioContent: postprocessors, recorder, resampler, transport, and the AEC reference."
+        "note": "step: AudioContent to a voice channel with scripted outbound stages: the standard delivery path of AudioContent: postprocessors, recorder, resampler, transport, and the AEC reference. Python plays no AudioContent delivered to a voice binding (VoiceChannel.deliver): HITL 59fe5fe3."
       }
     },
     {
@@ -48605,12 +48585,7 @@
       "id": "RK-A.15-005",
       "section": "A.15",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1961",
-        "note": "step: conference.open options: pipeline, the lane stages, null meaning the default VAD and format contract (the planned vision on video and screen tracks folded in)."
-      }
+      "links": []
     },
     {
       "id": "RK-A.15-006",
