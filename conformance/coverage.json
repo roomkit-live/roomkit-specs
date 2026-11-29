@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "8056d548f29c869136db8755bda7fd75d96b84de2c0131e9fbab67aba158624a",
-  "corpus_sha256": "9d307501d3b98164da49ac70de878b2e10d386c7e461f67207891099128ed734",
+  "corpus_sha256": "2827f0c4e03bfca73095eb13b7816825de8fa8254405b98d99b87ffec7b94dc6",
   "python_commit": "49f123680f443c1d81841d7a194929d2f53fc03b",
-  "scenario_count": 4548,
+  "scenario_count": 4555,
   "sections": [
     {
       "section": "0",
@@ -791,7 +791,10 @@
         "ai-context/unlimited-targets-retain-first-target-formats-streaming",
         "transcoding/a-file-a-media-channel-does-not-take-reaches-it-as-its-text",
         "transcoding/a-media-channel-with-no-limit-takes-every-file-as-it-is",
-        "transcoding/rich-text-reaches-a-text-channel-as-its-plain-text"
+        "transcoding/rich-text-reaches-a-text-channel-as-its-plain-text",
+        "transports/a-platform-channel-declares-its-row-of-the-reference-capabilities",
+        "transports/a-platform-channel-declares-its-type-category-direction-and-media-types",
+        "transports/a-platform-channel-declares-its-type-s-default-capabilities"
       ]
     },
     {
@@ -979,7 +982,10 @@
         "streaming/what-a-target-s-outputs-leave-in-the-room",
         "tasks/a-failed-background-preparation-keeps-its-child-and-reports-no-task",
         "tasks/a-failed-inline-preparation-keeps-its-child-and-reports-no-task",
-        "tools/a-room-the-agent-joins-again-replays-no-tool-image"
+        "tools/a-room-the-agent-joins-again-replays-no-tool-image",
+        "transports/a-platform-channel-declares-its-row-of-the-reference-capabilities",
+        "transports/a-platform-channel-declares-its-type-category-direction-and-media-types",
+        "transports/a-platform-channel-declares-its-type-s-default-capabilities"
       ]
     },
     {
@@ -1009,11 +1015,11 @@
       "mapping": {
         "unmapped": 7
       },
-      "decided_gaps": {
-        "step": 3
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
+        "transports/a-platform-channel-declares-its-row-of-the-reference-capabilities",
+        "transports/a-platform-channel-declares-its-type-s-default-capabilities",
         "video/a-video-an-audio-video-and-a-conference-channel-bind-as-transports-of-their-media",
         "voice/a-voice-and-a-realtime-channel-bind-as-transports-of-audio-and-text"
       ]
@@ -2650,6 +2656,8 @@
         "tools/a-tool-name-no-vendor-accepts-is-refused-when-the-tool-is-defined",
         "tools/the-generation-reads-the-effort-a-hook-left",
         "tools/the-generation-reads-the-reasoning-settings-a-hook-left",
+        "transports/a-channel-with-no-sender-or-subject-hands-its-provider-none",
+        "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient",
         "turn-config/a-binding-s-reasoning-settings-read-as-the-context-reads-them",
         "turn-config/a-turn-config-sets-what-the-binding-leaves-unset",
         "turn-config/a-turn-with-no-reasoning-setting-asks-for-none",
@@ -4763,6 +4771,7 @@
         "identity/a-channel-that-names-its-senders-is-not-asked-about",
         "identity/a-member-the-host-left-pending-keeps-their-record",
         "identity/a-pending-sender-cannot-take-an-identity-s-record",
+        "identity/a-platform-channel-reading-its-senders-off-the-wire-has-them-resolved",
         "identity/a-rejection-blocks-the-message",
         "identity/a-resolver-past-its-timeout-reads-unknown",
         "identity/a-resolver-s-pending-asks-the-ambiguous-identity-hooks",
@@ -4770,6 +4779,7 @@
         "identity/a-resolver-that-challenged-holds-the-message",
         "identity/a-sender-s-own-record-names-them-on-its-channel",
         "identity/a-sender-the-room-identified-is-not-asked-about",
+        "identity/a-terminal-channel-names-its-sender-and-is-not-asked-about",
         "identity/an-ambiguous-sender-no-hook-names-is-pending",
         "identity/an-ambiguous-sender-s-hook-names-it",
         "identity/an-identified-sender-completes-its-record",
@@ -5305,7 +5315,8 @@
         "tasks/a-delegated-turn-s-returned-error-is-reported-in-its-child-room",
         "transcoding/a-long-text-is-cut-with-a-marker",
         "transcoding/a-template-reaches-a-text-channel-as-its-body",
-        "transcoding/rich-text-reaches-a-text-channel-as-its-plain-text"
+        "transcoding/rich-text-reaches-a-text-channel-as-its-plain-text",
+        "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient"
       ]
     },
     {
@@ -6402,15 +6413,17 @@
         "unmapped": 13
       },
       "decided_gaps": {
-        "step": 3
+        "step": 1
       },
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "identity/a-caller-s-message-under-the-framework-s-name-is-still-resolved",
         "identity/a-channel-that-names-its-senders-is-not-asked-about",
         "identity/a-pending-sender-cannot-take-an-identity-s-record",
+        "identity/a-platform-channel-reading-its-senders-off-the-wire-has-them-resolved",
         "identity/a-sender-s-own-record-names-them-on-its-channel",
         "identity/a-sender-the-room-identified-is-not-asked-about",
+        "identity/a-terminal-channel-names-its-sender-and-is-not-asked-about",
         "identity/an-instruction-the-host-delivers-is-not-challenged",
         "identity/an-unknown-sender-nobody-objects-to-is-processed",
         "identity/the-framework-s-own-delivery-is-not-challenged",
@@ -12567,11 +12580,14 @@
       "mapping": {
         "unmapped": 4
       },
-      "decided_gaps": {
-        "step": 3
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
-      "candidate_scenarios": []
+      "candidate_scenarios": [
+        "transports/a-channel-with-no-sender-or-subject-hands-its-provider-none",
+        "transports/a-platform-channel-declares-its-type-category-direction-and-media-types",
+        "transports/a-platform-channel-declares-its-type-s-default-capabilities",
+        "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient"
+      ]
     },
     {
       "section": "A.2",
@@ -12581,11 +12597,14 @@
       "mapping": {
         "unmapped": 5
       },
-      "decided_gaps": {
-        "step": 4
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
-      "candidate_scenarios": []
+      "candidate_scenarios": [
+        "transports/a-channel-with-no-sender-or-subject-hands-its-provider-none",
+        "transports/a-platform-channel-declares-its-type-category-direction-and-media-types",
+        "transports/a-platform-channel-declares-its-type-s-default-capabilities",
+        "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient"
+      ]
     },
     {
       "section": "A.3",
@@ -12595,11 +12614,13 @@
       "mapping": {
         "unmapped": 4
       },
-      "decided_gaps": {
-        "step": 3
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
-      "candidate_scenarios": []
+      "candidate_scenarios": [
+        "transports/a-platform-channel-declares-its-type-category-direction-and-media-types",
+        "transports/a-platform-channel-declares-its-type-s-default-capabilities",
+        "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient"
+      ]
     },
     {
       "section": "A.4",
@@ -12610,10 +12631,13 @@
         "unmapped": 6
       },
       "decided_gaps": {
-        "step": 3
+        "step": 1
       },
       "unannotated_keyword_lines": [],
-      "candidate_scenarios": []
+      "candidate_scenarios": [
+        "transports/a-platform-channel-declares-its-type-category-direction-and-media-types",
+        "transports/a-platform-channel-declares-its-type-s-default-capabilities"
+      ]
     },
     {
       "section": "A.5",
@@ -12623,11 +12647,13 @@
       "mapping": {
         "unmapped": 4
       },
-      "decided_gaps": {
-        "step": 3
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
-      "candidate_scenarios": []
+      "candidate_scenarios": [
+        "transports/a-platform-channel-declares-its-type-category-direction-and-media-types",
+        "transports/a-platform-channel-declares-its-type-s-default-capabilities",
+        "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient"
+      ]
     },
     {
       "section": "A.6",
@@ -12637,11 +12663,13 @@
       "mapping": {
         "unmapped": 6
       },
-      "decided_gaps": {
-        "step": 3
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
-      "candidate_scenarios": []
+      "candidate_scenarios": [
+        "transports/a-platform-channel-declares-its-type-category-direction-and-media-types",
+        "transports/a-platform-channel-declares-its-type-s-default-capabilities",
+        "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient"
+      ]
     },
     {
       "section": "A.7",
@@ -12652,10 +12680,14 @@
         "unmapped": 5
       },
       "decided_gaps": {
-        "step": 4
+        "step": 1
       },
       "unannotated_keyword_lines": [],
-      "candidate_scenarios": []
+      "candidate_scenarios": [
+        "transports/a-platform-channel-declares-its-type-category-direction-and-media-types",
+        "transports/a-platform-channel-declares-its-type-s-default-capabilities",
+        "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient"
+      ]
     },
     {
       "section": "A.8",
@@ -12988,10 +13020,13 @@
         "unmapped": 6
       },
       "decided_gaps": {
-        "step": 3
+        "step": 1
       },
       "unannotated_keyword_lines": [],
-      "candidate_scenarios": []
+      "candidate_scenarios": [
+        "transports/a-platform-channel-declares-its-type-category-direction-and-media-types",
+        "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient"
+      ]
     },
     {
       "section": "A.14",
@@ -13001,11 +13036,13 @@
       "mapping": {
         "unmapped": 2
       },
-      "decided_gaps": {
-        "step": 2
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
-      "candidate_scenarios": []
+      "candidate_scenarios": [
+        "identity/a-terminal-channel-names-its-sender-and-is-not-asked-about",
+        "transports/a-platform-channel-declares-its-type-category-direction-and-media-types",
+        "transports/a-platform-channel-declares-its-type-s-default-capabilities"
+      ]
     },
     {
       "section": "A.14.1",
@@ -14764,12 +14801,7 @@
       "id": "RK-6.3-003",
       "section": "6.3",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1955",
-        "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
-      }
+      "links": []
     },
     {
       "id": "RK-6.3-004",
@@ -14781,12 +14813,7 @@
       "id": "RK-6.3-005",
       "section": "6.3",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1955",
-        "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed. Python's channel of this row declares its buttons (RMK-2190)."
-      }
+      "links": []
     },
     {
       "id": "RK-6.3-006",
@@ -14798,12 +14825,7 @@
       "id": "RK-6.3-007",
       "section": "6.3",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1955",
-        "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
-      }
+      "links": []
     },
     {
       "id": "RK-6.3-008",
@@ -27447,23 +27469,13 @@
       "id": "RK-11.6-010",
       "section": "11.6",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1942",
-        "note": "Needs one of the implementation's own wire channels in the runners, which build scripted channels only (feature name transport_provider proposed)."
-      }
+      "links": []
     },
     {
       "id": "RK-11.6-011",
       "section": "11.6",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1942",
-        "note": "Needs the implementation's interactive terminal channel in the runners; roomkit-rs has none, and no feature name is proposed for it."
-      }
+      "links": []
     },
     {
       "id": "RK-11.6-012",
@@ -47621,34 +47633,19 @@
       "id": "RK-A.1-002",
       "section": "A.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1961",
-        "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
-      }
+      "links": []
     },
     {
       "id": "RK-A.1-003",
       "section": "A.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1961",
-        "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
-      }
+      "links": []
     },
     {
       "id": "RK-A.1-004",
       "section": "A.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1961",
-        "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed. The text follows Python's SMSProvider, from and timestamp optional, pinned in tests/public_api_signatures.json."
-      }
+      "links": []
     },
     {
       "id": "RK-A.1-005",
@@ -47660,34 +47657,19 @@
       "id": "RK-A.2-002",
       "section": "A.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1961",
-        "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
-      }
+      "links": []
     },
     {
       "id": "RK-A.2-003",
       "section": "A.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1961",
-        "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
-      }
+      "links": []
     },
     {
       "id": "RK-A.2-004",
       "section": "A.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1961",
-        "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed. The text follows Python's EmailProvider, from and subject optional, pinned in tests/public_api_signatures.json."
-      }
+      "links": []
     },
     {
       "id": "RK-A.2-005",
@@ -47699,45 +47681,25 @@
       "id": "RK-A.2-006",
       "section": "A.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1961",
-        "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
-      }
+      "links": []
     },
     {
       "id": "RK-A.3-002",
       "section": "A.3",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1961",
-        "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
-      }
+      "links": []
     },
     {
       "id": "RK-A.3-003",
       "section": "A.3",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1961",
-        "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
-      }
+      "links": []
     },
     {
       "id": "RK-A.3-004",
       "section": "A.3",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1961",
-        "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed. The text follows Python's provider interface, send_template(to, template_name, params?) and send_reaction(chat, sender, message_id, emoji) returning nothing, pinned in tests/public_api_signatures.json."
-      }
+      "links": []
     },
     {
       "id": "RK-A.3-005",
@@ -47749,23 +47711,13 @@
       "id": "RK-A.4-002",
       "section": "A.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1961",
-        "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
-      }
+      "links": []
     },
     {
       "id": "RK-A.4-003",
       "section": "A.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1961",
-        "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
-      }
+      "links": []
     },
     {
       "id": "RK-A.4-004",
@@ -47781,7 +47733,7 @@
       "gap": {
         "class": "step",
         "card": "RMK-1961",
-        "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
+        "note": "The platform channel of its type is built (transport_provider), but the text names sends by jid that Python's provider does not have: it implements the WhatsApp provider interface (A.3), its sends by jid its platform client's (HITL 91cb4e72)."
       }
     },
     {
@@ -47800,34 +47752,19 @@
       "id": "RK-A.5-002",
       "section": "A.5",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1961",
-        "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
-      }
+      "links": []
     },
     {
       "id": "RK-A.5-003",
       "section": "A.5",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1961",
-        "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
-      }
+      "links": []
     },
     {
       "id": "RK-A.5-004",
       "section": "A.5",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1961",
-        "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed. The text follows Python: send(event, to), the webhook parsed by a function beside the interface, pinned in tests/public_api_signatures.json."
-      }
+      "links": []
     },
     {
       "id": "RK-A.5-005",
@@ -47839,34 +47776,19 @@
       "id": "RK-A.6-002",
       "section": "A.6",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1961",
-        "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
-      }
+      "links": []
     },
     {
       "id": "RK-A.6-003",
       "section": "A.6",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1961",
-        "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
-      }
+      "links": []
     },
     {
       "id": "RK-A.6-004",
       "section": "A.6",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1961",
-        "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed. The text follows Python: send(event, to) and process_inbound, the webhook parsed by a function beside the interface, pinned in tests/public_api_signatures.json."
-      }
+      "links": []
     },
     {
       "id": "RK-A.6-005",
@@ -47890,34 +47812,19 @@
       "id": "RK-A.7-002",
       "section": "A.7",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1961",
-        "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
-      }
+      "links": []
     },
     {
       "id": "RK-A.7-003",
       "section": "A.7",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1961",
-        "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
-      }
+      "links": []
     },
     {
       "id": "RK-A.7-004",
       "section": "A.7",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1961",
-        "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed. The text differs from Python's signature (RMK-1966)."
-      }
+      "links": []
     },
     {
       "id": "RK-A.7-005",
@@ -47933,7 +47840,7 @@
       "gap": {
         "class": "step",
         "card": "RMK-1961",
-        "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
+        "note": "The platform channel of its type is built (transport_provider), and its setting reaches its provider with each send, send(event, to, fallback): an argument the text's send(event, to) does not name (HITL 2f5033f1)."
       }
     },
     {
@@ -48788,12 +48695,7 @@
       "id": "RK-A.13-002",
       "section": "A.13",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1961",
-        "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
-      }
+      "links": []
     },
     {
       "id": "RK-A.13-003",
@@ -48803,19 +48705,14 @@
       "gap": {
         "class": "step",
         "card": "RMK-1961",
-        "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
+        "note": "The platform channel of its type is built (transport_provider), but Python's declares neither rich text nor typing, which the text lists (HITL 57bf5a65)."
       }
     },
     {
       "id": "RK-A.13-004",
       "section": "A.13",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1961",
-        "note": "Its send needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed. The rest is the provider's, as Python has it: its config, its verify_signature(payload, signature) and the webhook's parsing function beside it, pinned in tests/public_api_signatures.json (roomkit.providers.telegram.TelegramConfig, roomkit.providers.telegram.TelegramProvider, roomkit.providers.telegram.parse_telegram_webhook) and checked by tests/test_public_api.py::TestPublicAPI::test_no_signature_change_breaks_a_caller; a provider proves them in its own tests, outside roomkit's conformance."
-      }
+      "links": []
     },
     {
       "id": "RK-A.13-005",
@@ -48839,23 +48736,13 @@
       "id": "RK-A.14-002",
       "section": "A.14",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1961",
-        "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
-      }
+      "links": []
     },
     {
       "id": "RK-A.14-003",
       "section": "A.14",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1961",
-        "note": "Needs one of the implementation's own transport channels or providers in the runners, which build scripted channels only; roomkit-rs has none (tier 1b), feature name transport_provider proposed."
-      }
+      "links": []
     },
     {
       "id": "RK-A.14.1-002",
