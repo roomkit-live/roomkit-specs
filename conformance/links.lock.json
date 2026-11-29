@@ -21396,6 +21396,8 @@
       "memory/a-queued-turn-keeps-its-question-out-of-compaction": "f6881896eae9e31c55cacd338e66e197bc9196d10a08569a78da161341a05743",
       "memory/a-queued-turn-keeps-its-question-out-of-the-summary": "f6881896eae9e31c55cacd338e66e197bc9196d10a08569a78da161341a05743",
       "memory/a-summarizing-memory-never-summarizes-a-returned-current-input": "f6881896eae9e31c55cacd338e66e197bc9196d10a08569a78da161341a05743",
+      "permissions/a-channel-s-turn-context-leaves-out-a-refused-row-and-one-hidden-from-it": "f6881896eae9e31c55cacd338e66e197bc9196d10a08569a78da161341a05743",
+      "permissions/a-delegated-turn-s-context-leaves-out-its-reader-s-refused-row-and-one-hidden-from-it": "f6881896eae9e31c55cacd338e66e197bc9196d10a08569a78da161341a05743",
       "permissions/a-detached-source-s-history-still-reaches-an-agent": "f6881896eae9e31c55cacd338e66e197bc9196d10a08569a78da161341a05743",
       "permissions/binding-changes-do-not-rewrite-history-visibility": "f6881896eae9e31c55cacd338e66e197bc9196d10a08569a78da161341a05743",
       "permissions/each-agent-recalls-only-its-visible-history": "f6881896eae9e31c55cacd338e66e197bc9196d10a08569a78da161341a05743",
@@ -21405,10 +21407,13 @@
       "tasks/delegate-task-hands-over-what-its-calling-agent-may-read": "f6881896eae9e31c55cacd338e66e197bc9196d10a08569a78da161341a05743"
     },
     "RK-7.5-027": {
+      "permissions/a-channel-s-turn-context-leaves-out-a-refused-row-and-one-hidden-from-it": "e5f132080ad6e3908e47de72cc0ca0ce4dc2fbec34cfe0d0cc3b042389f375a9",
+      "permissions/a-delegated-turn-s-context-leaves-out-its-reader-s-refused-row-and-one-hidden-from-it": "e5f132080ad6e3908e47de72cc0ca0ce4dc2fbec34cfe0d0cc3b042389f375a9",
       "permissions/an-agent-recalls-accepted-whispers-but-not-refused-answers": "e5f132080ad6e3908e47de72cc0ca0ce4dc2fbec34cfe0d0cc3b042389f375a9",
       "permissions/refused-messages-never-return-in-model-history": "e5f132080ad6e3908e47de72cc0ca0ce4dc2fbec34cfe0d0cc3b042389f375a9"
     },
     "RK-7.5-028": {
+      "permissions/a-channel-s-turn-context-leaves-out-a-refused-row-and-one-hidden-from-it": "46983490cc131a4e7f553a52db531dfedee57e9cc7b540372133e20142e16ddd",
       "rooms/public-timeline-keeps-its-pagination-and-audit-options": "46983490cc131a4e7f553a52db531dfedee57e9cc7b540372133e20142e16ddd",
       "store/timeline-predicates-precede-the-page-cut": "46983490cc131a4e7f553a52db531dfedee57e9cc7b540372133e20142e16ddd"
     },
@@ -21418,6 +21423,7 @@
       "permissions/model-history-withholds-deleted-text-and-keeps-live-edits": "bdfa0617047fb1437147715520b3bf0f1199bb4477ebb9ea22be7e1c6d496cb4"
     },
     "RK-7.5-030": {
+      "permissions/a-channel-s-turn-context-leaves-out-a-refused-row-and-one-hidden-from-it": "03b286503ba46bc172f569e4b487225de2fc7f5966532a81335d61624421cc40",
       "permissions/each-agent-recalls-only-its-visible-history": "03b286503ba46bc172f569e4b487225de2fc7f5966532a81335d61624421cc40"
     },
     "RK-7.5-031": {
@@ -21435,7 +21441,8 @@
       "tasks/delegate-task-hands-over-what-its-calling-agent-may-read": "116bc830402445aed571e19225cafcc7f09c68e75bc7a77079512f5b09b0efb0"
     },
     "RK-7.5-034": {
-      "hooks/a-hook-reads-the-events-no-channel-or-one-channel-sees": "4c7f3f55b53075cd700dfb1da9a455ceaebf5186316d30d88e083352da9b0199"
+      "hooks/a-hook-reads-the-events-no-channel-or-one-channel-sees": "4c7f3f55b53075cd700dfb1da9a455ceaebf5186316d30d88e083352da9b0199",
+      "permissions/a-channel-s-turn-context-leaves-out-a-refused-row-and-one-hidden-from-it": "4c7f3f55b53075cd700dfb1da9a455ceaebf5186316d30d88e083352da9b0199"
     },
     "RK-7.5-035": {
       "permissions/binding-changes-do-not-rewrite-history-visibility": "c8549e5ea7e8564205febbbd575bea8fe0601bb629a09f5bf7e30b08a4e5a730"
