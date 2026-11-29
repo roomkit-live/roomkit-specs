@@ -1635,9 +1635,9 @@
     },
     {
       "section": "A.13",
-      "sha256": "e0105fd50db14090d24efcefcd4fcb424cd5e420507cd37cbe4debe38315ccf5",
+      "sha256": "7678442c159e49d67ec712ea3fcb6d2d766927fa8247f3cc88a3720e3ffb7bd1",
       "classification": "normative",
-      "review": "Source inventory: Telegram Channel, split to one obligation per unit (RMK-1959) by closing and reopening the code block: the channel's type, category, direction and media types; its default capabilities; the bot provider; the recipient key telegram_chat_id, written as a string; the chat key chat_id; delivery through the platform's bot API. All must where an implementation offers the channel. Every unit carries its level. Vendor cleanup (RMK-1991): delivery names the platform's bot API, not its methods. Amended from Python by lot X2b (RMK-2233, probes of lot S0, HITL 3990944a): the provider's config holds bot_token and webhook_secret, beside verify_signature(payload, signature) and send(event, to), and the webhook is parsed by a function beside the provider (RK-A.13-004)."
+      "review": "Source inventory: Telegram Channel, split to one obligation per unit (RMK-1959) by closing and reopening the code block: the channel's type, category, direction and media types; its default capabilities; the bot provider; the recipient key telegram_chat_id, written as a string; the chat key chat_id; delivery through the platform's bot API. All must where an implementation offers the channel. Every unit carries its level. Vendor cleanup (RMK-1991): delivery names the platform's bot API, not its methods. Amended from Python by lot X2b (RMK-2233, probes of lot S0, HITL 3990944a): the provider's config holds bot_token and webhook_secret, beside verify_signature(payload, signature) and send(event, to), and the webhook is parsed by a function beside the provider (RK-A.13-004). Amended from Python by lot X5 (RMK-2275, HITL ca5e5cd5): the default capabilities' rich text is the platform's own formatting, which the provider renders (RK-A.13-003)."
     },
     {
       "section": "A.14",

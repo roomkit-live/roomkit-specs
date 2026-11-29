@@ -26586,11 +26586,11 @@ TelegramChannel
 ├── media_types: [TEXT, RICH, MEDIA, AUDIO, VIDEO, LOCATION]
 ```
 <!-- /rfc -->
-<!-- rfc: {"id": "RK-A.13-003", "kind": "structural", "applies": "§A.13 Telegram Channel, where an implementation offers one (Level 2, §26.3): its default capabilities: max_length the platform's limit (stated in the implementation's documentation), rich text (an HTML subset), buttons (inline keyboards), edit, delete and typing supported. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+<!-- rfc: {"id": "RK-A.13-003", "kind": "structural", "applies": "§A.13 Telegram Channel, where an implementation offers one (Level 2, §26.3): its default capabilities: max_length the platform's limit (stated in the implementation's documentation), rich text (the platform's own formatting, which the provider renders), buttons (inline keyboards), edit, delete and typing supported. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 ```
 ├── capabilities:
 │   ├── max_length: int (the platform's limit, in the implementation's documentation)
-│   ├── supports_rich_text: true (HTML subset)
+│   ├── supports_rich_text: true (the platform's own formatting, which the provider renders)
 │   ├── supports_buttons: true (inline keyboards)
 │   ├── supports_edit: true
 │   ├── supports_delete: true
