@@ -9625,7 +9625,8 @@
       "discussion/asking-about-a-strategy-not-stored-with-the-room-is-refused": "b177bc39d0ed0172820cf04620aeda3c1097c1919190b445006401f3326fcb96"
     },
     "RK-19.7-069": {
-      "realtime/a-handoff-in-one-room-leaves-another-room-s-session-and-a-later-one-the-channel-s-voice": "51f93cda290c8e3a66b462cb85d6b9dab0f36f926b397d0010df9fae32e16733"
+      "realtime/a-handoff-in-one-room-leaves-another-room-s-session-and-a-later-one-the-channel-s-voice": "51f93cda290c8e3a66b462cb85d6b9dab0f36f926b397d0010df9fae32e16733",
+      "voice/a-pipeline-s-agents-speak-with-their-own-voices-in-every-room-its-voice-channel-serves": "51f93cda290c8e3a66b462cb85d6b9dab0f36f926b397d0010df9fae32e16733"
     },
     "RK-19.7-070": {
       "orchestration/installs-and-turns-leave-a-binding-the-supervisor-shares-as-it-was": "312675ba49d32b58816a0701515391a735a1375849c19f33eb4df7a9dd451541"
@@ -9670,6 +9671,7 @@
       "orchestration/a-pipeline-s-router-hooks-its-room-at-minus-100": "db459d6bd24bc29794528858fe9aa5a3be6a83aa9e5149e4e7346759baf0ac5b"
     },
     "RK-19.7.1-009": {
+      "voice/a-pipeline-s-agents-speak-with-their-own-voices-in-every-room-its-voice-channel-serves": "d9658c611ca1d5d52b40ca9b0cfdf0b8d70ba9a76d4843726bbc487b2dd8a6e1",
       "voice/a-pipeline-s-voice-channel-speaks-each-agent-with-the-agent-s-voice": "d9658c611ca1d5d52b40ca9b0cfdf0b8d70ba9a76d4843726bbc487b2dd8a6e1"
     },
     "RK-19.7.1-010": {
