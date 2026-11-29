@@ -193,7 +193,9 @@ room callbacks of the setup are not compared.
   when absent), and `identity_timeout_ms` (§11.5, the implementation's
   default when absent); and `delivery_backend`, the in-memory delivery
   backend (§22.2) the kit is built and started with, its `retry_delay_ms`,
-  `max_retry_delay_ms`, `max_queue_size` and `max_dead_letter_size`: a
+  `max_retry_delay_ms`, `max_queue_size` and `max_dead_letter_size`, and
+  with `redelivers_acknowledged: true`, delivering each item once more after
+  its worker acknowledged it, as an at-least-once queue may (§22.1): a
   runner's idle wait then waits for its queue, its items waiting out a
   retry and those its worker holds, until a `close` call closes the kit and
   stops its worker; and `delivery_strategy`, the kit's own
@@ -259,7 +261,11 @@ room callbacks of the setup are not compared.
   `RuntimeError`, roomkit-rs's `StoreError::Unavailable`), or `integrator`,
   a store the kit's close leaves open, as a pool the integrator handed in; a
   `store.<operation>` call reaches it before the kit's close and after it,
-  and the runner's own reads once the steps ran read what it holds; and `realtime`,
+  and the runner's own reads once the steps ran read what it holds; and
+  `store_voice_reservations: false`, the kit built over the run's store
+  wrapped so that it lacks the voice delivery operations (§14.1, §22.1), each
+  raising the implementation's not-supported failure, as a store without that
+  capability, every other operation the store's own; and `realtime`,
   the kit built with the implementation's in-memory realtime backend (§8.4):
   `max_queue_size`, the bound of each subscription's queue (the
   implementation's default, 100, when absent), and `publish_gate`, a gate
@@ -703,9 +709,20 @@ A `realtime_voice` channel with `realtime: {}` hosts a speech-to-speech
 model over a simulated provider and transport (§12.4). A step starts its
 session. Its handle stays available after the session ends so the provider
 can issue a late callback. The fixture starts at most one session per room
-on a channel: another `realtime.start` names another room, and the steps
-address the channel's first session, but for `realtime.reconfigure` and
-`realtime.audio`, which may name another's room.
+on a channel, unless its starts name their sessions: a `realtime.start` with
+`session_id` gives its session that name, and another start in a room where
+the channel has a session needs a name of its own, so that one room holds
+several sessions of a channel (§22.1). Otherwise another `realtime.start`
+names another room. The steps address the channel's first session, but for
+`realtime.reconfigure` and `realtime.audio`, which may name another's room,
+and `realtime.end`, which may name a session. A session's name stands for its
+id wherever a step names a session (`deliver`'s `session_id`, the voice
+delivery calls of Calls on the store), and its id reads as its name wherever a
+result shows it (Normalization). A `realtime.*` call on a realtime voice
+channel may name a `kit`: it then addresses the channel that process holds
+(`setup.processes`). Each process holds a fixture of its own of each realtime
+channel, made anew at its `restart_process`, and a name keeps naming its
+session's id across the restart.
 Under `realtime.tools`, each tool name maps to its handler script, and the
 channel declares the tool with its `parameters`, the JSON schema of its
 arguments (`{"type": "object", "properties": {}}` when absent), its name as
@@ -777,6 +794,15 @@ The provider's traits and its scripted answers are members of `realtime` too:
   a provider that reports nothing. Absent, it reports `sent`. A provider that
   reports `not_sent` submitted nothing: `realtime.read`'s `injections` leaves
   its text out.
+- `inject_script` scripts the provider's successive `inject_text` calls, in
+  place of `inject_result` (§22.1): the n-th call takes the n-th answer, the
+  last repeating. An answer holds at its optional `gate` first, the text
+  received, until a step opens it; it then returns its `result`, a
+  VoiceInjectionResult written as `inject_result` writes one (`sent` when
+  absent), or, with `fails`, raises with that message, a failure that proves
+  nothing of the text's submission. `injections` leaves out the text of a call
+  that raised, or that a step's cancellation cut while it held; `inject_calls`
+  lists every call.
 - `submit_gate`: the provider's submission of a tool result holds at that
   gate, nothing sent yet, until a step opens it. `submit_error`: the
   submission then fails with that message, nothing sent.
@@ -1655,9 +1681,9 @@ run's own kit when absent.
 | `voice.play` | `channel_id`, `participant_id`, `audio` (base64 of a WAV file), optional `text` | the channel's `play` of the file to the participant's session, awaiting playback (§12.2) |
 | `voice.list_voices` | `channel_id`, optional `language`, `gender` and `query` | the channel's TTS's `list_voices` with those filters; the result's `voices`, each `id`, `name`, `language`, `gender` and `description`, in order (§12.2) |
 | `voice.synthesize_dialogue` | `channel_id`, `turns` (each `speaker` and `text`), `voices` (a voice id per speaker) | the channel's TTS's `synthesize_dialogue`; the result's `transcript` (§12.2) |
-| `realtime.start` | `channel_id`, `room_id`, `participant_id`, optional `tools`: the names of the session's own tools, which it opens with, each declared as the channel's tools are, its handler script the channel's tool of that name, optional `system_prompt` and `voice`, the session's own, which it opens with, optional `gate` and `fail` (Scripted realtime sessions), and optional `capture_since`, a mark `capture.mark` named, passed in the session's metadata (Scripted capture sources) | opens the realtime session (`start_session`) |
-| `realtime.end` | `channel_id` | ends the session |
-| `realtime.read` | `channel_id`, optional `stages` (stage names) and `calls` (call names) | the provider's `injections` (text, role, silent) and `results` (call_id, result), and the tool `handlers` (name, outcome of `returned`, `interrupted` or `raised`), in observation order; `declared`, one entry per declaration of the session's tools to the provider, its connection and then each reconfiguration that declares tools, in order, each naming every tool it declares by its position; with a scripted backend, `backend_requests`, each request it was handed, in order (`delegation_id`, `first`, `session` (`room_id`, `participant_id`), `transcript` (each line `role`, `text`), `participant_role`, `tools` naming each tool offered by its position, `unavailable` naming each tool not offered with the refusal its call reads), and `backend_calls`, each of its calls once it returned, in that order (`name`, `text`, and through `execute_tool_call` `is_error` and `refused`), a call cut before it returned as `{name, cut: true}`; `provider_audio`, the base64 chunks the provider received (its `send_audio`), in order; `transport_audio`, the base64 chunks the transport received (its `send_audio`), in order; `input_muted`, each mute or unmute the transport's input received (its `set_input_muted`), in order; `connects`, one entry per connect the provider was asked, in order: `server_vad`, and the session's `room_id` and the `system_prompt` and `voice` it was connected with; `stages`, each call the pipeline's scripted stages received, in order, only those of the named stages and calls when `stages` or `calls` is given; `reconfigures`, one entry per reconfiguration the provider was asked, in order: the session's `room_id` and the `system_prompt` and `voice` it was asked; `provider_calls`, each call the provider received of `interrupt`, `truncate_audio`, `send_activity_start`, `send_activity_end` and `disconnect`, in order, as `{call}`, a truncation with its `audio_end_ms`; `transport_calls`, each call the transport received of `interrupt` and `disconnect`, in order, as `{call}`; `delegation_outputs`, each output the provider received for a delegation (its `submit_delegation_output`), in order: `delegation_id`, `text`, `spoken`; `last_usage`, the first session's `last_usage`, null while it holds nothing; `usage_reports`, each call of the channel's `on_usage` callback, in order: `session` (`room_id`, `participant_id`) and `usage`, the map it was handed; `state`, the state of the session the steps address (`connecting`, `active`, `paused` or `ended`, §12.2), null before any start |
+| `realtime.start` | `channel_id`, `room_id`, `participant_id`, optional `tools`: the names of the session's own tools, which it opens with, each declared as the channel's tools are, its handler script the channel's tool of that name, optional `system_prompt` and `voice`, the session's own, which it opens with, optional `gate` and `fail` (Scripted realtime sessions), and optional `capture_since`, a mark `capture.mark` named, passed in the session's metadata (Scripted capture sources), and optional `session_id`, the name the steps give the session (Scripted realtime sessions) | opens the realtime session (`start_session`) |
+| `realtime.end` | `channel_id`, optional `session_id` (a session a start named, the channel's first when absent) | ends the session |
+| `realtime.read` | `channel_id`, optional `stages` (stage names) and `calls` (call names) | the provider's `injections` (text, role, silent, and `session_id`, the id of the session it reached) and `results` (call_id, result), and the tool `handlers` (name, outcome of `returned`, `interrupted` or `raised`), in observation order; `inject_calls`, each call the provider's `inject_text` received, in order, whatever it answered or raised, a call still held included: `session_id` and `text`; `declared`, one entry per declaration of the session's tools to the provider, its connection and then each reconfiguration that declares tools, in order, each naming every tool it declares by its position; with a scripted backend, `backend_requests`, each request it was handed, in order (`delegation_id`, `first`, `session` (`room_id`, `participant_id`), `transcript` (each line `role`, `text`), `participant_role`, `tools` naming each tool offered by its position, `unavailable` naming each tool not offered with the refusal its call reads), and `backend_calls`, each of its calls once it returned, in that order (`name`, `text`, and through `execute_tool_call` `is_error` and `refused`), a call cut before it returned as `{name, cut: true}`; `provider_audio`, the base64 chunks the provider received (its `send_audio`), in order; `transport_audio`, the base64 chunks the transport received (its `send_audio`), in order; `input_muted`, each mute or unmute the transport's input received (its `set_input_muted`), in order; `connects`, one entry per connect the provider was asked, in order: `server_vad`, and the session's `session_id` and `room_id` and the `system_prompt` and `voice` it was connected with; `stages`, each call the pipeline's scripted stages received, in order, only those of the named stages and calls when `stages` or `calls` is given; `reconfigures`, one entry per reconfiguration the provider was asked, in order: the session's `session_id` and `room_id` and the `system_prompt` and `voice` it was asked; `provider_calls`, each call the provider received of `interrupt`, `truncate_audio`, `send_activity_start`, `send_activity_end` and `disconnect`, in order, as `{call}`, a truncation with its `audio_end_ms`; `transport_calls`, each call the transport received of `interrupt` and `disconnect`, in order, as `{call}`; `delegation_outputs`, each output the provider received for a delegation (its `submit_delegation_output`), in order: `delegation_id`, `text`, `spoken`; `last_usage`, the first session's `last_usage`, null while it holds nothing; `usage_reports`, each call of the channel's `on_usage` callback, in order: `session` (`room_id`, `participant_id`) and `usage`, the map it was handed; `state`, the state of the session the steps address (`connecting`, `active`, `paused` or `ended`, §12.2), null before any start |
 | `realtime.set_state` | `channel_id`, `state` (`connecting`, `active`, `paused` or `ended`) | sets the state of the session the steps address, as the integrator sets it: on the session itself (§12.2) |
 | `realtime.inject` | `channel_id`, `text`, `role` | injects the text into the live session |
 | `realtime.tool_call` | `channel_id`, `call_id`, `name`, optional `arguments`, or optional `arguments_text`, the arguments as the model wrote them, which the provider reads as a provider reads its wire (§12.4): text that reads as an object is that object, any other text reaches the channel as text | the provider issues the call |
@@ -1719,7 +1745,7 @@ run's own kit when absent.
 | `unregister_channel` | `channel_id` | null |
 | `register_hook` | `hook` (as in the setup) | null |
 | `process_delivery_status` | `status` (a DeliveryStatus: `room_id`, `channel_id`, `provider`, `message_id`, `status`, `recipient`, `sender`, `error_code`, `error_message`, `timestamp`, `raw`) | null |
-| `deliver` | `room_id`, `content` (a text), `channel_id`, `strategy` (`immediate`, `wait_for_idle`, `queued`), `metadata`, `addressed_to`, `idempotency_key`, `session_id`, `chain_depth`, `instruction` (§22.1); with `strategy` `wait_for_idle` or `queued`, optional `buffer_ms` and `playback_timeout_ms`, and with `queued`, optional `separator`, which build the call's strategy as `setup.kit.delivery_strategy` builds the kit's, each the implementation's default when absent: a strategy of the call's own, which no other call shares; with no `strategy`, the kit's own (`setup.kit.delivery_strategy`, `Immediate` when absent); optional `kit` | a DeliveryOutcome: `status`, `reason`, `delivery_item_id`, `event_id`, `duplicate`, `unavailable_targets`, `session_ids`, `session_outcomes`, `error`, `turn_complete` |
+| `deliver` | `room_id`, `content` (a text), `channel_id`, `strategy` (`immediate`, `wait_for_idle`, `queued`), `metadata`, `addressed_to`, `idempotency_key`, `session_id` (a name a `realtime.start` gave stands for its session's id), `chain_depth`, `instruction` (§22.1); with `strategy` `wait_for_idle` or `queued`, optional `buffer_ms` and `playback_timeout_ms`, and with `queued`, optional `separator`, which build the call's strategy as `setup.kit.delivery_strategy` builds the kit's, each the implementation's default when absent: a strategy of the call's own, which no other call shares; with no `strategy`, the kit's own (`setup.kit.delivery_strategy`, `Immediate` when absent); optional `kit` | a DeliveryOutcome: `status`, `reason`, `delivery_item_id`, `event_id`, `duplicate`, `unavailable_targets`, `session_ids`, `session_outcomes`, `error`, `turn_complete` |
 | `tool_context.read` | none: the per-call tool context's accessors, read by the runner where the call runs, outside every turn and tool call (§21.4): a host's direct call | `room_id`, `room`, `actor_id`, `allowed_names`, `call`, `chain_depth`, `requester`, `response_metadata` and `turn_host`, what `current_tool_room_id()`, `current_tool_room()`, `current_tool_actor_id()`, `current_tool_allowed_names()`, `current_tool_call()`, `current_tool_chain_depth()`, `current_tool_requester()`, `current_response_metadata()` and `current_turn_host()` answer: each null where it answers its empty value, `chain_depth` 0; any other value as the runner reads it: `room` the room's id, `allowed_names` its names sorted, `call` the call's id, `response_metadata` the record's keys and values, `turn_host` true |
 | `delivery_backend.get_queue_depth` | none: the kit's in-memory delivery backend (`setup.kit.delivery_backend`), read once the kit closed too (§22.2) | its `get_queue_depth()`: how many items it holds pending, those waiting out a retry included |
 | `delivery_backend.dequeue` | `batch_size` (1 by default) and `timeout_ms` (5000 by default): the kit's in-memory delivery backend's `dequeue`, for a worker of the runner's own, once the kit closed too (§22.2) | the items it claims, up to `batch_size`, waiting up to `timeout_ms` for a first one, in order, each `{id, room_id, content}`: an item the kit's worker held queued again at its close is claimed as any other |
@@ -2279,6 +2305,9 @@ store it ships that needs no server.
 | `store.add_task`, `store.update_task` | `task` | the task |
 | `store.get_task` | `task_id` | the task, or null |
 | `store.list_tasks` | `room_id`, `status` | the tasks |
+| `store.get_voice_delivery` | `room_id`, `channel_id`, `session_id`, `idempotency_key`: the identity of a keyed voice injection (§22.1), whose key the runner makes as the implementation does | the reservation, or null |
+| `store.claim_voice_delivery` | `record` | the reservation the store holds for the record's identity once the claim ran |
+| `store.complete_voice_delivery` | `record` | whether the store took the record's outcome |
 | `store.put_verification` | `verification` | the verification |
 | `store.get_verification` | `identity_id`, `organization_id` | the verification, or null |
 | `store.list_verifications_in_force` | none | the verifications |
@@ -2310,7 +2339,12 @@ each reading every room when absent. A task's template is completed with an
 `channel_id` given, with an `id` and a `created_at`. A
 verification and a verification request (§11.7.1, §11.7.2), and an
 identity (§5.6), as `setup.identities` takes it, are taken as written, with
-their records' defaults. An
+their records' defaults. A voice delivery record (§14.1) is written
+`room_id`, `channel_id`, `session_id`, `idempotency_key`, `content_hash`,
+`attempt_id`, `created_at` and `outcome` (a DeliveryOutcome, null while the
+attempt is unresolved); its template is completed with a fresh `attempt_id`
+and a `created_at` of now when it leaves them out, and a session a
+`realtime.start` named stands for its id there. An
 index a store call returns is the store's: the scenarios of `store/` write
 no lifecycle record, so it reads as normalized.
 
@@ -2555,6 +2589,8 @@ the RFC leaves to each implementation:
   removed) is `$e1`, `$e2`... in the order the step outcomes, then the
   framework events, show it first. Participant, identity and voice session IDs supplied by the
   scenario are kept as written, and so are the ids of the voices a TTS catalog lists, and a recording's id in its `recording_started` and `recording_stopped` events, which its recorder names.
+  A realtime session's id reads as the name its `realtime.start` gave it,
+  wherever it appears, an object's key included.
 - **Human-input requests** are `$p1`, `$p2`... wherever their id appears, in
   the order the run first showed them.
 - **Instants** (an RFC 3339 string) are `@1`, `@2`... by their order among the
@@ -2646,7 +2682,7 @@ failure.
 | `store_failed` | A store operation that failed, as a store fault (`store_fault`) makes it fail, or as a store the kit closed refuses it (`store_owner`), the store's own failure, which the call is handed (§14.1) | the store fault's error, raised as it is | `RoomKitError::Store` |
 | `channel_close_failed` | The kit's close once one or more of its channels failed to close, raised once the rest of its shutdown ran, and the same failure answered to every later close (§12.10.4) | `ExceptionGroup` from `RoomKit.close` | `RoomKitError::ExceptionGroup` |
 | `language_override_unsupported` | A session's STT language chosen on a voice channel whose recognizer reports `supports_language_override = false`, refused so that no language reaches it (§12.2) | `RuntimeError` from `VoiceChannel.set_stt_language` | — (no voice) |
-| `not_supported` | A method the voice transport, the TTS or the video of a combined transport does not support: a digit sent through a transport that does not declare `dtmf_signaling` (§12.3.6), a dialogue asked of a TTS whose `max_dialogue_speakers` is 0 (§12.2), a session asked of the `video` facet, which creates none (§12.8.3) | `NotImplementedError` from `VoiceChannel.send_dtmf`, `TTSProvider.synthesize_dialogue` or `CallVideoBackend.connect` | — (no voice) |
+| `not_supported` | A method the voice transport, the TTS or the video of a combined transport does not support: a digit sent through a transport that does not declare `dtmf_signaling` (§12.3.6), a dialogue asked of a TTS whose `max_dialogue_speakers` is 0 (§12.2), a session asked of the `video` facet, which creates none (§12.8.3); a voice delivery operation of a store without that capability (§14.1) | `NotImplementedError` from `VoiceChannel.send_dtmf`, `TTSProvider.synthesize_dialogue`, `CallVideoBackend.connect` or a store's `get_voice_delivery`, `claim_voice_delivery` or `complete_voice_delivery` | — (no voice) |
 | `capability_missing` | A conference operation that needs a capability the backend, or the channel's configuration, lacks: an end-to-end encrypted room asked of a backend without the E2EE capability (§12.10.2), a bot asked of a channel configured with nothing to consume or say (§12.10.4) | `ConferenceCapabilityError` | — (no conference) |
 | `session_ended` | A digit sent on a voice session that ended (§12.3.6); a state set on a session that ended, which only its renegotiation leaves (§12.2) | `RuntimeError` from `VoiceChannel.send_dtmf`, `Cannot send DTMF on ended session …`; `VoiceSessionEndedError` | — (no voice) |
 | `bridge_full` | A join to a room whose bridge holds `max_participants` sessions already: a voice join, refused before the session is bound (§12.7.2), a video join (§12.8.9) | `RuntimeError` from `RoomKit.join`, `Room … has reached max bridge participants (…)` | — (no voice or video) |

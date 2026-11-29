@@ -335,6 +335,16 @@
     "realtime_session": {
       "type": "object",
       "additionalProperties": false,
+      "allOf": [
+        {
+          "not": {
+            "required": [
+              "inject_result",
+              "inject_script"
+            ]
+          }
+        }
+      ],
       "properties": {
         "full_duplex": {
           "type": "boolean"
@@ -376,6 +386,62 @@
               }
             }
           ]
+        },
+        "inject_script": {
+          "description": "The provider's successive inject_text calls, in place of inject_result (\u00a722.1): the n-th call takes the n-th answer, the last repeating. An answer holds at its gate first, the text received, then returns its result (sent when absent), or with fails raises with that message, a failure that proves nothing of the text's submission.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "not": {
+              "required": [
+                "result",
+                "fails"
+              ]
+            },
+            "properties": {
+              "gate": {
+                "type": "string"
+              },
+              "result": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "status"
+                    ],
+                    "properties": {
+                      "status": {
+                        "enum": [
+                          "sent",
+                          "not_sent",
+                          "unknown"
+                        ]
+                      },
+                      "reason": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "retryable": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                ]
+              },
+              "fails": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
         },
         "submit_gate": {
           "type": "string"
@@ -901,6 +967,10 @@
                 "max_dead_letter_size": {
                   "type": "integer",
                   "minimum": 1
+                },
+                "redelivers_acknowledged": {
+                  "description": "The backend delivers each item once more after its worker acknowledged it, as an at-least-once queue may (\u00a722.1, \u00a722.2).",
+                  "const": true
                 }
               }
             },
@@ -1175,6 +1245,10 @@
                 "kit",
                 "integrator"
               ]
+            },
+            "store_voice_reservations": {
+              "description": "false: the kit built over the run's store wrapped so that it lacks the voice delivery operations (\u00a714.1, \u00a722.1), each raising the implementation's not-supported failure, as a store without that capability; every other operation the store's own.",
+              "const": false
             },
             "realtime": {
               "description": "The kit built with the implementation's in-memory realtime backend (\u00a78.4).",
@@ -3682,6 +3756,9 @@
             "store.get_task",
             "store.update_task",
             "store.list_tasks",
+            "store.get_voice_delivery",
+            "store.claim_voice_delivery",
+            "store.complete_voice_delivery",
             "process_delivery_status",
             "process_webhook",
             "status.post",
@@ -3855,7 +3932,7 @@
           ]
         },
         "kit": {
-          "description": "The process of `setup.processes` the call runs on; the run's own kit when absent. Taken by `process_inbound`, `create_room`, `recording.start`, `attach_channel`, `deliver`, `add_room_hook`, `subscribe_room`, `publish_typing`, `steer`, `agent_presence`, `install_strategy`, `uninstall_strategy`, `claim_room_strategy`, `room_strategy`, `room_strategy_is_current`, `speak_queue`, `listen_only`, `talk_again`, `enter`, `request_verification`, `complete_verification` and `close`.",
+          "description": "The process of `setup.processes` the call runs on; the run's own kit when absent. Taken by `process_inbound`, `create_room`, `recording.start`, `attach_channel`, `deliver`, `add_room_hook`, `subscribe_room`, `publish_typing`, `steer`, `agent_presence`, `install_strategy`, `uninstall_strategy`, `claim_room_strategy`, `room_strategy`, `room_strategy_is_current`, `speak_queue`, `listen_only`, `talk_again`, `enter`, `request_verification`, `complete_verification`, `close`, and the `realtime.*` calls on a realtime voice channel, which address the channel that process holds.",
           "$ref": "#/$defs/label"
         }
       },
@@ -7135,6 +7212,11 @@
               "capture_since": {
                 "description": "A mark capture.mark named, passed in the session's metadata (\u00a712.12).",
                 "type": "string"
+              },
+              "session_id": {
+                "description": "The name the steps give the session; another start in the same room needs a name of its own.",
+                "type": "string",
+                "minLength": 1
               }
             }
           }
@@ -7154,6 +7236,11 @@
             "properties": {
               "channel_id": {
                 "type": "string"
+              },
+              "session_id": {
+                "description": "A session a realtime.start named; the channel's first when absent.",
+                "type": "string",
+                "minLength": 1
               }
             }
           }
@@ -11901,6 +11988,9 @@
         "get_task",
         "list_tasks",
         "update_task",
+        "get_voice_delivery",
+        "claim_voice_delivery",
+        "complete_voice_delivery",
         "add_observation",
         "list_observations"
       ]
@@ -14549,6 +14639,150 @@
             "required": [
               "room_id"
             ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "store.get_voice_delivery"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "room_id",
+              "channel_id",
+              "session_id",
+              "idempotency_key"
+            ],
+            "properties": {
+              "room_id": {
+                "type": "string"
+              },
+              "channel_id": {
+                "type": "string"
+              },
+              "session_id": {
+                "type": "string"
+              },
+              "idempotency_key": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "store.claim_voice_delivery"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "record"
+            ],
+            "properties": {
+              "record": {
+                "description": "A voice delivery record (\u00a714.1), a template: its attempt_id and created_at fresh when it leaves them out.",
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "room_id",
+                  "channel_id",
+                  "session_id",
+                  "idempotency_key",
+                  "content_hash"
+                ],
+                "properties": {
+                  "room_id": {
+                    "type": "string"
+                  },
+                  "channel_id": {
+                    "type": "string"
+                  },
+                  "session_id": {
+                    "type": "string"
+                  },
+                  "idempotency_key": {
+                    "type": "string"
+                  },
+                  "content_hash": {
+                    "type": "string"
+                  },
+                  "attempt_id": {
+                    "type": "string"
+                  },
+                  "created_at": {
+                    "type": "string"
+                  },
+                  "outcome": {
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "store.complete_voice_delivery"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "record"
+            ],
+            "properties": {
+              "record": {
+                "description": "A voice delivery record (\u00a714.1), a template: its attempt_id and created_at fresh when it leaves them out.",
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "room_id",
+                  "channel_id",
+                  "session_id",
+                  "idempotency_key",
+                  "content_hash",
+                  "attempt_id",
+                  "outcome"
+                ],
+                "properties": {
+                  "room_id": {
+                    "type": "string"
+                  },
+                  "channel_id": {
+                    "type": "string"
+                  },
+                  "session_id": {
+                    "type": "string"
+                  },
+                  "idempotency_key": {
+                    "type": "string"
+                  },
+                  "content_hash": {
+                    "type": "string"
+                  },
+                  "attempt_id": {
+                    "type": "string"
+                  },
+                  "created_at": {
+                    "type": "string"
+                  },
+                  "outcome": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
           }
         },
         {
