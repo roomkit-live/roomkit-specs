@@ -21442,8 +21442,9 @@ revision inside the next, and never without the task.
 <!-- /rfc -->
 <!-- rfc: {"id": "RK-19.7-022", "kind": "behavior", "applies": "A room-specific strategy install or turn preserves the shared agent or channel's tools, handler, event handling and prompt.", "level": "must"} -->
 No install and no turn writes into the shared agent or channel on behalf of
-one room: not its tools, its handler, its handling of events, its prompt, <!-- /rfc --><!-- rfc: {"id": "RK-19.7-069", "kind": "behavior", "applies": "Voice feature: a room-specific strategy install or turn preserves the shared agent or channel's voice.", "level": "must"} -->its
-voice, <!-- /rfc --><!-- rfc: {"id": "RK-19.7-070", "kind": "behavior", "applies": "A room-specific strategy install or turn preserves a binding the agent or channel shares across rooms.", "level": "must"} -->nor a binding it shares. A write made for one room is read by every
+one room: not its tools, its handler, its handling of events, its prompt, <!-- /rfc --><!-- rfc: {"id": "RK-19.7-069", "kind": "behavior", "applies": "Voice feature: a room-specific strategy install or turn preserves the shared agent or channel's voice; an agent's own voice in a voice channel's map is no room's.", "level": "must"} -->its
+voice (an agent's own voice in a voice channel's map is no room's, Section
+19.7.1), <!-- /rfc --><!-- rfc: {"id": "RK-19.7-070", "kind": "behavior", "applies": "A room-specific strategy install or turn preserves a binding the agent or channel shares across rooms.", "level": "must"} -->nor a binding it shares. A write made for one room is read by every
 other room the object serves, which would answer, or refuse, another room's
 user with this room's configuration. <!-- /rfc --><!-- rfc: {"id": "RK-19.7-023", "kind": "behavior", "applies": "Installing a strategy in a second room does not duplicate the tools declared in either room.", "level": "must"} -->Installing a strategy in a second room
 MUST NOT declare a tool twice in a room. <!-- /rfc --><!-- rfc: {"id": "RK-19.7-024", "kind": "behavior", "applies": "Running-work flags belong to their room.", "level": "must"} -->A flag it keeps while work runs for a
@@ -21547,9 +21548,11 @@ and its phase, <!-- /rfc --><!-- rfc: {"id": "RK-19.7.1-008", "kind": "behavior"
 priority -100.
 
 <!-- /rfc -->
-<!-- rfc: {"id": "RK-19.7.1-009", "kind": "behavior", "applies": "Voice feature: a named voice channel uses the pipeline agents' voices as its voice map.", "level": "must"} -->
+<!-- rfc: {"id": "RK-19.7.1-009", "kind": "behavior", "applies": "Voice feature: a named voice channel uses the pipeline agents' own voices as its voice map in every room it serves, set by an install and left by its uninstall.", "level": "must"} -->
 On a voice channel the strategy names, the agents' voices are the channel's
-voice map, <!-- /rfc --><!-- rfc: {"id": "RK-19.7.1-010", "kind": "behavior", "applies": "Voice feature: a room-installed pipeline configured to greet on handoff greets with its newly active agent.", "level": "must"} -->and a handoff in a room the strategy runs MAY greet with the
+voice map in every room the channel serves (each agent's own voice, no room's
+configuration: an install in one room sets it for every room, and its
+uninstall leaves it), <!-- /rfc --><!-- rfc: {"id": "RK-19.7.1-010", "kind": "behavior", "applies": "Voice feature: a room-installed pipeline configured to greet on handoff greets with its newly active agent.", "level": "must"} -->and a handoff in a room the strategy runs MAY greet with the
 agent it made active <!-- /rfc --><!-- rfc: {"id": "RK-19.7.1-011", "kind": "behavior", "applies": "Voice feature: a greeting provided by a pipeline handoff follows the farewell and uses only the calling room's hooks.", "level": "must"} -->(a farewell spoken first), through hooks of that room
 only. <!-- /rfc --><!-- rfc: {"id": "RK-19.7.1-012", "kind": "behavior", "applies": "Realtime voice feature: a room-installed pipeline refuses a realtime voice channel.", "level": "must"} -->A realtime voice channel is refused: its sessions' configuration and
 the handoff it serves are the channel's, for every room, as

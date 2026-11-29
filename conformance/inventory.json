@@ -1257,15 +1257,15 @@
     },
     {
       "section": "19.7",
-      "sha256": "3ee887f02ac3c76ce6a85ad3cceed0cc88c7b9a1d3de736b9a5375b3918f6e67",
+      "sha256": "e652932edf48f21adeca34656758c573fcf7326b5bc660c7469b02344a652b2f",
       "classification": "normative",
-      "review": "The recommended strategy helpers, room-specific installation and model input framing, lifecycle and stored strategy ownership are individually scoped. Realtime-specific declarations and ownership are distinguished from agent turns."
+      "review": "The recommended strategy helpers, room-specific installation and model input framing, lifecycle and stored strategy ownership are individually scoped. Realtime-specific declarations and ownership are distinguished from agent turns. RK-19.7-069 names an agent's own voice in a voice channel's map as no room's (Section 19.7.1, HITL 17c449c2)."
     },
     {
       "section": "19.7.1",
-      "sha256": "2dcf266bccefd8bbf6deed952751c8a6f2baf36407db4b3486d3dcf938c0d432",
+      "sha256": "45bbd43ab051215303bb74f3009b7b8a9d7bef3bcd98db25a26ae5c9089831d2",
       "classification": "normative",
-      "review": "Pipeline routing, entry state, hook registration and the named voice channel are separated. The host-selected voice greeting and the refusal of a realtime voice channel have their own conditions."
+      "review": "Pipeline routing, entry state, hook registration and the named voice channel are separated. The host-selected voice greeting and the refusal of a realtime voice channel have their own conditions. RK-19.7.1-009 holds the agents' own voices in the channel's map for every room it serves, set by an install and left by its uninstall (HITL 17c449c2)."
     },
     {
       "section": "19.7.2",
