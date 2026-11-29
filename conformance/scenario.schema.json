@@ -56,7 +56,8 @@
           "classifier_dispatch",
           "serving_arguments",
           "frontmatter_lines",
-          "transport_provider"
+          "transport_provider",
+          "websocket_channel"
         ]
       }
     },
@@ -308,6 +309,36 @@
       "then": {
         "required": ["requires_features"],
         "properties": {"requires_features": {"contains": {"const": "transport_provider"}}}
+      }
+    },
+    {
+      "if": {
+        "anyOf": [
+          {
+            "required": ["setup"],
+            "properties": {
+              "setup": {
+                "required": ["channels"],
+                "properties": {"channels": {"contains": {"required": ["websocket"]}}}
+              }
+            }
+          },
+          {
+            "required": ["steps"],
+            "properties": {
+              "steps": {
+                "contains": {
+                  "required": ["channel"],
+                  "properties": {"channel": {"required": ["websocket"]}}
+                }
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "required": ["requires_features"],
+        "properties": {"requires_features": {"contains": {"const": "websocket_channel"}}}
       }
     }
   ],
@@ -1748,6 +1779,20 @@
               "then": {"properties": {"type": {"const": "email"}}}
             }
           ]
+        },
+        "websocket": {
+          "propertyNames": {
+            "enum": [
+              "id",
+              "type",
+              "websocket"
+            ]
+          },
+          "properties": {
+            "type": {
+              "const": "websocket"
+            }
+          }
         }
       },
       "allOf": [
@@ -2002,6 +2047,12 @@
         },
         "platform": {
           "$ref": "#/$defs/platform"
+        },
+        "websocket": {
+          "description": "The channel is the implementation's WebSocket channel (Appendix A.8), built with its defaults, which delivers to the connections the steps register (README, Setup, `websocket`). A scenario that has one requires `websocket_channel`.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {}
         },
         "streams_in": {
           "description": "The rooms the channel takes a streamed response in (\u00a76.1 `supports_streaming_delivery_for`), asked whatever `streams` declares; in any other room it is delivered the answer whole. Absent, it streams wherever `streams` says.",
@@ -2516,6 +2567,28 @@
         "from_address": {
           "description": "The `email` factory's sender address.",
           "type": "string"
+        }
+      }
+    },
+    "connection_reactions": {
+      "description": "The reactions of a connection's recording send or stream function (README, Calls, `websocket.register_connection`): the first whose `when` holds, used once unless it repeats, holds at its `gate`, then raises with its `fail`.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "when": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "room_id": {"description": "A send's: the event's room.", "type": "string"},
+              "text": {"description": "A send's: the event's text; a stream message's: a delta's text.", "type": "string"},
+              "stream": {"description": "A stream message's kind.", "enum": ["start", "delta", "end", "error"]}
+            }
+          },
+          "repeat": {"type": "boolean"},
+          "gate": {"$ref": "#/$defs/label"},
+          "fail": {"description": "Raise, with this message: a failed send.", "type": "string"}
         }
       }
     },
@@ -3686,6 +3759,12 @@
             "channel.trace_enabled",
             "channel.provider",
             "channel.read",
+            "websocket.register_connection",
+            "websocket.subscribe",
+            "websocket.unsubscribe",
+            "websocket.unregister_connection",
+            "connect_websocket",
+            "disconnect_websocket",
             "process_inbound",
             "send_event",
             "post",
@@ -8037,6 +8116,53 @@
         {
           "if": {
             "properties": {
+              "call": {"enum": ["websocket.register_connection", "connect_websocket"]}
+            }
+          },
+          "then": {
+            "required": ["channel_id", "connection_id", "room_id"],
+            "properties": {
+              "channel_id": {"type": "string"},
+              "connection_id": {"type": "string"},
+              "room_id": {"type": "string"},
+              "send_fn": {"$ref": "#/$defs/connection_reactions"},
+              "stream_send_fn": {"$ref": "#/$defs/connection_reactions"},
+              "record_as": {"description": "The name the registration's functions record their calls under in `websocket_sends`; its `connection_id` when absent.", "type": "string"}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {"enum": ["websocket.subscribe", "websocket.unsubscribe"]}
+            }
+          },
+          "then": {
+            "required": ["channel_id", "connection_id", "room_id"],
+            "properties": {
+              "channel_id": {"type": "string"},
+              "connection_id": {"type": "string"},
+              "room_id": {"type": "string"}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {"enum": ["websocket.unregister_connection", "disconnect_websocket"]}
+            }
+          },
+          "then": {
+            "required": ["channel_id", "connection_id"],
+            "properties": {
+              "channel_id": {"type": "string"},
+              "connection_id": {"type": "string"}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
               "call": {
                 "const": "process_inbound"
               }
@@ -12123,6 +12249,7 @@
         "acp_request_refused",
         "acp_connection_closed",
         "kind_not_stored",
+        "connection_not_found",
         "turn_link",
         "needs_turn",
         "input_released",
@@ -12254,6 +12381,19 @@
         },
         "provider_sends": {
           "description": "Per room and `platform` channel, each send its mock provider was handed, in order, as the mock records it (§6.7, Appendix A): `event`, as delivered; `to`; `from` and `subject`, the empty string where the channel passed none.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "array",
+                "object"
+              ]
+            }
+          }
+        },
+        "websocket_sends": {
+          "description": "Per `websocket` channel and recording name (a registration's `record_as`, its connection id when absent), what the functions its registrations handed were handed, in order, failed calls included (Appendix A.8): `{event}` for a send, `{stream: start}`, `{stream: delta, text}`, `{stream: end, event}` and `{stream: error, error}` for a stream message.",
           "type": "object",
           "additionalProperties": {
             "type": "object",
