@@ -2417,6 +2417,10 @@ class SchemaTests(unittest.TestCase):
         self.assertFalse(validator.is_valid(candidate))
         candidate["requires_features"] = ["websocket_channel"]
         self.assertTrue(validator.is_valid(candidate))
+        del candidate["requires_features"]
+        subscribe = {"call": "websocket.subscribe", "channel_id": "ws", "connection_id": "c1"}
+        candidate["steps"] = [{**subscribe, "room_id": "r1"}]
+        self.assertFalse(validator.is_valid(candidate))
         register = {
             "call": "websocket.register_connection",
             "channel_id": "ws",
@@ -2427,6 +2431,9 @@ class SchemaTests(unittest.TestCase):
         for step, valid in (
             (register, True),
             ({**register, "organization_id": "acme", "record_as": "c3-first"}, True),
+            ({**register, "stream_send_fn": [], "stream_record_as": "c3_stream"}, True),
+            ({**register, "stream_record_as": 3}, False),
+            ({**register, "send_fn": [{"when": {"room_id": "r1", "text": "Hi"}}]}, True),
             ({**register, "send_fn": [{"gate": "g", "fail": "gone", "repeat": True}]}, True),
             ({**register, "stream_send_fn": []}, True),
             ({**register, "stream_send_fn": [{"when": {"stream": "delta", "text": "Hi"}}]}, True),

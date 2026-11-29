@@ -14,7 +14,7 @@
   "requires_features": [
     "websocket_channel"
   ],
-  "notes": "The subscriptions name no organization, so they are made whoever registered the connection (§17.2). r2 is globex's, r3 has no organization, and the agent's answer in r2 is streamed: the message comes from the WebSocket channel itself, which is not delivered its own event. RK-A.8-009 in part: a delivery reaches no connection registered for another organization than the room's.",
+  "notes": "The subscriptions name no organization, so they are made whoever registered the connection (§17.2). r2 is globex's, r3 has no organization, and the agent's answer in r2 is streamed to the room's connections with a stream function, c1's: the message comes from the WebSocket channel itself, which is not delivered its own event. c2, registered for none and with no stream function, reads the answer's row. RK-A.8-009 in part: a delivery reaches no connection registered for another organization than the room's.",
   "setup": {
     "channels": [
       {
@@ -108,8 +108,7 @@
       "call": "websocket.register_connection",
       "channel_id": "ws",
       "connection_id": "c2",
-      "room_id": "r1",
-      "stream_send_fn": []
+      "room_id": "r1"
     },
     {
       "call": "websocket.subscribe",
@@ -200,29 +199,10 @@
             }
           },
           {
-            "stream": "start"
-          },
-          {
-            "stream": "delta",
-            "text": "Secret "
-          },
-          {
-            "stream": "delta",
-            "text": "reply."
-          },
-          {
             "event": {
               "id": "r2#1",
               "content": {
                 "body": "Secret reply."
-              }
-            }
-          },
-          {
-            "stream": "end",
-            "event": {
-              "content": {
-                "body": ""
               }
             }
           }

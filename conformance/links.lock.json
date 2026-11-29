@@ -25507,7 +25507,8 @@
       "tenancy/a-websocket-stream-under-way-sends-nothing-more-to-a-registration-gone-since-it-started": "085b86f89ec76ade111cc5bad6efdaa726babd81c6e2c20e7a9643791f0be06b",
       "transports/a-websocket-connection-reads-the-events-of-the-room-it-was-registered-for": "085b86f89ec76ade111cc5bad6efdaa726babd81c6e2c20e7a9643791f0be06b",
       "transports/a-websocket-connection-with-a-stream-function-reads-a-streamed-answer-as-it-is-written": "085b86f89ec76ade111cc5bad6efdaa726babd81c6e2c20e7a9643791f0be06b",
-      "transports/a-websocket-stream-cut-from-outside-ends-with-the-row-it-is-handed": "085b86f89ec76ade111cc5bad6efdaa726babd81c6e2c20e7a9643791f0be06b"
+      "transports/a-websocket-stream-cut-from-outside-ends-with-the-row-it-is-handed": "085b86f89ec76ade111cc5bad6efdaa726babd81c6e2c20e7a9643791f0be06b",
+      "transports/a-websocket-stream-whose-row-is-blocked-ends-with-none-of-its-text": "085b86f89ec76ade111cc5bad6efdaa726babd81c6e2c20e7a9643791f0be06b"
     },
     "RK-A.9-004": {
       "rooms/an-ai-channel-binds-as-a-bidirectional-intelligence-channel-of-text-rich-and-media": "f9cd1fdda397ed74322d9fc3084755b19aa01ab7fd4731783f4d4b40662a750b"
