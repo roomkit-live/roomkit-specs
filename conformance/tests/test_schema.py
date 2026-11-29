@@ -2461,3 +2461,78 @@ class SchemaTests(unittest.TestCase):
                 candidate = json.loads(fixture.read_text())
                 candidate["expect"] = {"websocket_sends": sends}
                 self.assertEqual(validator.is_valid(candidate), valid)
+
+    def test_strategies_agents_and_realtime_channels_on_voice_state_their_members(
+        self,
+    ) -> None:
+        schema = json.loads((ROOT / "scenario.schema.json").read_text())
+        validator = Draft202012Validator(schema)
+        scenarios = ROOT / "scenarios"
+        loop = scenarios / (
+            "orchestration/an-async-loop-hands-its-outcome-back-as-an-instruction-to-the-"
+            "session-that-called.json"
+        )
+        greeting = scenarios / (
+            "voice/a-pipeline-s-handoff-greets-with-the-new-agent-after-the-farewell-in-its-"
+            "room-alone.json"
+        )
+        served = scenarios / (
+            "realtime/a-pipeline-session-serves-the-channel-s-skills-human-input-and-server-"
+            "instructions.json"
+        )
+        for fixture in (loop, greeting, served):
+            self.assertTrue(validator.is_valid(json.loads(fixture.read_text())))
+        for flag, valid in ((True, True), (False, True), ("yes", False)):
+            with self.subTest(async_delivery=flag):
+                candidate = json.loads(loop.read_text())
+                candidate["setup"]["strategies"][0]["loop"]["async_delivery"] = flag
+                self.assertEqual(validator.is_valid(candidate), valid)
+        tool_call = {"call": "realtime.tool_call", "channel_id": "rt", "call_id": "c9",
+                     "name": "delegate_loop", "arguments": {}}
+        for step, valid in (
+            ({**tool_call, "session_id": "s1"}, True),
+            ({**tool_call, "session_id": ""}, False),
+            ({"call": "handoff.set_language", "handler": "h", "room_id": "r1",
+              "language": "French", "channel_id": "rt"}, True),
+            ({"call": "handoff.set_language", "handler": "h", "room_id": "r1",
+              "language": "French", "channel_id": 3}, False),
+        ):
+            with self.subTest(step=step):
+                candidate = json.loads(loop.read_text())
+                candidate["steps"].append(step)
+                self.assertEqual(validator.is_valid(candidate), valid)
+        pipeline = {"agents": ["a", "b"], "voice_channel_id": "voice"}
+        for members, valid in (
+            (pipeline, True),
+            ({**pipeline, "greet_on_handoff": True, "greeting_prompt": "Hi.",
+              "farewell_prompt": "Bye."}, True),
+            ({"agents": ["a"], "greet_on_handoff": True}, False),
+            ({**pipeline, "farewell_prompt": "Bye."}, False),
+            ({**pipeline, "voice_map": {}}, False),
+        ):
+            with self.subTest(pipeline=members):
+                candidate = json.loads(greeting.read_text())
+                candidate["setup"]["strategies"][0]["pipeline"] = members
+                self.assertEqual(validator.is_valid(candidate), valid)
+        for index, member, value, valid in (
+            (1, "agent", {"role": "Sales", "voice": "a-voice"}, True),
+            (1, "agent", {"role": "Sales", "voice": 7}, False),
+            (1, "tool_handler", False, True),
+            (1, "tool_handler", True, False),
+        ):
+            with self.subTest(member=member, value=value):
+                candidate = json.loads(greeting.read_text())
+                candidate["setup"]["channels"][index][member] = value
+                self.assertEqual(validator.is_valid(candidate), valid)
+        for member, value, valid in (
+            ("human_input", {"tool_names": ["ask"], "timeout_ms": 1000}, True),
+            ("human_input", {"tools": [{"name": "ask"}]}, False),
+            ("server_instructions", {"docs": None, "files": "Read them."}, True),
+            ("server_instructions", {"docs": 3}, False),
+            ("tools", {"refund": {"result": "done", "declared": False}}, True),
+            ("tools", {"refund": {"result": "done", "declared": True}}, False),
+        ):
+            with self.subTest(member=member, value=value):
+                candidate = json.loads(served.read_text())
+                candidate["setup"]["channels"][0]["realtime"][member] = value
+                self.assertEqual(validator.is_valid(candidate), valid)

@@ -682,9 +682,21 @@
               "fails": {
                 "description": "The handler raises with this message in place of returning its result (§9.3).",
                 "type": "string"
+              },
+              "declared": {
+                "description": "False: the channel does not declare the tool, and its handler serves the name all the same.",
+                "const": false
               }
             }
           }
+        },
+        "human_input": {
+          "description": "The realtime channel's human-input handler, written as a scripted agent's (§9.3, §19.5).",
+          "$ref": "#/$defs/channel/properties/human_input"
+        },
+        "server_instructions": {
+          "description": "The instructions of the MCP servers whose tools the realtime channel serves, written as a scripted agent's (§21.2).",
+          "$ref": "#/$defs/channel/properties/server_instructions"
         },
         "tool_policy": {
           "$ref": "#/$defs/channel/properties/tool_policy"
@@ -1948,6 +1960,10 @@
             "$ref": "#/$defs/scripted_tool"
           }
         },
+        "tool_handler": {
+          "description": "False: a scripted agent given no tool handler of the host's. It declares its tools, and what serves its calls in its place serves them (a realtime pipeline's channel, \u00a719.5).",
+          "const": false
+        },
         "server_instructions": {
           "description": "The instructions of the MCP servers whose tools the agent serves, as its host hands them to its constructor (\u00a721.2): the host's labels, in order, each mapped to its server's text or null.",
           "type": "object",
@@ -2477,6 +2493,10 @@
             },
             "auto_greet": {
               "type": "boolean"
+            },
+            "voice": {
+              "description": "The agent's TTS voice identifier (\u00a719.1).",
+              "type": "string"
             }
           }
         },
@@ -7446,6 +7466,11 @@
               "arguments_text": {
                 "description": "The arguments as the model wrote them, in place of arguments, read as a provider reads its wire (\u00a712.4).",
                 "type": "string"
+              },
+              "session_id": {
+                "description": "The session a realtime.start named, which makes the call; the channel's first session when absent.",
+                "type": "string",
+                "minLength": 1
               }
             },
             "not": {
@@ -10842,6 +10867,10 @@
                 "type": "string"
               },
               "language": {
+                "type": "string"
+              },
+              "channel_id": {
+                "description": "The voice channel the language change reaches, in place of the handler's event channel.",
                 "type": "string"
               }
             }
@@ -16424,6 +16453,10 @@
             "sequential",
             "parallel"
           ]
+        },
+        "async_delivery": {
+          "description": "The asynchronous loop (\u00a719.7.4): a realtime voice session of a room it is installed in starts it by calling `delegate_loop` (`task`); it runs in the background, and its outcome is handed back to that session. False by default.",
+          "type": "boolean"
         }
       }
     },
@@ -16671,7 +16704,34 @@
         },
         "supervisor_id": {
           "type": "string"
+        },
+        "voice_channel_id": {
+          "description": "The voice channel the agents speak on (\u00a719.7.1): it takes their voices; a realtime voice channel is refused at the install.",
+          "type": "string"
+        },
+        "greet_on_handoff": {
+          "description": "The agent a handoff in the room made active greets on the voice channel (\u00a719.7.1); false by default.",
+          "type": "boolean"
+        },
+        "greeting_prompt": {
+          "description": "What that agent is cued with to greet; the implementation's default when absent.",
+          "type": "string"
+        },
+        "farewell_prompt": {
+          "description": "Spoken on the voice channel before the greeting (\u00a719.7.1).",
+          "type": "string"
         }
+      },
+      "dependentRequired": {
+        "greet_on_handoff": [
+          "voice_channel_id"
+        ],
+        "greeting_prompt": [
+          "greet_on_handoff"
+        ],
+        "farewell_prompt": [
+          "greet_on_handoff"
+        ]
       }
     },
     "pipeline_stage": {
