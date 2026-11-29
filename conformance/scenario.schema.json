@@ -3705,9 +3705,26 @@
         "max_dialogue_speakers": {
           "type": "integer",
           "minimum": 0
+        },
+        "supports_streaming_input": {
+          "type": "boolean"
         }
       },
       "additionalProperties": false
+    },
+    "transport_trace": {
+      "description": "What a scripted transport emits at a protocol point (README, voice.trace): the transport names the session's channel and id.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["direction", "protocol", "summary"],
+      "properties": {
+        "direction": {"enum": ["inbound", "outbound"]},
+        "protocol": {"type": "string"},
+        "summary": {"type": "string"},
+        "raw": {"oneOf": [{"type": ["string", "null"]}, {"type": "object", "additionalProperties": false, "required": ["base64"], "properties": {"base64": {"type": "string"}}}]},
+        "metadata": {"$ref": "#/$defs/record"},
+        "room_id": {"type": ["string", "null"]}
+      }
     },
     "call": {
       "type": "object",
@@ -3778,6 +3795,7 @@
             "voice.play",
             "voice.list_voices",
             "voice.synthesize_dialogue",
+            "voice.trace",
             "realtime.start",
             "realtime.end",
             "realtime.read",
@@ -3795,6 +3813,7 @@
             "realtime.reconfigure",
             "realtime.usage",
             "realtime.vision",
+            "realtime.trace",
             "realtime.set_state",
             "capture.mark",
             "capture.feed",
@@ -5795,6 +5814,62 @@
           "if": {
             "properties": {
               "call": {
+                "const": "realtime.trace"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "channel_id",
+              "trace"
+            ],
+            "properties": {
+              "channel_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "session_id": {
+                "description": "A session a realtime.start named; the channel's first when absent.",
+                "type": "string",
+                "minLength": 1
+              },
+              "trace": {
+                "$ref": "#/$defs/transport_trace"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "voice.trace"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "channel_id",
+              "participant_id",
+              "trace"
+            ],
+            "properties": {
+              "channel_id": {
+                "type": "string"
+              },
+              "participant_id": {
+                "type": "string"
+              },
+              "trace": {
+                "$ref": "#/$defs/transport_trace"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
                 "const": "recording.start"
               }
             }
@@ -6123,6 +6198,15 @@
                   ],
                   "additionalProperties": false
                 }
+              },
+              "dtmf_redaction": {
+                "description": "Enables the pipeline's DTMF redaction, with its defaults (README, Scripted voice sessions).",
+                "type": "object",
+                "additionalProperties": false
+              },
+              "barge_in_threshold_ms": {
+                "type": "integer",
+                "minimum": 0
               },
               "backchannels": {
                 "type": "array",
@@ -6541,7 +6625,7 @@
                 "additionalProperties": false
               },
               "interruption": {
-                "type": "object",
+                "type": ["object", "null"],
                 "properties": {
                   "strategy": {
                     "enum": [
@@ -6708,6 +6792,31 @@
                     "required": [
                       "turns"
                     ]
+                  }
+                },
+                "interruption": {
+                  "if": {
+                    "properties": {
+                      "interruption": {
+                        "type": "null"
+                      }
+                    }
+                  },
+                  "then": {
+                    "not": {
+                      "anyOf": [
+                        {
+                          "required": [
+                            "backchannels"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "backchannel_decisions"
+                          ]
+                        }
+                      ]
+                    }
                   }
                 }
             }

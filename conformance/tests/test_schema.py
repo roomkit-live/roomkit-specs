@@ -987,6 +987,55 @@ class SchemaTests(unittest.TestCase):
         scenario["expect"] = {"voice_events": {"r1": [{"event": "tts_error"}]}}
         self.assertTrue(validator.is_valid(scenario))
 
+    def test_a_voice_session_takes_legacy_interruption_redaction_and_transport_traces(self) -> None:
+        validator = Draft202012Validator(json.loads((ROOT / "scenario.schema.json").read_text()))
+        fixture = ROOT / "scenarios/voice/a-reply-walks-the-outbound-stages-in-their-order.json"
+        for members, valid in (
+            ({"interruption": None}, True),
+            ({"interruption": None, "barge_in_threshold_ms": 0}, True),
+            ({"interruption": {}, "barge_in_threshold_ms": 60000}, True),
+            ({"barge_in_threshold_ms": -1}, False),
+            ({"interruption": None, "backchannel_decisions": [{"is_backchannel": True}]}, False),
+            ({"dtmf_redaction": {}}, True),
+            ({"dtmf_redaction": True}, False),
+            ({"dtmf_redaction": {"keep_first": 4}}, False),
+            ({"tts": {"supports_streaming_input": False}}, True),
+            ({"tts": {"supports_streaming_input": "no"}}, False),
+        ):
+            with self.subTest(members=members):
+                scenario = json.loads(fixture.read_text())
+                scenario["steps"][0].update(members)
+                self.assertEqual(validator.is_valid(scenario), valid)
+        trace = {"direction": "inbound", "protocol": "scripted", "summary": "Offer"}
+        for step, valid in (
+            ({"call": "voice.trace", "channel_id": "phone", "participant_id": "alice", "trace": trace}, True),
+            (
+                {
+                    "call": "voice.trace",
+                    "channel_id": "phone",
+                    "participant_id": "alice",
+                    "trace": {**trace, "raw": {"base64": "AQI="}, "metadata": {"k": 1}, "room_id": None},
+                },
+                True,
+            ),
+            ({"call": "voice.trace", "channel_id": "phone", "trace": trace}, False),
+            (
+                {
+                    "call": "voice.trace",
+                    "channel_id": "phone",
+                    "participant_id": "alice",
+                    "trace": {**trace, "session_id": "s"},
+                },
+                False,
+            ),
+            ({"call": "realtime.trace", "channel_id": "rt", "session_id": "s1", "trace": trace}, True),
+            ({"call": "realtime.trace", "channel_id": "rt", "trace": {"summary": "Offer"}}, False),
+        ):
+            with self.subTest(step=step):
+                scenario = json.loads(fixture.read_text())
+                scenario["steps"].append(step)
+                self.assertEqual(validator.is_valid(scenario), valid)
+
     def test_a_voice_pipeline_states_its_stages_transport_and_sessions(self) -> None:
         schema = json.loads((ROOT / "scenario.schema.json").read_text())
         validator = Draft202012Validator(schema)
