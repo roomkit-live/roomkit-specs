@@ -1129,3 +1129,66 @@ again. These receipts give no credit to a store or a turn backend other
 than the in-memory defaults, to specialized tests or to a scenario a runner
 skips; the cases of another store the Python report also holds are not
 recorded. The 226 earlier execution receipts are unchanged.
+
+## Receipts closing the plan of the 841 gaps (2026-11-29)
+
+`python-rule-links-abe0d8f.xml` retains the cases of one run of clean,
+published Python `abe0d8f0d41e5b6d884273d8da9260d1a08795a0`, on Linux with
+Python 3.14.9, pytest 9.1.1, pytest-asyncio 1.4.0 and pytest-xdist 3.8.0 (four
+workers), in-process turns, by the command of "Receipts after the B series
+(2026-11-21)", without its suite-lock and CPU-affinity wrappers. Its receipt,
+`python-rule-links-abe0d8f-memory`, records the 4652 memory cases: all 4652
+passed. The runner's known-failure list is empty at this commit.
+
+`rust-3eec63f-memory-current-thread.xml` and
+`rust-3eec63f-memory-multi-thread-4.xml` retain the memory passes of
+roomkit-rs `3eec63f610106f13c7ad0be1de05996298e0a9fd`, a clean commit of its
+main, run with Rust 1.99.1 through the local wrapper of "Core rule links:
+Python and roomkit-rs passes (2026-11-18)", by the memory command of
+"Recording receipts". Each holds the 4652 scenarios of the copy. Both skip
+791, which name a feature in `requires_features` that roomkit-rs's runner
+does not provide ("missing scenario features: voice" and so on): voice 230,
+realtime 208, conference 166, conference with realtime 49, video 34,
+websocket_channel 20, recording 18, capture_source with realtime 11,
+conference with recording 7, source_provider 7, call_recovery with realtime
+6, protocol_trace 6, video with voice 5, realtime with voice 3, recording
+with voice 3, classifier_dispatch 2, message_session 2, protocol_trace with
+voice 2, realtime with recording 2, realtime with video 2, scoring 2, and one
+each of conference with realtime and recording, conference with realtime and
+voice, conference with video and voice, executor_media, protocol_trace with
+realtime, and serving_arguments. The 13 scenarios that require
+`transport_provider` run: the three of the email channel pass, and the ten
+of the other platform types are known failures.
+
+The runner's known-failure list names 25 scenarios at this commit, each with
+the rule it breaks, and each reported as failed ("known failure: " and the
+rule). On four workers all 25 fail: 3836 scenarios passed, 791 were skipped
+and 25 failed. On one thread 24 fail: 3837 passed, 791 were skipped and 24
+failed. The 25th, `status/a-task-the-close-cuts-reaches-the-status-hooks-before-the-store-is-sealed`
+(RK-19.8-018), is a timing exception: it is listed for a failure on
+several workers, the runner lets it pass on any run, and it passed on one
+thread. A known failure gives no credit: the report
+shows it as failed.
+
+Both copies are corpus `79a7b8a33c32d529fea476fa42ffa831f5ba502b`, after the
+scenarios of the plan of the 841 gaps outside §12 (its waves 0 to 4 and lots
+X1 to X6) were added, and after amendments of §6.4 to §6.7, §8.2, §10.1,
+§10.5, §13.1, §13.5, §14.1, §17.2, §17.6, §19.7, §21.2, §23.1, §23.3, §24.7
+and Appendix A (A.1 to A.10 and A.13); the RFC is
+`24ca9e2d6ed4b474cd0b681fea2817603e416cc2`. The evidence's `python_commit`
+moved to the Python commit first. Four specialized tests pinned by links
+changed since `49f123680f443c1d81841d7a194929d2f53fc03b`; each was reread
+against its link, still shows what the link says, and was pinned again: the
+three tests of `phase4-mcp-discovery` and `phase4-mcp-host-access` now read
+the MCP Python SDK 2's names and result shapes, and the tool-dictionary
+test of `phase4-mcp-tool-dictionaries` now expects the discovery request
+sent before `initialize`. A fifth,
+`tests/test_store_sqlite.py::TestPersistence::test_duplicate_index_is_rejected_by_database`
+of `core-event-index-allocation`, was deleted, as the test that covers it
+now runs on every store; by the maintainer's decision, the link names that
+test instead,
+`tests/test_store_binding_contract.py::test_an_event_at_a_held_index_is_refused`.
+These receipts give no credit to a store or a turn backend other than the
+in-memory defaults, to specialized tests, to a scenario a runner skips or to
+a known failure; the cases of another store the Python report also holds are
+not recorded. The 229 earlier execution receipts are unchanged.

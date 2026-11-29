@@ -159,8 +159,9 @@ which a scenario reaches by giving such a frontmatter (Local skills in a
 registry session). `transport_provider` requires the
 implementation's own channels of the platform types (§6.3, Appendix A),
 built by their factories over the implementation's public mock providers
-(Setup, `platform`): roomkit's; roomkit-rs has neither those factories nor
-their providers' interfaces yet. `websocket_channel` requires the
+(Setup, `platform`): roomkit's; roomkit-rs's for the email channel only
+(Appendix A.2), its runner listing the scenarios of the other platform
+types as known failures. `websocket_channel` requires the
 implementation's WebSocket channel and its connection registry (Appendix
 A.8, §17.2), which a setup's `websocket` channel is, and the calls that
 register, subscribe, unsubscribe and unregister its connections (Calls,
@@ -2877,7 +2878,8 @@ expected failures fail the suite when they start passing; timing exceptions
 can pass on a particular run. Neither exception policy establishes conformity.
 
 Read each runner's exception lists at the implementation commit being assessed,
-including runtime-specific lists such as Rust's several-worker exceptions. A
+including entries that hold for one runtime, such as roomkit-rs's `timing:`
+entries for a failure on several workers. A
 suite can exit successfully while expected failures remain. The traceability
 report records only explicit receipts and never promotes an expected failure
 or a skip to a passing result.

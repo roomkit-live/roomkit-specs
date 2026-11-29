@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "python_commit": "49f123680f443c1d81841d7a194929d2f53fc03b",
+  "python_commit": "abe0d8f0d41e5b6d884273d8da9260d1a08795a0",
   "retired": [
     "RK-1.4-001",
     "RK-10.1-002",
@@ -7816,9 +7816,9 @@
           "proves": "two connections allocate one monotonic sequence. Specialized source evidence; scenario execution receipts do not certify this test. The shared scenario uses one store per run; only the specialized SQLite test proves independent connection owners. PostgreSQL has its own two-pool test."
         },
         {
-          "nodeid": "tests/test_store_sqlite.py::TestPersistence::test_duplicate_index_is_rejected_by_database",
-          "sha256": "79d16d497cdc215432708ca38a93e01b2e32af966d40aa1100da1fd3709ab039",
-          "proves": "duplicate index is rejected by database. Specialized source evidence; scenario execution receipts do not certify this test. "
+          "nodeid": "tests/test_store_binding_contract.py::test_an_event_at_a_held_index_is_refused",
+          "sha256": "44f68fbbe73646677f1fa76bc12e4dd0835174d3e1a7b58d5701b6cc02c3bafd",
+          "proves": "an event at a held index is refused. Specialized source evidence; scenario execution receipts do not certify this test. On the memory, SQLite and PostgreSQL stores (PostgreSQL skipped without a DSN), an event added at an index another event of its room holds raises EventIndexTakenError: nothing is written, the stored event is kept and the room's counters do not move."
         },
         {
           "nodeid": "tests/test_precommit_timeout.py::TestTheWindowStopsWhereItShould::test_a_refused_message_commits_nothing",
@@ -24285,7 +24285,7 @@
       "tests": [
         {
           "nodeid": "tests/test_mcp_listing.py::test_without_discovery_the_connection_lists_nothing",
-          "sha256": "c33987613a193fcb3ea86cf3aadbc453f19137f380421029d19da06fa95f3287",
+          "sha256": "33a2726490406b9e75712778f75954676ca005a4053b4fb958b320c031f00ebd",
           "proves": "Connection/discovery state, empty public catalogue, no listing, and direct call remain available. Remaining assertions: call_tool_result returns an unvalidated structuredContent when discovery is off; raw call_tool_result/output-schema contract is outside this lot. Counterparts are recorded in the reviewed lot source map; no execution receipt is inferred."
         },
         {
@@ -24463,7 +24463,7 @@
       "tests": [
         {
           "nodeid": "tests/test_mcp_host_access.py::test_a_resource_is_read_as_the_server_returns_it",
-          "sha256": "339bb2946a668f3f12ae9a8346e6e3cb05f9809b00ebf15c48d5de9f933f42d8",
+          "sha256": "763c998cbc3c85dcd8469f0eaf34b2494a8a24e6e1924b4880b3c103c1a7c647",
           "proves": "Public resource contents and server error are exercised through the shared HTTP/SSE sessions and native stdio witness. Counterparts are recorded in the reviewed lot source map; no execution receipt is inferred."
         },
         {
@@ -24473,7 +24473,7 @@
         },
         {
           "nodeid": "tests/test_mcp_skill_wire.py::TestAgainstARealServer::test_an_unknown_skill_is_the_servers_error",
-          "sha256": "145eb77b8d386b818f2fa5231493fd427ff6f6ea5819612fc51f1d0fac150e75",
+          "sha256": "e15b1ff40eadad6e72b3ec528ca180adb640380bd853d35522b528fba462728c",
           "proves": "The public request/read_resource boundary preserves a real server refusal and its message. Remaining assertions: The selected source calls get_skill for a skill URI; that helper propagation is not tested by the native unknown-resource assertion. Counterparts are recorded in the reviewed lot source map; no execution receipt is inferred."
         },
         {
@@ -24552,7 +24552,7 @@
         },
         {
           "nodeid": "tests/tools/test_mcp_tool_dicts.py::test_tool_dictionaries_own_their_nested_values",
-          "sha256": "03d5fdad4a7380cf99902bc106de5dce5703b9f59d1f46996678a94cf131aebe",
+          "sha256": "8e5889a092ff488dd0c73156993e17a8ca11b04378c6d038eefd174d964a0f5e",
           "proves": "Exact six-field contents and independent nested schema, tags and dictionary keys; rereading preserves the catalogue and performs no listing. Native source evidence, not a shared execution receipt."
         }
       ],
@@ -34500,6 +34500,103 @@
         "skipped": 580
       },
       "results_sha256": "a93f07fc344d1a87935abc86721cfcfcf3e8af5d4d39dcf951022754d32364ef"
+    },
+    {
+      "id": "python-rule-links-abe0d8f-memory",
+      "implementation": "python",
+      "implementation_commit": "abe0d8f0d41e5b6d884273d8da9260d1a08795a0",
+      "rfc_commit": "24ca9e2d6ed4b474cd0b681fea2817603e416cc2",
+      "corpus_commit": "79a7b8a33c32d529fea476fa42ffa831f5ba502b",
+      "rfc_sha256": "c0d7e1cb12fa6d00b9681fc61b8f68a51a7e359f4a3517a2fe0051521c133328",
+      "backend": "memory",
+      "runtime": "asyncio",
+      "command": [
+        "env",
+        "-u",
+        "POSTGRES_DSN",
+        "ROOMKIT_TEST_TURN_BACKEND=memory",
+        "uv",
+        "run",
+        "pytest",
+        "tests/conformance",
+        "-q",
+        "-n",
+        "4",
+        "-p",
+        "no:cacheprovider",
+        "--junitxml=python-conformance.xml"
+      ],
+      "artifact": {
+        "path": "conformance/executions/python-rule-links-abe0d8f.xml",
+        "format": "pytest_junit",
+        "sha256": "d2c9b9cd28b8ad01eca2ebd3d3f5b1eb0a098423ae1e26ef207cbcae6990f382"
+      },
+      "counts": {
+        "passed": 4652
+      },
+      "results_sha256": "657bdf1979da5ac7e6e134cdfc5e295686f83b75aafa092fab873ed865e3dfd8"
+    },
+    {
+      "id": "rust-3eec63f-memory-current-thread",
+      "implementation": "rust",
+      "implementation_commit": "3eec63f610106f13c7ad0be1de05996298e0a9fd",
+      "rfc_commit": "24ca9e2d6ed4b474cd0b681fea2817603e416cc2",
+      "corpus_commit": "79a7b8a33c32d529fea476fa42ffa831f5ba502b",
+      "rfc_sha256": "c0d7e1cb12fa6d00b9681fc61b8f68a51a7e359f4a3517a2fe0051521c133328",
+      "backend": "memory",
+      "runtime": "current_thread",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/conformance",
+        "cargo",
+        "test",
+        "-p",
+        "roomkit",
+        "--test",
+        "conformance"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-3eec63f-memory-current-thread.xml",
+        "format": "cargo_junit",
+        "sha256": "1c40239997a15e8f639564630ad35523d3f656441af197696e1c86af2a443a41"
+      },
+      "counts": {
+        "failed": 24,
+        "passed": 3837,
+        "skipped": 791
+      },
+      "results_sha256": "a49862a7a0758c1c056a6f396c43e22f0a8b4d2fb1f319a42fe65bfd405ca378"
+    },
+    {
+      "id": "rust-3eec63f-memory-multi-thread-4",
+      "implementation": "rust",
+      "implementation_commit": "3eec63f610106f13c7ad0be1de05996298e0a9fd",
+      "rfc_commit": "24ca9e2d6ed4b474cd0b681fea2817603e416cc2",
+      "corpus_commit": "79a7b8a33c32d529fea476fa42ffa831f5ba502b",
+      "rfc_sha256": "c0d7e1cb12fa6d00b9681fc61b8f68a51a7e359f4a3517a2fe0051521c133328",
+      "backend": "memory",
+      "runtime": "multi_thread_4",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/conformance",
+        "cargo",
+        "test",
+        "-p",
+        "roomkit",
+        "--test",
+        "conformance"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-3eec63f-memory-multi-thread-4.xml",
+        "format": "cargo_junit",
+        "sha256": "9adccf49930a0eb855b861edaa3d1976b727d722cb5c4c89bab520769415ac12"
+      },
+      "counts": {
+        "failed": 25,
+        "passed": 3836,
+        "skipped": 791
+      },
+      "results_sha256": "b156470467495e3fdf89e1d395fe187b1d82a86ed0dadfaad4ed621477e9abd6"
     }
   ]
 }
