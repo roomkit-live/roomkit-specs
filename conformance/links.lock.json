@@ -9388,6 +9388,9 @@
       "executors/a-declared-agent-s-delegate-task-is-kept-by-the-owner-for-each-build": "f300598aad4a47a34255bde79b2acce3668d153977bf715670d72678efb4e526",
       "orchestration/the-generic-handoff-tool-is-declared-in-every-room-the-agent-serves": "f300598aad4a47a34255bde79b2acce3668d153977bf715670d72678efb4e526"
     },
+    "RK-19.7-027": {
+      "realtime/realtime-delegation-is-declared-in-every-room-and-acts-on-the-room-of-the-call": "beae62400219949d695a2a68e2932c85d55f05caf0a083562919971bf1e97970"
+    },
     "RK-19.7-028": {
       "executors/a-supervisor-s-passes-are-turns-of-its-agent-on-the-executor-hosting-it": "f8797e06d272f6f208139152e83067f9ef2ccc6e1a4e14dfd70fd79013379328",
       "executors/one-build-serving-two-rooms-takes-a-strategy-s-tools-in-its-room-alone": "f8797e06d272f6f208139152e83067f9ef2ccc6e1a4e14dfd70fd79013379328",
@@ -11879,6 +11882,9 @@
     "RK-21.1-022": {
       "realtime/call-tool-stays-declared-and-the-policy-judges-the-tool-it-carries": "8c88a57528248df5c532e5f31c015aeedf71082796a3bfac7eac6e0ba301bfc8"
     },
+    "RK-21.1-023": {
+      "realtime/a-nameless-native-tool-stays-declared-whatever-the-policy-and-tool-search": "be2c076c14189bc98845248a9ae6b48b88579183ca5f67e0b58ebc451840b917"
+    },
     "RK-21.1-024": {
       "acp/handler-policy-mcp-alias-deny": "a4fbab0e7edec59f15c84d866106e58af275ca3a8a2e14dfcccab493d81c57be",
       "acp/handler-policy-mcp-bare-deny": "a4fbab0e7edec59f15c84d866106e58af275ca3a8a2e14dfcccab493d81c57be",
@@ -12469,6 +12475,10 @@
       "role-policy/mcp-denied-server-non-streaming": "e614177e7f50eaeaa3c63e9066f7796428f53351f8ce72d96124695732a42b4c",
       "role-policy/mcp-denied-server-streaming": "e614177e7f50eaeaa3c63e9066f7796428f53351f8ce72d96124695732a42b4c"
     },
+    "RK-21.2-019": {
+      "realtime/a-bare-name-runs-only-on-the-server-a-session-s-policy-admits": "78ed8d34315112ef85ddd46e676208507cf268b47f1d9dfaffa502e139eecf31",
+      "realtime/a-reasoning-agent-s-policy-keeps-a-bare-name-off-a-server-it-does-not-admit": "78ed8d34315112ef85ddd46e676208507cf268b47f1d9dfaffa502e139eecf31"
+    },
     "RK-21.2-021": {
       "mcp-construction/direct-sse-discovery-empty-headers": "b76ba61215992b6221fd416e598767f81049eb02a2450badcf1cf0545535c1c9",
       "mcp-construction/direct-sse-discovery-retained-headers": "b76ba61215992b6221fd416e598767f81049eb02a2450badcf1cf0545535c1c9",
@@ -12566,6 +12576,12 @@
     "RK-21.2-042": {
       "server-instructions/a-server-the-host-does-not-name-or-names-with-no-text-adds-nothing": "169186e59b8a7c789d2236b10a2bcb4f5b286e2eefb89be5f11416e2b9ef71a5"
     },
+    "RK-21.2-043": {
+      "realtime/a-realtime-pipeline-serves-the-channel-s-server-instructions-never-an-agent-s": "1937ebb51bf27dd423d5a0d31b28daf5068a3d7dcd2ea7d2bd64267f316ee807"
+    },
+    "RK-21.2-044": {
+      "conference/a-conference-s-model-is-sent-the-prompt-its-host-wrote-as-it-is": "896c023abc8f28d32b498e001df08eb90a6d7fbf12ed2ac414638e379c26f5f0"
+    },
     "RK-21.2-045": {
       "mcp-host/extension-container-validation": "6766e9c764e79a34bab08ea7ef9af25d6bb414d319f5fa69eab597f565697650",
       "mcp-host/handshake-copies": "6766e9c764e79a34bab08ea7ef9af25d6bb414d319f5fa69eab597f565697650",
@@ -12615,6 +12631,9 @@
     },
     "RK-21.2-054": {
       "mcp/a-result-shows-the-model-four-images-at-most-each-past-as-its-note": "cf0b781b869e98a7b818b060721db8e2d07851c343583727ba3ab6a8ffc1cd81"
+    },
+    "RK-21.2-055": {
+      "conference/a-bare-name-runs-only-on-the-server-the-conference-s-policy-admits": "41159e55ea66705f5fe9c7e83a15d3643c9df96c27ecea9ea4663c2336b9a949"
     },
     "RK-21.2-056": {
       "mcp-construction/direct-sse-discovery-empty-headers": "0a69530750619a6868e86e6e44dcc9fd41e7adbc06309cd2fa9ef4c2da554453",
@@ -12742,6 +12761,9 @@
       "tool-structured/an-unserved-handler-publishes-no-copy": "e504f97a804279149346afab12ad47bfe23bf441b824cb9e96d5c2578329719a",
       "tools/a-tool-the-generation-hook-adds-is-declared-without-tools-of-its-own": "e504f97a804279149346afab12ad47bfe23bf441b824cb9e96d5c2578329719a"
     },
+    "RK-21.4-010": {
+      "conference/a-conference-call-every-handler-declines-reads-as-the-function-calling-path-reads-it": "cd0dc44fa83dadcca4eeef3fff1e030b2caf20b08a7a4bc278950cb5c5045877"
+    },
     "RK-21.4-012": {
       "host-declared/owner-context-non-streaming": "f42940deb4e8a8322722e4df10226456aceec33b22f2069614d8300d19fc6a9c",
       "host-declared/owner-context-streaming": "f42940deb4e8a8322722e4df10226456aceec33b22f2069614d8300d19fc6a9c",
@@ -12758,6 +12780,9 @@
     "RK-21.4-014": {
       "executors/a-hook-on-an-executor-fired-by-an-acp-agent-between-prompts-reads-the-last-turn-s-context-and-changes-nothing": "b52b7efdeb5bd080d5a3e4cc7f113ed79955d449208a3c9edf18b3318856de07"
     },
+    "RK-21.4-015": {
+      "realtime/a-realtime-handler-reads-its-session-s-room-and-participant-and-no-response-record": "65e20b3550e47739efaa1168a9ea2909257bb3dd68ab4c886059360dfab73fba"
+    },
     "RK-21.4-016": {
       "host-declared/owner-context-non-streaming": "ee18c205decd187806221b1dc23f4453ebe573ea28678a634e6125d5ecd78e76",
       "host-declared/owner-context-streaming": "ee18c205decd187806221b1dc23f4453ebe573ea28678a634e6125d5ecd78e76"
@@ -12768,6 +12793,9 @@
       "tasks/a-background-tool-keeps-its-turns-name-before-a-post": "81742b7894f7e81afa720793c41ea712417561e4dafbb7682c1a113598c726a3",
       "tasks/a-background-tool-keeps-its-turns-name-before-a-relay": "81742b7894f7e81afa720793c41ea712417561e4dafbb7682c1a113598c726a3",
       "tasks/a-background-worker-keeps-its-turns-task-boundary-after-a-store-patch": "81742b7894f7e81afa720793c41ea712417561e4dafbb7682c1a113598c726a3"
+    },
+    "RK-21.4-018": {
+      "realtime/a-realtime-handler-reads-its-session-s-room-and-participant-and-no-response-record": "6bc58e3be44c09c9bcb1c199248b259d46368ca67c32e9b65e420aeb65671ee4"
     },
     "RK-21.4-019": {
       "host-declared/owner-context-non-streaming": "9e41681de566a27bcb2e39484db00c756afbfec2cc601b63ea448163630aca69",
@@ -12806,6 +12834,9 @@
       "tool-allowed-names/the-generation-hook-refreshes-the-allowed-catalogue-streaming": "35225f91a8f2185c82c92f2281158dd3295e020aa65ee2e7fdd85451c9cd09b7",
       "tool-allowed-names/tool-search-hides-definitions-without-narrowing-allowed-names-non-streaming": "35225f91a8f2185c82c92f2281158dd3295e020aa65ee2e7fdd85451c9cd09b7",
       "tool-allowed-names/tool-search-hides-definitions-without-narrowing-allowed-names-streaming": "35225f91a8f2185c82c92f2281158dd3295e020aa65ee2e7fdd85451c9cd09b7"
+    },
+    "RK-21.4-023": {
+      "realtime/a-realtime-handler-reads-the-tools-its-session-declares-and-admits-and-none-without-a-catalogue": "232742837d8310fb716b9bc7e3b8cc3662c00b791a553bf5da0394cba4faa4d0"
     },
     "RK-21.4-024": {
       "host-declared/owner-context-non-streaming": "4fec895f7abe61b8456cb7132d6767248c305c86c355dc131489dcff78d337cc",
@@ -12848,6 +12879,9 @@
       "host-declared/record-return-non-streaming": "0faac6714c6968ca1fd86b22dd3d80c81b1429f56a2c4f04980d5865979ba9ec",
       "host-declared/record-return-streaming": "0faac6714c6968ca1fd86b22dd3d80c81b1429f56a2c4f04980d5865979ba9ec"
     },
+    "RK-21.4-027": {
+      "realtime/a-realtime-handler-reads-its-session-s-room-and-participant-and-no-response-record": "d030d0f68daa23f7a688fd2859961d766b37094dd4be67d468c1ef107a4eae68"
+    },
     "RK-21.4-028": {
       "executors/a-hook-on-an-executor-fired-by-an-acp-agent-between-prompts-reads-the-last-turn-s-context-and-changes-nothing": "bb3875336638b1fa4b479bc848031a140c1f2dfb43ee9f56627a761b08907f6e",
       "executors/a-turn-apart-calls-the-host-verbs-during-and-after-it": "bb3875336638b1fa4b479bc848031a140c1f2dfb43ee9f56627a761b08907f6e",
@@ -12861,6 +12895,9 @@
       "host-declared/owner-context-non-streaming": "e6be0d2da5b4f12c014b946c56bd0e2f34deb3a5e1f84d943006e085ab92e930",
       "host-declared/owner-context-streaming": "e6be0d2da5b4f12c014b946c56bd0e2f34deb3a5e1f84d943006e085ab92e930",
       "tasks/delegate-task-reaches-its-handler-as-its-gate-left-it-at-its-turn-s-depth": "e6be0d2da5b4f12c014b946c56bd0e2f34deb3a5e1f84d943006e085ab92e930"
+    },
+    "RK-21.4-030": {
+      "realtime/a-realtime-tool-call-s-depth-is-its-session-s-answer-s": "b819b9750851b541e290389d3f45392fe19b719cf8c18466ba8fb2c81ab77fae"
     },
     "RK-21.4-031": {
       "tasks/a-delegation-outside-a-turn-opens-a-chain-at-depth-0": "ba9e33b37a1a028dd7881b7df9329df4c8177befaad2e92484a8c45e516ce787",
@@ -12880,6 +12917,12 @@
       "tasks/a-background-tool-keeps-its-turns-name-before-a-post": "2c8ee0f2a86a6414745e6321b2998b5768b73d9a0181ee3d1d6cda5ad5ee91c3",
       "tasks/a-background-tool-keeps-its-turns-name-before-a-relay": "2c8ee0f2a86a6414745e6321b2998b5768b73d9a0181ee3d1d6cda5ad5ee91c3",
       "tasks/a-background-worker-keeps-its-turns-task-boundary-after-a-store-patch": "2c8ee0f2a86a6414745e6321b2998b5768b73d9a0181ee3d1d6cda5ad5ee91c3"
+    },
+    "RK-21.4-038": {
+      "realtime/a-realtime-call-s-room-is-the-one-its-gate-loaded-else-one-read-for-the-call": "b26d80038e412aa3d1f5926e8f02e4546f48b471e46e56131ecc84c2044fd534"
+    },
+    "RK-21.4-039": {
+      "realtime/a-realtime-handler-reads-its-session-s-room-and-participant-and-no-response-record": "576e70bb77bcf9670b960fb834cc3553515ab9fbe30b0e2ee88e1e22b8333ce8"
     },
     "RK-21.4-040": {
       "tools/every-round-of-a-turn-reads-its-actor-while-another-room-s-turn-runs": "79496910bcc7f42783519b2b4f3a8ff22ed61a6b52b491b521a4ae0a84b1fe2a"
@@ -12988,6 +13031,9 @@
       "turn-tool-timeouts/waiting-tool-stream": "f44e9c9ce98eed4e4e4dd68fd38206036bdbff9c538bd1b94bace62ab479728b",
       "turn-tool-timeouts/waiting-tool-whole": "f44e9c9ce98eed4e4e4dd68fd38206036bdbff9c538bd1b94bace62ab479728b"
     },
+    "RK-21.6-003": {
+      "realtime/every-entry-of-a-speech-to-speech-channel-cuts-a-handler-at-its-bound": "8a473eda05b952391e568216016ef114fcc557b922dd1d2dbb05ad24216a53f3"
+    },
     "RK-21.6-004": {
       "conference/a-conference-tool-handler-is-cut-at-its-bound": "52d0f4b14a840546d81887a72fc74cec8fcea1f05b04e259f95ce7a93b1f44d3"
     },
@@ -13043,6 +13089,9 @@
       "orchestration/a-team-call-its-bound-cuts-posts-each-worker-cancelled": "d2b001b2c2c4b3b1b0dc616f267d396bb952e3cd9e81f55eeaa0b5adcf106f72",
       "turn-tool-timeouts/waiting-tool-stream": "d2b001b2c2c4b3b1b0dc616f267d396bb952e3cd9e81f55eeaa0b5adcf106f72",
       "turn-tool-timeouts/waiting-tool-whole": "d2b001b2c2c4b3b1b0dc616f267d396bb952e3cd9e81f55eeaa0b5adcf106f72"
+    },
+    "RK-21.6-013": {
+      "realtime/a-pipeline-agent-s-own-tool-is-cut-at-the-realtime-channel-s-bound": "ab1b9372c3c05a0ddf386f88ba239c6cb086c1e6124105afa992aec9c5b7fd4b"
     },
     "RK-21.6-014": {
       "inputs/a-bound-named-for-a-person-s-tool-still-cuts-its-call": "ca854e5c535ae7eb3425425880060294fa76f309957b76cd84131baff752b34e",
@@ -14001,6 +14050,12 @@
     "RK-23.3-044": {
       "realtime/a-task-handed-back-to-a-realtime-channel-is-a-system-instruction-into-its-session": "9774ec41fce6dedd46e9d0c1f5e6c428951d8405ee51bf216cf6ea2cb70d856d"
     },
+    "RK-23.3-045": {
+      "video/a-task-handed-back-to-an-audio-video-realtime-channel-goes-into-the-session-that-delegated": "a4535fafa78b38923e8b82be1503a52e9261687f25ec6fdcb93c74e9b0e04569"
+    },
+    "RK-23.3-046": {
+      "conference/a-task-delegated-in-a-conference-is-handed-back-into-its-session-as-a-system-instruction": "b019087577b080d2a65aff50ecbd621b85ad724ced99320e7b1062a7678af1c3"
+    },
     "RK-23.3-047": {
       "tasks/a-hand-back-to-a-transport-is-the-result-alone": "e1a4dcbb1e67a5fe47386be6e2ad95b4b334ccbda4907f8f05918ebdec9343db",
       "tasks/a-worker-s-output-cannot-close-its-block-past-a-combining-mark-of-any-script": "e1a4dcbb1e67a5fe47386be6e2ad95b4b334ccbda4907f8f05918ebdec9343db",
@@ -14374,6 +14429,9 @@
     },
     "RK-23.4-008": {
       "tasks/delegate-task-holds-its-model-to-the-tool-s-targets": "6e834c2923a8ad81bfcce8101400e11a29a84216bff1e351933e5c14f0a855a2"
+    },
+    "RK-23.4-009": {
+      "realtime/a-realtime-channel-set-up-for-delegation-declares-the-tool-in-its-sessions-and-serves-it": "35f7a4c72b0fc066b42097c7c923a178ac6541f95de975b905da76b02f6eaf15"
     },
     "RK-23.4-010": {
       "tasks/delegate-task-answers-its-model-with-the-task-or-why-not": "e5ccfbc87403a35e999243d5774a95da5fceaa0aa4a13e92de0e1bd6758f957a",
@@ -15690,6 +15748,9 @@
       "served-skills/text-file-mismatch-retires-active-content": "277c72370a34c383707f744c62715d33e938ec5612da7f208264cb2d5b574268",
       "served-skills/text-repeated-activation-acknowledges-server-content": "277c72370a34c383707f744c62715d33e938ec5612da7f208264cb2d5b574268"
     },
+    "RK-24.7-053": {
+      "served-skills/a-realtime-provider-with-fixed-instructions-takes-a-served-body-set-apart-in-the-activation": "2e5e244bb294b5ddf32fdd271e36d0fc24ce5a958859b63d13e4d432e5bbf473"
+    },
     "RK-24.7-054": {
       "served-skills/execution-absent-approval": "4632fc4d28a8362254bad266f90ef911ee88c087a64ef5e423c6114e001b383b",
       "served-skills/execution-approved-approval": "4632fc4d28a8362254bad266f90ef911ee88c087a64ef5e423c6114e001b383b",
@@ -15750,6 +15811,9 @@
     },
     "RK-24.7-067": {
       "served-skills/history-does-not-restore-served-activation": "a6365c0dd71d0b2fd7ceac5745e1df9542a1062118c4c5279b4116894d199257"
+    },
+    "RK-24.7-068": {
+      "served-skills/a-realtime-session-in-inline-full-mode-holds-a-served-skill-unavailable": "9b9a1037ddd26431dc8a9840d281c6058d57847270023989136cc1232a668ceb"
     },
     "RK-24.7-069": {
       "served-skills/listing-reads-no-content-or-tool-grant": "7a3e0fe4b32092a1f54ab01bb94743658dc906231c48c21db7bf3e5f1214edaf"

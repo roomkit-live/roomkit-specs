@@ -61,21 +61,6 @@
       "card": "RMK-1986",
       "note": "step: voice.open DTMF redaction: under DTMF redaction, no raw digit in raw_payload, transcripts or log output. The framework writes no detected digit into a raw_payload, a transcript or a log line; Python's voice transports log a sent digit in clear whatever the redaction: HITL 94379930."
     },
-    "RK-19.7-027": {
-      "class": "phase6",
-      "card": "RMK-1929",
-      "note": "step: several realtime sessions per channel and across rooms, realtime.read of the session configuration: configure global realtime delegation and check declaration and destination across two rooms."
-    },
-    "RK-21.1-023": {
-      "class": "step",
-      "card": "RMK-1918",
-      "note": "Configure a nameless native provider tool alongside discoverable named tools and inspect the native provider declaration and discovery list."
-    },
-    "RK-21.2-019": {
-      "class": "phase6",
-      "card": "RMK-1918",
-      "note": "step: a read of a realtime or conference tool handler's context: inspect tool-handler policy on a realtime session and its delegated reasoning agent using a labelled provider."
-    },
     "RK-21.2-035": {
       "class": "step",
       "card": "RMK-1918",
@@ -85,16 +70,6 @@
       "class": "phase6",
       "card": "RMK-1918",
       "note": "step: realtime.read of the session configuration, MCP host instructions: inspect host-labelled MCP instructions on the reasoning agent and tool-enabled realtime prompt."
-    },
-    "RK-21.2-043": {
-      "class": "phase6",
-      "card": "RMK-1918",
-      "note": "step: realtime.read of the session configuration, MCP host instructions: configure distinct pipeline and agent instructions and inspect which the voice path receives."
-    },
-    "RK-21.2-044": {
-      "class": "phase6",
-      "card": "RMK-1918",
-      "note": "step: conference model steps, the session prompt it received: compare the host-supplied conference prompt with the one received by its realtime bot."
     },
     "RK-21.2-049": {
       "class": "step",
@@ -111,95 +86,15 @@
       "card": "RMK-1918",
       "note": "Supply MCP handler image results to a model and inspect the bounded result for that call."
     },
-    "RK-21.2-055": {
-      "class": "phase6",
-      "card": "RMK-1918",
-      "note": "step: a read of a realtime or conference tool handler's context: inspect tool-handler policy on a conference call using a labelled provider."
-    },
     "RK-21.4-006": {
       "class": "step",
       "card": "RMK-1918",
       "note": "Supply a native non-JSON result value through a scripted handler, then inspect both the model-safe result and normal turn completion."
     },
-    "RK-21.4-010": {
-      "class": "phase6",
-      "card": "RMK-1918",
-      "note": "step: conference.open with a handler that declines: decline every conference handler and observe the unserved outcome."
-    },
-    "RK-21.4-015": {
-      "class": "phase6",
-      "card": "RMK-1918",
-      "note": "step: a read of a realtime or conference tool handler's context: inspect the room and participant from inside a realtime tool handler during a voice session."
-    },
-    "RK-21.4-018": {
-      "class": "phase6",
-      "card": "RMK-1918",
-      "note": "step: a read of a realtime or conference tool handler's context: inspect the room that the realtime call fetches for its handler without a running text turn."
-    },
-    "RK-21.4-023": {
-      "class": "phase6",
-      "card": "RMK-1918",
-      "note": "step: a read of a realtime or conference tool handler's context: inspect the admitted tool-name set on a realtime session, including the no-catalogue entry."
-    },
-    "RK-21.4-027": {
-      "class": "phase6",
-      "card": "RMK-1918",
-      "note": "step: a read of a realtime or conference tool handler's context: inspect the response metadata accessor inside a realtime tool call without an enclosing turn."
-    },
-    "RK-21.4-030": {
-      "class": "phase6",
-      "card": "RMK-1918",
-      "note": "step: a read of a realtime or conference tool handler's context: compare the context chain depth in a realtime handler with the resulting assistant response depth."
-    },
-    "RK-21.4-038": {
-      "class": "phase6",
-      "card": "RMK-1918",
-      "note": "step: a read of a realtime or conference tool handler's context: inspect the room loaded and shared by a realtime call and its optional gate and count independent loads with and without the gate."
-    },
-    "RK-21.4-039": {
-      "class": "phase6",
-      "card": "RMK-1918",
-      "note": "step: a read of a realtime or conference tool handler's context: read the response metadata accessor where no realtime tool call will produce a message merging it."
-    },
-    "RK-21.6-003": {
-      "class": "phase6",
-      "card": "RMK-1918",
-      "note": "step: realtime tool_policy and tool timeout options, a realtime call recovered from speech: exercise every realtime entry, including a spoken recovery, with a slow handler and verify the timeout."
-    },
-    "RK-21.6-013": {
-      "class": "step",
-      "card": "RMK-1918",
-      "note": "step: realtime_voice tool_timeout_ms / tool_timeouts_ms (a realtime channel's call bound, as agents and conferences have): a pipeline installs an agent's own tools on a realtime channel alone, whose bound a scenario cannot set below its default."
-    },
     "RK-22.1-103": {
       "class": "phase6",
       "card": "RMK-1917",
       "note": "step: several realtime sessions per channel and across rooms: assert the IDs of sessions actually injected in a proactive real-time delivery, including more than one destination."
-    },
-    "RK-23.3-045": {
-      "class": "phase6",
-      "card": "RMK-1922",
-      "note": "step: an audio-video channel with a realtime model: observe the targeted audio-video session receiving the worker hand-back as an injection."
-    },
-    "RK-23.3-046": {
-      "class": "phase6",
-      "card": "RMK-1922",
-      "note": "step: conference model steps, a task delegated from a conference tool call: observe a conference with a realtime model receiving the private task result for its delegating or sole session."
-    },
-    "RK-23.4-009": {
-      "class": "phase6",
-      "card": "RMK-1922",
-      "note": "step: setup_realtime_delegation: set up delegation on a realtime voice channel and inspect its session's declared tool and execution."
-    },
-    "RK-24.7-053": {
-      "class": "phase6",
-      "card": "RMK-1939",
-      "note": "step: a realtime fixture skills option: no shared fixed-instructions realtime provider demonstrates the attributed body in an activation result."
-    },
-    "RK-24.7-068": {
-      "class": "phase6",
-      "card": "RMK-1939",
-      "note": "step: a realtime fixture skills option: no shared realtime inline_full session asserts refusal and the reason for a served entry."
     },
     "RK-6.4-208": {
       "class": "step",
