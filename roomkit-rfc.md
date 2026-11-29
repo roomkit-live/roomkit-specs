@@ -5277,6 +5277,12 @@ in the order they were registered: each ends, returning or failing, before the
 next one starts, whether or not the work that emitted the event waits for them.
 <!-- /rfc -->
 
+<!-- rfc: {"id": "RK-8.2-066", "kind": "behavior", "applies": "§8.2: which handlers run for one framework event: those registered for its type when it is emitted; one registered while they run runs from the next event on. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+The handlers that run for a framework event are those registered for its type
+when it is emitted: a handler registered while they run, by one of them or by
+any other work, runs from the next event of its type on.
+<!-- /rfc -->
+
 ### 8.3 Event Chain Depth
 
 <!-- rfc: {"id": "RK-8.3-008", "kind": "behavior", "applies": "§8.3: what an event chain is (informative), and the chain depth tracking of an event from external inbound (human messages, webhooks). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
