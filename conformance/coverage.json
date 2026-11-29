@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "c19409e827ddb0531d690760ec8beafc22ec7da1670d76e6461934291280421a",
-  "corpus_sha256": "664d8fd17e1ddc96149c01381a5d233a310dfa460adeeababe10a742da675287",
+  "rfc_sha256": "458b28ea87c018dc682b092a5766d6f20dff394a4edf937f80c98226403216a6",
+  "corpus_sha256": "c7b9edca30277442431327376076a37346e30320bf7ab709df8e9c2abdd5e91f",
   "python_commit": "49f123680f443c1d81841d7a194929d2f53fc03b",
-  "scenario_count": 4650,
+  "scenario_count": 4651,
   "sections": [
     {
       "section": "0",
@@ -6877,6 +6877,7 @@
         "voice/an-after-tts-hook-posts-at-the-depth-of-the-answer-it-spoke",
         "voice/an-agent-s-answer-reaches-a-tts-without-streaming-input-whole-once-stored",
         "voice/an-agent-s-streamed-answer-is-synthesized-sentence-by-sentence",
+        "voice/an-audio-content-delivered-to-a-voice-binding-is-not-played-and-fails-nothing",
         "voice/an-audio-tts-without-include-audio-receives-the-text-only",
         "voice/an-echo-verdict-ends-with-its-utterance-s-final",
         "voice/an-echo-verdict-ends-with-the-stream-that-heard-its-words",
@@ -9547,7 +9548,7 @@
         "unmapped": 28
       },
       "decided_gaps": {
-        "phase6": 3
+        "phase6": 1
       },
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
@@ -13115,15 +13116,14 @@
       "mapping": {
         "unmapped": 15
       },
-      "decided_gaps": {
-        "phase6": 1
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "voice/a-text-delivered-to-a-voice-binding-is-synthesized-processed-played-and-fed-back",
         "voice/a-voice-and-a-realtime-channel-bind-as-bidirectional-transports-of-audio-and-text",
         "voice/an-agent-s-answer-reaches-a-tts-without-streaming-input-whole-once-stored",
         "voice/an-agent-s-streamed-answer-is-synthesized-sentence-by-sentence",
+        "voice/an-audio-content-delivered-to-a-voice-binding-is-not-played-and-fails-nothing",
         "voice/given-an-interruption-config-the-legacy-threshold-holds-no-barge-in-back",
         "voice/other-content-delivered-to-a-voice-binding-is-not-spoken-and-fails-nothing",
         "voice/with-no-interruption-config-a-barge-in-at-the-reply-s-start-cuts-nothing",
@@ -38152,23 +38152,13 @@
       "id": "RK-17.6-032",
       "section": "17.6",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1986",
-        "note": "step: voice.open DTMF redaction: configurable DTMF redaction in stored events and logs. The framework stores and logs no detected digit, so no scenario observes the masking; Python's voice transports log a sent digit in clear whatever the redaction: HITL 94379930."
-      }
+      "links": []
     },
     {
       "id": "RK-17.6-033",
       "section": "17.6",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1986",
-        "note": "step: voice.open DTMF redaction: under DTMF redaction, no raw digit in raw_payload, transcripts or log output. The framework writes no detected digit into a raw_payload, a transcript or a log line; Python's voice transports log a sent digit in clear whatever the redaction: HITL 94379930."
-      }
+      "links": []
     },
     {
       "id": "RK-17.6-034",
@@ -48266,12 +48256,7 @@
       "id": "RK-A.10-012",
       "section": "A.10",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1961",
-        "note": "step: AudioContent to a voice channel with scripted outbound stages: the standard delivery path of AudioContent: postprocessors, recorder, resampler, transport, and the AEC reference. Python plays no AudioContent delivered to a voice binding (VoiceChannel.deliver): HITL 59fe5fe3."
-      }
+      "links": []
     },
     {
       "id": "RK-A.10-013",

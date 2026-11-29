@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "rfc_sha256": "c19409e827ddb0531d690760ec8beafc22ec7da1670d76e6461934291280421a",
+  "rfc_sha256": "458b28ea87c018dc682b092a5766d6f20dff394a4edf937f80c98226403216a6",
   "sections": [
     {
       "section": "0",
@@ -2177,7 +2177,7 @@
       "section": "A.10",
       "title": "Voice Channel",
       "line": 26330,
-      "sha256": "8265a11f3b5a02f2aa32735fa2529fd7f61611e1ee2570631f099380e9e8f228",
+      "sha256": "7f0dc68a69a5ae42a1bdec6caf4fcbc50787c263e758e03990e06dbd8b7222ee",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": []
     },
@@ -57746,12 +57746,12 @@
     {
       "id": "RK-A.10-002",
       "kind": "structural",
-      "applies": "§A.10 Voice Channel (media feature voice; Level 3, §26.4): its type VOICE, category TRANSPORT, direction BIDIRECTIONAL and media types AUDIO and TEXT (a message delivered to it is spoken). Enclosing capability conditions and §26 levels still apply.",
+      "applies": "§A.10 Voice Channel (media feature voice; Level 3, §26.4): its type VOICE, category TRANSPORT, direction BIDIRECTIONAL and media types AUDIO and TEXT (a text delivered to it is spoken). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.10",
       "line": 26332,
-      "text": "```\nVoiceChannel\n├── type: VOICE\n├── category: TRANSPORT\n├── direction: BIDIRECTIONAL\n├── media_types: [AUDIO, TEXT]               # a message delivered to it is spoken\n```",
-      "sha256": "8bb57b54c52dbfe7fde0936081c9b7fea43c3223fbaa83bbd63ebfca9d2bca3d"
+      "text": "```\nVoiceChannel\n├── type: VOICE\n├── category: TRANSPORT\n├── direction: BIDIRECTIONAL\n├── media_types: [AUDIO, TEXT]               # a text delivered to it is spoken\n```",
+      "sha256": "c18e21a9536b896f2aa0c6afb8b8a1547b74fe72201339b0662abf9984e16d92"
     },
     {
       "id": "RK-A.10-003",
@@ -57846,12 +57846,12 @@
     {
       "id": "RK-A.10-012",
       "kind": "behavior",
-      "applies": "§A.10 Voice Channel (media feature voice; Level 3, §26.4): the standard delivery path of AudioContent: postprocessors, recorder, resampler, transport, and the AEC reference. Enclosing capability conditions and §26 levels still apply.",
+      "applies": "§A.10 Voice Channel (media feature voice; Level 3, §26.4): an AudioContent delivered to a voice binding is not played, and its delivery fails nothing (that play() plays a file, Section 12.2, informative, folded in). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.10",
       "line": 26398,
-      "text": "```\n└── delivery:\n    ├── Standard path:\n    │   ├── AudioContent → [postprocessors] → [recorder] → [resampler] → transport → [AEC ref †]\n```",
-      "sha256": "a69d68bd0173a5b813e1aea9655cd140590e71a434dd2faef6dc74c8f78702fb"
+      "text": "```\n└── delivery:\n    ├── Standard path:\n    │   ├── AudioContent → not played, no delivery error (play() plays a file, Section 12.2)\n```",
+      "sha256": "af1179a6d50275aa7fad10ae61d13d495ea2d46aaf548edc4404488e2a8adf6a"
     },
     {
       "id": "RK-A.10-013",
