@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "8056d548f29c869136db8755bda7fd75d96b84de2c0131e9fbab67aba158624a",
-  "corpus_sha256": "7dc3dd4230d810b8e033ba605f0a33641c6ed782ba12285f8ba51c07fcee4933",
+  "corpus_sha256": "9d307501d3b98164da49ac70de878b2e10d386c7e461f67207891099128ed734",
   "python_commit": "49f123680f443c1d81841d7a194929d2f53fc03b",
-  "scenario_count": 4545,
+  "scenario_count": 4548,
   "sections": [
     {
       "section": "0",
@@ -2923,6 +2923,8 @@
         "injection/a-post-after-the-host-channel-is-detached-is-refused",
         "instructions/a-blocked-instruction-is-not-stored-and-its-hook-s-effects-stand",
         "instructions/another-agent-s-history-never-reads-an-instruction-kept",
+        "permissions/a-channel-s-turn-context-leaves-out-a-refused-row-and-one-hidden-from-it",
+        "permissions/a-delegated-turn-s-context-leaves-out-its-reader-s-refused-row-and-one-hidden-from-it",
         "permissions/a-detached-channel-is-not-attached-again",
         "permissions/a-detached-source-s-history-still-reaches-an-agent",
         "permissions/a-muted-agent-reads-but-its-answer-is-blocked",
@@ -11512,6 +11514,7 @@
         "orchestration/each-room-s-per-worker-tools-run-with-its-own-install",
         "orchestration/each-room-s-per-worker-tools-run-with-its-own-install-without-streaming",
         "orchestration/each-room-s-supervisor-install-runs-its-own-team",
+        "permissions/a-delegated-turn-s-context-leaves-out-its-reader-s-refused-row-and-one-hidden-from-it",
         "realtime/a-task-handed-back-to-a-realtime-channel-is-a-system-instruction-into-its-session",
         "status/a-task-the-close-cuts-reaches-the-status-hooks-before-the-store-is-sealed",
         "streaming/a-call-closes-the-text-window",
@@ -11693,6 +11696,7 @@
         "tasks/a-task-s-context-never-says-how-its-turn-ended",
         "tasks/a-task-s-end-reason-tells-a-cut-a-cancel-an-error-and-a-success-apart",
         "tasks/a-task-s-line-gives-a-reason-of-the-closed-list-alone",
+        "tasks/a-task-the-host-writes-at-the-instant-an-agent-s-own-was-kept-is-the-latest",
         "tasks/a-task-the-host-wrote-into-the-cache-answers-any-agent-the-latest-kept-winning",
         "tasks/a-task-whose-end-is-being-told-reads-ended-at-once",
         "tasks/a-turn-s-notes-list-the-room-s-tasks-and-how-far-each-got",

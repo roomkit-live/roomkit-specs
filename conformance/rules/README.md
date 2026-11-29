@@ -31,7 +31,7 @@ proof: a scenario can cite a unit without covering all of it.
 | [§4 Core Concepts](section-4.md) | 11 | 0 | 0 | 0 | 11 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [§5 Data Models](section-5.md) | 184 | 171 | 9 | 4 | 0 | 169 | 677 | 0 | 0 | 0 | 0 | 0 |
 | [§6 Channel System](section-6.md) | 661 | 644 | 7 | 10 | 0 | 586 | 2879 | 0 | 3 | 0 | 5 | 0 |
-| [§7 Permission Model](section-7.md) | 85 | 84 | 0 | 1 | 0 | 83 | 339 | 0 | 0 | 0 | 0 | 0 |
+| [§7 Permission Model](section-7.md) | 85 | 84 | 0 | 1 | 0 | 83 | 346 | 0 | 0 | 0 | 0 | 0 |
 | [§8 Event System](section-8.md) | 177 | 176 | 1 | 0 | 0 | 170 | 1274 | 0 | 3 | 0 | 3 | 0 |
 | [§9 Hook System](section-9.md) | 350 | 343 | 3 | 4 | 0 | 333 | 1343 | 0 | 0 | 0 | 0 | 0 |
 | [§10 Processing Pipelines](section-10.md) | 652 | 631 | 7 | 14 | 0 | 592 | 2278 | 0 | 0 | 0 | 0 | 0 |
@@ -47,7 +47,7 @@ proof: a scenario can cite a unit without covering all of it.
 | [§20 Memory System](section-20.md) | 63 | 62 | 0 | 1 | 0 | 60 | 246 | 0 | 0 | 0 | 0 | 0 |
 | [§21 Tool Access Control](section-21.md) | 216 | 201 | 13 | 2 | 0 | 181 | 958 | 0 | 16 | 0 | 7 | 14 |
 | [§22 Delivery Strategies](section-22.md) | 144 | 130 | 5 | 8 | 1 | 104 | 306 | 0 | 19 | 0 | 1 | 19 |
-| [§23 Task Delegation](section-23.md) | 207 | 205 | 1 | 0 | 1 | 196 | 624 | 0 | 3 | 0 | 0 | 3 |
+| [§23 Task Delegation](section-23.md) | 207 | 205 | 1 | 0 | 1 | 196 | 625 | 0 | 3 | 0 | 0 | 3 |
 | [§24 Skills Framework](section-24.md) | 184 | 174 | 3 | 6 | 1 | 168 | 801 | 0 | 2 | 0 | 0 | 2 |
 | [§25 Image Generation](section-25.md) | 38 | 30 | 0 | 7 | 1 | 1 | 15 | 0 | 0 | 0 | 0 | 0 |
 | [§26 Conformance Levels](section-26.md) | 24 | 21 | 0 | 0 | 3 | 20 | 229 | 0 | 0 | 0 | 0 | 0 |
