@@ -134,7 +134,7 @@ A scenario can list the features it needs in `requires_features`. The defined
 names are `message_session`, `protocol_trace`, `voice`, `realtime`,
 `conference`, `video`, `recording`, `executor_media`, `scoring`,
 `source_provider`, `call_recovery`, `capture_source`, `classifier_dispatch`,
-`serving_arguments` and `frontmatter_lines`.
+`serving_arguments`, `frontmatter_lines` and `transport_provider`.
 `executor_media` requires a standalone executor that accepts both host media
 readers (§10.6.2). `scoring` requires a turn scoring hook that can attach to a
 kit or a standalone executor (§10.6.6). `source_provider` requires scripted
@@ -155,13 +155,15 @@ with one of two constructors, a provider's and a router's, so that its types
 refuse such a channel. `frontmatter_lines` requires the line-by-line
 reading of a host's skill whose frontmatter is not YAML (§24.1, a MAY),
 which a scenario reaches by giving such a frontmatter (Local skills in a
-registry session). Two more names are
-reserved for the decided gaps that need them; no scenario uses them yet, so
-neither the schema nor a runner lists them:
-`transport_provider`, the implementation's own channel of a platform type
-(Appendix A) over a scripted provider that implements that type's provider
-interface; and `websocket_channel`, the implementation's WebSocket channel and
-its connection registry (§8.2). The corpus never drives a vendor's
+registry session). `transport_provider` requires the
+implementation's own channels of the platform types (§6.3, Appendix A),
+built by their factories over the implementation's public mock providers
+(Setup, `platform`): roomkit's; roomkit-rs has neither those factories nor
+their providers' interfaces yet. One
+more name is reserved for the decided gaps that need it; no scenario uses it
+yet, so neither the schema nor a runner lists it: `websocket_channel`, the
+implementation's WebSocket channel and its connection registry (§8.2). The
+corpus never drives a vendor's
 provider, and no feature names one: what a provider reads and writes on its
 vendor's wire is proven by that provider's own tests, outside roomkit's
 conformance. `untested.json` names none of them: for each unit it says what
@@ -346,6 +348,20 @@ room callbacks of the setup are not compared.
     channel's registration (`invalid_argument`). A channel with
     `addressing` takes neither `recipient_key` nor `addresses`, and is
     neither a host channel, a scripted agent nor an ACP channel;
+  - with `platform`, it is no scripted channel but the implementation's own
+    channel of its type, a platform type (§6.3, Appendix A): `sms`, `email`,
+    `whatsapp`, `whatsapp_personal`, `messenger`, `teams`, `rcs`,
+    `telegram`, `webhook` or `cli`, built by that type's factory with the
+    factory's options `platform` names, each the factory's default when
+    absent: `from_number` (`sms`) and `from_address` (`email`). Its
+    category, direction, capabilities, parse, delivery and address methods
+    are the implementation's. Its provider is the implementation's public
+    mock of the type's provider interface (§6.7, Appendix A), which records
+    each send the channel hands it under `provider_sends`; a `cli` channel,
+    a terminal, takes none, and nor does a `whatsapp_personal` one, no mock
+    implementing the provider interface Appendix A.4 names: with none, it
+    delivers nothing to a provider. It takes no member but `id`, `type` and
+    `platform`, and a scenario that has one requires `transport_provider`;
   - with `sender_is_participant`, it names its own senders: its inbound
     `sender_id` is a room's `Participant.id`, which no resolver is asked
     about (§11.6);
@@ -1668,6 +1684,7 @@ run's own kit when absent.
 | `channel.on_trace` | `channel_id`, `callback` (a name), optional `protocols` (a list of protocol names, or null), `async` (false by default) and, with `async`, `gate` | registers a callback of that name with the channel's `on_trace` (§15.6), `protocols` as given: a sync function that records each trace it is handed as it is called, or with `async`, a coroutine function, which reaches `gate` when it names one, holding there until a step opens it, then records the trace; `expect.trace_callbacks` reads what it recorded; null |
 | `channel.trace_enabled` | `channel_id` | the channel's `trace_enabled` (§15.6), a boolean |
 | `channel.provider` | `channel_id` | what the registered channel says serves it (§6.1, §6.4): `provider`, the name of the provider an AI channel was given, null for one a router serves and for a channel that is no AI channel, and `provider_name`, the channel's `provider_name` |
+| `channel.read` | `channel_id` | what the registered channel declares (§6.1): its `channel_type`, `category` and `direction`, and `capabilities`, its ChannelCapabilities in the serialized form (§5.8) |
 | `process_inbound` | `message` (an InboundMessage; its optional `session` uses the same form as `parse_voice_session`), `room_id` | an InboundResult: `event`, `blocked`, `duplicate`, `reason`, `error` (its message), `response_metadata`, `response_events`, `unavailable_targets`, `delivery_results`, `cancellation_reason` |
 | `process_inbound` with `defer_delivery: true` | as above | the InboundResult at the commit (§10.1 step 18); its completion handle is named by the call's `as` label |
 | `delivery.cancel` | `of`, the label of a deferred `process_inbound`; `reason` (default `caller_cancelled`), `timeout_ms` (default 5000) | the handle's InboundResult once the turns it cut are over (§10.1 Explicit delivery cancellation); a handle done returns its result unchanged |
@@ -2452,6 +2469,7 @@ stores a simulated plan nor derives its tool result from these observations.
 | `channel_closes` | The scripted channels whose close ran, each id once per call, in the order they ran (§6.1, §12.10.4); the order in which the kit closes its channels is the implementation's, so a scenario that names several matches them `$unordered` |
 | `room_callbacks` | Per room and scripted channel, its room callbacks (§6.1) in order: `{"call": "on_room_attached", "binding": ...}`, the binding it was handed, `{"call": "on_room_detached"}`, or `{"call": "connect_session", "session": ..., "binding": ...}` for an inbound session |
 | `deliveries` | Per room and channel, the events a scripted channel's `deliver()` received, as delivered, in order |
+| `provider_sends` | Per room and `platform` channel, each send its mock provider was handed, in order, as the mock records it (§6.7, Appendix A): `event`, the event as delivered, matched as `deliveries`; `to`, the recipient; and those of its type's send: `from` (`sms`, `email`) and `subject` (`email`), each the empty string where the channel passed none |
 | `contexts` | Per room and scripted channel, the context each of its parses (`handle_inbound()`, §10.1 step 4), each of its `deliver()` calls and, for an intelligence channel, each of its turns (`on_event()`) was handed, in order: `call` (`parse`, `deliver` or `on_event`), `recent_events`, the ids of its events read as Normalization reads them, lifecycle records left out, `events`, those events as `timeline` reads them, `room`, its room as `rooms` reads it, counters included, `bindings`, its bindings, each as `bindings` reads one, and `participants`, its participants as `participants` reads them, each list in the context's order |
 | `text_events` | Per room, a minted one's as `$r1`, the `text_delta` ephemeral events the room's realtime is handed, in order: each `{text, round, channel_id}` (§6.4) |
 | `thinking_events` | Per room, the `thinking_start`, `thinking_delta` and `thinking_end` ephemeral events its subscribers read, in order: each `{type, thinking_length, round, channel_id}`, and `thinking` for an agent with `publish_thinking_text` |

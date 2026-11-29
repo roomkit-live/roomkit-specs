@@ -55,7 +55,8 @@
           "capture_source",
           "classifier_dispatch",
           "serving_arguments",
-          "frontmatter_lines"
+          "frontmatter_lines",
+          "transport_provider"
         ]
       }
     },
@@ -277,6 +278,36 @@
             }
           }
         }
+      }
+    },
+    {
+      "if": {
+        "anyOf": [
+          {
+            "required": ["setup"],
+            "properties": {
+              "setup": {
+                "required": ["channels"],
+                "properties": {"channels": {"contains": {"required": ["platform"]}}}
+              }
+            }
+          },
+          {
+            "required": ["steps"],
+            "properties": {
+              "steps": {
+                "contains": {
+                  "required": ["channel"],
+                  "properties": {"channel": {"required": ["platform"]}}
+                }
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "required": ["requires_features"],
+        "properties": {"requires_features": {"contains": {"const": "transport_provider"}}}
       }
     }
   ],
@@ -1608,6 +1639,41 @@
               }
             ]
           }
+        },
+        "platform": {
+          "propertyNames": {
+            "enum": [
+              "id",
+              "type",
+              "platform"
+            ]
+          },
+          "properties": {
+            "type": {
+              "enum": [
+                "sms",
+                "email",
+                "whatsapp",
+                "whatsapp_personal",
+                "messenger",
+                "teams",
+                "rcs",
+                "telegram",
+                "webhook",
+                "cli"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {"required": ["platform"], "properties": {"platform": {"required": ["from_number"]}}},
+              "then": {"properties": {"type": {"const": "sms"}}}
+            },
+            {
+              "if": {"required": ["platform"], "properties": {"platform": {"required": ["from_address"]}}},
+              "then": {"properties": {"type": {"const": "email"}}}
+            }
+          ]
         }
       },
       "allOf": [
@@ -1859,6 +1925,9 @@
               "type": "string"
             }
           }
+        },
+        "platform": {
+          "$ref": "#/$defs/platform"
         },
         "streams_in": {
           "description": "The rooms the channel takes a streamed response in (\u00a76.1 `supports_streaming_delivery_for`), asked whatever `streams` declares; in any other room it is delivered the answer whole. Absent, it streams wherever `streams` says.",
@@ -2358,6 +2427,21 @@
         "think_wait_ms": {
           "type": "number",
           "description": "The real AIChannel think_wait in milliseconds, including zero."
+        }
+      }
+    },
+    "platform": {
+      "description": "The channel is the implementation's own channel of its type, a platform type (§6.3, Appendix A), built by that type's factory with these of its options, each the factory's default when absent, over the implementation's public mock of the type's provider interface (§6.7), which records each send under `provider_sends`; a `cli` or `whatsapp_personal` channel takes no provider (README, Setup, `platform`). A scenario that has one requires `transport_provider`.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "from_number": {
+          "description": "The `sms` factory's sender number.",
+          "type": "string"
+        },
+        "from_address": {
+          "description": "The `email` factory's sender address.",
+          "type": "string"
         }
       }
     },
@@ -3527,6 +3611,7 @@
             "channel.on_trace",
             "channel.trace_enabled",
             "channel.provider",
+            "channel.read",
             "process_inbound",
             "send_event",
             "post",
@@ -7847,6 +7932,25 @@
           "if": {
             "properties": {
               "call": {
+                "const": "channel.read"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "channel_id"
+            ],
+            "properties": {
+              "channel_id": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
                 "const": "process_inbound"
               }
             }
@@ -12047,6 +12151,19 @@
           ]
         },
         "deliveries": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "array",
+                "object"
+              ]
+            }
+          }
+        },
+        "provider_sends": {
+          "description": "Per room and `platform` channel, each send its mock provider was handed, in order, as the mock records it (§6.7, Appendix A): `event`, as delivered; `to`; `from` and `subject`, the empty string where the channel passed none.",
           "type": "object",
           "additionalProperties": {
             "type": "object",
