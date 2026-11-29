@@ -25468,7 +25468,7 @@
       "transports/a-platform-channel-declares-its-type-category-direction-and-media-types": "4ce088c39b0eb066e08776ece966c65a0e0ca8d3157f47baef2c0802af31075a"
     },
     "RK-A.13-003": {
-      "transports/the-appendix-a-13-channel-declares-its-default-capabilities": "8bab0575f0c19a634f0a56b5be2e1aea5e14c83e8918a1e3920a770fb92cfa75"
+      "transports/the-appendix-a-13-channel-declares-its-default-capabilities": "a0ab8d2f2120fdac2812243db9657b138f5a1f5ad65d2f930cf098c62e018b69"
     },
     "RK-A.13-004": {
       "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient": "127eda9db56ec64ee3cc2308e198a8d878bf301038f5fb3087b4b25d00441b9a"
