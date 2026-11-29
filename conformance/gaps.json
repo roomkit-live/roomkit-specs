@@ -351,31 +351,6 @@
       "card": "RMK-1918",
       "note": "step: realtime_voice tool_timeout_ms / tool_timeouts_ms (a realtime channel's call bound, as agents and conferences have): a pipeline installs an agent's own tools on a realtime channel alone, whose bound a scenario cannot set below its default."
     },
-    "RK-22.1-074": {
-      "class": "phase6",
-      "card": "RMK-1917",
-      "note": "step: a store fault or read on the voice injection reservation: observe the store reservation before the provider call, including a concurrent claim."
-    },
-    "RK-22.1-078": {
-      "class": "phase6",
-      "card": "RMK-1917",
-      "note": "step: a store read of a voice injection reservation: exercise the stored claim, its unique token and final outcome."
-    },
-    "RK-22.1-079": {
-      "class": "phase6",
-      "card": "RMK-1917",
-      "note": "step: a store read of a voice injection reservation: race two attempts and reject an expired owner completing another attempt."
-    },
-    "RK-22.1-083": {
-      "class": "step",
-      "card": "RMK-1917",
-      "note": "step: an attempt left unresolved needs a fault on the store's voice-delivery reservation (the get, claim and complete operations of a keyed voice injection, which §14.1 and the schema's store_operation do not name), and an expiry a clock on the claim. The reuse of an uncertain outcome is RK-22.1-076's rule, cited by realtime/a-repeated-keyed-injection-reuses-its-outcome-unless-nothing-was-sent-and-retry-is-allowed."
-    },
-    "RK-22.1-086": {
-      "class": "phase6",
-      "card": "RMK-1917",
-      "note": "step: scripted realtime injection outcomes: cancel or fail submission and fail final persistence; assert conservative unknown."
-    },
     "RK-22.1-103": {
       "class": "phase6",
       "card": "RMK-1917",

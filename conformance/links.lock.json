@@ -7659,6 +7659,28 @@
       "store/updated-bindings-keep-the-first-streaming-target": "2a7df5ec943cffa5d5d3e64d3a6b5073da74a3afe68f5a54f21b8ea2e9ed4cb6",
       "streaming/the-stream-goes-to-the-first-streaming-transport-bound": "2a7df5ec943cffa5d5d3e64d3a6b5073da74a3afe68f5a54f21b8ea2e9ed4cb6"
     },
+    "RK-14.1-078": {
+      "store/a-voice-reservation-is-claimed-by-one-attempt-whose-owner-alone-completes-it": "86a088a1b4cf26bd4974e7296eec0ed877c115650cb8865c340b60e36ff0d409"
+    },
+    "RK-14.1-079": {
+      "store/a-voice-reservation-is-claimed-by-one-attempt-whose-owner-alone-completes-it": "f15cccd59edd70e88919966c8a1fded9d99ec0dbdb4acb29cb91a9b1519ba999"
+    },
+    "RK-14.1-080": {
+      "store/a-voice-reservation-is-claimed-by-one-attempt-whose-owner-alone-completes-it": "5b32fb2a9b088a693e98e4ca96a6dfcb359290d1ede48c5573eabd3bd0073c56"
+    },
+    "RK-14.1-081": {
+      "store/a-voice-reservation-is-claimed-by-one-attempt-whose-owner-alone-completes-it": "c0eef0c500ef42126f475e66a5120b56232bd35581b828096e0b60e9f437f0a0"
+    },
+    "RK-14.1-082": {
+      "idempotency/a-shared-store-keeps-a-voice-reservation-across-a-restart-until-its-room-is-deleted": "b9ffe6a2b4359b2517050bf618cc42f94137b2f2827d3da673f6dfd3af6798dc",
+      "store/a-voice-reservation-is-claimed-by-one-attempt-whose-owner-alone-completes-it": "b9ffe6a2b4359b2517050bf618cc42f94137b2f2827d3da673f6dfd3af6798dc"
+    },
+    "RK-14.1-083": {
+      "realtime/a-store-without-voice-reservations-refuses-a-keyed-injection-before-sending": "2e543531c47b410f3bf99532a356786a50a50210ce277035131a21c18f7fa676"
+    },
+    "RK-14.1-084": {
+      "store/a-voice-reservation-is-claimed-by-one-attempt-whose-owner-alone-completes-it": "d26867c18e941cfb468f646d4f946924a47f2f42cef771d9fb8e0c24e55eea23"
+    },
     "RK-14.3-002": {
       "store/concurrent-commits-take-each-rooms-own-sequence": "3a0cfb8625f00f9ea55c1fcf335492d8796e533f921ea89172dfec396cfca735"
     },
@@ -13240,6 +13262,9 @@
       "idempotency/a-process-local-store-forgets-a-publication-key-at-its-process-s-restart": "0ad23184ebbaae5dadad3c724ec6ccdbf43dda65672cda2c03debc6083586da8",
       "idempotency/a-shared-store-keeps-a-publication-key-across-a-restart-until-its-event-is-removed": "0ad23184ebbaae5dadad3c724ec6ccdbf43dda65672cda2c03debc6083586da8"
     },
+    "RK-22.1-074": {
+      "realtime/a-keyed-injection-is-reserved-in-the-store-before-its-provider-is-called": "d3f8d740e6974e71c3dce7bdf2169d25a424798a0deacfb01f46fa29fb9bffd1"
+    },
     "RK-22.1-075": {
       "realtime/a-keyed-injection-is-one-per-room-channel-and-session": "af56e9b4e78d8999e0999ecf384795a44d67d327d412ee88bf16d28438bc9177"
     },
@@ -13248,6 +13273,12 @@
     },
     "RK-22.1-077": {
       "realtime/a-keyed-injection-repeated-with-other-text-is-a-conflict-a-keyed-publication-is-not": "ea7e7d615861ef20adffd120f738d201d5c886002231f40fc90d7996ccd19191"
+    },
+    "RK-22.1-078": {
+      "store/a-voice-reservation-is-claimed-by-one-attempt-whose-owner-alone-completes-it": "2a61c46ff65d414ced8265b83b105c5c534cdd2bb48aba9792f76b14e416da88"
+    },
+    "RK-22.1-079": {
+      "store/a-voice-reservation-is-claimed-by-one-attempt-whose-owner-alone-completes-it": "6a0a77e4bc243f4df7833b8f4b402a5ac8bcfd9c931fec778f769d9eeae88392"
     },
     "RK-22.1-080": {
       "realtime/a-voice-reservation-outlives-the-acknowledgement-of-its-queued-delivery": "63d03fd96a01363828ba4df2f208fc02a5d8f5e44da11f009cb8e6d8cf0e4edf"
@@ -13259,8 +13290,15 @@
     "RK-22.1-082": {
       "realtime/a-store-without-voice-reservations-refuses-a-keyed-injection-before-sending": "b7fb3b6b38edf66d93ef49316832712746e5707ae264a85c7a085566db9e976b"
     },
+    "RK-22.1-083": {
+      "realtime/an-unresolved-injection-is-never-authorized-again-by-a-repeat-or-a-restart": "dd0151e3119571aaa46f7d61697d22e94064ef63be75ddb5e76a72def3cd7473"
+    },
     "RK-22.1-085": {
-      "realtime/a-queued-injection-is-retried-only-after-an-explicit-retryable-not-sent": "d1682bf5a4cbb14b125d1cbfaa55c846c00a90dfd9be55096c3f52c9afaab977"
+      "realtime/a-queued-injection-is-retried-only-after-an-explicit-retryable-not-sent": "d1682bf5a4cbb14b125d1cbfaa55c846c00a90dfd9be55096c3f52c9afaab977",
+      "realtime/an-injection-cut-raised-or-left-unrecorded-is-unknown-and-never-injected-again": "d1682bf5a4cbb14b125d1cbfaa55c846c00a90dfd9be55096c3f52c9afaab977"
+    },
+    "RK-22.1-086": {
+      "realtime/an-injection-cut-raised-or-left-unrecorded-is-unknown-and-never-injected-again": "433f110aa833916ab7f2765929203273dcfce4057e04019a08de318a4002509c"
     },
     "RK-22.1-088": {
       "realtime/a-queued-injection-is-retried-only-after-an-explicit-retryable-not-sent": "6fff0e3e6e48192d816ab4546516f9c8864c02cff08dae4742dd3c9df0d75a1c"

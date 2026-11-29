@@ -7,7 +7,8 @@
     "§14.1"
   ],
   "requirements": [
-    "RK-22.1-081"
+    "RK-22.1-081",
+    "RK-14.1-082"
   ],
   "requires_features": [
     "realtime"

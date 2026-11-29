@@ -18905,7 +18905,7 @@ a state applies to **delivery**, not to the committed timeline event.
 
 ### 14.1 Conversation Store
 
-<!-- rfc: {"id": "RK-14.1-006", "kind": "structural", "applies": "§14.1 ConversationStore interface: a pluggable storage backend implementing the ConversationStore interface, whose operations the units that follow give, grouped as rooms, events, bindings, participants, identity, verification, read markers, tasks and observations. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+<!-- rfc: {"id": "RK-14.1-006", "kind": "structural", "applies": "§14.1 ConversationStore interface: a pluggable storage backend implementing the ConversationStore interface, whose operations the units that follow give, grouped as rooms, events, bindings, participants, identity, verification, read markers, tasks, voice deliveries and observations. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 Implementations MUST provide a pluggable storage backend via the following
 interface:
 
@@ -19348,12 +19348,72 @@ ConversationStore (interface)
 │
 ```
 <!-- /rfc -->
+<!-- rfc: {"id": "RK-14.1-078", "kind": "behavior", "applies": "§14.1 ConversationStore interface, for a store with the voice delivery capability (media feature realtime; Level 3, §26.4): get_voice_delivery(room_id, key_hash), the reservation the room holds under key_hash, the key of an injection's (channel_id, session_id, idempotency_key), or null. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+```
+├── Voice deliveries (§22.1; a store with the capability; Level 3)
+│   ├── get_voice_delivery(room_id, key_hash) → VoiceDeliveryRecord | null
+│   │                                         # the reservation the room holds
+│   │                                         # under key_hash, the key of an
+│   │                                         # injection's (channel_id,
+│   │                                         # session_id, idempotency_key)
+```
+<!-- /rfc -->
+<!-- rfc: {"id": "RK-14.1-079", "kind": "behavior", "applies": "§14.1 ConversationStore interface, for a store with the voice delivery capability (media feature realtime; Level 3, §26.4): claim_voice_delivery(record) atomically writes the record when its key holds none, or in place of an attempt completed retryable with the same content_hash, writes nothing otherwise, and returns the record the key then holds, the caller owning the attempt only when the returned attempt_id is its record's; it refuses a record with an outcome, or of a room the store lacks. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+```
+│   ├── claim_voice_delivery(record) → VoiceDeliveryRecord
+│   │                                         # atomically: writes the record
+│   │                                         # when its key holds none, or in
+│   │                                         # place of an attempt completed
+│   │                                         # retryable with the same
+│   │                                         # content_hash; else writes
+│   │                                         # nothing; returns the record the
+│   │                                         # key then holds: the caller owns
+│   │                                         # the attempt only when the
+│   │                                         # returned attempt_id is its
+│   │                                         # record's; refuses a record with
+│   │                                         # an outcome, or of a room the
+│   │                                         # store lacks
+```
+<!-- /rfc -->
+<!-- rfc: {"id": "RK-14.1-080", "kind": "behavior", "applies": "§14.1 ConversationStore interface, for a store with the voice delivery capability (media feature realtime; Level 3, §26.4): complete_voice_delivery(record) writes the record's outcome only while its attempt_id is the attempt the key holds and that attempt has none, true; the same outcome again, true; another attempt's completion, another outcome over the one written, or a key that holds none, false, nothing written; it refuses a record with no outcome. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+```
+│   └── complete_voice_delivery(record) → bool
+│                                             # writes the record's outcome only
+│                                             # while its attempt_id is the
+│                                             # attempt the key holds and that
+│                                             # attempt has none: true; the same
+│                                             # outcome again: true; another
+│                                             # attempt's, another outcome over
+│                                             # the one written, or a key that
+│                                             # holds none: false, nothing
+│                                             # written; refuses a record with
+│                                             # no outcome
+│
+```
+<!-- /rfc -->
 <!-- rfc: {"id": "RK-14.1-060", "kind": "structural", "applies": "§14.1 ConversationStore interface: the observation operations add_observation(observation) and list_observations(room_id). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 ```
 └── Observations
     ├── add_observation(observation) → Observation
     └── list_observations(room_id) → list<Observation>
 ```
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-14.1-081", "kind": "structural", "applies": "§14.1, voice deliveries, for a store with the capability (media feature realtime; Level 3, §26.4): the members of a VoiceDeliveryRecord, and its key. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+**Voice deliveries.** A `VoiceDeliveryRecord` is a keyed voice injection's
+reservation (§22.1): its `room_id`, `channel_id`, `session_id` and
+`idempotency_key`; `content_hash`, a digest of the text it injects;
+`attempt_id`, a token unique to the attempt; `created_at`, when the attempt
+was made; and `outcome`, a DeliveryOutcome, null while the attempt is
+unresolved. Its key, `key_hash`, is a digest the implementation makes of its
+`channel_id`, `session_id` and `idempotency_key`, which the store reads
+within the record's room. <!-- /rfc --><!-- rfc: {"id": "RK-14.1-084", "kind": "behavior", "applies": "§14.1, voice deliveries, for a store with the capability (media feature realtime; Level 3, §26.4): an attempt completed retryable is one whose outcome is failed or unavailable, with a retryable error, and an empty session_ids. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->An attempt completed
+retryable is one whose outcome is `failed` or `unavailable`, with a retryable
+error, and an empty `session_ids`. <!-- /rfc --><!-- rfc: {"id": "RK-14.1-082", "kind": "behavior", "applies": "§14.1, voice deliveries, for a store with the capability (media feature realtime; Level 3, §26.4): a store keeps each voice delivery record until its room is deleted, and deletes it with the room. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->The store
+keeps a record until its room is deleted, and deletes it with the room.
+<!-- /rfc --><!-- rfc: {"id": "RK-14.1-083", "kind": "behavior", "applies": "§14.1, voice deliveries (media feature realtime; Level 3, §26.4): a store without the voice delivery capability refuses each of the three operations as unsupported, which keyed voice injection reads as its refusal before sending (§22.1). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A store without this
+capability refuses each of the three operations as unsupported, and keyed
+voice injection on it is refused before sending (§22.1).
 <!-- /rfc -->
 
 <!-- rfc: {"id": "RK-14.1-061", "kind": "behavior", "applies": "§14.1, reading a timeline (list_events): two pagination modes, offset-based (offset and limit) and cursor-based (after_index or before_index, mutually exclusive), offset ignored under a cursor. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
