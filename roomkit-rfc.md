@@ -5271,6 +5271,12 @@ since a refused event is never appended — or, for a regenerate, the message it
 would have replayed, null when nothing qualified.
 <!-- /rfc -->
 
+<!-- rfc: {"id": "RK-8.2-065", "kind": "behavior", "applies": "§8.2: the order the handlers of one framework event run in: one after another, in the order registered for its type, each ended before the next starts, whether or not the emitting work waits for them. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+The handlers registered for a framework event's type run one after another,
+in the order they were registered: each ends, returning or failing, before the
+next one starts, whether or not the work that emitted the event waits for them.
+<!-- /rfc -->
+
 ### 8.3 Event Chain Depth
 
 <!-- rfc: {"id": "RK-8.3-008", "kind": "behavior", "applies": "§8.3: what an event chain is (informative), and the chain depth tracking of an event from external inbound (human messages, webhooks). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
