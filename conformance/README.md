@@ -361,15 +361,16 @@ room callbacks of the setup are not compared.
     `whatsapp`, `whatsapp_personal`, `messenger`, `teams`, `rcs`,
     `telegram`, `webhook` or `cli`, built by that type's factory with the
     factory's options `platform` names, each the factory's default when
-    absent: `from_number` (`sms`) and `from_address` (`email`). Its
-    category, direction, capabilities, parse, delivery and address methods
-    are the implementation's. Its provider is the implementation's public
-    mock of the type's provider interface (§6.7, Appendix A), which records
-    each send the channel hands it under `provider_sends`; a `cli` channel,
-    a terminal, takes none, and nor does a `whatsapp_personal` one, no mock
-    implementing the provider interface Appendix A.4 names: with none, it
-    delivers nothing to a provider. It takes no member but `id`, `type` and
-    `platform`, and a scenario that has one requires `transport_provider`;
+    absent: `from_number` (`sms`), `from_address` (`email`) and
+    `fallback` (`rcs`). Its category, direction, capabilities, parse,
+    delivery and address methods are the implementation's. Its provider is
+    the implementation's public mock of the type's provider interface
+    (§6.7, Appendix A), which records each send the channel hands it under
+    `provider_sends`: a `whatsapp_personal` channel's is the `whatsapp`
+    one's, the interface its provider implements (Appendix A.4); a `cli`
+    channel, a terminal, takes none. It takes no member but `id`, `type`
+    and `platform`, and a scenario that has one requires
+    `transport_provider`;
   - with `websocket`, `{}`, it is no scripted channel but the
     implementation's WebSocket channel (Appendix A.8), of type `websocket`,
     built with its defaults. Its category, direction, capabilities, parse and
@@ -2520,7 +2521,7 @@ stores a simulated plan nor derives its tool result from these observations.
 | `channel_closes` | The scripted channels whose close ran, each id once per call, in the order they ran (§6.1, §12.10.4); the order in which the kit closes its channels is the implementation's, so a scenario that names several matches them `$unordered` |
 | `room_callbacks` | Per room and scripted channel, its room callbacks (§6.1) in order: `{"call": "on_room_attached", "binding": ...}`, the binding it was handed, `{"call": "on_room_detached"}`, or `{"call": "connect_session", "session": ..., "binding": ...}` for an inbound session |
 | `deliveries` | Per room and channel, the events a scripted channel's `deliver()` received, as delivered, in order |
-| `provider_sends` | Per room and `platform` channel, each send its mock provider was handed, in order, as the mock records it (§6.7, Appendix A): `event`, the event as delivered, matched as `deliveries`; `to`, the recipient; and those of its type's send: `from` (`sms`, `email`) and `subject` (`email`), each the empty string where the channel passed none |
+| `provider_sends` | Per room and `platform` channel, each send its mock provider was handed, in order, as the mock records it (§6.7, Appendix A): `event`, the event as delivered, matched as `deliveries`; `to`, the recipient; and those of its type's send: `from` (`sms`, `email`) and `subject` (`email`), each the empty string where the channel passed none, and `fallback` (`rcs`), true where it passed none |
 | `websocket_sends` | Per `websocket` channel and recording name, a registration's `record_as`, its connection id when absent, and for its stream function its `stream_record_as` when given, what the functions the registrations under that name handed the channel were handed, in order, a call that failed included (Calls, `websocket.register_connection`; Appendix A.8): `{"event": e}` for each event its send function was handed, matched as `deliveries`; and from its stream function, `{"stream": "start"}` as a streamed response begins, `{"stream": "delta", "text": t}` for each text delta `t` it hands as it is produced, `{"stream": "end", "event": e}` as it ends, `e` the event its end carries, and `{"stream": "error", "error": m}` as it fails; a name nothing was handed under, `[]` |
 | `contexts` | Per room and scripted channel, the context each of its parses (`handle_inbound()`, §10.1 step 4), each of its `deliver()` calls and, for an intelligence channel, each of its turns (`on_event()`) was handed, in order: `call` (`parse`, `deliver` or `on_event`), `recent_events`, the ids of its events read as Normalization reads them, lifecycle records left out, `events`, those events as `timeline` reads them, `room`, its room as `rooms` reads it, counters included, `bindings`, its bindings, each as `bindings` reads one, and `participants`, its participants as `participants` reads them, each list in the context's order |
 | `text_events` | Per room, a minted one's as `$r1`, the `text_delta` ephemeral events the room's realtime is handed, in order: each `{text, round, channel_id}` (§6.4) |

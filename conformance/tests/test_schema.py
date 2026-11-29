@@ -2334,8 +2334,8 @@ class SchemaTests(unittest.TestCase):
         for channel, valid in (
             ({"id": "sms", "type": "sms", "platform": {"from_number": "+15550000001"}}, True),
             ({"id": "mail", "type": "email", "platform": {"from_address": "a@example.com"}}, True),
-            ({"id": "rcs", "type": "rcs", "platform": {}}, True),
-            ({"id": "rcs", "type": "rcs", "platform": {"fallback": False}}, False),
+            ({"id": "rcs", "type": "rcs", "platform": {"fallback": False}}, True),
+            ({"id": "rcs", "type": "rcs", "platform": {"fallback": "no"}}, False),
             ({"id": "cli", "type": "cli", "platform": {}}, True),
             ({"id": "hook", "type": "webhook", "platform": {}}, True),
             ({"id": "sms", "type": "sms", "platform": {"from_address": "a@example.com"}}, False),

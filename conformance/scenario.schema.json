@@ -1799,6 +1799,10 @@
             {
               "if": {"required": ["platform"], "properties": {"platform": {"required": ["from_address"]}}},
               "then": {"properties": {"type": {"const": "email"}}}
+            },
+            {
+              "if": {"required": ["platform"], "properties": {"platform": {"required": ["fallback"]}}},
+              "then": {"properties": {"type": {"const": "rcs"}}}
             }
           ]
         },
@@ -2578,7 +2582,7 @@
       }
     },
     "platform": {
-      "description": "The channel is the implementation's own channel of its type, a platform type (§6.3, Appendix A), built by that type's factory with these of its options, each the factory's default when absent, over the implementation's public mock of the type's provider interface (§6.7), which records each send under `provider_sends`; a `cli` or `whatsapp_personal` channel takes no provider (README, Setup, `platform`). A scenario that has one requires `transport_provider`.",
+      "description": "The channel is the implementation's own channel of its type, a platform type (§6.3, Appendix A), built by that type's factory with these of its options, each the factory's default when absent, over the implementation's public mock of the type's provider interface (§6.7), which records each send under `provider_sends`, a `whatsapp_personal` channel's the `whatsapp` one's (Appendix A.4); a `cli` channel takes no provider (README, Setup, `platform`). A scenario that has one requires `transport_provider`.",
       "type": "object",
       "additionalProperties": false,
       "properties": {
@@ -2589,6 +2593,10 @@
         "from_address": {
           "description": "The `email` factory's sender address.",
           "type": "string"
+        },
+        "fallback": {
+          "description": "The `rcs` factory's fallback setting (Appendix A.7).",
+          "type": "boolean"
         }
       }
     },
@@ -12403,7 +12411,7 @@
           }
         },
         "provider_sends": {
-          "description": "Per room and `platform` channel, each send its mock provider was handed, in order, as the mock records it (§6.7, Appendix A): `event`, as delivered; `to`; `from` and `subject`, the empty string where the channel passed none.",
+          "description": "Per room and `platform` channel, each send its mock provider was handed, in order, as the mock records it (§6.7, Appendix A): `event`, as delivered; `to`; `from` and `subject`, the empty string where the channel passed none; `fallback`, true where it passed none.",
           "type": "object",
           "additionalProperties": {
             "type": "object",
