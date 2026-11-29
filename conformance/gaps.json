@@ -366,25 +366,10 @@
       "card": "RMK-1961",
       "note": "step: AudioContent to a voice channel with scripted outbound stages: the standard delivery path of AudioContent: postprocessors, recorder, resampler, transport, and the AEC reference."
     },
-    "RK-A.13-003": {
-      "class": "step",
-      "card": "RMK-1961",
-      "note": "The platform channel of its type is built (transport_provider), but Python's declares neither rich text nor typing, which the text lists (HITL 57bf5a65)."
-    },
     "RK-A.15-005": {
       "class": "phase6",
       "card": "RMK-1961",
       "note": "step: conference.open options: pipeline, the lane stages, null meaning the default VAD and format contract (the planned vision on video and screen tracks folded in)."
-    },
-    "RK-A.4-005": {
-      "class": "step",
-      "card": "RMK-1961",
-      "note": "The platform channel of its type is built (transport_provider), but the text names sends by jid that Python's provider does not have: it implements the WhatsApp provider interface (A.3), its sends by jid its platform client's (HITL 91cb4e72)."
-    },
-    "RK-A.7-006": {
-      "class": "step",
-      "card": "RMK-1961",
-      "note": "The platform channel of its type is built (transport_provider), and its setting reaches its provider with each send, send(event, to, fallback): an argument the text's send(event, to) does not name (HITL 2f5033f1)."
     }
   }
 }

@@ -17134,7 +17134,8 @@
       "hooks/a-channel-types-filter-naming-a-type-no-table-lists-runs-for-its-events": "8d7fcb32aac3f74674bcedb164908230c9d51a83080b4caf0ac2bd58555392cb"
     },
     "RK-6.3-003": {
-      "transports/a-platform-channel-declares-its-row-of-the-reference-capabilities": "a11d5f0ef75775e7a7b30caf2dec300fae860a74c8b6f5e3fcb284b83c6d69a8"
+      "transports/a-platform-channel-declares-its-row-of-the-reference-capabilities": "a11d5f0ef75775e7a7b30caf2dec300fae860a74c8b6f5e3fcb284b83c6d69a8",
+      "transports/an-rcs-channel-hands-its-provider-its-fallback-setting": "a11d5f0ef75775e7a7b30caf2dec300fae860a74c8b6f5e3fcb284b83c6d69a8"
     },
     "RK-6.3-004": {
       "voice/a-voice-and-a-realtime-channel-bind-as-transports-of-audio-and-text": "4b166cb4ac8e9126eb3a4b4f045abd45d26aebbed550d24520ff2f4e895b25fb"
@@ -25295,6 +25296,9 @@
     "RK-A.13-002": {
       "transports/a-platform-channel-declares-its-type-category-direction-and-media-types": "4ce088c39b0eb066e08776ece966c65a0e0ca8d3157f47baef2c0802af31075a"
     },
+    "RK-A.13-003": {
+      "transports/the-appendix-a-13-channel-declares-its-default-capabilities": "8bab0575f0c19a634f0a56b5be2e1aea5e14c83e8918a1e3920a770fb92cfa75"
+    },
     "RK-A.13-004": {
       "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient": "127eda9db56ec64ee3cc2308e198a8d878bf301038f5fb3087b4b25d00441b9a"
     },
@@ -25433,6 +25437,9 @@
     "RK-A.4-003": {
       "transports/a-platform-channel-declares-its-type-s-default-capabilities": "075996661b440c2907b01aa911b320bd249c7ab51230cb9b204afdfe50f4d1f9"
     },
+    "RK-A.4-005": {
+      "transports/the-appendix-a-4-channel-hands-its-provider-the-event-and-the-binding-s-recipient": "e18542b2ef83e0c97e72131ed4c8429790e2095b7981fa713b06ff08ce39982d"
+    },
     "RK-A.4-006": {
       "routing/a-chat-key-holding-no-chat-is-no-chat": "5417d629985dae2252c6400a71f2d816a36e08b8baae662d62af154b8b146c40",
       "routing/each-channel-type-writes-its-addresses-in-its-own-form-under-its-own-keys": "5417d629985dae2252c6400a71f2d816a36e08b8baae662d62af154b8b146c40"
@@ -25475,10 +25482,14 @@
       "transports/a-platform-channel-declares-its-type-s-default-capabilities": "eabe3efbdd1fb418e70ba9cae738283596d2470b8666a7cf4eacb621da7c4800"
     },
     "RK-A.7-004": {
-      "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient": "07b8eaae95c57180fd318665bff86012759d9ba41ebda6725322575c974ba18a"
+      "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient": "24ecafa058b22438091b254737d8aeb18262bada1120fb91893f9638009e7229",
+      "transports/an-rcs-channel-hands-its-provider-its-fallback-setting": "24ecafa058b22438091b254737d8aeb18262bada1120fb91893f9638009e7229"
     },
     "RK-A.7-005": {
       "routing/each-channel-type-writes-its-addresses-in-its-own-form-under-its-own-keys": "bc597d9bfe0e5e522af9e5a5cc527919595cb4c3f1247569f57e66468096fba5"
+    },
+    "RK-A.7-006": {
+      "transports/an-rcs-channel-hands-its-provider-its-fallback-setting": "8fc7a4a419fc27d2609a70070faaf0d38b76a929183eee34f6f365294965565e"
     },
     "RK-A.8-002": {
       "transports/the-websocket-channel-declares-its-type-category-direction-and-media-types": "bc6d092938dbe91109f8cf686bd853bf2d3621869a4c029f043f415a01e039ba"
