@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "f36b8629c5ee66502484ac760609447aaea417b94bedda5a650f418b8d5a5977",
-  "corpus_sha256": "51d5828574be11c559799bb6cb90e220b1542ea96dd6775fcf8a9273fbe1168f",
+  "corpus_sha256": "bfd08f4f666d5df5ae002dd2e9a9983b2eefd7a343fcc97467c640dfdbbd50e8",
   "python_commit": "49f123680f443c1d81841d7a194929d2f53fc03b",
-  "scenario_count": 4599,
+  "scenario_count": 4616,
   "sections": [
     {
       "section": "0",
@@ -9604,10 +9604,7 @@
       "mapping": {
         "unmapped": 40
       },
-      "decided_gaps": {
-        "phase6": 1,
-        "step": 1
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "greeting/a-channel-unregistered-greets-no-more",
@@ -9645,7 +9642,10 @@
         "orchestration/a-supervisor-without-a-model-runs-its-sequential-team-unsupervised",
         "orchestration/an-agent-builds-its-identity-block-in-the-language-it-is-given",
         "orchestration/an-agent-s-turn-prompt-ends-with-its-identity",
-        "realtime/a-pipeline-session-s-prompt-ends-with-its-agent-s-identity"
+        "realtime/a-pipeline-session-s-prompt-ends-with-its-agent-s-identity",
+        "realtime/a-pipeline-session-speaks-with-its-active-agent-s-voice-and-a-handoff-switches-it",
+        "voice/a-pipeline-s-voice-channel-speaks-each-agent-with-the-agent-s-voice",
+        "voice/an-agent-s-turn-waits-at-a-voice-session-s-greeting-gate-until-the-greeting-is-said"
       ]
     },
     {
@@ -9812,9 +9812,7 @@
       "mapping": {
         "unmapped": 34
       },
-      "decided_gaps": {
-        "phase6": 4
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "orchestration/a-conversation-pipeline-gives-each-agent-the-targets-it-can-reach",
@@ -9830,10 +9828,15 @@
         "orchestration/a-pipeline-chains-its-agents-and-starts-at-the-first",
         "orchestration/an-install-refused-by-a-handoff-already-set-up-leaves-nothing",
         "realtime/a-handoff-applies-the-next-agent-s-policy-to-each-session-of-the-room-for-its-participant",
+        "realtime/a-handoff-in-one-room-leaves-another-room-s-session-and-a-later-one-the-channel-s-voice",
         "realtime/a-handoff-reconfigures-its-room-s-session-alone-and-a-language-change-the-active-agent-s",
+        "realtime/a-pipeline-agent-s-tool-is-served-by-its-own-handler-else-by-the-channel-s",
+        "realtime/a-pipeline-agent-s-tool-named-as-a-tool-the-channel-serves-itself-is-skipped-and-the-install-goes-through",
         "realtime/a-pipeline-call-is-judged-by-the-agent-the-room-talks-to-when-it-arrives",
         "realtime/a-pipeline-session-declares-the-channel-s-tools-as-they-are-the-agent-s-and-the-handoff",
         "realtime/a-pipeline-session-s-prompt-ends-with-its-agent-s-identity",
+        "realtime/a-pipeline-session-serves-the-channel-s-skills-human-input-and-server-instructions",
+        "realtime/a-pipeline-session-speaks-with-its-active-agent-s-voice-and-a-handoff-switches-it",
         "realtime/a-realtime-pipeline-refuses-an-agent-held-by-its-declaration-alone",
         "realtime/a-reasoning-backend-s-agent-is-refused-for-what-a-session-never-serves",
         "realtime/a-tool-name-the-channel-carries-stays-the-channel-s-under-a-pipeline-agent",
@@ -9850,9 +9853,7 @@
       "mapping": {
         "unmapped": 46
       },
-      "decided_gaps": {
-        "phase6": 2
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "orchestration/a-conversation-pipeline-gives-each-agent-the-targets-it-can-reach",
@@ -9889,7 +9890,9 @@
         "orchestration/an-install-refused-by-a-handoff-already-set-up-leaves-nothing",
         "orchestration/the-generic-handoff-tool-is-declared-in-every-room-the-agent-serves",
         "realtime/a-greeting-reaches-each-session-of-the-realtime-channel-it-names",
+        "realtime/a-handoff-handler-over-a-realtime-channel-refuses-a-declared-agent-or-a-channel-that-is-no-agent",
         "realtime/a-handoff-reconfigures-its-room-s-session-alone-and-a-language-change-the-active-agent-s",
+        "realtime/a-language-change-on-a-realtime-channel-refuses-an-active-agent-held-by-its-declaration-before-writing",
         "skills/a-turn-s-tools-are-declared-the-owner-s-before-a-person-s-and-the-skills",
         "turn-record/a-cut-first-pass-s-fallback-carries-what-its-tool-wrote"
       ]
@@ -9904,7 +9907,7 @@
         "unmapped": 65
       },
       "decided_gaps": {
-        "phase6": 2
+        "phase6": 1
       },
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
@@ -9975,6 +9978,7 @@
         "orchestration/installs-and-turns-leave-a-binding-the-supervisor-shares-as-it-was",
         "orchestration/the-kit-s-default-strategy-unless-the-room-names-another-or-none",
         "orchestration/the-room-strategy-is-read-within-a-tenant",
+        "realtime/a-handoff-in-one-room-leaves-another-room-s-session-and-a-later-one-the-channel-s-voice",
         "realtime/a-handoff-reconfigures-its-room-s-session-alone-and-a-language-change-the-active-agent-s",
         "tasks/a-result-tool-is-declared-in-the-child-room-only",
         "tenancy/a-deleted-room-s-strategy-does-not-run-in-the-room-another-process-creates-again",
@@ -9991,9 +9995,7 @@
       "mapping": {
         "unmapped": 11
       },
-      "decided_gaps": {
-        "phase6": 4
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "orchestration/a-host-s-words-are-a-person-s-message-to-a-pipeline-s-routing",
@@ -10005,9 +10007,12 @@
         "orchestration/a-pipeline-s-router-hooks-its-room-at-minus-100",
         "orchestration/a-pipeline-s-supervisor-is-asked-beside-each-stage",
         "orchestration/a-pipeline-serves-each-room-its-own-install",
+        "orchestration/a-pipeline-strategy-naming-a-realtime-voice-channel-is-refused",
         "orchestration/a-pipeline-with-no-agent-is-refused-at-its-install",
         "orchestration/an-inbound-after-a-handoff-to-a-human-asks-no-agent",
-        "orchestration/an-uninstalled-pipeline-takes-its-router-and-its-tools-back"
+        "orchestration/an-uninstalled-pipeline-takes-its-router-and-its-tools-back",
+        "voice/a-pipeline-s-handoff-greets-with-the-new-agent-after-the-farewell-in-its-room-alone",
+        "voice/a-pipeline-s-voice-channel-speaks-each-agent-with-the-agent-s-voice"
       ]
     },
     {
@@ -10122,9 +10127,7 @@
       "mapping": {
         "unmapped": 31
       },
-      "decided_gaps": {
-        "phase6": 11
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "orchestration/a-declared-reviewer-whose-turns-take-no-owner-tools-approves-nothing",
@@ -10143,6 +10146,12 @@
         "orchestration/a-loop-with-no-output-blames-its-producer-only-once-it-ran",
         "orchestration/a-review-that-says-nothing-or-fails-approves-nothing",
         "orchestration/a-room-created-again-gives-the-producer-its-turns-back",
+        "orchestration/a-room-runs-one-async-loop-at-a-time-and-is-free-for-another-before-the-outcome-is-handed-back",
+        "orchestration/an-async-loop-ends-with-the-kit-s-close-and-hands-nothing-back",
+        "orchestration/an-async-loop-hands-its-outcome-back-as-an-instruction-to-the-session-that-called",
+        "orchestration/an-async-loop-that-raised-hands-back-the-fallback-and-posts-its-error",
+        "orchestration/an-async-loop-whose-producer-failed-hands-back-that-it-failed-never-its-error",
+        "orchestration/an-async-loop-whose-producer-was-cut-short-says-so-and-posts-its-end-failed",
         "orchestration/an-uninstalled-loop-gives-its-producer-its-turns-back",
         "orchestration/each-room-s-loop-runs-with-its-own-reviewer"
       ]
@@ -10660,6 +10669,7 @@
         "realtime/a-denied-or-skill-closed-tool-is-refused-before-its-arguments-are-read",
         "realtime/a-denied-tool-is-not-declared-and-its-call-is-refused",
         "realtime/a-participant-the-store-lacks-has-the-base-rules-until-it-gets-a-role",
+        "realtime/a-pipeline-agent-s-tool-named-as-a-tool-the-channel-serves-itself-is-skipped-and-the-install-goes-through",
         "realtime/a-pipeline-call-is-judged-by-the-agent-the-room-talks-to-when-it-arrives",
         "realtime/a-queued-delegation-keeps-the-catalogue-of-its-hand-over-and-its-call-is-judged-as-the-role-stands",
         "realtime/a-role-the-store-holds-at-the-start-shapes-the-declared-tools",
@@ -10986,6 +10996,7 @@
         "mcp/an-is-error-result-is-a-failure-never-a-refusal-non-streaming",
         "mcp/an-is-error-result-is-a-failure-never-a-refusal-streaming",
         "mcp/an-unlabelled-provider-serves-an-alias-whatever-server-it-names",
+        "realtime/a-pipeline-session-serves-the-channel-s-skills-human-input-and-server-instructions",
         "role-policy/an-alias-must-pass-both-role-names-non-streaming",
         "role-policy/an-alias-must-pass-both-role-names-streaming",
         "role-policy/mcp-allowed-server-non-streaming",
@@ -38231,12 +38242,7 @@
       "id": "RK-19.1-004",
       "section": "19.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1925",
-        "note": "step: voice.read of the TTS call, voice.open TTS options: exercise a voice-configured agent's TTS voice."
-      }
+      "links": []
     },
     {
       "id": "RK-19.1-005",
@@ -38458,12 +38464,7 @@
       "id": "RK-19.1-041",
       "section": "19.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1925",
-        "note": "Needs a barrier on an agent's delivery held at a voice session's greeting gate: a message for the agent alone, its answer for a text channel, is held by the gate only, and no step waits for a delivery held there (the gate's bound is on the real clock, not the kit's). With the voice channel among the message's targets, its playback of the greeting holds the agent's answer as well, so that no scenario shows the gate."
-      }
+      "links": []
     },
     {
       "id": "RK-19.1-042",
@@ -38932,12 +38933,7 @@
       "id": "RK-19.5-021",
       "section": "19.5",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1925",
-        "note": "step: realtime.read of the session configuration: a session in pipeline mode takes the active agent's configuration and handoff switches it to the next agent."
-      }
+      "links": []
     },
     {
       "id": "RK-19.5-022",
@@ -38973,12 +38969,7 @@
       "id": "RK-19.5-027",
       "section": "19.5",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1925",
-        "note": "step: realtime pipeline agents with their own tool handlers: an agent tool uses its agent handler or falls back to the channel handler."
-      }
+      "links": []
     },
     {
       "id": "RK-19.5-028",
@@ -38990,12 +38981,7 @@
       "id": "RK-19.5-029",
       "section": "19.5",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1925",
-        "note": "step: realtime.read of the session configuration: channel reservations include host, human-input, search and skill tools even when hidden, without refusing the agent's other tools."
-      }
+      "links": []
     },
     {
       "id": "RK-19.5-030",
@@ -39019,12 +39005,7 @@
       "id": "RK-19.5-033",
       "section": "19.5",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1925",
-        "note": "step: realtime.read of the session configuration: verify the session's actual channel-provided capabilities; the existing refusal observes installation, not a live session."
-      }
+      "links": []
     },
     {
       "id": "RK-19.5-034",
@@ -39276,23 +39257,13 @@
       "id": "RK-19.6-044",
       "section": "19.6",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1925",
-        "note": "step: a handoff handler given its agents: a handler over a realtime event channel refuses a declared agent or an intelligence channel that is no agent; install_router builds a handler of its own, and install_pipeline refuses first."
-      }
+      "links": []
     },
     {
       "id": "RK-19.6-045",
       "section": "19.6",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1925",
-        "note": "step: a handoff handler given its agents: set_language on a realtime channel whose active agent is held by its declaration alone is refused before the room's language is written."
-      }
+      "links": []
     },
     {
       "id": "RK-19.6-046",
@@ -39471,12 +39442,7 @@
       "id": "RK-19.7-069",
       "section": "19.7",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1929",
-        "note": "step: voice.read of the TTS call, TTS options per room: observe the same shared agent or realtime channel's voice in two rooms while strategy installs and turns alter the active voice in one room."
-      }
+      "links": []
     },
     {
       "id": "RK-19.7-070",
@@ -39822,45 +39788,25 @@
       "id": "RK-19.7.1-009",
       "section": "19.7.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1929",
-        "note": "step: voice.read of the TTS call, TTS options per room: a named physical voice channel exposes the installed pipeline's agent voice map."
-      }
+      "links": []
     },
     {
       "id": "RK-19.7.1-010",
       "section": "19.7.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1929",
-        "note": "step: voice.read of the TTS call, TTS options per room: enable the host's greet_on_handoff option and observe the new active agent's greeting on the named voice channel."
-      }
+      "links": []
     },
     {
       "id": "RK-19.7.1-011",
       "section": "19.7.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1929",
-        "note": "step: voice.read of the TTS call, TTS options per room: observe the old agent's farewell and the new agent's greeting in order, and verify that a second room's voice hooks are not invoked."
-      }
+      "links": []
     },
     {
       "id": "RK-19.7.1-012",
       "section": "19.7.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1929",
-        "note": "step: voice_channel_id on a scripted pipeline strategy: installing a Pipeline whose voice channel is a realtime voice channel is refused."
-      }
+      "links": []
     },
     {
       "id": "RK-19.7.2-002",
@@ -40337,56 +40283,31 @@
       "id": "RK-19.7.4-018",
       "section": "19.7.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1929",
-        "note": "step: realtime.tool_call of a strategy's background tool: dispatch delegate_loop from a realtime voice session and observe its private instruction addressed to that voice channel."
-      }
+      "links": []
     },
     {
       "id": "RK-19.7.4-019",
       "section": "19.7.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1929",
-        "note": "step: realtime.tool_call of a strategy's background tool: inspect the 4,000-character default and worker framing in an asynchronous realtime voice Loop hand-back."
-      }
+      "links": []
     },
     {
       "id": "RK-19.7.4-020",
       "section": "19.7.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1929",
-        "note": "step: realtime.tool_call of a strategy's background tool: check that the asynchronous voice Loop outcome is excluded from participant messages."
-      }
+      "links": []
     },
     {
       "id": "RK-19.7.4-021",
       "section": "19.7.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1929",
-        "note": "step: realtime.tool_call of a strategy's background tool: listen for how the asynchronous voice hand-back describes a producer cutoff and verify it excludes the underlying task error."
-      }
+      "links": []
     },
     {
       "id": "RK-19.7.4-022",
       "section": "19.7.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1929",
-        "note": "step: realtime.tool_call of a strategy's background tool: make the realtime voice Loop raise, then inspect its generic reasoning fallback and exclusion of the original message."
-      }
+      "links": []
     },
     {
       "id": "RK-19.7.4-023",
@@ -40398,56 +40319,31 @@
       "id": "RK-19.7.4-030",
       "section": "19.7.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1929",
-        "note": "step: realtime.tool_call of a strategy's background tool: observe the original exception in the status bus for an asynchronous voice Loop failure."
-      }
+      "links": []
     },
     {
       "id": "RK-19.7.4-024",
       "section": "19.7.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1929",
-        "note": "step: realtime.tool_call of a strategy's background tool: call the asynchronous Loop from multiple voice channels sharing a room and check one run is admitted."
-      }
+      "links": []
     },
     {
       "id": "RK-19.7.4-031",
       "section": "19.7.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1929",
-        "note": "step: realtime.tool_call of a strategy's background tool: verify that an asynchronous Loop returns its instruction to the originating realtime voice session."
-      }
+      "links": []
     },
     {
       "id": "RK-19.7.4-025",
       "section": "19.7.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1929",
-        "note": "step: realtime.tool_call of a strategy's background tool: dispatch another Loop from the voice session's hand-back and check that the previous run freed the room first."
-      }
+      "links": []
     },
     {
       "id": "RK-19.7.4-026",
       "section": "19.7.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1929",
-        "note": "step: realtime.tool_call of a strategy's background tool: inspect the terminal status of a voice-triggered Loop stopped by its producer task."
-      }
+      "links": []
     },
     {
       "id": "RK-19.7.4-027",
@@ -40471,12 +40367,7 @@
       "id": "RK-19.7.4-029",
       "section": "19.7.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1929",
-        "note": "step: realtime.tool_call of a strategy's background tool: close the framework with a voice-triggered asynchronous Loop active and inspect its cancellation, cleanup and absence of hand-back."
-      }
+      "links": []
     },
     {
       "id": "RK-19.7.5-005",
