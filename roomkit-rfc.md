@@ -26407,10 +26407,10 @@ VoiceChannel
     │   ├── TextContent → TTS → AudioChunk stream → outbound pipeline → transport → [AEC ref †]
 ```
 <!-- /rfc -->
-<!-- rfc: {"id": "RK-A.10-014", "kind": "behavior", "applies": "§A.10 Voice Channel (media feature voice; Level 3, §26.4): other content (system, tool-call, a composite keeping a part that is neither text nor audio) is not spoken, with no delivery error. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+<!-- rfc: {"id": "RK-A.10-014", "kind": "behavior", "applies": "§A.10 Voice Channel (media feature voice; Level 3, §26.4): other content (system, tool-call, a composite keeping a part that is not text) is not spoken, with no delivery error. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 ```
     │   └── Other (system, tool-call, a composite keeping a part that is
-    │       neither text nor audio) → not spoken, no delivery error
+    │       not text) → not spoken, no delivery error
 ```
 <!-- /rfc -->
 <!-- rfc: {"id": "RK-A.10-015", "kind": "behavior", "applies": "§A.10 Voice Channel (media feature voice; Level 3, §26.4): the framework-native streaming path: the framework pipes an AI channel's response stream into deliver_stream(), the sentence splitter, synthesize_stream_input(), the outbound pipeline and the transport. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
