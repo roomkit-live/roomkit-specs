@@ -38,15 +38,15 @@ proof: a scenario can cite a unit without covering all of it.
 | [§11 Identity Resolution](section-11.md) | 110 | 108 | 2 | 0 | 0 | 101 | 391 | 0 | 1 | 0 | 1 | 0 |
 | [§12 Voice and Realtime Media](section-12.md) | 1299 | 1185 | 73 | 38 | 3 | 855 | 1144 | 0 | 1 | 2 | 0 | 0 |
 | [§13 Resilience and Error Handling](section-13.md) | 97 | 88 | 7 | 2 | 0 | 87 | 290 | 0 | 0 | 0 | 2 | 0 |
-| [§14 Storage Interface](section-14.md) | 110 | 107 | 1 | 2 | 0 | 100 | 183 | 0 | 0 | 0 | 0 | 0 |
+| [§14 Storage Interface](section-14.md) | 117 | 114 | 1 | 2 | 0 | 107 | 191 | 0 | 0 | 0 | 0 | 0 |
 | [§15 Observability](section-15.md) | 71 | 58 | 11 | 1 | 1 | 51 | 75 | 0 | 3 | 0 | 1 | 5 |
 | [§16 Integration Surfaces](section-16.md) | 12 | 4 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [§17 Security Considerations](section-17.md) | 78 | 62 | 16 | 0 | 0 | 41 | 187 | 0 | 10 | 0 | 9 | 4 |
 | [§18 Design Principles](section-18.md) | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| [§19 Multi-Agent Orchestration](section-19.md) | 569 | 562 | 3 | 3 | 1 | 524 | 1963 | 0 | 28 | 0 | 2 | 26 |
+| [§19 Multi-Agent Orchestration](section-19.md) | 569 | 562 | 3 | 3 | 1 | 527 | 1966 | 0 | 25 | 0 | 1 | 24 |
 | [§20 Memory System](section-20.md) | 63 | 62 | 0 | 1 | 0 | 60 | 246 | 0 | 0 | 0 | 0 | 0 |
 | [§21 Tool Access Control](section-21.md) | 216 | 201 | 13 | 2 | 0 | 181 | 958 | 0 | 16 | 0 | 7 | 14 |
-| [§22 Delivery Strategies](section-22.md) | 144 | 130 | 5 | 8 | 1 | 104 | 306 | 0 | 19 | 0 | 1 | 19 |
+| [§22 Delivery Strategies](section-22.md) | 144 | 130 | 5 | 8 | 1 | 123 | 327 | 0 | 0 | 0 | 0 | 1 |
 | [§23 Task Delegation](section-23.md) | 207 | 205 | 1 | 0 | 1 | 196 | 625 | 0 | 3 | 0 | 0 | 3 |
 | [§24 Skills Framework](section-24.md) | 184 | 174 | 3 | 6 | 1 | 168 | 801 | 0 | 2 | 0 | 0 | 2 |
 | [§25 Image Generation](section-25.md) | 38 | 30 | 0 | 7 | 1 | 1 | 15 | 0 | 0 | 0 | 0 | 0 |

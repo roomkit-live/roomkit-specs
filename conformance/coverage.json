@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "8056d548f29c869136db8755bda7fd75d96b84de2c0131e9fbab67aba158624a",
-  "corpus_sha256": "2827f0c4e03bfca73095eb13b7816825de8fa8254405b98d99b87ffec7b94dc6",
+  "rfc_sha256": "ac6f1950c7ddae91b35ec62d53e95e3db7b90b3a68f0c2e88e95291ee799481d",
+  "corpus_sha256": "e42ad386ca3e02dcdc37a0b3c8d4f3f6fa6439d005537a88a07115fa73fd13f9",
   "python_commit": "49f123680f443c1d81841d7a194929d2f53fc03b",
-  "scenario_count": 4555,
+  "scenario_count": 4574,
   "sections": [
     {
       "section": "0",
@@ -6793,6 +6793,7 @@
         "voice/a-context-drops-its-oldest-audio-past-max-audio-seconds-and-keeps-its-text",
         "voice/a-context-keeps-its-newest-turns-up-to-max-turns",
         "voice/a-contract-hands-every-inbound-stage-the-internal-format",
+        "voice/a-delivery-waiting-for-idle-goes-in-at-its-playback-timeout-while-the-playback-still-plays",
         "voice/a-delivery-waiting-for-idle-waits-for-the-room-s-playback-to-finish",
         "voice/a-dialogue-is-refused-before-any-call-it-cannot-voice",
         "voice/a-diarizing-stream-lasts-until-its-provider-ends-it-and-labels-start-a-new-epoch",
@@ -6808,6 +6809,7 @@
         "voice/a-participant-who-comes-back-gets-a-new-session",
         "voice/a-paused-session-s-speech-is-still-transcribed",
         "voice/a-plain-recognizer-gets-a-stream-per-turn",
+        "voice/a-queued-batch-goes-in-at-its-playback-timeout-while-the-playback-still-plays",
         "voice/a-recognizer-s-speech-start-fires-the-speech-start-hooks",
         "voice/a-redacted-transcript-reaches-the-context-without-its-audio",
         "voice/a-reply-cut-after-part-of-its-audio-records-what-was-heard",
@@ -7367,6 +7369,7 @@
         "realtime/a-full-duplex-provider-keeps-the-pipeline-vad-to-observation",
         "realtime/a-full-duplex-session-s-pipeline-vad-only-observes",
         "realtime/a-gate-that-refuses-a-recovered-call-runs-no-handler",
+        "realtime/a-greeting-reaches-each-session-of-the-realtime-channel-it-names",
         "realtime/a-handler-that-closes-its-channel-runs-on-and-the-other-call-is-cut",
         "realtime/a-handler-that-closes-the-kit-runs-on-and-reaches-no-hook",
         "realtime/a-handler-that-ends-its-session-from-a-task-it-starts-runs-on",
@@ -8845,10 +8848,10 @@
       "section": "14.1",
       "title": "Conversation Store",
       "review": "normative",
-      "requirements": 72,
+      "requirements": 79,
       "mapping": {
         "mapped_partial": 2,
-        "unmapped": 70
+        "unmapped": 77
       },
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
@@ -8856,11 +8859,14 @@
         "discussion/a-result-to-post-is-kept-with-the-room-s-private-state-until-it-is-committed",
         "executors/a-turn-on-another-executor-whose-rows-the-store-fails-to-read-runs-without-them",
         "hooks/a-hook-s-context-holds-a-refused-row-an-agent-s-history-leaves-out",
+        "idempotency/a-shared-store-keeps-a-voice-reservation-across-a-restart-until-its-room-is-deleted",
         "inbound/a-kit-s-inbound-rate-limit-refuses-a-channel-s-excess-messages",
         "kit-close/a-channel-s-write-past-the-close-s-unwind-lands-in-a-store-the-integrator-owns",
         "kit-close/a-channel-s-write-still-in-the-store-past-the-close-s-unwind-fails-under-it",
         "kit-close/a-store-the-integrator-owns-answers-the-kit-s-reads-after-the-close",
         "kit-close/a-store-the-kit-closed-refuses-the-kit-s-reads-with-kit-closed",
+        "realtime/a-keyed-injection-is-reserved-in-the-store-before-its-provider-is-called",
+        "realtime/a-store-without-voice-reservations-refuses-a-keyed-injection-before-sending",
         "recording/a-failed-creation-leaves-the-recordings-of-the-room-holding-its-id-running",
         "recording/a-room-whose-write-fails-stops-the-recordings-started-for-it",
         "reentrancy/a-named-refusal-at-the-cap-precedes-an-empty-rate-bucket",
@@ -8895,6 +8901,7 @@
         "store/a-timeline-read-takes-50-events-by-default-and-none-at-a-limit-of-0",
         "store/a-verification-is-read-by-its-identity-within-its-organization",
         "store/a-verification-request-is-read-by-its-id-and-rewritten-whole",
+        "store/a-voice-reservation-is-claimed-by-one-attempt-whose-owner-alone-completes-it",
         "store/a-write-naming-an-event-or-a-room-the-store-lacks-is-refused-nothing-written",
         "store/an-added-event-keeps-its-index-and-the-room-s-next-is-past-it",
         "store/an-address-belongs-to-one-identity-of-an-organization-per-channel-type",
@@ -9642,9 +9649,7 @@
       "mapping": {
         "unmapped": 15
       },
-      "decided_gaps": {
-        "step": 1
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "addressing/a-sender-s-interruption-marker-asks-its-agents",
@@ -9663,6 +9668,7 @@
         "orchestration/a-router-asks-its-default-agent-alone",
         "orchestration/a-router-with-nothing-to-route-asks-every-agent",
         "orchestration/a-sender-s-routing-stamps-are-dropped",
+        "realtime/a-session-target-is-a-transport-selection-that-addresses-no-agent",
         "realtime/an-addressed-delivery-takes-the-text-pipeline-not-the-session"
       ]
     },
@@ -9778,7 +9784,7 @@
         "unmapped": 34
       },
       "decided_gaps": {
-        "phase6": 5
+        "phase6": 4
       },
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
@@ -9794,6 +9800,7 @@
         "orchestration/a-handoff-to-an-agent-in-no-stage-is-refused",
         "orchestration/a-pipeline-chains-its-agents-and-starts-at-the-first",
         "orchestration/an-install-refused-by-a-handoff-already-set-up-leaves-nothing",
+        "realtime/a-handoff-applies-the-next-agent-s-policy-to-each-session-of-the-room-for-its-participant",
         "realtime/a-handoff-reconfigures-its-room-s-session-alone-and-a-language-change-the-active-agent-s",
         "realtime/a-pipeline-call-is-judged-by-the-agent-the-room-talks-to-when-it-arrives",
         "realtime/a-pipeline-session-declares-the-channel-s-tools-as-they-are-the-agent-s-and-the-handoff",
@@ -9815,7 +9822,7 @@
         "unmapped": 46
       },
       "decided_gaps": {
-        "phase6": 3
+        "phase6": 2
       },
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
@@ -9852,6 +9859,7 @@
         "orchestration/an-inbound-after-a-handoff-to-a-human-asks-no-agent",
         "orchestration/an-install-refused-by-a-handoff-already-set-up-leaves-nothing",
         "orchestration/the-generic-handoff-tool-is-declared-in-every-room-the-agent-serves",
+        "realtime/a-greeting-reaches-each-session-of-the-realtime-channel-it-names",
         "realtime/a-handoff-reconfigures-its-room-s-session-alone-and-a-language-change-the-active-agent-s",
         "skills/a-turn-s-tools-are-declared-the-owner-s-before-a-person-s-and-the-skills",
         "turn-record/a-cut-first-pass-s-fallback-carries-what-its-tool-wrote"
@@ -11274,8 +11282,7 @@
         "unmapped": 99
       },
       "decided_gaps": {
-        "phase6": 15,
-        "step": 1
+        "phase6": 1
       },
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
@@ -11331,17 +11338,31 @@
         "discussion/a-bot-or-a-delivery-naming-an-agent-queues-it-at-the-back",
         "discussion/a-delivery-is-no-person-s-answer-and-asks-no-agent",
         "idempotency/a-process-local-store-forgets-a-publication-key-at-its-process-s-restart",
+        "idempotency/a-process-local-store-forgets-a-voice-reservation-at-its-process-s-restart",
         "idempotency/a-shared-store-keeps-a-publication-key-across-a-restart-until-its-event-is-removed",
+        "idempotency/a-shared-store-keeps-a-voice-reservation-across-a-restart-until-its-room-is-deleted",
         "inbound/a-kit-s-inbound-rate-limit-refuses-a-proactive-delivery-past-its-bucket",
+        "realtime/a-delivery-naming-no-session-selects-its-session-when-its-worker-runs-it",
         "realtime/a-delivery-pinned-to-a-session-is-refused-once-the-session-or-its-channel-is-gone",
         "realtime/a-delivery-to-a-realtime-channel-without-a-session-or-a-connection-is-no-success",
+        "realtime/a-delivery-to-every-session-reports-each-one-s-outcome-and-its-retry-injects-only-where-nothing-was-sent",
         "realtime/a-keyed-injection-is-one-per-room-channel-and-session",
+        "realtime/a-keyed-injection-is-reserved-in-the-store-before-its-provider-is-called",
         "realtime/a-keyed-injection-repeated-with-other-text-is-a-conflict-a-keyed-publication-is-not",
+        "realtime/a-queued-delivery-keeps-its-session-across-the-worker-s-retry",
+        "realtime/a-queued-injection-is-retried-only-after-an-explicit-retryable-not-sent",
         "realtime/a-repeated-keyed-injection-reuses-its-outcome-unless-nothing-was-sent-and-retry-is-allowed",
+        "realtime/a-session-target-is-a-transport-selection-that-addresses-no-agent",
+        "realtime/a-store-without-voice-reservations-refuses-a-keyed-injection-before-sending",
         "realtime/a-task-handed-back-to-a-realtime-channel-is-a-system-instruction-into-its-session",
+        "realtime/a-voice-reservation-outlives-the-acknowledgement-of-its-queued-delivery",
         "realtime/an-addressed-delivery-takes-the-text-pipeline-not-the-session",
+        "realtime/an-explicit-session-takes-its-delivery-alone-and-a-channel-named-alone-needs-one-session",
+        "realtime/an-injection-cut-raised-or-left-unrecorded-is-unknown-and-never-injected-again",
         "realtime/an-instruction-enters-the-session-as-system",
+        "realtime/an-unresolved-injection-is-never-authorized-again-by-a-repeat-or-a-restart",
         "realtime/at-the-depth-limit-a-broadcast-or-a-delivery-enters-the-session-silently",
+        "store/a-voice-reservation-is-claimed-by-one-attempt-whose-owner-alone-completes-it",
         "tasks/a-before-deliver-hook-s-block-keeps-a-hand-back-from-its-agent",
         "tasks/a-delegated-turn-s-trace-is-stored-as-its-responses",
         "tasks/a-hand-back-in-a-room-with-no-transport-reaches-no-agent",
@@ -11356,9 +11377,7 @@
       "mapping": {
         "unmapped": 31
       },
-      "decided_gaps": {
-        "phase6": 4
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "delivery-strategy/a-caller-holding-a-room-s-lock-delivers-at-once-into-another-room-while-another-drains",
@@ -11384,10 +11403,17 @@
         "delivery/the-worker-retries-an-unavailable-destination",
         "delivery/wait-for-idle-on-a-text-transport-delivers-at-once",
         "orchestration/a-supervisor-s-background-team-whose-results-nobody-hears-posts-its-run-failed",
+        "realtime/a-delivery-naming-no-session-selects-its-session-when-its-worker-runs-it",
         "realtime/a-delivery-pinned-to-a-session-is-refused-once-the-session-or-its-channel-is-gone",
         "realtime/a-delivery-waiting-for-idle-waits-out-a-tool-call-the-answer-and-the-user-s-speech",
+        "realtime/a-queued-delivery-keeps-its-session-across-the-worker-s-retry",
+        "realtime/a-queued-injection-is-retried-only-after-an-explicit-retryable-not-sent",
+        "realtime/a-voice-reservation-outlives-the-acknowledgement-of-its-queued-delivery",
+        "realtime/queued-requests-for-two-sessions-of-one-room-are-injected-apart",
         "routing/the-framework-names-the-room-it-writes-to",
-        "voice/a-delivery-waiting-for-idle-waits-for-the-room-s-playback-to-finish"
+        "voice/a-delivery-waiting-for-idle-goes-in-at-its-playback-timeout-while-the-playback-still-plays",
+        "voice/a-delivery-waiting-for-idle-waits-for-the-room-s-playback-to-finish",
+        "voice/a-queued-batch-goes-in-at-its-playback-timeout-while-the-playback-still-plays"
       ]
     },
     {
@@ -36689,7 +36715,49 @@
       "links": []
     },
     {
+      "id": "RK-14.1-078",
+      "section": "14.1",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-14.1-079",
+      "section": "14.1",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-14.1-080",
+      "section": "14.1",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
       "id": "RK-14.1-060",
+      "section": "14.1",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-14.1-081",
+      "section": "14.1",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-14.1-084",
+      "section": "14.1",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-14.1-082",
+      "section": "14.1",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-14.1-083",
       "section": "14.1",
       "mapping": "unmapped",
       "links": []
@@ -38519,12 +38587,7 @@
       "id": "RK-19.3-017",
       "section": "19.3",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1925",
-        "note": "Needs a realtime session's id a step can name (realtime.start returning it, or the fixture fixing it, as voice.open's session_ids does): deliver's session_id targets a session that hosts a realtime model only, a voice session's is refused with session_requires_realtime."
-      }
+      "links": []
     },
     {
       "id": "RK-19.3-004",
@@ -38948,12 +39011,7 @@
       "id": "RK-19.5-031",
       "section": "19.5",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1925",
-        "note": "step: realtime.read of the session configuration, per-participant role policies on a realtime session: handoff applies the new agent policy per participant across the room before declaring its tools."
-      }
+      "links": []
     },
     {
       "id": "RK-19.5-032",
@@ -39280,12 +39338,7 @@
       "id": "RK-19.6-052",
       "section": "19.6",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1925",
-        "note": "step: several realtime sessions per channel and across rooms: the addressed realtime channel delivers the handler's greeting to each of its sessions."
-      }
+      "links": []
     },
     {
       "id": "RK-19.6-053",
@@ -44037,23 +44090,13 @@
       "id": "RK-22.1-050",
       "section": "22.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1917",
-        "note": "step: several realtime sessions per channel and across rooms: observe the exact selected destination with multiple live sessions."
-      }
+      "links": []
     },
     {
       "id": "RK-22.1-051",
       "section": "22.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1917",
-        "note": "step: several realtime sessions per channel and across rooms: use zero, one and several active provider sessions."
-      }
+      "links": []
     },
     {
       "id": "RK-22.1-052",
@@ -44191,12 +44234,7 @@
       "id": "RK-22.1-074",
       "section": "22.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1917",
-        "note": "step: a store fault or read on the voice injection reservation: observe the store reservation before the provider call, including a concurrent claim."
-      }
+      "links": []
     },
     {
       "id": "RK-22.1-075",
@@ -44220,67 +44258,37 @@
       "id": "RK-22.1-078",
       "section": "22.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1917",
-        "note": "step: a store read of a voice injection reservation: exercise the stored claim, its unique token and final outcome."
-      }
+      "links": []
     },
     {
       "id": "RK-22.1-079",
       "section": "22.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1917",
-        "note": "step: a store read of a voice injection reservation: race two attempts and reject an expired owner completing another attempt."
-      }
+      "links": []
     },
     {
       "id": "RK-22.1-080",
       "section": "22.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1917",
-        "note": "step: a queued delivery redelivered after its acknowledgement: redeliver the acknowledged queue item and observe durable deduplication."
-      }
+      "links": []
     },
     {
       "id": "RK-22.1-081",
       "section": "22.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1917",
-        "note": "step: restart_process with a realtime fixture per process: contrast session-claim persistence across restart and deletion for durable and process-local stores."
-      }
+      "links": []
     },
     {
       "id": "RK-22.1-082",
       "section": "22.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1917",
-        "note": "step: a store without reservation support: run the same keyed injection with no reservation support; assert the provider is untouched."
-      }
+      "links": []
     },
     {
       "id": "RK-22.1-083",
       "section": "22.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1917",
-        "note": "step: an attempt left unresolved needs a fault on the store's voice-delivery reservation (the get, claim and complete operations of a keyed voice injection, which §14.1 and the schema's store_operation do not name), and an expiry a clock on the claim. The reuse of an uncertain outcome is RK-22.1-076's rule, cited by realtime/a-repeated-keyed-injection-reuses-its-outcome-unless-nothing-was-sent-and-retry-is-allowed."
-      }
+      "links": []
     },
     {
       "id": "RK-22.1-084",
@@ -44292,23 +44300,13 @@
       "id": "RK-22.1-085",
       "section": "22.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1917",
-        "note": "step: scripted realtime injection outcomes: hold an attempt past the wait, assert unknown and a single provider call."
-      }
+      "links": []
     },
     {
       "id": "RK-22.1-086",
       "section": "22.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1917",
-        "note": "step: scripted realtime injection outcomes: cancel or fail submission and fail final persistence; assert conservative unknown."
-      }
+      "links": []
     },
     {
       "id": "RK-22.1-105",
@@ -44320,12 +44318,7 @@
       "id": "RK-22.1-088",
       "section": "22.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1917",
-        "note": "step: scripted realtime injection outcomes: retry the provider after definitive non-submission only."
-      }
+      "links": []
     },
     {
       "id": "RK-22.1-089",
@@ -44355,34 +44348,19 @@
       "id": "RK-22.1-093",
       "section": "22.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1917",
-        "note": "step: several realtime sessions per channel and across rooms: return mixed statuses including duplicates, failures and unknown for different sessions."
-      }
+      "links": []
     },
     {
       "id": "RK-22.1-094",
       "section": "22.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1917",
-        "note": "step: several realtime sessions per channel and across rooms: retry multi-session work with some prior successful or unresolved reservations."
-      }
+      "links": []
     },
     {
       "id": "RK-22.1-095",
       "section": "22.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1917",
-        "note": "step: several realtime sessions per channel and across rooms: attach or replace sessions between enqueue and execution; observe the selected sessions at execution."
-      }
+      "links": []
     },
     {
       "id": "RK-22.1-096",
@@ -44454,12 +44432,7 @@
       "id": "RK-22.2-009",
       "section": "22.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1917",
-        "note": "step: deliver playback_timeout with a held playback: exceed the media playback bound and observe delivery despite activity."
-      }
+      "links": []
     },
     {
       "id": "RK-22.2-010",
@@ -44477,12 +44450,7 @@
       "id": "RK-22.2-012",
       "section": "22.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1917",
-        "note": "step: deliver playback_timeout with a held playback: run a queued batch during ongoing media playback or model activity and past the timeout."
-      }
+      "links": []
     },
     {
       "id": "RK-22.2-013",
@@ -44512,12 +44480,7 @@
       "id": "RK-22.2-029",
       "section": "22.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1917",
-        "note": "step: several realtime sessions per channel and across rooms: select different live sessions on the same real-time transport for two queued requests; assert individual injections."
-      }
+      "links": []
     },
     {
       "id": "RK-22.2-030",
@@ -44559,12 +44522,7 @@
       "id": "RK-22.2-031",
       "section": "22.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1917",
-        "note": "step: several realtime sessions per channel and across rooms: queue and retry an explicitly selected real-time session, then assert the worker injects only into that session."
-      }
+      "links": []
     },
     {
       "id": "RK-22.2-032",
