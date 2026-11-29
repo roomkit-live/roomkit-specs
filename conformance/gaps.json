@@ -51,16 +51,6 @@
       "card": "RMK-1986",
       "note": "step: a consent mode on recording.start: a recording started only once the parties its mode names consented; no implementation offers consent modes (suspect RMK-1985)."
     },
-    "RK-17.6-032": {
-      "class": "phase6",
-      "card": "RMK-1986",
-      "note": "step: voice.open DTMF redaction: configurable DTMF redaction in stored events and logs. The framework stores and logs no detected digit, so no scenario observes the masking; Python's voice transports log a sent digit in clear whatever the redaction: HITL 94379930."
-    },
-    "RK-17.6-033": {
-      "class": "phase6",
-      "card": "RMK-1986",
-      "note": "step: voice.open DTMF redaction: under DTMF redaction, no raw digit in raw_payload, transcripts or log output. The framework writes no detected digit into a raw_payload, a transcript or a log line; Python's voice transports log a sent digit in clear whatever the redaction: HITL 94379930."
-    },
     "RK-21.2-035": {
       "class": "step",
       "card": "RMK-1918",
@@ -105,11 +95,6 @@
       "class": "step",
       "card": "RMK-1955",
       "note": "Needs a step that installs an integrator's transcoding strategy; neither implementation exposes one (suspect RMK-1952)."
-    },
-    "RK-A.10-012": {
-      "class": "phase6",
-      "card": "RMK-1961",
-      "note": "step: AudioContent to a voice channel with scripted outbound stages: the standard delivery path of AudioContent: postprocessors, recorder, resampler, transport, and the AEC reference. Python plays no AudioContent delivered to a voice binding (VoiceChannel.deliver): HITL 59fe5fe3."
     }
   }
 }

@@ -25397,7 +25397,7 @@
       "routing/each-channel-type-writes-its-addresses-in-its-own-form-under-its-own-keys": "35428ee9a0e4024adb03fd9622a3dd71a9c560f7b0aee3e751b43aac1e986946"
     },
     "RK-A.10-002": {
-      "voice/a-voice-and-a-realtime-channel-bind-as-bidirectional-transports-of-audio-and-text": "8bb57b54c52dbfe7fde0936081c9b7fea43c3223fbaa83bbd63ebfca9d2bca3d"
+      "voice/a-voice-and-a-realtime-channel-bind-as-bidirectional-transports-of-audio-and-text": "c18e21a9536b896f2aa0c6afb8b8a1547b74fe72201339b0662abf9984e16d92"
     },
     "RK-A.10-007": {
       "voice/given-an-interruption-config-the-legacy-threshold-holds-no-barge-in-back": "a7f616b6fff66f6a4407c544379624bbb9736dd6971318567c018bbb65991d5b",
@@ -25412,6 +25412,9 @@
     },
     "RK-A.10-010": {
       "voice/after-tts-reports-the-sentences-before-tts-let-through": "e66619dc893d7ff7788634ea6fdd6316db5b94b2812d99749fd2634f7fdc70b7"
+    },
+    "RK-A.10-012": {
+      "voice/an-audio-content-delivered-to-a-voice-binding-is-not-played-and-fails-nothing": "af1179a6d50275aa7fad10ae61d13d495ea2d46aaf548edc4404488e2a8adf6a"
     },
     "RK-A.10-013": {
       "voice/a-text-delivered-to-a-voice-binding-is-synthesized-processed-played-and-fed-back": "8e168f1798d77fc9b52d74ed858d936feea761f584bf12e58a693f955c759cba"
