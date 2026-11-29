@@ -21622,6 +21622,7 @@
       "permissions/refused-messages-never-return-in-model-history": "e5f132080ad6e3908e47de72cc0ca0ce4dc2fbec34cfe0d0cc3b042389f375a9"
     },
     "RK-7.5-028": {
+      "executors/a-hook-on-an-executor-fired-between-prompts-reads-a-refused-row-and-one-hidden-from-the-agent": "46983490cc131a4e7f553a52db531dfedee57e9cc7b540372133e20142e16ddd",
       "permissions/a-channel-s-turn-context-leaves-out-a-refused-row-and-one-hidden-from-it": "46983490cc131a4e7f553a52db531dfedee57e9cc7b540372133e20142e16ddd",
       "rooms/public-timeline-keeps-its-pagination-and-audit-options": "46983490cc131a4e7f553a52db531dfedee57e9cc7b540372133e20142e16ddd",
       "store/timeline-predicates-precede-the-page-cut": "46983490cc131a4e7f553a52db531dfedee57e9cc7b540372133e20142e16ddd"
@@ -21650,6 +21651,8 @@
       "tasks/delegate-task-hands-over-what-its-calling-agent-may-read": "116bc830402445aed571e19225cafcc7f09c68e75bc7a77079512f5b09b0efb0"
     },
     "RK-7.5-034": {
+      "acp/a-context-contributor-reads-the-room-whole-and-the-catch-up-the-agent-s-view": "4c7f3f55b53075cd700dfb1da9a455ceaebf5186316d30d88e083352da9b0199",
+      "executors/a-hook-on-an-executor-fired-between-prompts-reads-a-refused-row-and-one-hidden-from-the-agent": "4c7f3f55b53075cd700dfb1da9a455ceaebf5186316d30d88e083352da9b0199",
       "hooks/a-hook-reads-the-events-no-channel-or-one-channel-sees": "4c7f3f55b53075cd700dfb1da9a455ceaebf5186316d30d88e083352da9b0199",
       "permissions/a-channel-s-turn-context-leaves-out-a-refused-row-and-one-hidden-from-it": "4c7f3f55b53075cd700dfb1da9a455ceaebf5186316d30d88e083352da9b0199"
     },
@@ -22444,6 +22447,9 @@
     },
     "RK-8.2-065": {
       "hooks/an-event-s-handlers-run-one-after-another-in-the-order-registered": "8c6a83449722ec094050e40cb153e5953261009700c262e1a37d1804d914704e"
+    },
+    "RK-8.2-066": {
+      "hooks/a-handler-registered-while-its-event-s-handlers-run-runs-from-the-next-event": "a69e23e635baa562a7a9e0c4a2733b7611981c0c6bbbe589f14f7c0469c69929"
     },
     "RK-8.3-004": {
       "tasks/a-delegated-agent-s-failed-stream-fails-its-task-once-every-stream-is-kept": "adec36f2f03b12014065d81074e80193e2b0b9fe1e0153175faf3e8959efa84b",
