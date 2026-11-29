@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "rfc_sha256": "4a2bdced2205307c83c2d0771ffd840067b17aa3f39e72b878786a42dafb0699",
+  "rfc_sha256": "bf5155631f4c9b133517ffa537c6d326869c0da6060c81346d5bfa2d11387c1e",
   "sections": [
     {
       "section": "0",
@@ -2201,7 +2201,7 @@
       "section": "A.13",
       "title": "Telegram Channel",
       "line": 26578,
-      "sha256": "e0105fd50db14090d24efcefcd4fcb424cd5e420507cd37cbe4debe38315ccf5",
+      "sha256": "7678442c159e49d67ec712ea3fcb6d2d766927fa8247f3cc88a3720e3ffb7bd1",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": []
     },
@@ -58126,12 +58126,12 @@
     {
       "id": "RK-A.13-003",
       "kind": "structural",
-      "applies": "§A.13 Telegram Channel, where an implementation offers one (Level 2, §26.3): its default capabilities: max_length the platform's limit (stated in the implementation's documentation), rich text (an HTML subset), buttons (inline keyboards), edit, delete and typing supported. Enclosing capability conditions and §26 levels still apply.",
+      "applies": "§A.13 Telegram Channel, where an implementation offers one (Level 2, §26.3): its default capabilities: max_length the platform's limit (stated in the implementation's documentation), rich text (the platform's own formatting, which the provider renders), buttons (inline keyboards), edit, delete and typing supported. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.13",
       "line": 26589,
-      "text": "```\n├── capabilities:\n│   ├── max_length: int (the platform's limit, in the implementation's documentation)\n│   ├── supports_rich_text: true (HTML subset)\n│   ├── supports_buttons: true (inline keyboards)\n│   ├── supports_edit: true\n│   ├── supports_delete: true\n│   └── supports_typing: true\n```",
-      "sha256": "8bab0575f0c19a634f0a56b5be2e1aea5e14c83e8918a1e3920a770fb92cfa75"
+      "text": "```\n├── capabilities:\n│   ├── max_length: int (the platform's limit, in the implementation's documentation)\n│   ├── supports_rich_text: true (the platform's own formatting, which the provider renders)\n│   ├── supports_buttons: true (inline keyboards)\n│   ├── supports_edit: true\n│   ├── supports_delete: true\n│   └── supports_typing: true\n```",
+      "sha256": "a0ab8d2f2120fdac2812243db9657b138f5a1f5ad65d2f930cf098c62e018b69"
     },
     {
       "id": "RK-A.13-004",
