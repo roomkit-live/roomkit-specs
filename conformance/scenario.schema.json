@@ -408,6 +408,10 @@
         "supports_mid_session_reconfigure": {
           "type": "boolean"
         },
+        "supports_context_preservation": {
+          "description": "Whether the provider keeps what a tool result delivered for the whole session (§12.4, §24.7); false by default.",
+          "type": "boolean"
+        },
         "inject_result": {
           "oneOf": [
             {
@@ -639,6 +643,16 @@
                 "required": [
                   "fails"
                 ]
+              },
+              {
+                "required": [
+                  "returns_context"
+                ]
+              },
+              {
+                "required": [
+                  "declines"
+                ]
               }
             ],
             "properties": {
@@ -647,6 +661,17 @@
               },
               "result": {
                 "type": "string"
+              },
+              "returns_context": {
+                "description": "In place of its result, the handler returns its call's tool context as a JSON object, as tool_context.read reads it, with room_metadata (§21.4).",
+                "const": true
+              },
+              "declines": {
+                "description": "Past its gate, the handler declines the call with the implementation's unserved signal (§21.4).",
+                "const": true
+              },
+              "delegate": {
+                "$ref": "#/$defs/handler_delegation"
               },
               "reconnect": {
                 "enum": [
@@ -697,6 +722,28 @@
         "server_instructions": {
           "description": "The instructions of the MCP servers whose tools the realtime channel serves, written as a scripted agent's (§21.2).",
           "$ref": "#/$defs/channel/properties/server_instructions"
+        },
+        "mcp_servers": {
+          "description": "MCP servers the realtime channel's tool handler serves, written as a scripted agent's, their handlers chained in this order before the scripted tools' (§21.2).",
+          "$ref": "#/$defs/channel/properties/mcp_servers"
+        },
+        "native_tools": {
+          "description": "Tools the channel declares as written, after the others: a provider's native tool, which has no name (§21.1).",
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "object", "minProperties": 1, "not": {"required": ["name"]}}
+        },
+        "tool_timeout_ms": {
+          "description": "The bound on each call of the channel's tools (§21.6), null bounding nothing, the implementation's default when absent.",
+          "$ref": "#/$defs/channel/properties/tool_timeout_ms"
+        },
+        "tool_timeouts_ms": {
+          "description": "A bound per tool name, over the channel's default, null leaving the tool unbounded (§21.6).",
+          "$ref": "#/$defs/channel/properties/tool_timeouts_ms"
+        },
+        "skill_delivery_mode": {
+          "description": "How the channel's sessions are handed its skills' bodies (§24.7).",
+          "enum": ["on_demand", "inline_full"]
         },
         "tool_policy": {
           "$ref": "#/$defs/channel/properties/tool_policy"
@@ -1836,7 +1883,7 @@
       "allOf": [
         {
           "if": {"required": ["realtime"]},
-          "then": {"properties": {"type": {"const": "realtime_voice"}}}
+          "then": {"properties": {"type": {"enum": ["realtime_voice", "realtime_audio_video"]}}}
         }
       ],
       "properties": {
@@ -3942,6 +3989,7 @@
             "setup_task_tools",
             "delegate_handler",
             "setup_delegation",
+            "setup_realtime_delegation",
             "delegate.handle",
             "task_cache.put",
             "status.recent_text",
@@ -4124,6 +4172,13 @@
                         },
                         "fails": {
                           "type": "string"
+                        },
+                        "declines": {
+                          "description": "Past its gate, the handler declines the call with the implementation's unserved signal (§21.4).",
+                          "const": true
+                        },
+                        "delegate": {
+                          "$ref": "#/$defs/handler_delegation"
                         }
                       },
                       "oneOf": [
@@ -4135,6 +4190,11 @@
                         {
                           "required": [
                             "fails"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "declines"
                           ]
                         }
                       ],
@@ -4580,6 +4640,14 @@
                   ],
                   "exclusiveMinimum": 0
                 }
+              },
+              "system_prompt": {
+                "description": "The prompt the host writes for the conference's realtime model (§12.10.12).",
+                "type": "string"
+              },
+              "mcp_servers": {
+                "description": "MCP servers the conference model's tool handler serves, written as a scripted agent's, their handlers chained in this order before the scripted tools' (§21.2).",
+                "$ref": "#/$defs/channel/properties/mcp_servers"
               },
               "faults": {
                 "description": "Faults armed on the scripted SFU before the attach, each as a conference.fault's (README, Scripted conference faults).",
@@ -9811,6 +9879,50 @@
           "if": {
             "properties": {
               "call": {
+                "const": "setup_realtime_delegation"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "channel_id",
+              "handler"
+            ],
+            "properties": {
+              "channel_id": {
+                "description": "A realtime voice channel, whose sessions declare the tool (§23.4).",
+                "type": "string"
+              },
+              "handler": {
+                "type": "string"
+              },
+              "targets": {
+                "description": "Each an id and its description or null: the tool build_delegate_tool builds. Absent: the generic one.",
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  ],
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
                 "const": "delegate.handle"
               }
             }
@@ -13876,6 +13988,17 @@
           ]
         }
       }
+    },
+    "handler_delegation": {
+      "description": "A task a realtime or a conference tool handler delegates through the kit past its gate, from the room of the call, before it returns its result (§23).",
+      "type": "object",
+      "required": ["agent_id", "task"],
+      "properties": {
+        "agent_id": {"type": "string"},
+        "task": {"type": "string"},
+        "notify": {"type": "string"}
+      },
+      "additionalProperties": false
     },
     "mcp_server": {
       "description": "An MCP server the runner serves (a subprocess over stdio, or in process over HTTP), reached through the implementation's MCP tool provider (\u00a721.2), connected before the run and closed after it.",

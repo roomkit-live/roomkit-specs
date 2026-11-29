@@ -1177,6 +1177,63 @@ class SchemaTests(unittest.TestCase):
                 scenario["steps"].append(step)
                 self.assertEqual(validator.is_valid(scenario), valid)
 
+    def test_a_realtime_channel_and_a_conference_state_their_servers_bounds_and_scripts(
+        self,
+    ) -> None:
+        schema = json.loads((ROOT / "scenario.schema.json").read_text())
+        validator = Draft202012Validator(schema)
+        fixture = ROOT / "scenarios/realtime/a-backend-reads-each-call-s-outcome.json"
+        server = {"label": "crm", "tools": [{"name": "t", "returns": "x"}]}
+        for member, value, valid in (
+            ("mcp_servers", [server], True),
+            ("mcp_servers", [], False),
+            ("native_tools", [{"type": "builtin_search"}], True),
+            ("native_tools", [{"name": "named"}], False),
+            ("native_tools", [{}], False),
+            ("tool_timeout_ms", None, True),
+            ("tool_timeout_ms", 0, False),
+            ("tool_timeouts_ms", {"t": 50}, True),
+            ("tool_timeouts_ms", {"t": "50"}, False),
+            ("skill_delivery_mode", "inline_full", True),
+            ("skill_delivery_mode", "eager", False),
+            ("supports_context_preservation", True, True),
+            ("supports_context_preservation", "yes", False),
+        ):
+            with self.subTest(member=member, value=value):
+                scenario = json.loads(fixture.read_text())
+                scenario["setup"]["channels"][0]["realtime"][member] = value
+                self.assertEqual(validator.is_valid(scenario), valid)
+        for tool, valid in (
+            ({"returns_context": True}, True),
+            ({"returns_context": False}, False),
+            ({"declines": True, "gate": "g"}, True),
+            ({"delegate": {"agent_id": "w", "task": "t", "notify": "rt"}, "result": "x"}, True),
+            ({"delegate": {"agent_id": "w"}, "result": "x"}, False),
+            ({"delegate": {"agent_id": "w", "task": "t"}}, False),
+        ):
+            with self.subTest(tool=tool):
+                scenario = json.loads(fixture.read_text())
+                scenario["setup"]["channels"][0]["realtime"]["tools"]["scripted"] = tool
+                self.assertEqual(validator.is_valid(scenario), valid)
+        for kind, valid in (("realtime_audio_video", True), ("voice", False)):
+            with self.subTest(kind=kind):
+                scenario = json.loads(fixture.read_text())
+                scenario["setup"]["channels"][0]["type"] = kind
+                self.assertEqual(validator.is_valid(scenario), valid)
+        opened = {"call": "conference.open", "channel_id": "c", "room_id": "r1"}
+        for step, valid in (
+            ({**opened, "tools": {"t": {"declines": True}}}, True),
+            ({**opened, "tools": {"t": {"delegate": {"agent_id": "w", "task": "t"}}}}, False),
+            ({**opened, "tools": {}, "system_prompt": "p", "mcp_servers": [server]}, True),
+            ({**opened, "system_prompt": 1}, False),
+            ({"call": "setup_realtime_delegation", "channel_id": "rt", "handler": "h"}, True),
+            ({"call": "setup_realtime_delegation", "agent_id": "a", "handler": "h"}, False),
+        ):
+            with self.subTest(step=step):
+                scenario = json.loads(fixture.read_text())
+                scenario["steps"].append(step)
+                self.assertEqual(validator.is_valid(scenario), valid)
+
     def test_a_realtime_session_states_its_traits_audio_and_answers(self) -> None:
         schema = json.loads((ROOT / "scenario.schema.json").read_text())
         validator = Draft202012Validator(schema)
