@@ -16,7 +16,7 @@
     "kit": {
       "delivery_strategy": {
         "kind": "queued",
-        "buffer_ms": 100
+        "buffer_ms": 300
       }
     },
     "channels": [

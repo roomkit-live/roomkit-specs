@@ -14751,9 +14751,7 @@
                   "channel_id",
                   "session_id",
                   "idempotency_key",
-                  "content_hash",
-                  "attempt_id",
-                  "outcome"
+                  "content_hash"
                 ],
                 "properties": {
                   "room_id": {
@@ -14778,7 +14776,10 @@
                     "type": "string"
                   },
                   "outcome": {
-                    "type": "object"
+                    "type": [
+                      "object",
+                      "null"
+                    ]
                   }
                 }
               }

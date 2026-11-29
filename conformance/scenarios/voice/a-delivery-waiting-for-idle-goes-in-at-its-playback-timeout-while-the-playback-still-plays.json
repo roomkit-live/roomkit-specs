@@ -1,7 +1,7 @@
 {
   "$schema": "../../scenario.schema.json",
   "id": "voice/a-delivery-waiting-for-idle-goes-in-at-its-playback-timeout-while-the-playback-still-plays",
-  "title": "A delivery waiting for idle on a voice channel whose playback outlasts the strategy's playback timeout is delivered anyway once that timeout passed, the playback still playing",
+  "title": "A delivery waiting for idle on a voice channel whose playback outlasts the strategy's playback timeout is delivered anyway, the playback still playing",
   "rules": [
     "§22.2",
     "§12.2"
@@ -12,7 +12,7 @@
   "requires_features": [
     "voice"
   ],
-  "notes": "The reply's playback holds at its gate past the delivery's 100 ms playback timeout, and is still held once the delivery returned.",
+  "notes": "The reply's playback holds at its gate past the delivery's 100 ms playback timeout, and is still held once the delivery returned. That the delivery first waited for the playback is RK-22.2-006's (voice/a-delivery-waiting-for-idle-waits-for-the-room-s-playback-to-finish).",
   "setup": {
     "rooms": [
       {

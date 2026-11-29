@@ -1,7 +1,7 @@
 {
   "$schema": "../../scenario.schema.json",
   "id": "realtime/a-handoff-applies-the-next-agent-s-policy-to-each-session-of-the-room-for-its-participant",
-  "title": "A handoff on a realtime pipeline declares the next agent's tools to every session of the room, each filtered by the next agent's policy read for that session's participant: a tool the policy denies to one participant's role is withheld from that session alone",
+  "title": "A handoff on a realtime pipeline declares the next agent's tools to every session of the room, each filtered by the next agent's policy read for that session's participant: each session is withheld the tool the policy denies its participant's role, and keeps the one it denies the other's",
   "rules": [
     "§19.5"
   ],
@@ -11,7 +11,7 @@
   "requires_features": [
     "realtime"
   ],
-  "notes": "alice is an observer, whom the expert's policy denies weather; bob has no role. The handoff is s1's call. Cited in part: that the policy holds on every session before any declares is not observed, since the gate judges each call by the agent the room talks to as the call reaches it (RK-19.5-032), so no call can tell the two orders apart.",
+  "notes": "alice is an observer, whom the expert's policy denies weather, and bob a member, whom it denies lookup; the guide's policy denies neither. The handoff is s1's call. Cited in part: that the policy holds on every session before any declares is not observed, since the gate judges each call by the agent the room talks to as the call reaches it (RK-19.5-032), so no call can tell the two orders apart.",
   "setup": {
     "channels": [
       {
@@ -51,6 +51,11 @@
               "deny": [
                 "weather"
               ]
+            },
+            "member": {
+              "deny": [
+                "lookup"
+              ]
             }
           }
         }
@@ -76,6 +81,12 @@
             "id": "alice",
             "room_id": "r1",
             "role": "observer",
+            "channel_id": "src"
+          },
+          {
+            "id": "bob",
+            "room_id": "r1",
+            "role": "member",
             "channel_id": "src"
           }
         ]
@@ -189,7 +200,7 @@
             },
             {
               "lookup": {
-                "$present": true
+                "$absent": true
               },
               "weather": {
                 "$present": true
