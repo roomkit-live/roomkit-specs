@@ -21598,6 +21598,7 @@
       "permissions/a-detached-channel-is-not-attached-again": "4c1fffe6926826f00163cafb3ba0092e0e7c1ea85353677847d71b0b1bff9ee1"
     },
     "RK-7.5-026": {
+      "acp/a-context-contributor-reads-the-room-whole-and-the-catch-up-the-agent-s-view": "f6881896eae9e31c55cacd338e66e197bc9196d10a08569a78da161341a05743",
       "discussion/the-recent-conversation-holds-what-a-candidate-may-read": "f6881896eae9e31c55cacd338e66e197bc9196d10a08569a78da161341a05743",
       "instructions/another-agent-s-history-never-reads-an-instruction-kept": "f6881896eae9e31c55cacd338e66e197bc9196d10a08569a78da161341a05743",
       "memory/a-compacting-memory-never-summarizes-a-returned-current-input": "f6881896eae9e31c55cacd338e66e197bc9196d10a08569a78da161341a05743",
@@ -21616,6 +21617,7 @@
       "tasks/delegate-task-hands-over-what-its-calling-agent-may-read": "f6881896eae9e31c55cacd338e66e197bc9196d10a08569a78da161341a05743"
     },
     "RK-7.5-027": {
+      "acp/a-context-contributor-reads-the-room-whole-and-the-catch-up-the-agent-s-view": "e5f132080ad6e3908e47de72cc0ca0ce4dc2fbec34cfe0d0cc3b042389f375a9",
       "permissions/a-channel-s-turn-context-leaves-out-a-refused-row-and-one-hidden-from-it": "e5f132080ad6e3908e47de72cc0ca0ce4dc2fbec34cfe0d0cc3b042389f375a9",
       "permissions/a-delegated-turn-s-context-leaves-out-its-reader-s-refused-row-and-one-hidden-from-it": "e5f132080ad6e3908e47de72cc0ca0ce4dc2fbec34cfe0d0cc3b042389f375a9",
       "permissions/an-agent-recalls-accepted-whispers-but-not-refused-answers": "e5f132080ad6e3908e47de72cc0ca0ce4dc2fbec34cfe0d0cc3b042389f375a9",

@@ -8,9 +8,11 @@
     "§19.3.2"
   ],
   "requirements": [
+    "RK-7.5-026",
+    "RK-7.5-027",
     "RK-7.5-034"
   ],
-  "notes": "The room holds a message said to all (#0), one a before_broadcast hook refused (#1, stored blocked), one only the transports may see (#2), then a message addressed to the agent (#3). The contributor is handed the four, as host code reads the history (RK-7.5-034); the prompt's catch-up holds #0 alone. Python: channels/acp.py ACPChannel._filters_own_context (the executor hands its turn the room whole, turns/_executor_turn.py _reader_context) and channels/_acp_context.py room_context_block (visible_events); roomkit-rs: Channel::filters_own_context, turns/executor/work.rs reader_context. Left uncovered of RK-7.5-034: scorers and the other framework machinery, which other scenarios read.",
+  "notes": "The room holds a message said to all (#0), one a before_broadcast hook refused (#1, stored blocked), one only the transports may see (#2), then a message addressed to the agent (#3). The contributor is handed the four, as host code reads the history (RK-7.5-034); the prompt's catch-up holds #0 alone. Python: channels/acp.py ACPChannel._filters_own_context (the executor hands its turn the room whole, turns/_executor_turn.py _reader_context) and channels/_acp_context.py room_context_block (visible_events); roomkit-rs: Channel::filters_own_context, turns/executor/work.rs reader_context. Cited in part: RK-7.5-034 for the contributor alone, scorers and the other framework machinery being other scenarios'; RK-7.5-026 and RK-7.5-027 for the ACP channel's catch-up alone.",
   "setup": {
     "channels": [
       {
