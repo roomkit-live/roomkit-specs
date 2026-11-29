@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "4a2bdced2205307c83c2d0771ffd840067b17aa3f39e72b878786a42dafb0699",
-  "corpus_sha256": "4b99b2b28aae9f697d5aff66e73cb6dc5da133793d80da5f6b89a1b483c6b526",
+  "corpus_sha256": "e90d639a1df8cdbfae07230e2a7ad278e2d038481fa165a9e0fd998fbb3a0302",
   "python_commit": "49f123680f443c1d81841d7a194929d2f53fc03b",
-  "scenario_count": 4627,
+  "scenario_count": 4646,
   "sections": [
     {
       "section": "0",
@@ -1751,6 +1751,7 @@
         "realtime/a-later-tool-under-a-name-the-agent-serves-is-not-declared",
         "realtime/a-missing-skill-s-hint-on-a-fixed-session-points-to-call-tool",
         "realtime/a-missing-skill-s-hint-reads-and-reveals-on-a-realtime-session-as-on-a-text-turn",
+        "realtime/a-nameless-native-tool-stays-declared-whatever-the-policy-and-tool-search",
         "realtime/a-recovered-call-s-header-is-no-mark-and-a-participant-s-copy-stays-quoted",
         "realtime/a-replaced-catalogue-keeps-no-called-tool-and-an-old-call-retains-nothing",
         "realtime/a-search-judged-across-a-new-catalogue-declares-nothing",
@@ -3262,6 +3263,7 @@
         "realtime/a-direct-injection-from-a-hook-or-a-turn-is-at-least-as-deep-as-that-work",
         "realtime/a-hook-on-the-model-s-words-posts-at-the-depth-of-what-it-hears",
         "realtime/a-realtime-tool-call-is-as-deep-as-the-model-s-answer-and-so-is-what-its-hooks-post",
+        "realtime/a-realtime-tool-call-s-depth-is-its-session-s-answer-s",
         "realtime/an-observer-s-post-at-the-limit-enters-the-session-silently-and-leaves-no-record",
         "realtime/at-the-depth-limit-a-broadcast-or-a-delivery-enters-the-session-silently",
         "reentrancy/a-before-ai-generation-handler-sends-as-deep-as-the-turn",
@@ -3951,6 +3953,7 @@
         "ai-external-handler/withdrawn-local-tool-never-reaches-the-handler-non-streaming",
         "ai-external-handler/withdrawn-local-tool-never-reaches-the-handler-streaming",
         "appendix-b/b1-customer-and-ai",
+        "conference/a-conference-call-every-handler-declines-reads-as-the-function-calling-path-reads-it",
         "conference/a-conference-model-receives-the-gated-tool-result",
         "delivery/a-status-is-handled-while-its-hooks-run",
         "delivery/an-after-deliver-hook-that-raises-leaves-the-outcome-as-it-is",
@@ -7373,6 +7376,7 @@
         "provider-served/without-handler-stream",
         "provider-served/without-handler-whole",
         "realtime/a-backend-call-that-ends-its-session-spares-itself-and-ends-its-delegation",
+        "realtime/a-bare-name-runs-only-on-the-server-a-session-s-policy-admits",
         "realtime/a-blank-text-reaches-no-session",
         "realtime/a-broadcast-text-enters-under-its-author-s-label",
         "realtime/a-call-goes-to-the-channel-s-handler-first-and-to-on-tool-call-hooks-without-one",
@@ -7405,12 +7409,18 @@
         "realtime/a-missing-skill-s-hint-on-a-fixed-session-points-to-call-tool",
         "realtime/a-missing-skill-s-hint-reads-and-reveals-on-a-realtime-session-as-on-a-text-turn",
         "realtime/a-model-s-transcribed-answer-names-no-event-it-responds-to",
+        "realtime/a-nameless-native-tool-stays-declared-whatever-the-policy-and-tool-search",
         "realtime/a-participant-the-store-lacks-has-the-base-rules-until-it-gets-a-role",
         "realtime/a-pipeline-vad-takes-the-role-its-provider-sets",
         "realtime/a-pipeline-vad-that-endpoints-takes-the-speech-edges-from-the-provider",
         "realtime/a-provider-that-cannot-call-tools-is-declared-none",
+        "realtime/a-realtime-call-s-room-is-the-one-its-gate-loaded-else-one-read-for-the-call",
+        "realtime/a-realtime-channel-set-up-for-delegation-declares-the-tool-in-its-sessions-and-serves-it",
+        "realtime/a-realtime-handler-reads-its-session-s-room-and-participant-and-no-response-record",
+        "realtime/a-realtime-handler-reads-the-tools-its-session-declares-and-admits-and-none-without-a-catalogue",
         "realtime/a-realtime-session-carries-no-task-notes",
         "realtime/a-realtime-tool-call-is-as-deep-as-the-model-s-answer-and-so-is-what-its-hooks-post",
+        "realtime/a-realtime-tool-call-s-depth-is-its-session-s-answer-s",
         "realtime/a-recovered-call-s-header-is-no-mark-and-a-participant-s-copy-stays-quoted",
         "realtime/a-replaced-catalogue-keeps-no-called-tool-and-an-old-call-retains-nothing",
         "realtime/a-report-an-ending-catches-keeps-the-outcome-already-decided",
@@ -7442,6 +7452,7 @@
         "realtime/audio-received-while-the-provider-connects-reaches-it-in-order-before-the-session-starts",
         "realtime/call-tool-stays-declared-and-the-policy-judges-the-tool-it-carries",
         "realtime/ending-a-session-disconnects-its-provider-and-its-transport",
+        "realtime/every-entry-of-a-speech-to-speech-channel-cuts-a-handler-at-its-bound",
         "realtime/reconfiguring-a-session-changes-that-session-only",
         "realtime/run-skill-script-is-skill-gated-and-the-skill-tools-are-not",
         "realtime/the-caller-s-audio-reaches-the-provider-and-the-provider-s-reaches-the-transport",
@@ -7452,6 +7463,8 @@
         "realtime/the-session-s-transcriptions-fire-their-hook-and-reach-the-room",
         "realtime/tool-search-never-names-a-denied-tool",
         "recording/a-realtime-session-s-recorded-track-names-its-participant",
+        "served-skills/a-realtime-provider-with-fixed-instructions-takes-a-served-body-set-apart-in-the-activation",
+        "served-skills/a-realtime-session-in-inline-full-mode-holds-a-served-skill-unavailable",
         "skills/a-stored-activation-under-a-held-id-leaves-out-the-one-refused",
         "skills/a-stored-activation-under-a-held-id-reads-the-call-that-ran",
         "tools/a-call-refused-under-a-held-id-is-no-repeat",
@@ -7470,6 +7483,7 @@
         "tools/a-second-call-under-an-id-in-its-round-is-refused",
         "tools/another-turn-among-a-round-s-starts-leaves-its-results-paired",
         "verification/a-speech-to-speech-transcript-is-neither-labelled-nor-held",
+        "video/a-task-handed-back-to-an-audio-video-realtime-channel-goes-into-the-session-that-delegated",
         "voice/a-voice-and-a-realtime-channel-bind-as-bidirectional-transports-of-audio-and-text",
         "voice/a-voice-and-a-realtime-channel-bind-as-transports-of-audio-and-text"
       ]
@@ -7514,6 +7528,7 @@
         "realtime/a-hosted-backend-s-call-passes-the-gate",
         "realtime/a-later-tool-under-a-name-the-agent-serves-is-not-declared",
         "realtime/a-queued-delegation-keeps-the-catalogue-of-its-hand-over-and-its-call-is-judged-as-the-role-stands",
+        "realtime/a-reasoning-agent-s-policy-keeps-a-bare-name-off-a-server-it-does-not-admit",
         "realtime/a-reasoning-backend-s-agent-is-refused-for-what-a-session-never-serves",
         "realtime/a-recorder-keeps-a-full-duplex-provider-s-silence",
         "realtime/a-session-s-delegations-run-one-at-a-time-each-reading-the-last",
@@ -7539,6 +7554,7 @@
         "realtime/an-integrator-delegation-is-answered-by-the-channel-s-backend",
         "realtime/an-output-that-could-not-be-sent-is-not-waited-for",
         "realtime/each-backend-output-reaches-the-provider-as-it-arrives",
+        "realtime/every-entry-of-a-speech-to-speech-channel-cuts-a-handler-at-its-bound",
         "realtime/the-transcript-a-backend-reads-is-not-stored",
         "realtime/the-user-speaking-over-a-full-duplex-model-interrupts-nothing"
       ]
@@ -8408,12 +8424,15 @@
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
+        "conference/a-bare-name-runs-only-on-the-server-the-conference-s-policy-admits",
         "conference/a-barge-in-drops-the-model-response-waiting-for-its-turn",
         "conference/a-barge-in-on-the-model-s-voice-names-the-speaker-and-closes-the-utterance",
+        "conference/a-conference-call-every-handler-declines-reads-as-the-function-calling-path-reads-it",
         "conference/a-conference-handler-that-raises-reads-as-a-failure-not-its-text",
         "conference/a-conference-model-receives-the-gated-tool-result",
         "conference/a-conference-model-s-tool-policy-refuses-a-denied-tool",
         "conference/a-conference-refuses-each-call-in-the-common-order-and-words",
+        "conference/a-conference-s-model-is-sent-the-prompt-its-host-wrote-as-it-is",
         "conference/a-conference-serves-no-reader-of-its-own-and-its-policy-governs-every-name",
         "conference/a-conference-tool-call-passes-the-pre-execution-gate",
         "conference/a-conference-tool-handler-is-cut-at-its-bound",
@@ -8437,6 +8456,7 @@
         "conference/a-speech-model-with-no-recognizer-runs-each-track-s-vad",
         "conference/a-speech-to-speech-bot-joins-to-listen-and-to-speak",
         "conference/a-synthesizer-and-a-speech-model-are-never-held-together",
+        "conference/a-task-delegated-in-a-conference-is-handed-back-into-its-session-as-a-system-instruction",
         "conference/a-user-transcription-of-the-mix-is-discarded-and-names-no-one",
         "conference/a-window-no-track-spoke-in-is-never-sent-to-the-model",
         "conference/an-abandoned-conference-call-interrupts-its-handler-and-sends-nothing",
@@ -9844,6 +9864,7 @@
         "realtime/a-handoff-applies-the-next-agent-s-policy-to-each-session-of-the-room-for-its-participant",
         "realtime/a-handoff-in-one-room-leaves-another-room-s-session-and-a-later-one-the-channel-s-voice",
         "realtime/a-handoff-reconfigures-its-room-s-session-alone-and-a-language-change-the-active-agent-s",
+        "realtime/a-pipeline-agent-s-own-tool-is-cut-at-the-realtime-channel-s-bound",
         "realtime/a-pipeline-agent-s-tool-is-served-by-its-own-handler-else-by-the-channel-s",
         "realtime/a-pipeline-agent-s-tool-named-as-a-tool-the-channel-serves-itself-is-skipped-and-the-install-goes-through",
         "realtime/a-pipeline-call-is-judged-by-the-agent-the-room-talks-to-when-it-arrives",
@@ -9852,6 +9873,7 @@
         "realtime/a-pipeline-session-serves-the-channel-s-skills-human-input-and-server-instructions",
         "realtime/a-pipeline-session-speaks-with-its-active-agent-s-voice-and-a-handoff-switches-it",
         "realtime/a-realtime-pipeline-refuses-an-agent-held-by-its-declaration-alone",
+        "realtime/a-realtime-pipeline-serves-the-channel-s-server-instructions-never-an-agent-s",
         "realtime/a-reasoning-backend-s-agent-is-refused-for-what-a-session-never-serves",
         "realtime/a-tool-name-the-channel-carries-stays-the-channel-s-under-a-pipeline-agent",
         "realtime/an-agent-with-nothing-to-set-speaks-with-the-channel-s-prompt-and-keeps-it-through-a-language-change",
@@ -9920,9 +9942,7 @@
         "mapped_partial": 2,
         "unmapped": 65
       },
-      "decided_gaps": {
-        "phase6": 1
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "discussion/a-discussion-installed-on-a-live-room-reads-its-history",
@@ -9994,6 +10014,7 @@
         "orchestration/the-room-strategy-is-read-within-a-tenant",
         "realtime/a-handoff-in-one-room-leaves-another-room-s-session-and-a-later-one-the-channel-s-voice",
         "realtime/a-handoff-reconfigures-its-room-s-session-alone-and-a-language-change-the-active-agent-s",
+        "realtime/realtime-delegation-is-declared-in-every-room-and-acts-on-the-room-of-the-call",
         "tasks/a-result-tool-is-declared-in-the-child-room-only",
         "tenancy/a-deleted-room-s-strategy-does-not-run-in-the-room-another-process-creates-again",
         "tenancy/a-strategy-installed-directly-claims-a-room-whatever-its-organization",
@@ -10025,6 +10046,7 @@
         "orchestration/a-pipeline-with-no-agent-is-refused-at-its-install",
         "orchestration/an-inbound-after-a-handoff-to-a-human-asks-no-agent",
         "orchestration/an-uninstalled-pipeline-takes-its-router-and-its-tools-back",
+        "realtime/a-pipeline-agent-s-own-tool-is-cut-at-the-realtime-channel-s-bound",
         "voice/a-pipeline-s-handoff-greets-with-the-new-agent-after-the-farewell-in-its-room-alone",
         "voice/a-pipeline-s-voice-channel-speaks-each-agent-with-the-agent-s-voice"
       ]
@@ -10649,9 +10671,7 @@
         "mapped_partial": 3,
         "unmapped": 66
       },
-      "decided_gaps": {
-        "step": 1
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "ai-external-handler/read-stored-result-stays-local-non-streaming",
@@ -10682,10 +10702,12 @@
         "realtime/a-delegation-whose-role-read-fails-or-outlasts-its-bound-is-answered-aloud",
         "realtime/a-denied-or-skill-closed-tool-is-refused-before-its-arguments-are-read",
         "realtime/a-denied-tool-is-not-declared-and-its-call-is-refused",
+        "realtime/a-nameless-native-tool-stays-declared-whatever-the-policy-and-tool-search",
         "realtime/a-participant-the-store-lacks-has-the-base-rules-until-it-gets-a-role",
         "realtime/a-pipeline-agent-s-tool-named-as-a-tool-the-channel-serves-itself-is-skipped-and-the-install-goes-through",
         "realtime/a-pipeline-call-is-judged-by-the-agent-the-room-talks-to-when-it-arrives",
         "realtime/a-queued-delegation-keeps-the-catalogue-of-its-hand-over-and-its-call-is-judged-as-the-role-stands",
+        "realtime/a-realtime-handler-reads-the-tools-its-session-declares-and-admits-and-none-without-a-catalogue",
         "realtime/a-role-the-store-holds-at-the-start-shapes-the-declared-tools",
         "realtime/a-skill-activation-declares-no-denied-tool",
         "realtime/a-tool-name-the-channel-carries-stays-the-channel-s-under-a-pipeline-agent",
@@ -10935,11 +10957,13 @@
         "unmapped": 53
       },
       "decided_gaps": {
-        "phase6": 5,
+        "phase6": 1,
         "step": 4
       },
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
+        "conference/a-bare-name-runs-only-on-the-server-the-conference-s-policy-admits",
+        "conference/a-conference-s-model-is-sent-the-prompt-its-host-wrote-as-it-is",
         "mcp-construction/direct-sse-discovery-empty-headers",
         "mcp-construction/direct-sse-discovery-retained-headers",
         "mcp-construction/direct-sse-reentry",
@@ -11010,7 +11034,10 @@
         "mcp/an-is-error-result-is-a-failure-never-a-refusal-non-streaming",
         "mcp/an-is-error-result-is-a-failure-never-a-refusal-streaming",
         "mcp/an-unlabelled-provider-serves-an-alias-whatever-server-it-names",
+        "realtime/a-bare-name-runs-only-on-the-server-a-session-s-policy-admits",
         "realtime/a-pipeline-session-serves-the-channel-s-skills-human-input-and-server-instructions",
+        "realtime/a-realtime-pipeline-serves-the-channel-s-server-instructions-never-an-agent-s",
+        "realtime/a-reasoning-agent-s-policy-keeps-a-bare-name-off-a-server-it-does-not-admit",
         "role-policy/an-alias-must-pass-both-role-names-non-streaming",
         "role-policy/an-alias-must-pass-both-role-names-streaming",
         "role-policy/mcp-allowed-server-non-streaming",
@@ -11086,11 +11113,13 @@
         "unmapped": 39
       },
       "decided_gaps": {
-        "phase6": 8,
         "step": 1
       },
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
+        "conference/a-bare-name-runs-only-on-the-server-the-conference-s-policy-admits",
+        "conference/a-conference-call-every-handler-declines-reads-as-the-function-calling-path-reads-it",
+        "conference/a-task-delegated-in-a-conference-is-handed-back-into-its-session-as-a-system-instruction",
         "host-declared/admission-declare-after-close",
         "host-declared/admission-deleted-room",
         "host-declared/admission-recreated-room",
@@ -11140,9 +11169,15 @@
         "mcp/a-forwarding-handler-runs-no-bare-name-the-policy-keeps-off-its-server",
         "mcp/a-policy-that-names-no-server-leaves-a-bare-name-on-the-first-server",
         "orchestration/an-audited-answer-reaches-the-model-unchanged",
+        "realtime/a-bare-name-runs-only-on-the-server-a-session-s-policy-admits",
         "realtime/a-call-goes-to-the-channel-s-handler-first-and-to-on-tool-call-hooks-without-one",
         "realtime/a-call-its-handler-declines-is-served-by-nothing-issued-or-recovered-from-speech",
+        "realtime/a-realtime-call-s-room-is-the-one-its-gate-loaded-else-one-read-for-the-call",
+        "realtime/a-realtime-handler-reads-its-session-s-room-and-participant-and-no-response-record",
+        "realtime/a-realtime-handler-reads-the-tools-its-session-declares-and-admits-and-none-without-a-catalogue",
         "realtime/a-realtime-tool-call-is-as-deep-as-the-model-s-answer-and-so-is-what-its-hooks-post",
+        "realtime/a-realtime-tool-call-s-depth-is-its-session-s-answer-s",
+        "realtime/a-reasoning-agent-s-policy-keeps-a-bare-name-off-a-server-it-does-not-admit",
         "role-policy/a-later-turn-reads-the-new-role-non-streaming",
         "role-policy/a-later-turn-reads-the-new-role-streaming",
         "role-policy/agent-selects-each-senders-role-non-streaming",
@@ -11277,16 +11312,15 @@
       "mapping": {
         "unmapped": 16
       },
-      "decided_gaps": {
-        "phase6": 1,
-        "step": 1
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "executors/a-turn-apart-silent-while-its-tool-runs-past-the-heartbeat-timeout-is-kept",
         "inputs/a-bound-named-for-a-person-s-tool-still-cuts-its-call",
         "orchestration/a-delegation-its-call-bound-cuts-posts-the-worker-cancelled",
         "orchestration/an-audited-call-is-recorded-by-how-it-ended",
+        "realtime/a-pipeline-agent-s-own-tool-is-cut-at-the-realtime-channel-s-bound",
+        "realtime/every-entry-of-a-speech-to-speech-channel-cuts-a-handler-at-its-bound",
         "tools/a-timeout-a-handler-raises-itself-is-its-own-failure",
         "tools/a-tool-left-unbounded-outlives-the-default",
         "tools/a-tool-s-own-bound-cuts-its-call",
@@ -11420,7 +11454,8 @@
         "tasks/a-before-deliver-hook-s-block-keeps-a-hand-back-from-its-agent",
         "tasks/a-delegated-turn-s-trace-is-stored-as-its-responses",
         "tasks/a-hand-back-in-a-room-with-no-transport-reaches-no-agent",
-        "tasks/a-hand-back-to-a-transport-is-the-result-alone"
+        "tasks/a-hand-back-to-a-transport-is-the-result-alone",
+        "video/a-task-handed-back-to-an-audio-video-realtime-channel-goes-into-the-session-that-delegated"
       ]
     },
     {
@@ -11550,11 +11585,10 @@
         "mapped_partial": 5,
         "unmapped": 115
       },
-      "decided_gaps": {
-        "phase6": 2
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
+        "conference/a-task-delegated-in-a-conference-is-handed-back-into-its-session-as-a-system-instruction",
         "delivery/a-task-delegated-from-a-delivery-is-not-its-turn-work",
         "discussion/a-posted-result-is-the-agent-s-message-without-a-generation-and-asks-no-one",
         "discussion/a-task-outlives-an-ended-discussion-its-relayed-result-refused-and-kept",
@@ -11742,7 +11776,8 @@
         "tasks/the-kit-s-close-cuts-an-inline-task-and-a-background-one-and-waits-for-their-ends",
         "tasks/the-kit-s-task-runner-closed-on-its-own-ends-its-running-task-cancelled",
         "tasks/two-background-delegations-of-a-room-run-at-once-each-to-its-own-end",
-        "turn-record/a-delegated-turn-s-row-carries-no-value-under-turns"
+        "turn-record/a-delegated-turn-s-row-carries-no-value-under-turns",
+        "video/a-task-handed-back-to-an-audio-video-realtime-channel-goes-into-the-session-that-delegated"
       ]
     },
     {
@@ -11754,9 +11789,7 @@
         "mapped_partial": 2,
         "unmapped": 67
       },
-      "decided_gaps": {
-        "phase6": 1
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "discussion/a-question-asked-while-tasks-run-is-answered-in-its-turn",
@@ -11771,7 +11804,9 @@
         "executors/an-executor-refuses-a-turn-whose-channel-declares-an-owner-s-tool",
         "host/a-turn-s-host-delegates-and-waits-for-its-task",
         "orchestration/a-supervisor-given-task-status-is-pointed-at-it-by-its-dispatched-team",
+        "realtime/a-realtime-channel-set-up-for-delegation-declares-the-tool-in-its-sessions-and-serves-it",
         "realtime/a-realtime-session-carries-no-task-notes",
+        "realtime/realtime-delegation-is-declared-in-every-room-and-acts-on-the-room-of-the-call",
         "tasks/a-background-task-cannot-close-its-frame",
         "tasks/a-background-task-names-its-agent-by-the-discussion-s-handle",
         "tasks/a-background-tool-keeps-its-turns-name-before-a-post",
@@ -12021,6 +12056,7 @@
         "role-policy/script-owner-replaces-base-streaming",
         "sandbox/a-missing-skill-does-not-hint-at-a-sandbox-command-non-streaming",
         "sandbox/a-missing-skill-does-not-hint-at-a-sandbox-command-streaming",
+        "served-skills/a-realtime-session-in-inline-full-mode-holds-a-served-skill-unavailable",
         "served-skills/a-served-skill-s-requires-is-read-as-any-skill-s",
         "skill-prerequisites/a-absent-prerequisite-refuses-activation-non-streaming",
         "skill-prerequisites/a-absent-prerequisite-refuses-activation-streaming",
@@ -12148,6 +12184,7 @@
         "role-policy/activation-cannot-bypass-role-streaming",
         "role-policy/denied-prerequisite-non-streaming",
         "role-policy/denied-prerequisite-streaming",
+        "served-skills/a-realtime-provider-with-fixed-instructions-takes-a-served-body-set-apart-in-the-activation",
         "skill-gating/a-blocked-activation-never-references-a-held-tool-non-streaming",
         "skill-gating/a-blocked-activation-never-references-a-held-tool-streaming",
         "skill-gating/a-blocked-activation-opens-no-gate-non-streaming",
@@ -12346,9 +12383,7 @@
       "mapping": {
         "unmapped": 73
       },
-      "decided_gaps": {
-        "phase6": 2
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "served-skills/a-copy-that-cannot-record-a-shared-refusal-serves-nothing-and-undoes-nothing",
@@ -12360,6 +12395,8 @@
         "served-skills/a-label-another-server-holds-is-refused",
         "served-skills/a-listing-without-its-cache-members-is-read-as-complete",
         "served-skills/a-lookup-the-server-refuses-answers-that-it-serves-no-such-skill",
+        "served-skills/a-realtime-provider-with-fixed-instructions-takes-a-served-body-set-apart-in-the-activation",
+        "served-skills/a-realtime-session-in-inline-full-mode-holds-a-served-skill-unavailable",
         "served-skills/a-replacement-is-checked-once-the-replaced-name-s-marks-are-gone",
         "served-skills/a-served-skill-s-read-never-reaches-another-server",
         "served-skills/a-served-skill-s-requires-is-read-as-any-skill-s",
@@ -39481,12 +39518,7 @@
       "id": "RK-19.7-027",
       "section": "19.7",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1929",
-        "note": "step: several realtime sessions per channel and across rooms, realtime.read of the session configuration: configure global realtime delegation and check declaration and destination across two rooms."
-      }
+      "links": []
     },
     {
       "id": "RK-19.7-028",
@@ -42269,12 +42301,7 @@
       "id": "RK-21.1-023",
       "section": "21.1",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1918",
-        "note": "Configure a nameless native provider tool alongside discoverable named tools and inspect the native provider declaration and discovery list."
-      }
+      "links": []
     },
     {
       "id": "RK-21.1-024",
@@ -42736,23 +42763,13 @@
       "id": "RK-21.2-019",
       "section": "21.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1918",
-        "note": "step: a read of a realtime or conference tool handler's context: inspect tool-handler policy on a realtime session and its delegated reasoning agent using a labelled provider."
-      }
+      "links": []
     },
     {
       "id": "RK-21.2-055",
       "section": "21.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1918",
-        "note": "step: a read of a realtime or conference tool handler's context: inspect tool-handler policy on a conference call using a labelled provider."
-      }
+      "links": []
     },
     {
       "id": "RK-21.2-020",
@@ -42930,23 +42947,13 @@
       "id": "RK-21.2-043",
       "section": "21.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1918",
-        "note": "step: realtime.read of the session configuration, MCP host instructions: configure distinct pipeline and agent instructions and inspect which the voice path receives."
-      }
+      "links": []
     },
     {
       "id": "RK-21.2-044",
       "section": "21.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1918",
-        "note": "step: conference model steps, the session prompt it received: compare the host-supplied conference prompt with the one received by its realtime bot."
-      }
+      "links": []
     },
     {
       "id": "RK-21.2-045",
@@ -43207,12 +43214,7 @@
       "id": "RK-21.4-010",
       "section": "21.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1918",
-        "note": "step: conference.open with a handler that declines: decline every conference handler and observe the unserved outcome."
-      }
+      "links": []
     },
     {
       "id": "RK-21.4-043",
@@ -43248,12 +43250,7 @@
       "id": "RK-21.4-015",
       "section": "21.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1918",
-        "note": "step: a read of a realtime or conference tool handler's context: inspect the room and participant from inside a realtime tool handler during a voice session."
-      }
+      "links": []
     },
     {
       "id": "RK-21.4-016",
@@ -43271,12 +43268,7 @@
       "id": "RK-21.4-018",
       "section": "21.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1918",
-        "note": "step: a read of a realtime or conference tool handler's context: inspect the room that the realtime call fetches for its handler without a running text turn."
-      }
+      "links": []
     },
     {
       "id": "RK-21.4-019",
@@ -43318,12 +43310,7 @@
       "id": "RK-21.4-023",
       "section": "21.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1918",
-        "note": "step: a read of a realtime or conference tool handler's context: inspect the admitted tool-name set on a realtime session, including the no-catalogue entry."
-      }
+      "links": []
     },
     {
       "id": "RK-21.4-024",
@@ -43347,12 +43334,7 @@
       "id": "RK-21.4-027",
       "section": "21.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1918",
-        "note": "step: a read of a realtime or conference tool handler's context: inspect the response metadata accessor inside a realtime tool call without an enclosing turn."
-      }
+      "links": []
     },
     {
       "id": "RK-21.4-028",
@@ -43370,12 +43352,7 @@
       "id": "RK-21.4-030",
       "section": "21.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1918",
-        "note": "step: a read of a realtime or conference tool handler's context: compare the context chain depth in a realtime handler with the resulting assistant response depth."
-      }
+      "links": []
     },
     {
       "id": "RK-21.4-031",
@@ -43433,23 +43410,13 @@
       "id": "RK-21.4-038",
       "section": "21.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1918",
-        "note": "step: a read of a realtime or conference tool handler's context: inspect the room loaded and shared by a realtime call and its optional gate and count independent loads with and without the gate."
-      }
+      "links": []
     },
     {
       "id": "RK-21.4-039",
       "section": "21.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1918",
-        "note": "step: a read of a realtime or conference tool handler's context: read the response metadata accessor where no realtime tool call will produce a message merging it."
-      }
+      "links": []
     },
     {
       "id": "RK-21.4-040",
@@ -43581,12 +43548,7 @@
       "id": "RK-21.6-003",
       "section": "21.6",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1918",
-        "note": "step: realtime tool_policy and tool timeout options, a realtime call recovered from speech: exercise every realtime entry, including a spoken recovery, with a slow handler and verify the timeout."
-      }
+      "links": []
     },
     {
       "id": "RK-21.6-004",
@@ -43652,12 +43614,7 @@
       "id": "RK-21.6-013",
       "section": "21.6",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1918",
-        "note": "step: realtime_voice tool_timeout_ms / tool_timeouts_ms (a realtime channel's call bound, as agents and conferences have): a pipeline installs an agent's own tools on a realtime channel alone, whose bound a scenario cannot set below its default."
-      }
+      "links": []
     },
     {
       "id": "RK-21.6-014",
@@ -44916,23 +44873,13 @@
       "id": "RK-23.3-045",
       "section": "23.3",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1922",
-        "note": "step: an audio-video channel with a realtime model: observe the targeted audio-video session receiving the worker hand-back as an injection."
-      }
+      "links": []
     },
     {
       "id": "RK-23.3-046",
       "section": "23.3",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1922",
-        "note": "step: conference model steps, a task delegated from a conference tool call: observe a conference with a realtime model receiving the private task result for its delegating or sole session."
-      }
+      "links": []
     },
     {
       "id": "RK-23.3-047",
@@ -45465,12 +45412,7 @@
       "id": "RK-23.4-009",
       "section": "23.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1922",
-        "note": "step: setup_realtime_delegation: set up delegation on a realtime voice channel and inspect its session's declared tool and execution."
-      }
+      "links": []
     },
     {
       "id": "RK-23.4-010",
@@ -46931,12 +46873,7 @@
       "id": "RK-24.7-053",
       "section": "24.7",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1939",
-        "note": "step: a realtime fixture skills option: no shared fixed-instructions realtime provider demonstrates the attributed body in an activation result."
-      }
+      "links": []
     },
     {
       "id": "RK-24.7-054",
@@ -47026,12 +46963,7 @@
       "id": "RK-24.7-068",
       "section": "24.7",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "phase6",
-        "card": "RMK-1939",
-        "note": "step: a realtime fixture skills option: no shared realtime inline_full session asserts refusal and the reason for a served entry."
-      }
+      "links": []
     },
     {
       "id": "RK-24.7-069",
