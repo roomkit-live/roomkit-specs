@@ -1155,7 +1155,7 @@
     },
     {
       "section": "17.2",
-      "sha256": "d5b5535a7ef88e5babd9e489c81ab671e787f2e7ad7660147ac3b6819d2f4738",
+      "sha256": "3608a85c6592b1ac4bbb9bcae34d567b31c26f4bc72d9e97181de4f17239245d",
       "classification": "normative",
       "review": "Source inventory: Multi-Tenant Isolation, split to one obligation per unit (RMK-1984): room operations isolated per organization, the item scoping a room by its organization_id folded in; identity resolution scoped; a child room in its parent room's organization; the door to a room's media and its unscoped call (media); a deleted room's hooks, subscriptions and turns, one unit per sentence, the creation-mark sentence one unit; the unscoped call and the call acting for an organization; every room operation naming its organization, the not-found rule, the locked call checked before due timers, the lockless call read before its first effect; the connection registry that reads no room, one unit per sentence; the calls that name no organization by design, one unit per list item, the lead-in folded into the first, the deprecated media calls (media). All must. Every unit carries its level."
     },
@@ -1599,9 +1599,9 @@
     },
     {
       "section": "A.8",
-      "sha256": "3d7fa9e2f27bc6da979a0625cf77ca0c9ad50985233a60269409a184bf1551ef",
+      "sha256": "fbfa7c8f419cbfbdc6502407d86145c5d5e6c837f16e7687ece54a7f46f02f3c",
       "classification": "normative",
-      "review": "Source inventory: WebSocket Channel, split to one obligation per unit (RMK-1959) by closing and reopening the code block: the channel's type, category, direction and media types; its default capabilities; register_connection() and its organization scope (cut where the comment's second sentence starts a line); subscribe(), unsubscribe() and unregister_connection(), each with its scope (no sentence of theirs starts a line); delivery, plain and streamed, one unit (no sentence of the entry starts a line). All must where an implementation offers the channel. Every unit carries its level."
+      "review": "Source inventory: WebSocket Channel, split to one obligation per unit (RMK-1959) by closing and reopening the code block: the channel's type, category, direction and media types; its default capabilities; register_connection() and its organization scope (cut where the comment's second sentence starts a line); subscribe(), unsubscribe() and unregister_connection(), each with its scope (no sentence of theirs starts a line); delivery, plain and streamed, one unit (no sentence of the entry starts a line); the eviction after three failed sends in a row, RK-A.8-010, added by lot G3-B6 (RMK-2266, HITL 150624f3). All must where an implementation offers the channel. Every unit carries its level."
     },
     {
       "section": "A.9",
