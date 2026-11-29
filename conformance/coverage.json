@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "ac6f1950c7ddae91b35ec62d53e95e3db7b90b3a68f0c2e88e95291ee799481d",
-  "corpus_sha256": "e42ad386ca3e02dcdc37a0b3c8d4f3f6fa6439d005537a88a07115fa73fd13f9",
+  "rfc_sha256": "48b17b6a689085d72d0bd75dfca47d4c8d7918975858e54dd52c40377d7bce1a",
+  "corpus_sha256": "2ac6d2fb0dea6744ab591ff8949b12c8e09514a75c1bc15613d16054ade6c436",
   "python_commit": "49f123680f443c1d81841d7a194929d2f53fc03b",
-  "scenario_count": 4574,
+  "scenario_count": 4576,
   "sections": [
     {
       "section": "0",
@@ -3063,9 +3063,9 @@
       "section": "8.2",
       "title": "Framework Events",
       "review": "normative",
-      "requirements": 63,
+      "requirements": 64,
       "mapping": {
-        "unmapped": 63
+        "unmapped": 64
       },
       "decided_gaps": {
         "step": 2
@@ -3088,6 +3088,7 @@
         "hooks/a-hook-timing-out-fails-closed",
         "hooks/ai-response-comes-once-the-on-ai-response-hooks-have-ended",
         "hooks/an-async-hook-past-its-timeout",
+        "hooks/an-event-s-handlers-run-one-after-another-in-the-order-registered",
         "hooks/each-observer-runs-apart",
         "hooks/event-processed-comes-once-the-after-broadcast-hooks-have-ended",
         "hooks/feedback-comes-once-the-on-feedback-hooks-have-ended",
@@ -3113,6 +3114,7 @@
         "permissions/read-only-source-is-stored-blocked",
         "recording/a-room-recording-announces-its-start-and-its-stop-with-their-data",
         "reentrancy/a-before-ai-generation-handler-sends-as-deep-as-the-turn",
+        "reentrancy/a-task-an-event-handler-starts-calls-at-its-own-depth-once-the-handler-returned",
         "reentrancy/a-tool-call-handler-sends-as-deep-as-the-turn",
         "reentrancy/a-turn-s-framework-event-handler-sends-while-it-runs",
         "reentrancy/an-ai-response-handler-posting-after-a-slower-on-ai-response-hook-stops-at-the-depth-limit",
@@ -3193,9 +3195,7 @@
         "mapped_partial": 3,
         "unmapped": 43
       },
-      "decided_gaps": {
-        "step": 1
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "acp/handler-before-tool-use-observer-after-turn-independent",
@@ -3266,6 +3266,7 @@
         "reentrancy/a-routed-call-past-the-budget-into-another-room-is-not-refused",
         "reentrancy/a-routed-call-past-the-budget-opens-no-room",
         "reentrancy/a-task-an-async-hook-starts-has-its-floor-only-while-the-body-runs",
+        "reentrancy/a-task-an-event-handler-starts-calls-at-its-own-depth-once-the-handler-returned",
         "reentrancy/a-tool-call-handler-sends-as-deep-as-the-turn",
         "reentrancy/a-turn-s-injection-is-a-new-arrival",
         "reentrancy/an-ai-response-handler-posting-after-a-slower-on-ai-response-hook-stops-at-the-depth-limit",
@@ -4573,6 +4574,7 @@
         "reentrancy/a-routed-call-past-the-budget-into-another-room-is-not-refused",
         "reentrancy/a-routed-call-past-the-budget-opens-no-room",
         "reentrancy/a-task-an-async-hook-starts-has-its-floor-only-while-the-body-runs",
+        "reentrancy/a-task-an-event-handler-starts-calls-at-its-own-depth-once-the-handler-returned",
         "reentrancy/a-turn-s-injection-is-a-new-arrival",
         "reentrancy/an-off-lock-hook-mutes-its-source",
         "reentrancy/an-off-lock-hook-reads-the-attach-of-the-room-routing-opened",
@@ -20026,6 +20028,12 @@
       "links": []
     },
     {
+      "id": "RK-8.2-065",
+      "section": "8.2",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
       "id": "RK-8.3-008",
       "section": "8.3",
       "mapping": "unmapped",
@@ -20107,12 +20115,7 @@
       "id": "RK-8.3-021",
       "section": "8.3",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1912",
-        "note": "Needs a framework-event handler reaction that spawns a task."
-      }
+      "links": []
     },
     {
       "id": "RK-8.3-022",
