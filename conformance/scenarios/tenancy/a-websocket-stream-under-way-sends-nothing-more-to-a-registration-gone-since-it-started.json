@@ -1,0 +1,178 @@
+{
+  "$schema": "../../scenario.schema.json",
+  "id": "tenancy/a-websocket-stream-under-way-sends-nothing-more-to-a-registration-gone-since-it-started",
+  "title": "A WebSocket stream under way sends nothing more, its row and its end included, to an id unregistered or registered again since it started, nor to the new registration",
+  "rules": [
+    "§17.2",
+    "Appendix A.8"
+  ],
+  "requirements": [
+    "RK-17.2-019",
+    "RK-A.8-009"
+  ],
+  "requires_features": [
+    "websocket_channel"
+  ],
+  "notes": "The stream is held at its first delta, c3's send of it, while c1 is unregistered and c2 registered again, recording apart as c2_again. The message comes from the WebSocket channel itself, which is not delivered its own event. RK-17.2-019 in part: an id evicted since the stream started is left out, the number of failed sends that evicts a connection being the implementation's. RK-A.8-009 in part: a stream sends only to the registrations present when it started, checked as each send starts.",
+  "setup": {
+    "channels": [
+      {
+        "id": "ws",
+        "type": "websocket",
+        "websocket": {}
+      },
+      {
+        "id": "agent",
+        "type": "ai",
+        "model": {
+          "rounds": [
+            {
+              "deltas": [
+                "One ",
+                "two."
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "rooms": [
+      {
+        "id": "r1",
+        "bindings": [
+          {
+            "channel_id": "ws"
+          },
+          {
+            "channel_id": "agent",
+            "category": "intelligence"
+          }
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "call": "websocket.register_connection",
+      "channel_id": "ws",
+      "connection_id": "c1",
+      "room_id": "r1",
+      "stream_send_fn": []
+    },
+    {
+      "call": "websocket.register_connection",
+      "channel_id": "ws",
+      "connection_id": "c2",
+      "room_id": "r1",
+      "stream_send_fn": []
+    },
+    {
+      "call": "websocket.register_connection",
+      "channel_id": "ws",
+      "connection_id": "c3",
+      "room_id": "r1",
+      "stream_send_fn": [
+        {
+          "when": {
+            "stream": "delta",
+            "text": "One "
+          },
+          "gate": "first_delta"
+        }
+      ]
+    },
+    {
+      "call": "process_inbound",
+      "room_id": "r1",
+      "message": {
+        "channel_id": "ws",
+        "sender_id": "alice",
+        "content": {
+          "type": "text",
+          "body": "Go."
+        }
+      },
+      "background": true,
+      "as": "turn"
+    },
+    {
+      "wait_for": "first_delta"
+    },
+    {
+      "call": "websocket.unregister_connection",
+      "channel_id": "ws",
+      "connection_id": "c1"
+    },
+    {
+      "call": "websocket.register_connection",
+      "channel_id": "ws",
+      "connection_id": "c2",
+      "room_id": "r1",
+      "stream_send_fn": [],
+      "record_as": "c2_again"
+    },
+    {
+      "open": "first_delta"
+    },
+    {
+      "await": "turn"
+    },
+    {
+      "idle": true
+    }
+  ],
+  "expect": {
+    "websocket_sends": {
+      "ws": {
+        "c1": [
+          {
+            "stream": "start"
+          },
+          {
+            "stream": "delta",
+            "text": "One "
+          }
+        ],
+        "c2": [
+          {
+            "stream": "start"
+          },
+          {
+            "stream": "delta",
+            "text": "One "
+          }
+        ],
+        "c2_again": [],
+        "c3": [
+          {
+            "stream": "start"
+          },
+          {
+            "stream": "delta",
+            "text": "One "
+          },
+          {
+            "stream": "delta",
+            "text": "two."
+          },
+          {
+            "event": {
+              "id": "r1#1",
+              "content": {
+                "body": "One two."
+              }
+            }
+          },
+          {
+            "stream": "end",
+            "event": {
+              "content": {
+                "body": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

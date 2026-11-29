@@ -1,11 +1,6 @@
 {
   "version": 1,
   "units": {
-    "RK-11.6-012": {
-      "class": "step",
-      "card": "RMK-1942",
-      "note": "Needs one of the implementation's channels whose sender_id the integrator supplies, a WebSocket or HTTP one, in the runners (feature name websocket_channel proposed)."
-    },
     "RK-12.7.5-008": {
       "class": "writable",
       "card": "RMK-2051",
@@ -55,41 +50,6 @@
       "class": "step",
       "card": "RMK-1979",
       "note": "Needs an audited producer of the implementation's own, such as an MCP tool's isError result; the runners wrap scripted tools only."
-    },
-    "RK-17.2-017": {
-      "class": "step",
-      "card": "RMK-1986",
-      "note": "No step registers, subscribes or unregisters a connection of a transport whose registry reads no room; roomkit-rs has none, so it needs a requires_features name."
-    },
-    "RK-17.2-018": {
-      "class": "step",
-      "card": "RMK-1986",
-      "note": "No step registers, subscribes or unregisters a connection of a transport whose registry reads no room; roomkit-rs has none, so it needs a requires_features name."
-    },
-    "RK-17.2-019": {
-      "class": "step",
-      "card": "RMK-1986",
-      "note": "No step registers, subscribes or unregisters a connection of a transport whose registry reads no room; roomkit-rs has none, so it needs a requires_features name."
-    },
-    "RK-17.2-020": {
-      "class": "step",
-      "card": "RMK-1986",
-      "note": "No step registers, subscribes or unregisters a connection of a transport whose registry reads no room; roomkit-rs has none, so it needs a requires_features name."
-    },
-    "RK-17.2-021": {
-      "class": "step",
-      "card": "RMK-1986",
-      "note": "No step registers, subscribes or unregisters a connection of a transport whose registry reads no room; roomkit-rs has none, so it needs a requires_features name."
-    },
-    "RK-17.2-022": {
-      "class": "step",
-      "card": "RMK-1986",
-      "note": "No step registers, subscribes or unregisters a connection of a transport whose registry reads no room; roomkit-rs has none, so it needs a requires_features name."
-    },
-    "RK-17.2-023": {
-      "class": "step",
-      "card": "RMK-1986",
-      "note": "No step registers, subscribes or unregisters a connection of a transport whose registry reads no room; roomkit-rs has none, so it needs a requires_features name."
     },
     "RK-17.3-002": {
       "class": "step",
@@ -391,16 +351,6 @@
       "card": "RMK-1955",
       "note": "Needs a step that installs an integrator's transcoding strategy; neither implementation exposes one (suspect RMK-1952)."
     },
-    "RK-8.2-012": {
-      "class": "step",
-      "card": "RMK-1912",
-      "note": "Needs WebSocket connection registry steps; roomkit-rs lacks the helpers."
-    },
-    "RK-8.2-013": {
-      "class": "step",
-      "card": "RMK-1912",
-      "note": "Needs WebSocket connection registry steps; roomkit-rs lacks the helpers."
-    },
     "RK-A.10-007": {
       "class": "phase6",
       "card": "RMK-1961",
@@ -435,46 +385,6 @@
       "class": "step",
       "card": "RMK-1961",
       "note": "The platform channel of its type is built (transport_provider), and its setting reaches its provider with each send, send(event, to, fallback): an argument the text's send(event, to) does not name (HITL 2f5033f1)."
-    },
-    "RK-A.8-002": {
-      "class": "step",
-      "card": "RMK-1961",
-      "note": "Needs WebSocket connection registry steps in the runners, which build scripted channels only; roomkit-rs has no connection registry (tier 1b), feature name websocket_channel proposed."
-    },
-    "RK-A.8-003": {
-      "class": "step",
-      "card": "RMK-1961",
-      "note": "Needs WebSocket connection registry steps in the runners, which build scripted channels only; roomkit-rs has no connection registry (tier 1b), feature name websocket_channel proposed."
-    },
-    "RK-A.8-004": {
-      "class": "step",
-      "card": "RMK-1961",
-      "note": "Needs WebSocket connection registry steps in the runners, which build scripted channels only; roomkit-rs has no connection registry (tier 1b), feature name websocket_channel proposed."
-    },
-    "RK-A.8-005": {
-      "class": "step",
-      "card": "RMK-1961",
-      "note": "Needs WebSocket connection registry steps in the runners, which build scripted channels only; roomkit-rs has no connection registry (tier 1b), feature name websocket_channel proposed."
-    },
-    "RK-A.8-006": {
-      "class": "step",
-      "card": "RMK-1961",
-      "note": "Needs WebSocket connection registry steps in the runners, which build scripted channels only; roomkit-rs has no connection registry (tier 1b), feature name websocket_channel proposed."
-    },
-    "RK-A.8-007": {
-      "class": "step",
-      "card": "RMK-1961",
-      "note": "Needs WebSocket connection registry steps in the runners, which build scripted channels only; roomkit-rs has no connection registry (tier 1b), feature name websocket_channel proposed."
-    },
-    "RK-A.8-008": {
-      "class": "step",
-      "card": "RMK-1961",
-      "note": "Needs WebSocket connection registry steps in the runners, which build scripted channels only; roomkit-rs has no connection registry (tier 1b), feature name websocket_channel proposed."
-    },
-    "RK-A.8-009": {
-      "class": "step",
-      "card": "RMK-1961",
-      "note": "Needs WebSocket connection registry steps in the runners, which build scripted channels only; roomkit-rs has no connection registry (tier 1b), feature name websocket_channel proposed."
     }
   }
 }

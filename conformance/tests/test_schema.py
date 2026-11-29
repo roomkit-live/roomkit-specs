@@ -2382,3 +2382,75 @@ class SchemaTests(unittest.TestCase):
                 candidate = json.loads(fixture.read_text())
                 candidate["expect"] = {"provider_sends": sends}
                 self.assertEqual(validator.is_valid(candidate), valid)
+
+    def test_websocket_channels_their_registry_calls_and_their_sends_state_their_members(
+        self,
+    ) -> None:
+        schema = json.loads((ROOT / "scenario.schema.json").read_text())
+        validator = Draft202012Validator(schema)
+        fixture = ROOT / (
+            "scenarios/transports/"
+            "a-websocket-connection-reads-the-events-of-the-room-it-was-registered-for.json"
+        )
+        self.assertTrue(validator.is_valid(json.loads(fixture.read_text())))
+        for channel, valid in (
+            ({"id": "ws2", "type": "websocket", "websocket": {}}, True),
+            ({"id": "ws2", "type": "sms", "websocket": {}}, False),
+            ({"id": "ws2", "type": "websocket", "websocket": {"send_timeout_ms": 5}}, False),
+            ({"id": "ws2", "type": "websocket", "websocket": {}, "streams": True}, False),
+            ({"id": "ws2", "type": "websocket", "websocket": {}, "deliver": []}, False),
+        ):
+            with self.subTest(channel=channel):
+                candidate = json.loads(fixture.read_text())
+                candidate["setup"]["channels"].append(channel)
+                self.assertEqual(validator.is_valid(candidate), valid)
+        candidate = json.loads(fixture.read_text())
+        del candidate["requires_features"]
+        self.assertFalse(validator.is_valid(candidate))
+        candidate["setup"]["channels"] = [{"id": "ws", "type": "websocket"}]
+        candidate["setup"]["rooms"] = []
+        candidate["steps"] = [{"idle": True}]
+        del candidate["expect"]
+        self.assertTrue(validator.is_valid(candidate))
+        channel = {"id": "ws2", "type": "websocket", "websocket": {}}
+        candidate["steps"] = [{"call": "register_channel", "channel": channel}]
+        self.assertFalse(validator.is_valid(candidate))
+        candidate["requires_features"] = ["websocket_channel"]
+        self.assertTrue(validator.is_valid(candidate))
+        register = {
+            "call": "websocket.register_connection",
+            "channel_id": "ws",
+            "connection_id": "c3",
+            "room_id": "r1",
+        }
+        connection = {"channel_id": "ws", "connection_id": "c1"}
+        for step, valid in (
+            (register, True),
+            ({**register, "organization_id": "acme", "record_as": "c3-first"}, True),
+            ({**register, "send_fn": [{"gate": "g", "fail": "gone", "repeat": True}]}, True),
+            ({**register, "stream_send_fn": []}, True),
+            ({**register, "stream_send_fn": [{"when": {"stream": "delta", "text": "Hi"}}]}, True),
+            ({**register, "stream_send_fn": [{"when": {"stream": "chunk"}}]}, False),
+            ({**register, "send_fn": [{"do": []}]}, False),
+            ({**register, "send_fn": {"fail": "gone"}}, False),
+            ({key: value for key, value in register.items() if key != "room_id"}, False),
+            ({**register, "call": "connect_websocket"}, True),
+            ({**connection, "call": "websocket.subscribe", "room_id": "r2"}, True),
+            ({**connection, "call": "websocket.unsubscribe"}, False),
+            ({**connection, "call": "websocket.unregister_connection"}, True),
+            ({"call": "disconnect_websocket", "channel_id": "ws"}, False),
+            ({**register, "expect": {"error": "connection_not_found"}}, True),
+        ):
+            with self.subTest(step=step):
+                candidate = json.loads(fixture.read_text())
+                candidate["steps"].append(step)
+                self.assertEqual(validator.is_valid(candidate), valid)
+        for sends, valid in (
+            ({"ws": {"c1": [{"event": {"id": "r1#0"}}, {"stream": "start"}]}}, True),
+            ({"ws": {"c1": "none"}}, False),
+            ({"ws": []}, False),
+        ):
+            with self.subTest(sends=sends):
+                candidate = json.loads(fixture.read_text())
+                candidate["expect"] = {"websocket_sends": sends}
+                self.assertEqual(validator.is_valid(candidate), valid)

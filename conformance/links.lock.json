@@ -3671,6 +3671,9 @@
     "RK-11.6-011": {
       "identity/a-terminal-channel-names-its-sender-and-is-not-asked-about": "8bab2c3ba9f978b8b2ff734cdefc673ff965830dd3164045f10659a1f664a1dc"
     },
+    "RK-11.6-012": {
+      "identity/a-websocket-channel-s-integrator-supplied-sender-is-resolved": "37ff382b3c012d083d7d68da22e872267b206841468776727991f57d37be81c8"
+    },
     "RK-11.6-013": {
       "identity/a-pending-sender-cannot-take-an-identity-s-record": "12190deb01cc0f30efb7f6b077112a67b3bc8e5ec72a8676cf7fe68143a963ea",
       "identity/a-sender-the-room-identified-is-not-asked-about": "12190deb01cc0f30efb7f6b077112a67b3bc8e5ec72a8676cf7fe68143a963ea"
@@ -8156,6 +8159,29 @@
     },
     "RK-17.2-016": {
       "delivery/a-delivery-for-another-organization-finds-no-room": "8e9b04fde80c8efce562a62496977465d8804e074591694115824f69daa1166d"
+    },
+    "RK-17.2-017": {
+      "tenancy/a-websocket-connection-registered-for-an-organization-reads-no-room-of-another": "545116e11a56642803c8e35f610b9b3c5e462887c9eefa6820ed69c18cc909fd"
+    },
+    "RK-17.2-018": {
+      "tenancy/a-websocket-connection-registered-for-an-organization-reads-no-room-of-another": "5ee7a81af6f4de9bd3efcef5b319fd0ffdfa6d6d84881372ce9472b9e29973c9"
+    },
+    "RK-17.2-019": {
+      "tenancy/a-websocket-stream-under-way-sends-nothing-more-to-a-registration-gone-since-it-started": "e9c3a319ba17c7897ca0a3ed597e0fa7c7611cf262c9a42493846e4455370c02"
+    },
+    "RK-17.2-020": {
+      "tenancy/a-scoped-websocket-call-acts-only-on-its-organization-s-connection": "f2f6d25efd5d63b121511753300d03da8f5c798ddddb5a20775b9f0b3914f844"
+    },
+    "RK-17.2-021": {
+      "tenancy/a-scoped-websocket-registration-of-a-free-id-succeeds": "8a8236d7a5b73e8cc0f97f71a0ddef4fe6fe0dd63c6ff6c3f630d39823ccb161"
+    },
+    "RK-17.2-022": {
+      "tenancy/an-unscoped-websocket-call-acts-on-any-connection": "a1f4a31c01eca09660e8eba60d50440dd1d7644730023213ac917418dca02816"
+    },
+    "RK-17.2-023": {
+      "tenancy/a-failed-send-of-a-websocket-registration-gone-counts-against-none": "80587f21c79292bc92ec1372635b26035e7592a36f5cc9a795a831e581aa93be",
+      "tenancy/a-websocket-connection-evicted-after-failed-sends-is-forgotten-with-its-rooms-and-organization": "80587f21c79292bc92ec1372635b26035e7592a36f5cc9a795a831e581aa93be",
+      "tenancy/a-websocket-registration-that-changes-an-id-s-organization-drops-its-rooms": "80587f21c79292bc92ec1372635b26035e7592a36f5cc9a795a831e581aa93be"
     },
     "RK-17.2-024": {
       "input-request/organization-scope-stream": "df2db821bc2d7f335e5ca92333909175f696345bf534dd89ff621ce6a808d507",
@@ -21807,6 +21833,12 @@
       "permissions/binding-changes-and-their-triggers": "291696a5e846ff4b24203f4552ce3a9389c8e1dd25fea3837f62b4bd4e6584c0",
       "rooms/a-detach-the-channel-fails-still-detaches": "291696a5e846ff4b24203f4552ce3a9389c8e1dd25fea3837f62b4bd4e6584c0"
     },
+    "RK-8.2-012": {
+      "transports/a-websocket-connection-the-kit-connects-and-disconnects-is-announced": "b9ca9a4f7b7ea99d0211749640d311bf0ed93b1129e2399b0ae4aa85113e84ec"
+    },
+    "RK-8.2-013": {
+      "transports/a-websocket-connection-the-kit-connects-and-disconnects-is-announced": "ad459a94c40b111848fd9384f280fe8a248912696f12a13fa7728ed8b1ba9362"
+    },
     "RK-8.2-014": {
       "sources/an-attached-source-is-announced-attached-then-connected-once-it-connects": "7863d4ded7cc024e7fef26c3c44ab5269a03a752848a5b023b6a4a2b6221b7c5"
     },
@@ -25447,6 +25479,35 @@
     },
     "RK-A.7-005": {
       "routing/each-channel-type-writes-its-addresses-in-its-own-form-under-its-own-keys": "bc597d9bfe0e5e522af9e5a5cc527919595cb4c3f1247569f57e66468096fba5"
+    },
+    "RK-A.8-002": {
+      "transports/the-websocket-channel-declares-its-type-category-direction-and-media-types": "bc6d092938dbe91109f8cf686bd853bf2d3621869a4c029f043f415a01e039ba"
+    },
+    "RK-A.8-003": {
+      "transports/the-websocket-channel-declares-its-default-capabilities": "8353212d70aef6720f634fd5f3d55a7bd625d3c1c6cdc625dc17a16d453dc32a"
+    },
+    "RK-A.8-004": {
+      "transports/a-websocket-connection-reads-the-events-of-the-room-it-was-registered-for": "99755f738555d8972151e1bf42ff9c4aee0421188c921c1b2ed66e49f190fa98",
+      "transports/a-websocket-connection-with-a-stream-function-reads-a-streamed-answer-as-it-is-written": "99755f738555d8972151e1bf42ff9c4aee0421188c921c1b2ed66e49f190fa98"
+    },
+    "RK-A.8-005": {
+      "transports/a-websocket-registration-for-an-organization-is-refused-an-id-held-for-another-or-none": "add4668787bab92dd7e66f78a831ae2174263c74f9fa7d3ad731e252c0ead0e8"
+    },
+    "RK-A.8-006": {
+      "transports/a-websocket-connection-subscribed-to-a-room-also-reads-its-events": "7a516d2f3ac9fef5acfd40727458583d1a87c2d64d2e72dae009ffb9869eeac8"
+    },
+    "RK-A.8-007": {
+      "transports/a-websocket-connection-unsubscribed-from-a-room-reads-no-more-of-it": "1a7c95aa19b3eb7a019a35e03c2ff4e34fa6df45842bcf36e8cea6d85522364d"
+    },
+    "RK-A.8-008": {
+      "transports/an-unregistered-websocket-connection-drops-its-subscriptions": "f20dbb677a611e3e082d1166e319d9b35efb57ed62578b46eee75664f836600d"
+    },
+    "RK-A.8-009": {
+      "tenancy/a-websocket-connection-registered-for-an-organization-reads-no-room-of-another": "085b86f89ec76ade111cc5bad6efdaa726babd81c6e2c20e7a9643791f0be06b",
+      "tenancy/a-websocket-stream-under-way-sends-nothing-more-to-a-registration-gone-since-it-started": "085b86f89ec76ade111cc5bad6efdaa726babd81c6e2c20e7a9643791f0be06b",
+      "transports/a-websocket-connection-reads-the-events-of-the-room-it-was-registered-for": "085b86f89ec76ade111cc5bad6efdaa726babd81c6e2c20e7a9643791f0be06b",
+      "transports/a-websocket-connection-with-a-stream-function-reads-a-streamed-answer-as-it-is-written": "085b86f89ec76ade111cc5bad6efdaa726babd81c6e2c20e7a9643791f0be06b",
+      "transports/a-websocket-stream-cut-from-outside-ends-with-the-row-it-is-handed": "085b86f89ec76ade111cc5bad6efdaa726babd81c6e2c20e7a9643791f0be06b"
     },
     "RK-A.9-004": {
       "rooms/an-ai-channel-binds-as-a-bidirectional-intelligence-channel-of-text-rich-and-media": "f9cd1fdda397ed74322d9fc3084755b19aa01ab7fd4731783f4d4b40662a750b"
