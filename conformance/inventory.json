@@ -1617,9 +1617,9 @@
     },
     {
       "section": "A.10",
-      "sha256": "8265a11f3b5a02f2aa32735fa2529fd7f61611e1ee2570631f099380e9e8f228",
+      "sha256": "7f0dc68a69a5ae42a1bdec6caf4fcbc50787c263e758e03990e06dbd8b7222ee",
       "classification": "normative",
-      "review": "Source inventory: Voice Channel (media feature voice), split to one obligation per unit (RMK-1959) by closing and reopening the code block: identity; requires (suspect, RMK card); each configuration field; streaming support, deliver_stream() and its AFTER_TTS hook; session binding; each delivery path; where the AEC reference is fed. All must. Every unit carries its level. Amended from Python by lot P6-S1a (RMK-2021): media types AUDIO and TEXT. RK-A.10-003: the four it takes, each optional at construction (RMK-2015, which settles the requires half of RMK-1963)."
+      "review": "Source inventory: Voice Channel (media feature voice), split to one obligation per unit (RMK-1959) by closing and reopening the code block: identity; requires (suspect, RMK card); each configuration field; streaming support, deliver_stream() and its AFTER_TTS hook; session binding; each delivery path; where the AEC reference is fed. All must. Every unit carries its level. Amended from Python by lot P6-S1a (RMK-2021): media types AUDIO and TEXT. RK-A.10-003: the four it takes, each optional at construction (RMK-2015, which settles the requires half of RMK-1963). RK-A.10-012 amended from Python by lot G3-M (RMK-2273, HITL 59fe5fe3): an AudioContent delivered to a voice binding is not played, and its delivery fails nothing; RK-A.10-002 now says a text delivered to the channel is spoken."
     },
     {
       "section": "A.11",

@@ -26329,13 +26329,13 @@ accounting. No tariff, credit policy or inferred cost delta is specified here.
 
 ### A.10 Voice Channel
 
-<!-- rfc: {"id": "RK-A.10-002", "kind": "structural", "applies": "§A.10 Voice Channel (media feature voice; Level 3, §26.4): its type VOICE, category TRANSPORT, direction BIDIRECTIONAL and media types AUDIO and TEXT (a message delivered to it is spoken). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+<!-- rfc: {"id": "RK-A.10-002", "kind": "structural", "applies": "§A.10 Voice Channel (media feature voice; Level 3, §26.4): its type VOICE, category TRANSPORT, direction BIDIRECTIONAL and media types AUDIO and TEXT (a text delivered to it is spoken). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 ```
 VoiceChannel
 ├── type: VOICE
 ├── category: TRANSPORT
 ├── direction: BIDIRECTIONAL
-├── media_types: [AUDIO, TEXT]               # a message delivered to it is spoken
+├── media_types: [AUDIO, TEXT]               # a text delivered to it is spoken
 ```
 <!-- /rfc -->
 <!-- rfc: {"id": "RK-A.10-003", "kind": "structural", "applies": "§A.10 Voice Channel (media feature voice; Level 3, §26.4): the channel takes an STT provider, a TTS provider, a voice backend and an audio pipeline configuration, each optional at construction (§12.2, RK-12.2-090). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
@@ -26395,11 +26395,11 @@ VoiceChannel
 │   └── unbind_session(session)
 ```
 <!-- /rfc -->
-<!-- rfc: {"id": "RK-A.10-012", "kind": "behavior", "applies": "§A.10 Voice Channel (media feature voice; Level 3, §26.4): the standard delivery path of AudioContent: postprocessors, recorder, resampler, transport, and the AEC reference. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+<!-- rfc: {"id": "RK-A.10-012", "kind": "behavior", "applies": "§A.10 Voice Channel (media feature voice; Level 3, §26.4): an AudioContent delivered to a voice binding is not played, and its delivery fails nothing (that play() plays a file, Section 12.2, informative, folded in). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 ```
 └── delivery:
     ├── Standard path:
-    │   ├── AudioContent → [postprocessors] → [recorder] → [resampler] → transport → [AEC ref †]
+    │   ├── AudioContent → not played, no delivery error (play() plays a file, Section 12.2)
 ```
 <!-- /rfc -->
 <!-- rfc: {"id": "RK-A.10-013", "kind": "behavior", "applies": "§A.10 Voice Channel (media feature voice; Level 3, §26.4): the standard delivery path of TextContent: TTS, an AudioChunk stream, the outbound pipeline, the transport and the AEC reference. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
