@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "rfc_sha256": "48b17b6a689085d72d0bd75dfca47d4c8d7918975858e54dd52c40377d7bce1a",
-  "corpus_sha256": "6c4bcaa85c198b34fa4521659c6055b94a07985c90c7e70fa63e1dd92f87ca5b",
+  "rfc_sha256": "8f3379a0dc9c6403a26aba4efbbe237ec7d449b04df54c6610ba4eaf1de2dfa6",
+  "corpus_sha256": "3e4828bdd9fdfbbc4fedab0833396dc6ddee1bfa14c6cfa1ef77db8b250b6c07",
   "python_commit": "49f123680f443c1d81841d7a194929d2f53fc03b",
   "scenario_count": 4596,
   "sections": [
@@ -12742,9 +12742,9 @@
       "section": "A.8",
       "title": "WebSocket Channel",
       "review": "normative",
-      "requirements": 8,
+      "requirements": 9,
       "mapping": {
-        "unmapped": 8
+        "unmapped": 9
       },
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
@@ -47837,6 +47837,12 @@
     },
     {
       "id": "RK-A.8-009",
+      "section": "A.8",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-A.8-010",
       "section": "A.8",
       "mapping": "unmapped",
       "links": []

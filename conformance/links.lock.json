@@ -8179,9 +8179,9 @@
       "tenancy/an-unscoped-websocket-call-acts-on-any-connection": "a1f4a31c01eca09660e8eba60d50440dd1d7644730023213ac917418dca02816"
     },
     "RK-17.2-023": {
-      "tenancy/a-failed-send-of-a-websocket-registration-gone-counts-against-none": "80587f21c79292bc92ec1372635b26035e7592a36f5cc9a795a831e581aa93be",
-      "tenancy/a-websocket-connection-evicted-after-failed-sends-is-forgotten-with-its-rooms-and-organization": "80587f21c79292bc92ec1372635b26035e7592a36f5cc9a795a831e581aa93be",
-      "tenancy/a-websocket-registration-that-changes-an-id-s-organization-drops-its-rooms": "80587f21c79292bc92ec1372635b26035e7592a36f5cc9a795a831e581aa93be"
+      "tenancy/a-failed-send-of-a-websocket-registration-gone-counts-against-none": "3dd58238f27d911d9998e64855e32d32bdb49743c5c9f52b4b1bedaf715aff83",
+      "tenancy/a-websocket-connection-evicted-after-failed-sends-is-forgotten-with-its-rooms-and-organization": "3dd58238f27d911d9998e64855e32d32bdb49743c5c9f52b4b1bedaf715aff83",
+      "tenancy/a-websocket-registration-that-changes-an-id-s-organization-drops-its-rooms": "3dd58238f27d911d9998e64855e32d32bdb49743c5c9f52b4b1bedaf715aff83"
     },
     "RK-17.2-024": {
       "input-request/organization-scope-stream": "df2db821bc2d7f335e5ca92333909175f696345bf534dd89ff621ce6a808d507",
@@ -25509,6 +25509,10 @@
       "transports/a-websocket-connection-with-a-stream-function-reads-a-streamed-answer-as-it-is-written": "085b86f89ec76ade111cc5bad6efdaa726babd81c6e2c20e7a9643791f0be06b",
       "transports/a-websocket-stream-cut-from-outside-ends-with-the-row-it-is-handed": "085b86f89ec76ade111cc5bad6efdaa726babd81c6e2c20e7a9643791f0be06b",
       "transports/a-websocket-stream-whose-row-is-blocked-ends-with-none-of-its-text": "085b86f89ec76ade111cc5bad6efdaa726babd81c6e2c20e7a9643791f0be06b"
+    },
+    "RK-A.8-010": {
+      "tenancy/a-websocket-connection-evicted-after-failed-sends-is-forgotten-with-its-rooms-and-organization": "6b1bd1a3bc69795eb7a04d8a6d36560751eb41a5125203a22f66228691698eb2",
+      "tenancy/a-websocket-stream-under-way-sends-nothing-more-to-a-registration-gone-since-it-started": "6b1bd1a3bc69795eb7a04d8a6d36560751eb41a5125203a22f66228691698eb2"
     },
     "RK-A.9-004": {
       "rooms/an-ai-channel-binds-as-a-bidirectional-intelligence-channel-of-text-rich-and-media": "f9cd1fdda397ed74322d9fc3084755b19aa01ab7fd4731783f4d4b40662a750b"
