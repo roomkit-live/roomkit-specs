@@ -25578,22 +25578,29 @@
       "conference/a-grant-change-applied-in-place-is-announced": "9f985aa9c429448af62880bd0d802a8a2186215b731275521a45005208804b1b"
     },
     "RK-A.2-002": {
-      "transports/a-platform-channel-declares-its-type-category-direction-and-media-types": "f77ba77ef1a06c5a41b35a77f0508ec3b10d2af6917a80706d82502c82935c47"
+      "transports/a-platform-channel-declares-its-type-category-direction-and-media-types": "f77ba77ef1a06c5a41b35a77f0508ec3b10d2af6917a80706d82502c82935c47",
+      "transports/an-email-channel-declares-its-type-media-types-and-capabilities": "f77ba77ef1a06c5a41b35a77f0508ec3b10d2af6917a80706d82502c82935c47"
     },
     "RK-A.2-003": {
-      "transports/a-platform-channel-declares-its-type-s-default-capabilities": "8771e14103416429345e5101e57d5f4a688878d0c2e82568c3867e1abdae4b69"
+      "transports/a-platform-channel-declares-its-type-s-default-capabilities": "8771e14103416429345e5101e57d5f4a688878d0c2e82568c3867e1abdae4b69",
+      "transports/an-email-channel-declares-its-type-media-types-and-capabilities": "8771e14103416429345e5101e57d5f4a688878d0c2e82568c3867e1abdae4b69"
     },
     "RK-A.2-004": {
       "transports/a-channel-with-no-sender-or-subject-hands-its-provider-none": "9722a3f3bd2a53399ebc243389b94f2471bbfcf204f4f91563ac57b7460626d9",
-      "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient": "9722a3f3bd2a53399ebc243389b94f2471bbfcf204f4f91563ac57b7460626d9"
+      "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient": "9722a3f3bd2a53399ebc243389b94f2471bbfcf204f4f91563ac57b7460626d9",
+      "transports/an-email-channel-hands-its-provider-the-event-the-recipient-the-sender-and-the-subject": "9722a3f3bd2a53399ebc243389b94f2471bbfcf204f4f91563ac57b7460626d9",
+      "transports/an-email-channel-with-no-sender-or-subject-hands-its-provider-none": "9722a3f3bd2a53399ebc243389b94f2471bbfcf204f4f91563ac57b7460626d9"
     },
     "RK-A.2-005": {
       "routing/an-email-address-is-read-lower-case-without-its-display-name": "68b0883a3566616898897b555f793ae6b3108c70a3116bb780e6639ac2c2a973",
-      "routing/each-channel-type-writes-its-addresses-in-its-own-form-under-its-own-keys": "68b0883a3566616898897b555f793ae6b3108c70a3116bb780e6639ac2c2a973"
+      "routing/each-channel-type-writes-its-addresses-in-its-own-form-under-its-own-keys": "68b0883a3566616898897b555f793ae6b3108c70a3116bb780e6639ac2c2a973",
+      "transports/an-email-channel-hands-its-provider-the-event-the-recipient-the-sender-and-the-subject": "68b0883a3566616898897b555f793ae6b3108c70a3116bb780e6639ac2c2a973"
     },
     "RK-A.2-006": {
       "transports/a-channel-with-no-sender-or-subject-hands-its-provider-none": "d2a9458b332ecf438d717b80f31c0a9a1c4f4fa474d6adb04ff29a88d688fe71",
-      "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient": "d2a9458b332ecf438d717b80f31c0a9a1c4f4fa474d6adb04ff29a88d688fe71"
+      "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient": "d2a9458b332ecf438d717b80f31c0a9a1c4f4fa474d6adb04ff29a88d688fe71",
+      "transports/an-email-channel-hands-its-provider-the-event-the-recipient-the-sender-and-the-subject": "d2a9458b332ecf438d717b80f31c0a9a1c4f4fa474d6adb04ff29a88d688fe71",
+      "transports/an-email-channel-with-no-sender-or-subject-hands-its-provider-none": "d2a9458b332ecf438d717b80f31c0a9a1c4f4fa474d6adb04ff29a88d688fe71"
     },
     "RK-A.3-002": {
       "transports/a-platform-channel-declares-its-type-category-direction-and-media-types": "7acbe24324f2ca927e43b177aac3195049b592f8518b1cae5c0475bd30c04fe4"
