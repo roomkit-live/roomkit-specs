@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "c19409e827ddb0531d690760ec8beafc22ec7da1670d76e6461934291280421a",
-  "corpus_sha256": "4decddc903899c08bab670e280e3600fd96d18c03cc0bf4cb3054ede1613739b",
+  "corpus_sha256": "664d8fd17e1ddc96149c01381a5d233a310dfa460adeeababe10a742da675287",
   "python_commit": "49f123680f443c1d81841d7a194929d2f53fc03b",
-  "scenario_count": 4647,
+  "scenario_count": 4650,
   "sections": [
     {
       "section": "0",
@@ -795,6 +795,7 @@
         "transports/a-platform-channel-declares-its-row-of-the-reference-capabilities",
         "transports/a-platform-channel-declares-its-type-category-direction-and-media-types",
         "transports/a-platform-channel-declares-its-type-s-default-capabilities",
+        "transports/an-email-channel-declares-its-type-media-types-and-capabilities",
         "transports/the-appendix-a-13-channel-declares-its-default-capabilities",
         "transports/the-websocket-channel-declares-its-default-capabilities",
         "transports/the-websocket-channel-declares-its-type-category-direction-and-media-types"
@@ -992,6 +993,7 @@
         "transports/a-websocket-connection-with-a-stream-function-reads-a-streamed-answer-as-it-is-written",
         "transports/a-websocket-stream-cut-from-outside-ends-with-the-row-it-is-handed",
         "transports/a-websocket-stream-whose-row-is-blocked-ends-with-none-of-its-text",
+        "transports/an-email-channel-declares-its-type-media-types-and-capabilities",
         "transports/the-appendix-a-13-channel-declares-its-default-capabilities",
         "transports/the-websocket-channel-declares-its-default-capabilities",
         "transports/the-websocket-channel-declares-its-type-category-direction-and-media-types"
@@ -1029,6 +1031,7 @@
       "candidate_scenarios": [
         "transports/a-platform-channel-declares-its-row-of-the-reference-capabilities",
         "transports/a-platform-channel-declares-its-type-s-default-capabilities",
+        "transports/an-email-channel-declares-its-type-media-types-and-capabilities",
         "transports/an-rcs-channel-hands-its-provider-its-fallback-setting",
         "video/a-video-an-audio-video-and-a-conference-channel-bind-as-transports-of-their-media",
         "voice/a-voice-and-a-realtime-channel-bind-as-transports-of-audio-and-text"
@@ -2670,6 +2673,8 @@
         "tools/the-generation-reads-the-reasoning-settings-a-hook-left",
         "transports/a-channel-with-no-sender-or-subject-hands-its-provider-none",
         "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient",
+        "transports/an-email-channel-hands-its-provider-the-event-the-recipient-the-sender-and-the-subject",
+        "transports/an-email-channel-with-no-sender-or-subject-hands-its-provider-none",
         "transports/an-rcs-channel-hands-its-provider-its-fallback-setting",
         "transports/the-appendix-a-4-channel-hands-its-provider-the-event-and-the-binding-s-recipient",
         "turn-config/a-binding-s-reasoning-settings-read-as-the-context-reads-them",
@@ -5339,6 +5344,8 @@
         "transcoding/a-template-reaches-a-text-channel-as-its-body",
         "transcoding/rich-text-reaches-a-text-channel-as-its-plain-text",
         "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient",
+        "transports/an-email-channel-hands-its-provider-the-event-the-recipient-the-sender-and-the-subject",
+        "transports/an-email-channel-with-no-sender-or-subject-hands-its-provider-none",
         "transports/the-appendix-a-4-channel-hands-its-provider-the-event-and-the-binding-s-recipient"
       ]
     },
@@ -12722,7 +12729,10 @@
         "transports/a-channel-with-no-sender-or-subject-hands-its-provider-none",
         "transports/a-platform-channel-declares-its-type-category-direction-and-media-types",
         "transports/a-platform-channel-declares-its-type-s-default-capabilities",
-        "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient"
+        "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient",
+        "transports/an-email-channel-declares-its-type-media-types-and-capabilities",
+        "transports/an-email-channel-hands-its-provider-the-event-the-recipient-the-sender-and-the-subject",
+        "transports/an-email-channel-with-no-sender-or-subject-hands-its-provider-none"
       ]
     },
     {
