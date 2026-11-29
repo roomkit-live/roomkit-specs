@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "458b28ea87c018dc682b092a5766d6f20dff394a4edf937f80c98226403216a6",
-  "corpus_sha256": "c7b9edca30277442431327376076a37346e30320bf7ab709df8e9c2abdd5e91f",
+  "rfc_sha256": "c0d7e1cb12fa6d00b9681fc61b8f68a51a7e359f4a3517a2fe0051521c133328",
+  "corpus_sha256": "ef5809c64bba8609edff0673ac9f52e799282c01155c159df29336570b1a97ac",
   "python_commit": "49f123680f443c1d81841d7a194929d2f53fc03b",
-  "scenario_count": 4651,
+  "scenario_count": 4652,
   "sections": [
     {
       "section": "0",
@@ -6825,6 +6825,7 @@
         "transports/a-websocket-stream-cut-from-outside-ends-with-the-row-it-is-handed",
         "transports/a-websocket-stream-whose-row-is-blocked-ends-with-none-of-its-text",
         "voice/a-backchannel-leaves-no-turn-in-the-context",
+        "voice/a-composite-of-text-and-audio-delivered-to-a-voice-binding-is-not-spoken-and-fails-nothing",
         "voice/a-context-drops-its-oldest-audio-past-max-audio-seconds-and-keeps-its-text",
         "voice/a-context-keeps-its-newest-turns-up-to-max-turns",
         "voice/a-contract-hands-every-inbound-stage-the-internal-format",
@@ -13119,6 +13120,7 @@
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
+        "voice/a-composite-of-text-and-audio-delivered-to-a-voice-binding-is-not-spoken-and-fails-nothing",
         "voice/a-text-delivered-to-a-voice-binding-is-synthesized-processed-played-and-fed-back",
         "voice/a-voice-and-a-realtime-channel-bind-as-bidirectional-transports-of-audio-and-text",
         "voice/an-agent-s-answer-reaches-a-tts-without-streaming-input-whole-once-stored",

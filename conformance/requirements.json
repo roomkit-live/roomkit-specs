@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "rfc_sha256": "458b28ea87c018dc682b092a5766d6f20dff394a4edf937f80c98226403216a6",
+  "rfc_sha256": "c0d7e1cb12fa6d00b9681fc61b8f68a51a7e359f4a3517a2fe0051521c133328",
   "sections": [
     {
       "section": "0",
@@ -2177,7 +2177,7 @@
       "section": "A.10",
       "title": "Voice Channel",
       "line": 26330,
-      "sha256": "7f0dc68a69a5ae42a1bdec6caf4fcbc50787c263e758e03990e06dbd8b7222ee",
+      "sha256": "4fb3e5d487300e4b6ca1002630705ff91a297fd1e994c8d326c2b76ae6429d66",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": []
     },
@@ -57866,12 +57866,12 @@
     {
       "id": "RK-A.10-014",
       "kind": "behavior",
-      "applies": "§A.10 Voice Channel (media feature voice; Level 3, §26.4): other content (system, tool-call, a composite keeping a part that is neither text nor audio) is not spoken, with no delivery error. Enclosing capability conditions and §26 levels still apply.",
+      "applies": "§A.10 Voice Channel (media feature voice; Level 3, §26.4): other content (system, tool-call, a composite keeping a part that is not text) is not spoken, with no delivery error. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.10",
       "line": 26410,
-      "text": "```\n    │   └── Other (system, tool-call, a composite keeping a part that is\n    │       neither text nor audio) → not spoken, no delivery error\n```",
-      "sha256": "7efd70469eba23080491c079e31539b7895d5c2de8e5ff330013ccc4723eac84"
+      "text": "```\n    │   └── Other (system, tool-call, a composite keeping a part that is\n    │       not text) → not spoken, no delivery error\n```",
+      "sha256": "22d6e9c00ec2bf05d063e0f7edfc319534d5feffd359f42eec41a16a41200dd9"
     },
     {
       "id": "RK-A.10-015",
