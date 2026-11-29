@@ -25420,7 +25420,8 @@
       "voice/a-text-delivered-to-a-voice-binding-is-synthesized-processed-played-and-fed-back": "8e168f1798d77fc9b52d74ed858d936feea761f584bf12e58a693f955c759cba"
     },
     "RK-A.10-014": {
-      "voice/other-content-delivered-to-a-voice-binding-is-not-spoken-and-fails-nothing": "7efd70469eba23080491c079e31539b7895d5c2de8e5ff330013ccc4723eac84"
+      "voice/a-composite-of-text-and-audio-delivered-to-a-voice-binding-is-not-spoken-and-fails-nothing": "22d6e9c00ec2bf05d063e0f7edfc319534d5feffd359f42eec41a16a41200dd9",
+      "voice/other-content-delivered-to-a-voice-binding-is-not-spoken-and-fails-nothing": "22d6e9c00ec2bf05d063e0f7edfc319534d5feffd359f42eec41a16a41200dd9"
     },
     "RK-A.10-015": {
       "voice/an-agent-s-streamed-answer-is-synthesized-sentence-by-sentence": "ee238c8843b4e47ef8acbe100aeb90aa5c050b23f88ee498868a8c7d999eb8b3"
