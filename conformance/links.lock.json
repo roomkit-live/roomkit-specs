@@ -25384,17 +25384,22 @@
       "hooks/a-block-stops-the-chain": "7a23003e1fade363c999cbb7c63bbde9de233662f8b8f4976db9670a4ea97596"
     },
     "RK-A.1-002": {
-      "transports/a-platform-channel-declares-its-type-category-direction-and-media-types": "ea7105ea92f4d70f9fe9015d2eebdd6f75f369c3ec5f6987ca25d1b089bd8267"
+      "transports/a-platform-channel-declares-its-type-category-direction-and-media-types": "ea7105ea92f4d70f9fe9015d2eebdd6f75f369c3ec5f6987ca25d1b089bd8267",
+      "transports/an-sms-channel-declares-its-type-media-types-and-capabilities": "ea7105ea92f4d70f9fe9015d2eebdd6f75f369c3ec5f6987ca25d1b089bd8267"
     },
     "RK-A.1-003": {
-      "transports/a-platform-channel-declares-its-type-s-default-capabilities": "8421746e323cc27eec90ce5ba891d8705fa5b4b5525574052f41a289f2e54011"
+      "transports/a-platform-channel-declares-its-type-s-default-capabilities": "8421746e323cc27eec90ce5ba891d8705fa5b4b5525574052f41a289f2e54011",
+      "transports/an-sms-channel-declares-its-type-media-types-and-capabilities": "8421746e323cc27eec90ce5ba891d8705fa5b4b5525574052f41a289f2e54011"
     },
     "RK-A.1-004": {
       "transports/a-channel-with-no-sender-or-subject-hands-its-provider-none": "827a8170f6327557196ca03e29e04d288cd5b1cfc84774a5d49006554a608005",
-      "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient": "827a8170f6327557196ca03e29e04d288cd5b1cfc84774a5d49006554a608005"
+      "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient": "827a8170f6327557196ca03e29e04d288cd5b1cfc84774a5d49006554a608005",
+      "transports/an-sms-channel-hands-its-provider-the-event-the-recipient-and-the-sender": "827a8170f6327557196ca03e29e04d288cd5b1cfc84774a5d49006554a608005",
+      "transports/an-sms-channel-with-no-sender-hands-its-provider-none": "827a8170f6327557196ca03e29e04d288cd5b1cfc84774a5d49006554a608005"
     },
     "RK-A.1-005": {
-      "routing/each-channel-type-writes-its-addresses-in-its-own-form-under-its-own-keys": "35428ee9a0e4024adb03fd9622a3dd71a9c560f7b0aee3e751b43aac1e986946"
+      "routing/each-channel-type-writes-its-addresses-in-its-own-form-under-its-own-keys": "35428ee9a0e4024adb03fd9622a3dd71a9c560f7b0aee3e751b43aac1e986946",
+      "transports/an-sms-channel-hands-its-provider-the-event-the-recipient-and-the-sender": "35428ee9a0e4024adb03fd9622a3dd71a9c560f7b0aee3e751b43aac1e986946"
     },
     "RK-A.10-002": {
       "voice/a-voice-and-a-realtime-channel-bind-as-bidirectional-transports-of-audio-and-text": "c18e21a9536b896f2aa0c6afb8b8a1547b74fe72201339b0662abf9984e16d92"
