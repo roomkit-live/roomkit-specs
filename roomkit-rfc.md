@@ -25659,16 +25659,16 @@ WhatsAppPersonalChannel
 │   └── Persistent WhatsApp Web multidevice connection
 ```
 <!-- /rfc -->
-<!-- rfc: {"id": "RK-A.4-005", "kind": "structural", "applies": "§A.4 WhatsApp Personal Channel, where an implementation offers one (Level 2, §26.3): the WhatsAppPersonalProvider interface: send_message, send_image, send_audio, send_video, send_document, send_location and send_reaction, addressed by jid (audio and video here are message content, not the media pipeline of §12). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+<!-- rfc: {"id": "RK-A.4-005", "kind": "structural", "applies": "§A.4 WhatsApp Personal Channel, where an implementation offers one (Level 2, §26.3): its provider, the WhatsAppPersonalProvider, implements the WhatsAppProvider interface of §A.3: send(event, to), to a phone number or a jid, which sends each content (text, media, audio, video, location) through the client of the connection its source holds, addressed by jid (audio and video here are message content, not the media pipeline of §12); send_template(to, template_name, params?), which it refuses, the channel declaring no templates; and send_reaction(chat, sender, message_id, emoji), which returns nothing. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 ```
-├── provider_interface: WhatsAppPersonalProvider
-│   ├── send_message(jid, text) → ProviderResult
-│   ├── send_image(jid, data, caption) → ProviderResult
-│   ├── send_audio(jid, data, ptt) → ProviderResult
-│   ├── send_video(jid, data, caption) → ProviderResult
-│   ├── send_document(jid, data, filename) → ProviderResult
-│   ├── send_location(jid, lat, lon, name, address) → ProviderResult
-│   └── send_reaction(chat, sender, message_id, emoji) → ProviderResult
+├── provider_interface: WhatsAppProvider (A.3), as WhatsAppPersonalProvider
+│   ├── send(event, to) → ProviderResult
+│   │   # to: a phone number or a jid; each content (text, media, audio,
+│   │   # video, location) sent through the client of the connection its
+│   │   # source holds (above), addressed by jid
+│   ├── send_template(to, template_name, params?) → ProviderResult
+│   │   # refused: the channel declares no templates
+│   └── send_reaction(chat, sender, message_id, emoji) → void
 ```
 <!-- /rfc -->
 <!-- rfc: {"id": "RK-A.4-006", "kind": "behavior", "applies": "§A.4 WhatsApp Personal Channel, where an implementation offers one (Level 2, §26.3): its recipient, written under the binding metadata key phone_number (§5.7). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
@@ -25798,11 +25798,14 @@ RCSChannel
 │   └── supports_delete: false
 ```
 <!-- /rfc -->
-<!-- rfc: {"id": "RK-A.7-004", "kind": "structural", "applies": "§A.7 RCS Channel, where an implementation offers one (Level 2, §26.3): the RCSProvider interface: send(event, to), returning an RCSDeliveryResult that includes channel_used and the fallback flag, and check_capability(phone). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+<!-- rfc: {"id": "RK-A.7-004", "kind": "structural", "applies": "§A.7 RCS Channel, where an implementation offers one (Level 2, §26.3): the RCSProvider interface: send(event, to, fallback?), fallback the channel's setting (its configuration below), on unless the channel is built with it off, which the channel hands with each send, a send that names none allowing the fallback; the RCSDeliveryResult it returns, which includes channel_used and the fallback flag; and check_capability(phone_number). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 ```
 ├── provider_interface: RCSProvider
-│   ├── send(event, to) → RCSDeliveryResult
-│   ├── check_capability(phone) → bool
+│   ├── send(event, to, fallback?) → RCSDeliveryResult
+│   │   # fallback: the channel's setting (configuration, below), on unless
+│   │   # the channel is built with it off, handed with each send; a send
+│   │   # that names none allows the fallback
+│   ├── check_capability(phone_number) → bool
 │   └── RCSDeliveryResult includes: channel_used, fallback flag
 ```
 <!-- /rfc -->

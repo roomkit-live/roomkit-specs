@@ -1575,9 +1575,9 @@
     },
     {
       "section": "A.4",
-      "sha256": "c8083c73d00b7282ac4306e5e31a7848bf4508d01842b1ebc0ba9ad2a3b79e3e",
+      "sha256": "d9a1012805462d2315e94ee8ea26d29c344b1690e7f8cefa967189aa10e41123",
       "classification": "normative",
-      "review": "Source inventory: WhatsApp Personal Channel, split to one obligation per unit (RMK-1959) by closing and reopening the code block: the channel's type, category, direction and media types; its default capabilities; its source provider; the WhatsAppPersonalProvider interface (audio and video sends are message content, not the media pipeline); the recipient key phone_number; the chat key group_jid. All must where an implementation offers the channel. Every unit carries its level."
+      "review": "Source inventory: WhatsApp Personal Channel, split to one obligation per unit (RMK-1959) by closing and reopening the code block: the channel's type, category, direction and media types; its default capabilities; its source provider; the WhatsAppPersonalProvider interface (audio and video sends are message content, not the media pipeline); the recipient key phone_number; the chat key group_jid. All must where an implementation offers the channel. Every unit carries its level. RK-A.4-005 amended on Python's interface (HITL 91cb4e72, RMK-2263): the provider implements the WhatsAppProvider interface of A.3, its send writing each content through its source's client by jid, its send_template refused."
     },
     {
       "section": "A.5",
@@ -1593,9 +1593,9 @@
     },
     {
       "section": "A.7",
-      "sha256": "4b8aa28fa259e385ac0063feffcf1a8f9351fffc391d1179c59a3d3e07409122",
+      "sha256": "0c2ae7689dfcec279b714b607b85e9291314c8a122e75a3a394bd91e291ca2cf",
       "classification": "normative",
-      "review": "Source inventory: RCS Channel, split to one obligation per unit (RMK-1959) by closing and reopening the code block: the channel's type, category, direction and media types; its default capabilities; the RCSProvider interface and its delivery result; the recipient key phone_number; the SMS fallback setting. All must where an implementation offers the channel. Every unit carries its level."
+      "review": "Source inventory: RCS Channel, split to one obligation per unit (RMK-1959) by closing and reopening the code block: the channel's type, category, direction and media types; its default capabilities; the RCSProvider interface and its delivery result; the recipient key phone_number; the SMS fallback setting. All must where an implementation offers the channel. Every unit carries its level. RK-A.7-004 amended on Python's interface (HITL 2f5033f1, RMK-2263): send names the fallback setting the channel hands it, on unless built off, and check_capability takes phone_number."
     },
     {
       "section": "A.8",
