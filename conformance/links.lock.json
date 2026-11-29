@@ -8279,6 +8279,10 @@
     "RK-19.1-003": {
       "orchestration/an-agent-s-turn-prompt-ends-with-its-identity": "08c0adf0888830c833b83db7a45546853257829a2e4d660b13f82b4889dc112b"
     },
+    "RK-19.1-004": {
+      "realtime/a-pipeline-session-speaks-with-its-active-agent-s-voice-and-a-handoff-switches-it": "ee68251afc47115f5e37506da7cd3ccd636d914adb95da9d9a2b09bdf3505d73",
+      "voice/a-pipeline-s-voice-channel-speaks-each-agent-with-the-agent-s-voice": "ee68251afc47115f5e37506da7cd3ccd636d914adb95da9d9a2b09bdf3505d73"
+    },
     "RK-19.1-005": {
       "greeting/an-agent-greets-only-when-it-may": "a57c6fcdf1dfed1eb12d0575604d85191c4e78a4717e236ef26cb28fd54ee19b",
       "greeting/an-agent-greets-the-room-a-first-message-creates": "a57c6fcdf1dfed1eb12d0575604d85191c4e78a4717e236ef26cb28fd54ee19b",
@@ -8444,6 +8448,9 @@
     "RK-19.1-040": {
       "greeting/a-greeting-read-past-process-timeout-expires-its-message": "2268d49f17bb7cc4a91b562e92a705dc13eea1c7825885e72b34247e01b0c261",
       "greeting/another-agent-that-reads-a-greeting-holds-no-first-message": "2268d49f17bb7cc4a91b562e92a705dc13eea1c7825885e72b34247e01b0c261"
+    },
+    "RK-19.1-041": {
+      "voice/an-agent-s-turn-waits-at-a-voice-session-s-greeting-gate-until-the-greeting-is-said": "f378bde6622d70a28853bb3d7595a1130a79a1f78b673fba9c3dc4bb58f99a1e"
     },
     "RK-19.1-042": {
       "greeting/a-realtime-session-s-greeting-is-injected-as-the-model-s-own-turn": "74217ade5e8e759c3c31f5a04c28597b8946c6306df58227834e03adaf3780a1"
@@ -8851,6 +8858,9 @@
       "orchestration/a-conversation-pipeline-reads-a-phase-in-two-stages": "421930096d43f89615457d3256b9568c9ef5ede29b9631ce588f06d5091d06a8",
       "orchestration/a-conversation-pipeline-s-agent-in-two-stages-takes-the-last": "421930096d43f89615457d3256b9568c9ef5ede29b9631ce588f06d5091d06a8"
     },
+    "RK-19.5-021": {
+      "realtime/a-pipeline-session-speaks-with-its-active-agent-s-voice-and-a-handoff-switches-it": "62076600d83ec768f48596ef930d00222ea6ad4613e421ff1763fd69486e9f85"
+    },
     "RK-19.5-022": {
       "realtime/a-handoff-reconfigures-its-room-s-session-alone-and-a-language-change-the-active-agent-s": "f40c23d544dcb141920588ed2e0b297394078a5dafc71460778f4f75f4bf586c",
       "realtime/an-agent-with-nothing-to-set-speaks-with-the-channel-s-prompt-and-keeps-it-through-a-language-change": "f40c23d544dcb141920588ed2e0b297394078a5dafc71460778f4f75f4bf586c"
@@ -8867,8 +8877,14 @@
     "RK-19.5-026": {
       "realtime/a-pipeline-session-declares-the-channel-s-tools-as-they-are-the-agent-s-and-the-handoff": "f5cc210f3d59e9074799de351dffe1ea99c17e285b08aa46f524585a0e28f17a"
     },
+    "RK-19.5-027": {
+      "realtime/a-pipeline-agent-s-tool-is-served-by-its-own-handler-else-by-the-channel-s": "eaf692ecf75cdf72de260868076f10e423bd10b60dd6bea2f03e946dda42fd75"
+    },
     "RK-19.5-028": {
       "realtime/a-tool-name-the-channel-carries-stays-the-channel-s-under-a-pipeline-agent": "ce6d63013e658aec8306a2a0ddafb6c35a69e26faf580c6f69eccb677e6dadfe"
+    },
+    "RK-19.5-029": {
+      "realtime/a-pipeline-agent-s-tool-named-as-a-tool-the-channel-serves-itself-is-skipped-and-the-install-goes-through": "35a9fbfd7124bfe9c8b44852729b90cd6a35f72a86a106dd2a935365c61cc7d8"
     },
     "RK-19.5-030": {
       "realtime/the-channel-s-and-the-active-agent-s-policies-both-hold-on-a-pipeline-session-for-its-participant": "8535108d0b452a3bef4cd878b01a58eefb25d315a9bc7508b6cb3a6bba866be5",
@@ -8879,6 +8895,9 @@
     },
     "RK-19.5-032": {
       "realtime/a-pipeline-call-is-judged-by-the-agent-the-room-talks-to-when-it-arrives": "b624196838ba3f3aa0c1170b2b5cd6ca645ddcd0432afa27080e3b237a4ae960"
+    },
+    "RK-19.5-033": {
+      "realtime/a-pipeline-session-serves-the-channel-s-skills-human-input-and-server-instructions": "ef603eda4919449b8bfcbe984d0d79c3429f402937fc58f7bf508366038df347"
     },
     "RK-19.5-034": {
       "realtime/a-realtime-pipeline-refuses-the-agents-human-input": "5077156607989d82342ba1f28159e314367f7823d84153944bbc78db64b68f81"
@@ -9100,6 +9119,12 @@
     },
     "RK-19.6-043": {
       "realtime/a-handoff-reconfigures-its-room-s-session-alone-and-a-language-change-the-active-agent-s": "fd7e32feabcd07b564621263f7a2b7dd7d02ae2da14dc1ab6902c80490a234d2"
+    },
+    "RK-19.6-044": {
+      "realtime/a-handoff-handler-over-a-realtime-channel-refuses-a-declared-agent-or-a-channel-that-is-no-agent": "e23095f69bbc3290ae37623b541e72eb256f85c47138f5f8017fbf0bcb85dc4e"
+    },
+    "RK-19.6-045": {
+      "realtime/a-language-change-on-a-realtime-channel-refuses-an-active-agent-held-by-its-declaration-before-writing": "e0ed1a3ae935b9ea0c1a02fced099537408e9b1cefe1adfc988663fbef10baa4"
     },
     "RK-19.6-046": {
       "orchestration/a-handoff-handler-with-no-realtime-channel-takes-declared-agents": "6533a10e87677d28902c4c7d85147c141a875dd9946d3135dee0d650fd3ead13"
@@ -9581,6 +9606,9 @@
     "RK-19.7-068": {
       "discussion/asking-about-a-strategy-not-stored-with-the-room-is-refused": "b177bc39d0ed0172820cf04620aeda3c1097c1919190b445006401f3326fcb96"
     },
+    "RK-19.7-069": {
+      "realtime/a-handoff-in-one-room-leaves-another-room-s-session-and-a-later-one-the-channel-s-voice": "51f93cda290c8e3a66b462cb85d6b9dab0f36f926b397d0010df9fae32e16733"
+    },
     "RK-19.7-070": {
       "orchestration/installs-and-turns-leave-a-binding-the-supervisor-shares-as-it-was": "312675ba49d32b58816a0701515391a735a1375849c19f33eb4df7a9dd451541"
     },
@@ -9622,6 +9650,18 @@
     },
     "RK-19.7.1-008": {
       "orchestration/a-pipeline-s-router-hooks-its-room-at-minus-100": "db459d6bd24bc29794528858fe9aa5a3be6a83aa9e5149e4e7346759baf0ac5b"
+    },
+    "RK-19.7.1-009": {
+      "voice/a-pipeline-s-voice-channel-speaks-each-agent-with-the-agent-s-voice": "d9658c611ca1d5d52b40ca9b0cfdf0b8d70ba9a76d4843726bbc487b2dd8a6e1"
+    },
+    "RK-19.7.1-010": {
+      "voice/a-pipeline-s-handoff-greets-with-the-new-agent-after-the-farewell-in-its-room-alone": "5adb231f62c34768723c91b716d49612c94b1e080143ae926cef01685f8e7809"
+    },
+    "RK-19.7.1-011": {
+      "voice/a-pipeline-s-handoff-greets-with-the-new-agent-after-the-farewell-in-its-room-alone": "c5546925d5b872166a35ffe9f7edac76f8565394e993855342e9cd2b0400f474"
+    },
+    "RK-19.7.1-012": {
+      "orchestration/a-pipeline-strategy-naming-a-realtime-voice-channel-is-refused": "91635d6b50bd7df164ae590f6dd6101c761dcecaca759d865d3d3df94960e4d9"
     },
     "RK-19.7.2-002": {
       "orchestration/a-swarm-hands-the-room-from-agent-to-agent": "e84e4f530a210bc0ebda6647f1d4e47116bbee47dac9a38699a7bf14541ba4a4",
@@ -10093,8 +10133,44 @@
     "RK-19.7.4-017": {
       "orchestration/a-loop-whose-producer-fails-hands-its-error-to-the-caller-reported-once": "01d76dd0c423d56fc41efc964fa88dd2d9a04f4001fbc7b9eaf9c135593968e3"
     },
+    "RK-19.7.4-018": {
+      "orchestration/an-async-loop-hands-its-outcome-back-as-an-instruction-to-the-session-that-called": "b4a488a422d940c739b4cbc69e8fea62b830f12884c7801a0ae9ad8efb6ddfcf"
+    },
+    "RK-19.7.4-019": {
+      "orchestration/an-async-loop-hands-its-outcome-back-as-an-instruction-to-the-session-that-called": "6e31038be5e64a36ac9edd38231452c4a6af43915d8a386504cf9f0da8bb03d4"
+    },
+    "RK-19.7.4-020": {
+      "orchestration/an-async-loop-hands-its-outcome-back-as-an-instruction-to-the-session-that-called": "29bc866f341a7451a8c5f8a8ef5a38562e554da6390902d744d4477dd4990481"
+    },
+    "RK-19.7.4-021": {
+      "orchestration/an-async-loop-hands-its-outcome-back-as-an-instruction-to-the-session-that-called": "059767bc934f0d9f9bb5ff069f6658aa063fd757424aaa9e340749c80d68d17d",
+      "orchestration/an-async-loop-whose-producer-failed-hands-back-that-it-failed-never-its-error": "059767bc934f0d9f9bb5ff069f6658aa063fd757424aaa9e340749c80d68d17d",
+      "orchestration/an-async-loop-whose-producer-was-cut-short-says-so-and-posts-its-end-failed": "059767bc934f0d9f9bb5ff069f6658aa063fd757424aaa9e340749c80d68d17d"
+    },
+    "RK-19.7.4-022": {
+      "orchestration/an-async-loop-that-raised-hands-back-the-fallback-and-posts-its-error": "2ce37608d6023796fd0f9b72ec4c97b67eb348bd918914e8f68d2f332f404822"
+    },
+    "RK-19.7.4-024": {
+      "orchestration/a-room-runs-one-async-loop-at-a-time-and-is-free-for-another-before-the-outcome-is-handed-back": "99c9ea51f14cf877d614fe23bf82dda9e99e946af7e28f5c283f0d26dc51deb4"
+    },
+    "RK-19.7.4-025": {
+      "orchestration/a-room-runs-one-async-loop-at-a-time-and-is-free-for-another-before-the-outcome-is-handed-back": "246326ddf0c42e8ec69bbd2ac359cc2f01cbd43e7a300f27b9a5983666968ff5"
+    },
+    "RK-19.7.4-026": {
+      "orchestration/an-async-loop-whose-producer-failed-hands-back-that-it-failed-never-its-error": "a47e8907d2a336a4b207187b9709bd9899dbef3c9e2e65fc1910917f5de0b267",
+      "orchestration/an-async-loop-whose-producer-was-cut-short-says-so-and-posts-its-end-failed": "a47e8907d2a336a4b207187b9709bd9899dbef3c9e2e65fc1910917f5de0b267"
+    },
     "RK-19.7.4-028": {
       "orchestration/a-loop-s-parallel-review-that-raises-fails-at-once-and-cuts-the-other-reviews": "62342800a9a10855615524bcbcf2af182f3ae6b14a336326581de8781ca4b1e2"
+    },
+    "RK-19.7.4-029": {
+      "orchestration/an-async-loop-ends-with-the-kit-s-close-and-hands-nothing-back": "f5140cfcf86266c18f35d5ad5661f1db18516b62fc035390024cb7ac16d44ac8"
+    },
+    "RK-19.7.4-030": {
+      "orchestration/an-async-loop-that-raised-hands-back-the-fallback-and-posts-its-error": "527ada4310410b7d32039bee88bc41f14e09d274708dd0417753ee0d0aecd486"
+    },
+    "RK-19.7.4-031": {
+      "orchestration/an-async-loop-hands-its-outcome-back-as-an-instruction-to-the-session-that-called": "72be92b7783b8a7afada2a7e4de2a73856c36693f15f5bb4f547aab038eb78b7"
     },
     "RK-19.7.4-032": {
       "orchestration/a-loop-reviewer-s-refusal-approves-nothing": "dc9f3664072dd993766b242af635f720b5276aa75621f2cd68d0724a1f10cde2",
