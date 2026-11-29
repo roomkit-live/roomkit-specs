@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "48b17b6a689085d72d0bd75dfca47d4c8d7918975858e54dd52c40377d7bce1a",
-  "corpus_sha256": "2ac6d2fb0dea6744ab591ff8949b12c8e09514a75c1bc15613d16054ade6c436",
+  "corpus_sha256": "6c4bcaa85c198b34fa4521659c6055b94a07985c90c7e70fa63e1dd92f87ca5b",
   "python_commit": "49f123680f443c1d81841d7a194929d2f53fc03b",
-  "scenario_count": 4576,
+  "scenario_count": 4596,
   "sections": [
     {
       "section": "0",
@@ -794,7 +794,9 @@
         "transcoding/rich-text-reaches-a-text-channel-as-its-plain-text",
         "transports/a-platform-channel-declares-its-row-of-the-reference-capabilities",
         "transports/a-platform-channel-declares-its-type-category-direction-and-media-types",
-        "transports/a-platform-channel-declares-its-type-s-default-capabilities"
+        "transports/a-platform-channel-declares-its-type-s-default-capabilities",
+        "transports/the-websocket-channel-declares-its-default-capabilities",
+        "transports/the-websocket-channel-declares-its-type-category-direction-and-media-types"
       ]
     },
     {
@@ -985,7 +987,12 @@
         "tools/a-room-the-agent-joins-again-replays-no-tool-image",
         "transports/a-platform-channel-declares-its-row-of-the-reference-capabilities",
         "transports/a-platform-channel-declares-its-type-category-direction-and-media-types",
-        "transports/a-platform-channel-declares-its-type-s-default-capabilities"
+        "transports/a-platform-channel-declares-its-type-s-default-capabilities",
+        "transports/a-websocket-connection-with-a-stream-function-reads-a-streamed-answer-as-it-is-written",
+        "transports/a-websocket-stream-cut-from-outside-ends-with-the-row-it-is-handed",
+        "transports/a-websocket-stream-whose-row-is-blocked-ends-with-none-of-its-text",
+        "transports/the-websocket-channel-declares-its-default-capabilities",
+        "transports/the-websocket-channel-declares-its-type-category-direction-and-media-types"
       ]
     },
     {
@@ -3067,9 +3074,7 @@
       "mapping": {
         "unmapped": 64
       },
-      "decided_gaps": {
-        "step": 2
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "appendix-b/b2-block-and-inject",
@@ -3173,6 +3178,7 @@
         "tools/before-ai-generation-sees-the-turn-s-context",
         "tools/on-ai-response-reports-the-turn-s-transcript",
         "tools/the-generation-reads-the-context-the-hooks-left",
+        "transports/a-websocket-connection-the-kit-connects-and-disconnects-is-announced",
         "verification/a-completed-request-verifies-the-identity",
         "verification/a-hook-past-its-timeout-leaves-the-message-held",
         "verification/a-verification-ends-when-its-time-runs-out",
@@ -4782,6 +4788,7 @@
         "identity/a-sender-s-own-record-names-them-on-its-channel",
         "identity/a-sender-the-room-identified-is-not-asked-about",
         "identity/a-terminal-channel-names-its-sender-and-is-not-asked-about",
+        "identity/a-websocket-channel-s-integrator-supplied-sender-is-resolved",
         "identity/an-ambiguous-sender-no-hook-names-is-pending",
         "identity/an-ambiguous-sender-s-hook-names-it",
         "identity/an-identified-sender-completes-its-record",
@@ -5086,6 +5093,7 @@
         "tenancy/routing-stays-within-the-organization",
         "tools/a-call-that-returns-once-its-turn-is-cut-ends-aborted",
         "tools/a-turn-cut-while-its-call-runs-ends-the-call-s-start",
+        "transports/a-websocket-stream-whose-row-is-blocked-ends-with-none-of-its-text",
         "turn-record/a-deferred-wait-reads-what-the-stream-wrote",
         "turn-record/a-message-a-turn-sends-into-its-own-room-is-answered-after-it",
         "turn-record/a-turn-cut-from-outside-gives-its-caller-what-it-wrote",
@@ -6389,6 +6397,7 @@
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
+        "identity/a-websocket-channel-s-integrator-supplied-sender-is-resolved",
         "identity/the-resolver-runs-for-the-configured-channel-types"
       ]
     },
@@ -6414,9 +6423,7 @@
       "mapping": {
         "unmapped": 13
       },
-      "decided_gaps": {
-        "step": 1
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "identity/a-caller-s-message-under-the-framework-s-name-is-still-resolved",
@@ -6426,6 +6433,7 @@
         "identity/a-sender-s-own-record-names-them-on-its-channel",
         "identity/a-sender-the-room-identified-is-not-asked-about",
         "identity/a-terminal-channel-names-its-sender-and-is-not-asked-about",
+        "identity/a-websocket-channel-s-integrator-supplied-sender-is-resolved",
         "identity/an-instruction-the-host-delivers-is-not-challenged",
         "identity/an-unknown-sender-nobody-objects-to-is-processed",
         "identity/the-framework-s-own-delivery-is-not-challenged",
@@ -6791,6 +6799,9 @@
         "tools/a-call-refused-under-a-held-id-keeps-its-outcome-at-a-reader-s-stop",
         "tools/a-call-that-ended-before-its-reader-stopped-keeps-its-outcome",
         "tools/a-call-that-ended-before-its-round-was-cut-keeps-its-outcome",
+        "transports/a-websocket-connection-with-a-stream-function-reads-a-streamed-answer-as-it-is-written",
+        "transports/a-websocket-stream-cut-from-outside-ends-with-the-row-it-is-handed",
+        "transports/a-websocket-stream-whose-row-is-blocked-ends-with-none-of-its-text",
         "voice/a-backchannel-leaves-no-turn-in-the-context",
         "voice/a-context-drops-its-oldest-audio-past-max-audio-seconds-and-keeps-its-text",
         "voice/a-context-keeps-its-newest-turns-up-to-max-turns",
@@ -9308,9 +9319,7 @@
         "mapped_partial": 1,
         "unmapped": 26
       },
-      "decided_gaps": {
-        "step": 7
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "addressing/set-agent-response-policy-stops-an-agent-s-answer-asking-the-others",
@@ -9418,13 +9427,25 @@
         "tenancy/a-deleted-room-s-turn-publishes-nothing-in-the-room-its-process-creates-again",
         "tenancy/a-deleted-room-s-turn-reaches-nothing-of-the-room-created-again",
         "tenancy/a-deleted-room-s-turn-runs-none-of-the-hooks-of-the-room-created-again",
+        "tenancy/a-failed-send-of-a-websocket-registration-gone-counts-against-none",
         "tenancy/a-hook-registered-below-the-kit-is-the-first-room-s-it-runs-in",
         "tenancy/a-room-hook-held-before-its-room-is-the-first-room-s-it-runs-in",
+        "tenancy/a-scoped-websocket-call-acts-only-on-its-organization-s-connection",
+        "tenancy/a-scoped-websocket-registration-of-a-free-id-succeeds",
         "tenancy/a-strategy-installed-directly-claims-a-room-whatever-its-organization",
         "tenancy/a-subscription-made-before-its-room-exists-is-the-room-s-created-under-its-id",
+        "tenancy/a-websocket-connection-evicted-after-failed-sends-is-forgotten-with-its-rooms-and-organization",
+        "tenancy/a-websocket-connection-registered-for-an-organization-reads-no-room-of-another",
+        "tenancy/a-websocket-registration-that-changes-an-id-s-organization-drops-its-rooms",
+        "tenancy/a-websocket-stream-under-way-sends-nothing-more-to-a-registration-gone-since-it-started",
+        "tenancy/an-unscoped-websocket-call-acts-on-any-connection",
         "tenancy/another-organization-s-room-hooks-stand",
         "tenancy/another-organization-s-room-is-not-found",
         "tenancy/routing-stays-within-the-organization",
+        "transports/a-websocket-connection-subscribed-to-a-room-also-reads-its-events",
+        "transports/a-websocket-connection-unsubscribed-from-a-room-reads-no-more-of-it",
+        "transports/a-websocket-registration-for-an-organization-is-refused-an-id-held-for-another-or-none",
+        "transports/an-unregistered-websocket-connection-drops-its-subscriptions",
         "verification/a-request-takes-its-room-s-organization",
         "verification/a-scoped-cancel-reaches-its-organization-s-held-message",
         "verification/a-verification-labels-only-its-organization-s-rooms",
@@ -12725,11 +12746,29 @@
       "mapping": {
         "unmapped": 8
       },
-      "decided_gaps": {
-        "step": 8
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
-      "candidate_scenarios": []
+      "candidate_scenarios": [
+        "tenancy/a-failed-send-of-a-websocket-registration-gone-counts-against-none",
+        "tenancy/a-scoped-websocket-call-acts-only-on-its-organization-s-connection",
+        "tenancy/a-scoped-websocket-registration-of-a-free-id-succeeds",
+        "tenancy/a-websocket-connection-evicted-after-failed-sends-is-forgotten-with-its-rooms-and-organization",
+        "tenancy/a-websocket-connection-registered-for-an-organization-reads-no-room-of-another",
+        "tenancy/a-websocket-registration-that-changes-an-id-s-organization-drops-its-rooms",
+        "tenancy/a-websocket-stream-under-way-sends-nothing-more-to-a-registration-gone-since-it-started",
+        "tenancy/an-unscoped-websocket-call-acts-on-any-connection",
+        "transports/a-websocket-connection-reads-the-events-of-the-room-it-was-registered-for",
+        "transports/a-websocket-connection-subscribed-to-a-room-also-reads-its-events",
+        "transports/a-websocket-connection-the-kit-connects-and-disconnects-is-announced",
+        "transports/a-websocket-connection-unsubscribed-from-a-room-reads-no-more-of-it",
+        "transports/a-websocket-connection-with-a-stream-function-reads-a-streamed-answer-as-it-is-written",
+        "transports/a-websocket-registration-for-an-organization-is-refused-an-id-held-for-another-or-none",
+        "transports/a-websocket-stream-cut-from-outside-ends-with-the-row-it-is-handed",
+        "transports/a-websocket-stream-whose-row-is-blocked-ends-with-none-of-its-text",
+        "transports/an-unregistered-websocket-connection-drops-its-subscriptions",
+        "transports/the-websocket-channel-declares-its-default-capabilities",
+        "transports/the-websocket-channel-declares-its-type-category-direction-and-media-types"
+      ]
     },
     {
       "section": "A.9",
@@ -19703,23 +19742,13 @@
       "id": "RK-8.2-012",
       "section": "8.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1912",
-        "note": "Needs WebSocket connection registry steps; roomkit-rs lacks the helpers."
-      }
+      "links": []
     },
     {
       "id": "RK-8.2-013",
       "section": "8.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1912",
-        "note": "Needs WebSocket connection registry steps; roomkit-rs lacks the helpers."
-      }
+      "links": []
     },
     {
       "id": "RK-8.2-014",
@@ -27510,12 +27539,7 @@
       "id": "RK-11.6-012",
       "section": "11.6",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1942",
-        "note": "Needs one of the implementation's channels whose sender_id the integrator supplies, a WebSocket or HTTP one, in the runners (feature name websocket_channel proposed)."
-      }
+      "links": []
     },
     {
       "id": "RK-11.6-013",
@@ -37795,78 +37819,43 @@
       "id": "RK-17.2-017",
       "section": "17.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1986",
-        "note": "No step registers, subscribes or unregisters a connection of a transport whose registry reads no room; roomkit-rs has none, so it needs a requires_features name."
-      }
+      "links": []
     },
     {
       "id": "RK-17.2-018",
       "section": "17.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1986",
-        "note": "No step registers, subscribes or unregisters a connection of a transport whose registry reads no room; roomkit-rs has none, so it needs a requires_features name."
-      }
+      "links": []
     },
     {
       "id": "RK-17.2-019",
       "section": "17.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1986",
-        "note": "No step registers, subscribes or unregisters a connection of a transport whose registry reads no room; roomkit-rs has none, so it needs a requires_features name."
-      }
+      "links": []
     },
     {
       "id": "RK-17.2-020",
       "section": "17.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1986",
-        "note": "No step registers, subscribes or unregisters a connection of a transport whose registry reads no room; roomkit-rs has none, so it needs a requires_features name."
-      }
+      "links": []
     },
     {
       "id": "RK-17.2-021",
       "section": "17.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1986",
-        "note": "No step registers, subscribes or unregisters a connection of a transport whose registry reads no room; roomkit-rs has none, so it needs a requires_features name."
-      }
+      "links": []
     },
     {
       "id": "RK-17.2-022",
       "section": "17.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1986",
-        "note": "No step registers, subscribes or unregisters a connection of a transport whose registry reads no room; roomkit-rs has none, so it needs a requires_features name."
-      }
+      "links": []
     },
     {
       "id": "RK-17.2-023",
       "section": "17.2",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1986",
-        "note": "No step registers, subscribes or unregisters a connection of a transport whose registry reads no room; roomkit-rs has none, so it needs a requires_features name."
-      }
+      "links": []
     },
     {
       "id": "RK-17.2-024",
@@ -47808,89 +47797,49 @@
       "id": "RK-A.8-002",
       "section": "A.8",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1961",
-        "note": "Needs WebSocket connection registry steps in the runners, which build scripted channels only; roomkit-rs has no connection registry (tier 1b), feature name websocket_channel proposed."
-      }
+      "links": []
     },
     {
       "id": "RK-A.8-003",
       "section": "A.8",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1961",
-        "note": "Needs WebSocket connection registry steps in the runners, which build scripted channels only; roomkit-rs has no connection registry (tier 1b), feature name websocket_channel proposed."
-      }
+      "links": []
     },
     {
       "id": "RK-A.8-004",
       "section": "A.8",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1961",
-        "note": "Needs WebSocket connection registry steps in the runners, which build scripted channels only; roomkit-rs has no connection registry (tier 1b), feature name websocket_channel proposed."
-      }
+      "links": []
     },
     {
       "id": "RK-A.8-005",
       "section": "A.8",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1961",
-        "note": "Needs WebSocket connection registry steps in the runners, which build scripted channels only; roomkit-rs has no connection registry (tier 1b), feature name websocket_channel proposed."
-      }
+      "links": []
     },
     {
       "id": "RK-A.8-006",
       "section": "A.8",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1961",
-        "note": "Needs WebSocket connection registry steps in the runners, which build scripted channels only; roomkit-rs has no connection registry (tier 1b), feature name websocket_channel proposed."
-      }
+      "links": []
     },
     {
       "id": "RK-A.8-007",
       "section": "A.8",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1961",
-        "note": "Needs WebSocket connection registry steps in the runners, which build scripted channels only; roomkit-rs has no connection registry (tier 1b), feature name websocket_channel proposed."
-      }
+      "links": []
     },
     {
       "id": "RK-A.8-008",
       "section": "A.8",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1961",
-        "note": "Needs WebSocket connection registry steps in the runners, which build scripted channels only; roomkit-rs has no connection registry (tier 1b), feature name websocket_channel proposed."
-      }
+      "links": []
     },
     {
       "id": "RK-A.8-009",
       "section": "A.8",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1961",
-        "note": "Needs WebSocket connection registry steps in the runners, which build scripted channels only; roomkit-rs has no connection registry (tier 1b), feature name websocket_channel proposed."
-      }
+      "links": []
     },
     {
       "id": "RK-A.9-004",
