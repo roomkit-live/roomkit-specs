@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "rfc_sha256": "bb9ae45c5d4c3626085f23300bc4f58f418b0826d6f039fe66e1b95620e24685",
+  "rfc_sha256": "74f517ccef28cdad5fd1b82515fc501c9c30363c306281b27f7a920adb56ed4d",
   "sections": [
     {
       "section": "0",
@@ -970,7 +970,7 @@
       "section": "12.4",
       "title": "Realtime Voice Channel (Speech-to-Speech)",
       "line": 13845,
-      "sha256": "be5e9c0da8dd7ace2d1d56838388534e13847abe497f616dcc197e04696d89a3",
+      "sha256": "27137b6e9a9b930e7c0a29e3cc90f60b7e7da1829ca368fcf9aa9c5c6db310eb",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": []
     },
@@ -978,7 +978,7 @@
       "section": "12.4.1",
       "title": "Full-Duplex Providers and Reasoning Delegation",
       "line": 14384,
-      "sha256": "f818cadbd5c631762eb0d58c5057bc0c9c28aae77b01669e99177d87a75fb82e",
+      "sha256": "9829f0d8de9061f3b6829e067661061443bfa93e4f03c68ba929b4084b5b5564",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": []
     },
@@ -29933,8 +29933,8 @@
       "level": "must",
       "section": "12.4",
       "line": 14222,
-      "text": "Text that directs the model MUST be injected with the `system` role, never as\n`user`: on a full-duplex provider a `user` injection is voiced as the model's\nown words, so an instruction sent that way is said, or improvised upon, instead\nof followed. An instruction to greet (\"greet the user by first name\") is\n`system`; the greeting itself, when the application wrote it, is `assistant`.",
-      "sha256": "f3c06bbe11cfb3d2036396503d7ac936ca7e086bf2caf4ac60644ce9b712c7f4"
+      "text": "Text that directs the model MUST be injected with the `system` role, never as\n`user`: on a provider that accepts spoken context appends alone, a `user` injection is voiced as the model's\nown words, so an instruction sent that way is said, or improvised upon, instead\nof followed. An instruction to greet (\"greet the user by first name\") is\n`system`; the greeting itself, when the application wrote it, is `assistant`.",
+      "sha256": "9a0f86a924cb0def902f2308182c256e2f593142ec683b85fef0a2ea2466449f"
     },
     {
       "id": "RK-12.4-106",
@@ -30169,12 +30169,12 @@
     {
       "id": "RK-12.4.1-011",
       "kind": "behavior",
-      "applies": "§12.4.1 Full-Duplex Providers and Reasoning Delegation, the realtime feature's provider contract: a provider that listens and speaks at once and holds no tools (no response or speech boundaries, no request to respond and no interruption on its wire; reasoning and tool use handed to a backend model, a reasoning delegation) declares both traits with full_duplex = true; what §12.4.1 asks of a provider binds only providers that declare it, and what it asks of the framework (a channel, a host, the orchestration) binds every realtime session, under the conditions each rule states (the definitions, informative, folded in). Enclosing capability conditions and §26 levels still apply.",
+      "applies": "§12.4.1 Full-Duplex Providers and Reasoning Delegation, the realtime feature's provider contract: a provider that listens and speaks at once declares full_duplex = true; it may call application tools directly through the channel's tool gate or delegate work to a backend; what §12.4.1 asks of a provider binds only providers that declare it, and what it asks of the framework (a channel, a host, the orchestration) binds every realtime session, under the conditions each rule states (the definitions, informative, folded in). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "12.4.1",
       "line": 14386,
-      "text": "Some speech-to-speech providers do not take turns. A **full-duplex provider**\nlistens and speaks at the same time: it decides on its\nown when to answer, when to fall silent because the user spoke over it, and\nwhen to answer only with a backchannel and let the user keep talking. Its wire carries audio and\ntranscript deltas in both directions and little else — no response start or\nend, no speech start or end, no request to respond, no interruption. The same\nproviders hold no tools: the conversational model hands reasoning and tool use\nto a backend model, a **reasoning delegation**, and keeps talking while the\nbackend works. A provider declares both traits with `full_duplex = true`.\nWhat this section asks of a provider binds only providers that declare it;\nwhat it asks of the framework (a channel, a host, the orchestration) binds\nevery realtime session, under the conditions each rule states.",
-      "sha256": "d354606515579d3c43d5a719e67cc498a2a536e63fcaccbdcce11afae9de41c9"
+      "text": "Some speech-to-speech providers do not take turns. A **full-duplex provider**\nlistens and speaks at the same time: it decides on its\nown when to answer, when to fall silent because the user spoke over it, and\nwhen to answer only with a backchannel and let the user keep talking. Its wire carries audio and\ntranscript deltas in both directions and little else — no response start or\nend, no speech start or end, no request to respond, no interruption. A provider declares simultaneous speech and listening with `full_duplex = true`.\nThe voice model can call application functions directly when its protocol offers\nthem. It can also hand work to a backend model, a **reasoning delegation**,\nand keep talking while the backend works. Direct calls use the channel's\nexisting tool gate (Section 12.4).\nWhat this section asks of a provider binds only providers that declare it;\nwhat it asks of the framework (a channel, a host, the orchestration) binds\nevery realtime session, under the conditions each rule states.",
+      "sha256": "0d1c1b748f8768a16bdd89d0481c6a52ac540ff122fad89d76f1614a5decfc27"
     },
     {
       "id": "RK-12.4.1-012",
@@ -30182,7 +30182,7 @@
       "applies": "§12.4.1 Full-Duplex Providers and Reasoning Delegation, the realtime feature: support of full-duplex providers is optional within Conformance Level 3 (§26). Enclosing capability conditions and §26 levels still apply.",
       "level": "may",
       "section": "12.4.1",
-      "line": 14398,
+      "line": 14399,
       "text": "Support is OPTIONAL within\nConformance Level 3.",
       "sha256": "2bb20dc4d726f7a1753db4c2a1870e7843c67e46d19bedb877f0a00f5ef32075"
     },
@@ -30192,7 +30192,7 @@
       "applies": "§12.4.1 Full-Duplex Providers and Reasoning Delegation, the realtime feature, a delegation the provider hands over: its backend may itself delegate a task (§23), the integrator's choice, which the implementation honours (what sets a reasoning delegation apart from Task Delegation, informative, folded in). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "12.4.1",
-      "line": 14401,
+      "line": 14402,
       "text": "Reasoning delegation is not Task Delegation (Section 23). Section 23 dispatches\na described task to an agent in a child room and delivers a result into the\nconversation; a reasoning delegation is the provider's own model deferring the\nnext thing it will say, inside the session, to a model that can think longer\nand call tools. The two compose: the backend of a reasoning delegation MAY\nitself delegate a task.",
       "sha256": "d56e5210316b5f3b494e34f63752c2afe75fa95cfd1b784bab24f3047911dcd3"
     },
@@ -30202,7 +30202,7 @@
       "applies": "§12.4.1 Boundaries are synthesized, the realtime feature's provider contract, a provider that declares full_duplex: it synthesizes on_response_start when assistant output (audio or transcript) resumes after quiet, and on_response_end when assistant output has been quiet for a configurable gap (the channel contracts that hold on those callbacks, which its wire lacks, informative, folded in). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "12.4.1",
-      "line": 14410,
+      "line": 14411,
       "text": "**Boundaries are synthesized (normative).** The channel contracts of this\nsection — idle tracking, end-of-response flushing, AEC activation, one\nutterance at a time on the bot track (Section 12.10.12) — hold on `on_response_start` and `on_response_end`, and a\nfull-duplex provider has neither on its wire. The provider MUST synthesize\nthem: `on_response_start` when assistant output (audio or transcript) resumes\nafter quiet, `on_response_end` when assistant output has been quiet for a\nconfigurable gap.",
       "sha256": "c0c4266b54523da9a9bd2bc69792e836b602de8d0b4eaf47c5c5dde92324b22f"
     },
@@ -30212,7 +30212,7 @@
       "applies": "§12.4.1 Boundaries are synthesized, the realtime feature's provider contract, a provider that declares full_duplex: the gap exceeds the provider's transcript frame granularity, so that an ordinary pause inside a sentence does not close the response. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "12.4.1",
-      "line": 14417,
+      "line": 14418,
       "text": "The gap MUST exceed the provider's transcript frame\ngranularity, or an ordinary pause inside a sentence would close the response.",
       "sha256": "2621da466d670622c306f01fd970e2b591c1e74d63aa5e58be22dfdca4578e02"
     },
@@ -30222,7 +30222,7 @@
       "applies": "§12.4.1 Boundaries are synthesized, the realtime feature's provider contract, a provider that declares full_duplex: it may synthesize on_speech_start and on_speech_end from user-role transcript activity, as it synthesizes the response boundaries, so that ON_SPEECH_START and ON_SPEECH_END keep firing. Enclosing capability conditions and §26 levels still apply.",
       "level": "may",
       "section": "12.4.1",
-      "line": 14418,
+      "line": 14419,
       "text": "A provider MAY synthesize `on_speech_start`\nand `on_speech_end` from user-role transcript activity the same way, so that\nON_SPEECH_START and ON_SPEECH_END keep firing;",
       "sha256": "52cb8a0baeabf5a3c171a649cf33c5ee336103eaf03b51faffc009dd7021d300"
     },
@@ -30232,7 +30232,7 @@
       "applies": "§12.4.1 Boundaries are synthesized, the realtime feature, on a provider that declares full_duplex: the channel treats synthesized speech starts and ends as observation, never as the entry to the interruption path (Interruption belongs to the model). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "12.4.1",
-      "line": 14420,
+      "line": 14421,
       "text": "the channel MUST treat them as\nobservation, never as the entry to the interruption path below.",
       "sha256": "7b71e8bdbeca299b869d66a6021b4ba19cb03a1184fe499a79d51001c073792d"
     },
@@ -30242,7 +30242,7 @@
       "applies": "§12.4.1 Boundaries are synthesized, the realtime feature, on a provider that declares full_duplex: synthesized boundaries lag the audio they describe by the gap, and a latency metric read from them accounts for that lag. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "12.4.1",
-      "line": 14421,
+      "line": 14422,
       "text": "Synthesized\nboundaries lag the audio they describe by the gap, and a latency metric read\nfrom them MUST account for it.",
       "sha256": "29d2adf0af8bced92417f0b17725b7a8aa3098c76217c66fa3cbb944c16c59d4"
     },
@@ -30252,7 +30252,7 @@
       "applies": "§12.4.1 An answer awaited starts with the model's output, the realtime feature, every host of a realtime model (a realtime voice channel, a conference): a host that sent the model a tool result or a delegation's spoken output is not idle until the model's answer to it starts. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "12.4.1",
-      "line": 14426,
+      "line": 14427,
       "text": "**An answer awaited starts with the model's output (normative).** A host that\nsent the model a tool result or a delegation's spoken output is not idle until\nthe model's answer to it starts.",
       "sha256": "ffa86501d2f52b5d2306c361a6353953816b271163e6effce8894cbbd9408e02"
     },
@@ -30262,7 +30262,7 @@
       "applies": "§12.4.1 An answer awaited starts with the model's output, the realtime feature, every host of a realtime model (a realtime voice channel, a conference): the awaited answer starts with a response start, and, on a full-duplex provider (which may answer inside a response already open and synthesize no new start), with audible assistant audio or a non-empty partial transcript of the assistant's words. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "12.4.1",
-      "line": 14429,
+      "line": 14430,
       "text": "The answer starts with a response start, and,\non a full-duplex provider, which may say it inside a response already open and\nsynthesize no new start, with audible assistant audio or a non-empty partial\ntranscript of the assistant's words.",
       "sha256": "83d48e2c93b429fafc731cbaf941ade76cb8603e08faefdedd6fa9264d5dff6d"
     },
@@ -30272,7 +30272,7 @@
       "applies": "§12.4.1 An answer awaited starts with the model's output, the realtime feature, every host of a realtime model (a realtime voice channel, a conference): the host waits from before the output is sent, so that an answer that starts before the send returns is not missed. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "12.4.1",
-      "line": 14432,
+      "line": 14433,
       "text": "The host waits from before the output is\nsent, so an answer that starts before the send returns is not missed.",
       "sha256": "4b0cd3bcd5fcc8cfadc77be420a6496b164e30c78cf9986b4510ce73991b3204"
     },
@@ -30282,7 +30282,7 @@
       "applies": "§12.4.1 An answer awaited starts with the model's output, the realtime feature, every host of a realtime model (a realtime voice channel, a conference): an output that could not be sent is not waited for. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "12.4.1",
-      "line": 14433,
+      "line": 14434,
       "text": "An output\nthat could not be sent is not waited for.",
       "sha256": "4538c01f67b340f359949b50807f3f10f3388f3a03d4935baf365633fbf3fd41"
     },
@@ -30292,7 +30292,7 @@
       "applies": "§12.4.1 An answer awaited starts with the model's output, the realtime feature, every host of a realtime model (a realtime voice channel, a conference): every such host reads the answer's start the same way, a conference as a realtime voice channel does. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "12.4.1",
-      "line": 14434,
+      "line": 14435,
       "text": "Every host of a realtime model (a\nrealtime voice channel, a conference) reads the answer's start the same way.",
       "sha256": "ee7e152249c599ca9ab73db749b987ad4a3ac8b24e587b4aadf113753db25597"
     },
@@ -30302,7 +30302,7 @@
       "applies": "§12.4.1 Interruption belongs to the model, the realtime feature, on a provider that declares full_duplex: when the user speaks over the model, the channel decides nothing for it: it calls neither interrupt() nor truncate_audio(), neither flushes nor interrupts the transport's playback, and does not gate provider audio on user speech, whatever the sensor (provider speech events, pipeline VAD, transport-level barge-in) (what the model decides, and why gating would harm it, informative, folded in). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "12.4.1",
-      "line": 14438,
+      "line": 14439,
       "text": "**Interruption belongs to the model (normative).** When the user speaks over a\nfull-duplex provider, the model hears it and decides — it stops, or finishes\nits clause, or says \"mhm\" and carries on. The framework MUST NOT decide for\nit: on a full-duplex session the channel MUST NOT call `interrupt()` or\n`truncate_audio()`, MUST NOT flush or interrupt the transport's playback, and\nMUST NOT gate provider audio on user speech, whatever the sensor — provider\nspeech events, pipeline VAD, or transport-level barge-in. Gating would cut the\nmodel's backchannels and its own recovery from being talked over, the very\nbehaviour the provider was chosen for.",
       "sha256": "be1d892cc9ca9c01896ba4e6949123ba2de26827eb7147ccb13ef1fbe2d5e811"
     },
@@ -30312,7 +30312,7 @@
       "applies": "§12.4.1 Interruption belongs to the model, the realtime feature's provider contract, a provider that declares full_duplex: its interrupt() and truncate_audio() are no-ops that neither fail nor log above debug level, so that a channel that ignores the flag does no harm calling them. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "12.4.1",
-      "line": 14447,
+      "line": 14448,
       "text": "The provider's `interrupt()` and\n`truncate_audio()` MUST be no-ops that neither fail nor log above debug level,\nso a channel that ignores the flag does no harm calling them.",
       "sha256": "1570c804b23e66fda8e21b4c11e273193f855f63d248227ac8e716bb40cc954a"
     },
@@ -30322,7 +30322,7 @@
       "applies": "§12.4.1 Interruption belongs to the model, the realtime feature, on a provider that declares full_duplex: ON_BARGE_IN does not fire on a full-duplex 1:1 session, since the framework interrupted nothing (a conference keeps its own authority over the bot track, §12.10.12, the pointer folded in). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "12.4.1",
-      "line": 14449,
+      "line": 14450,
       "text": "ON_BARGE_IN does\nnot fire on a full-duplex 1:1 session: the framework interrupted nothing. A\nconference keeps its own authority over the bot track and is treated in\nSection 12.10.12.",
       "sha256": "3b2365811a54a70b9cb2a02c4c655690652e8efab8dc4b25888bdd6ce4511ce0"
     },
@@ -30332,7 +30332,7 @@
       "applies": "§12.4.1 Interruption belongs to the model, the realtime feature, on a provider that declares full_duplex: the audio pipeline (§12.3) keeps its preprocessing role. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "12.4.1",
-      "line": 14454,
+      "line": 14455,
       "text": "The audio pipeline (Section 12.3) keeps its preprocessing role.",
       "sha256": "b1077ba78f7abfb4cc165cee97ac0633acbba5d1c2a7f4e7720ae32d00e6aac2"
     },
@@ -30342,7 +30342,7 @@
       "applies": "§12.4.1 Interruption belongs to the model, the realtime feature, on a provider that declares full_duplex: an implementation drives neither endpointing nor interruption from a pipeline VAD on such a session; of the two VAD roles of §12.4, only observation is admissible (why, informative, folded in). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "12.4.1",
-      "line": 14455,
+      "line": 14456,
       "text": "Of the two VAD\nroles above, only observation is admissible: endpointing needs an activity\nsignal the provider does not take. An implementation MUST NOT drive\nendpointing or interruption from a pipeline VAD on such a session,",
       "sha256": "8591dfe9367ec7b49b115db6d587d0dccfec9d5ccf0244ae99871d6a0e84e4c6"
     },
@@ -30352,7 +30352,7 @@
       "applies": "§12.4.1 Interruption belongs to the model, the realtime feature, on a provider that declares full_duplex: an implementation says, where the VAD is configured, that a pipeline VAD on such a session only observes, rather than demote it silently; a notice at session start suffices. Enclosing capability conditions and §26 levels still apply.",
       "level": "should",
       "section": "12.4.1",
-      "line": 14458,
+      "line": 14459,
       "text": "and SHOULD\nsay so where the VAD is configured — a notice at session start suffices —\nrather than demote it silently.",
       "sha256": "6c46f10dc78a5fae6847b63d0687eb824bac79253a82180dd54bda182cde20a6"
     },
@@ -30362,7 +30362,7 @@
       "applies": "§12.4.1 The output is a stream, not a burst, the realtime feature, on a provider that declares full_duplex: the provider may emit output audio continuously at real-time pace, silence included, and the outbound path does not rely on audio arriving faster than real time (a pacer waiting to prebuffer a response, informative, folded in). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "12.4.1",
-      "line": 14463,
+      "line": 14464,
       "text": "**The output is a stream, not a burst (normative).** A full-duplex provider\nMAY emit output audio continuously at real-time pace, silence included, since\nit does not know in advance when it will speak. The outbound path MUST NOT\nrely on audio arriving faster than real time — a pacer that waits to prebuffer\na response would wait for a burst that never comes —",
       "sha256": "12a4a3ef24f71f897f40a5f1286fa790bbdc686c53ecb76cc3081372c35ab482"
     },
@@ -30372,7 +30372,7 @@
       "applies": "§12.4.1 The output is a stream, not a burst, the realtime feature, on a provider that declares full_duplex and a recorder of the audio pipeline (§12.3.7): the recorder records the provider's silence as such. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "12.4.1",
-      "line": 14468,
+      "line": 14469,
       "text": "and a recorder (Section\n12.3.7) records the silence as such.",
       "sha256": "4ed5c7068333862b8eb99b8e7ee4e1555adaec8a065c476a3cec0745994f07b8"
     },
@@ -30382,7 +30382,7 @@
       "applies": "§12.4.1 The session is fixed at start, the realtime feature's provider contract, a provider that declares full_duplex: it declares supports_mid_session_reconfigure false, since a mid-session reconfiguration replaces the session (what such a provider typically fixes at start, informative, folded in). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "12.4.1",
-      "line": 14472,
+      "line": 14473,
       "text": "**The session is fixed at start (normative).** Such a provider typically fixes\nmodel, instructions, voice, audio format, delegation mode and seeded history\nwhen the session starts, and takes only appends afterwards. The provider MUST\ndeclare `supports_mid_session_reconfigure` false — a mid-session\nreconfiguration replaces the session —",
       "sha256": "8f084927f15616fb37b29e914a433161773e8e95fee375fb7f9111a1a4013f7c"
     },
@@ -30392,7 +30392,7 @@
       "applies": "§12.4.1 The session is fixed at start, the realtime feature, a provider that declares supports_mid_session_reconfigure false: the orchestration that changes a running agent (a handoff, §19.6; a skill activation, §24.4) chooses an append where one exists and accepts the loss where it does not. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "12.4.1",
-      "line": 14477,
+      "line": 14478,
       "text": "so that the\norchestration that changes a running agent — a handoff (Section 19.6), a skill\nactivation (Section 24.4) — chooses an append where one exists and accepts the\nloss where it does not.",
       "sha256": "e08415a611f0aa92f3168b440bd7ea11bcf86207c53e367c68d05ac8b8b04fce"
     },
@@ -30402,19 +30402,19 @@
       "applies": "§12.4.1 The session is fixed at start, the realtime feature's provider contract, a provider that declares full_duplex: a changed system prompt is delivered as an instructions append where the provider offers one (a reconnect reseeds a text-only history and loses the audio context, informative, folded in). Enclosing capability conditions and §26 levels still apply.",
       "level": "should",
       "section": "12.4.1",
-      "line": 14480,
+      "line": 14481,
       "text": "A changed system prompt SHOULD be delivered as an\ninstructions append where the provider offers one; a reconnect reseeds a\ntext-only history and loses the audio context.",
       "sha256": "d982e964f7a8080a4fea6cd6d689fe79b2b934b20c81e56d2e9fc55468a3d45d"
     },
     {
       "id": "RK-12.4.1-036",
       "kind": "behavior",
-      "applies": "§12.4.1 The session is fixed at start, the realtime feature's provider contract, a provider that declares full_duplex and runs the backend in its service (the hosted mode): tools, the one field that may change after start, are forwarded to the backend without replacing the session. Enclosing capability conditions and §26 levels still apply.",
+      "applies": "§12.4.1 The session is fixed at start, the realtime feature's provider contract, a provider that declares full_duplex and runs the backend in its service (the hosted mode): where the hosted backend supports updating its application tools after start, changes are forwarded without replacing the session. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "12.4.1",
-      "line": 14482,
-      "text": "Tools, in the hosted mode\nbelow, are the one field that MAY change after start and MUST be forwarded to\nthe backend without replacing the session.",
-      "sha256": "6127ad049eb10226e446fd5b664c439e07081c0c90925046f30906fba4a182f8"
+      "line": 14483,
+      "text": "Where a hosted backend supports updating its application tools after start,\nchanges MUST be forwarded without replacing the session.",
+      "sha256": "07ee5b873e4e5582470cc0b6f2e42425e8a9bc43dd211775cfe957887f54c16a"
     },
     {
       "id": "RK-12.4.1-037",
@@ -30429,32 +30429,32 @@
     {
       "id": "RK-12.4.1-038",
       "kind": "non_testable",
-      "applies": "§12.4.1 Text injection is paraphrased, the realtime feature's provider contract, a provider that declares full_duplex: its inject_text documents that a spoken injection is context the model relays in its own words, with no verbatim primitive; only a review of its documentation shows it. Enclosing capability conditions and §26 levels still apply.",
+      "applies": "§12.4.1 Text injection is paraphrased, the realtime feature's provider contract, a provider that declares full_duplex: where it supports a spoken context append, its inject_text documents that this is context the model relays in its own words, with no verbatim primitive; only a review of its documentation shows it. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "12.4.1",
       "line": 14489,
-      "text": "**Text injection is paraphrased.** On these providers a spoken injection is\ncontext the model relays in its own words, not a script it reads; there is no\nverbatim primitive, and `inject_text` MUST document that.",
-      "sha256": "f9e361a4c7276528bdbf44ee1b206a4b24d443dd52f8d36dfbd394aefe9fa404"
+      "text": "**Text injection.** On providers that support a spoken context append, it is\ncontext the model relays in its own words, not a script it reads; there is no\nverbatim primitive, and `inject_text` MUST document that.",
+      "sha256": "e20a9b8baa109271ae332074eea56f73e4cc542fd1f60eda1469596761d33df6"
     },
     {
       "id": "RK-12.4.1-039",
       "kind": "behavior",
-      "applies": "§12.4.1 Text injection is paraphrased, the realtime feature's provider contract, a provider that declares full_duplex: the session takes no user text once started, so a user injection is content the model voices as its own. Enclosing capability conditions and §26 levels still apply.",
+      "applies": "§12.4.1 Text injection is paraphrased, the realtime feature's provider contract, a provider that declares full_duplex: where the session takes only context appends, a user injection is content the model voices as its own; some protocols accept a native typed user turn. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "12.4.1",
       "line": 14492,
-      "text": "Nor is there a user\nturn: the session takes no user text once started, so a `user` injection is\ncontent the model voices as its own,",
-      "sha256": "fea76d6edd2d38551c1950a51a09b810816ced7f02a5528b7052e5c4cc652f4d"
+      "text": "Some protocols also accept a native typed user turn. Where the session\naccepts only context appends, a `user` injection is content the model voices as\nits own,",
+      "sha256": "579057966473c4404dfb91dbf19c391980c8c50031568147c315a12c7d11fc6b"
     },
     {
       "id": "RK-12.4.1-085",
       "kind": "behavior",
-      "applies": "§12.4.1 Text injection is paraphrased, the realtime feature's provider contract, a provider that declares full_duplex: an instruction, an opening greeting included, travels as an instructions append (the system intent, §12.4). Enclosing capability conditions and §26 levels still apply.",
+      "applies": "§12.4.1 Text injection is paraphrased, the realtime feature's provider contract, a provider that declares full_duplex: where the provider supports instructions appends, an instruction, an opening greeting included, travels as an instructions append (the system intent, §12.4). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "12.4.1",
       "line": 14494,
-      "text": "and an instruction — an opening greeting\nincluded — MUST travel as an instructions append (the `system` intent, Section\n12.4).",
-      "sha256": "44d231a8cc77c20176036f657257fbfa1dd420c74fe2a40f4faae38e5febe45b"
+      "text": "and, where instructions appends are supported, an instruction — an opening\ngreeting included — MUST travel as an instructions append (the `system` intent, Section\n12.4).",
+      "sha256": "c900aa3c62b9aee4ce0f34ae5e54856121de1562249a39c66c0e8573a6b9eec6"
     },
     {
       "id": "RK-12.4.1-040",
@@ -30479,32 +30479,32 @@
     {
       "id": "RK-12.4.1-042",
       "kind": "behavior",
-      "applies": "§12.4.1 Reasoning delegation, hosted backend, the realtime feature, a provider whose service runs the backend model (the tools passed to connect() are the backend's): every function call the backend emits reaches on_tool_call and passes the channel's pre-execution gate (§12.4) unchanged, ON_TOOL_CALL fires as always, and the result returns through submit_tool_result. Enclosing capability conditions and §26 levels still apply.",
+      "applies": "§12.4.1 Reasoning delegation, hosted backend, the realtime feature, a provider whose service runs the backend model and exposes the channel's application tools to it: every function call the backend emits reaches on_tool_call and passes the channel's pre-execution gate (§12.4) unchanged, ON_TOOL_CALL fires as always, and the result returns through submit_tool_result. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "12.4.1",
       "line": 14507,
-      "text": "**Reasoning delegation, hosted backend (normative).** In the hosted mode the\nprovider's service runs the backend model, and the `tools` passed to\n`connect()` are that backend's tools. The channel sees nothing new: every\nfunction call the backend emits MUST reach `on_tool_call` and pass the\npre-execution gate of this section unchanged, ON_TOOL_CALL fires as always,\nand the result returns through `submit_tool_result`.",
-      "sha256": "0aeb6de00e4c52425ff001a0c41587425269ee051579a209135384cc4e9078bc"
+      "text": "**Reasoning delegation, hosted backend (normative).** In the hosted mode the\nprovider's service runs the backend model. Where the provider offers the\nchannel's application tools to that backend, every\nfunction call the backend emits MUST reach `on_tool_call` and pass the\npre-execution gate of this section unchanged, ON_TOOL_CALL fires as always,\nand the result returns through `submit_tool_result`.",
+      "sha256": "814a7656ea86d9bd74f45e3aea41d0d9358e0907c68ad15d16618eb1d2b11b94"
     },
     {
       "id": "RK-12.4.1-043",
       "kind": "behavior",
-      "applies": "§12.4.1 Reasoning delegation, hosted backend, the realtime feature, a provider whose service runs the backend model (the tools passed to connect() are the backend's), its provider contract: the provider does not resume the backend while any call of the same delegation is unanswered, and resumes it once the last result is in, the rule of §12.4 counted per delegation. Enclosing capability conditions and §26 levels still apply.",
+      "applies": "§12.4.1 Reasoning delegation, hosted backend, the realtime feature, a provider whose service runs the backend model and exposes the channel's tools to it, its provider contract: the provider does not resume the backend while any call of the same delegation is unanswered, and resumes it once the last result is in, the rule of §12.4 counted per delegation. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "12.4.1",
       "line": 14513,
-      "text": "The provider MUST NOT\nresume the backend while any call of the same delegation is unanswered — the\nhosted service rejects a partial continuation — and MUST resume it once the\nlast result is in: the rule of Section 12.4, counted per delegation.",
-      "sha256": "00c90fa9d6d07af1bb804ce6bbb83fa202a1eaae1ebe216fefa89cf86614af5c"
+      "text": "For calls issued by that backend, the provider MUST NOT\nresume it while any call of the same delegation is unanswered — the\nhosted service rejects a partial continuation — and MUST resume it once the\nlast result is in: the rule of Section 12.4, counted per delegation.",
+      "sha256": "41bf917b13a15415116c3c00a18492ec679c53dba5736b39c904787c49a6bd3f"
     },
     {
       "id": "RK-12.4.1-044",
       "kind": "behavior",
-      "applies": "§12.4.1 Reasoning delegation, hosted backend, the realtime feature, a provider whose service runs the backend model (the tools passed to connect() are the backend's), its provider contract: a result submitted after the session ended is dropped, as for any provider. Enclosing capability conditions and §26 levels still apply.",
+      "applies": "§12.4.1 Reasoning delegation, hosted backend, the realtime feature, a provider whose service runs the backend model and exposes the channel's tools to it, its provider contract: a result submitted after the session ended is dropped, as for any provider. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "12.4.1",
       "line": 14516,
       "text": "A result\nsubmitted after the session ended is dropped, as for any provider.",
-      "sha256": "e21e3bf139350e317c960e27053e028452d0be50d20fc94ae30f8896ef135b1e"
+      "sha256": "48994e22d8464de234da3649d47566a5575c7462a6d3b28981aec7269a331490"
     },
     {
       "id": "RK-12.4.1-045",

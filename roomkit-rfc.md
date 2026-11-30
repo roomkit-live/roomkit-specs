@@ -14221,7 +14221,7 @@ reaches no session.
 
 <!-- rfc: {"id": "RK-12.4-105", "kind": "behavior", "applies": "§12.4 Text from another channel, the realtime feature: text that directs the model is injected with the system role, never as user (why, on a full-duplex provider, and the example of a greeting, informative, folded in). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 Text that directs the model MUST be injected with the `system` role, never as
-`user`: on a full-duplex provider a `user` injection is voiced as the model's
+`user`: on a provider that accepts spoken context appends alone, a `user` injection is voiced as the model's
 own words, so an instruction sent that way is said, or improvised upon, instead
 of followed. An instruction to greet ("greet the user by first name") is
 `system`; the greeting itself, when the application wrote it, is `assistant`.
@@ -14383,16 +14383,17 @@ through the pipeline before being forwarded to the provider.
 
 #### 12.4.1 Full-Duplex Providers and Reasoning Delegation
 
-<!-- rfc: {"id": "RK-12.4.1-011", "kind": "behavior", "applies": "§12.4.1 Full-Duplex Providers and Reasoning Delegation, the realtime feature's provider contract: a provider that listens and speaks at once and holds no tools (no response or speech boundaries, no request to respond and no interruption on its wire; reasoning and tool use handed to a backend model, a reasoning delegation) declares both traits with full_duplex = true; what §12.4.1 asks of a provider binds only providers that declare it, and what it asks of the framework (a channel, a host, the orchestration) binds every realtime session, under the conditions each rule states (the definitions, informative, folded in). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+<!-- rfc: {"id": "RK-12.4.1-011", "kind": "behavior", "applies": "§12.4.1 Full-Duplex Providers and Reasoning Delegation, the realtime feature's provider contract: a provider that listens and speaks at once declares full_duplex = true; it may call application tools directly through the channel's tool gate or delegate work to a backend; what §12.4.1 asks of a provider binds only providers that declare it, and what it asks of the framework (a channel, a host, the orchestration) binds every realtime session, under the conditions each rule states (the definitions, informative, folded in). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 Some speech-to-speech providers do not take turns. A **full-duplex provider**
 listens and speaks at the same time: it decides on its
 own when to answer, when to fall silent because the user spoke over it, and
 when to answer only with a backchannel and let the user keep talking. Its wire carries audio and
 transcript deltas in both directions and little else — no response start or
-end, no speech start or end, no request to respond, no interruption. The same
-providers hold no tools: the conversational model hands reasoning and tool use
-to a backend model, a **reasoning delegation**, and keeps talking while the
-backend works. A provider declares both traits with `full_duplex = true`.
+end, no speech start or end, no request to respond, no interruption. A provider declares simultaneous speech and listening with `full_duplex = true`.
+The voice model can call application functions directly when its protocol offers
+them. It can also hand work to a backend model, a **reasoning delegation**,
+and keep talking while the backend works. Direct calls use the channel's
+existing tool gate (Section 12.4).
 What this section asks of a provider binds only providers that declare it;
 what it asks of the framework (a channel, a host, the orchestration) binds
 every realtime session, under the conditions each rule states.<!-- /rfc --> <!-- rfc: {"id": "RK-12.4.1-012", "kind": "behavior", "applies": "§12.4.1 Full-Duplex Providers and Reasoning Delegation, the realtime feature: support of full-duplex providers is optional within Conformance Level 3 (§26). Enclosing capability conditions and §26 levels still apply.", "level": "may"} -->Support is OPTIONAL within
@@ -14479,20 +14480,19 @@ orchestration that changes a running agent — a handoff (Section 19.6), a skill
 activation (Section 24.4) — chooses an append where one exists and accepts the
 loss where it does not.<!-- /rfc --> <!-- rfc: {"id": "RK-12.4.1-035", "kind": "behavior", "applies": "§12.4.1 The session is fixed at start, the realtime feature's provider contract, a provider that declares full_duplex: a changed system prompt is delivered as an instructions append where the provider offers one (a reconnect reseeds a text-only history and loses the audio context, informative, folded in). Enclosing capability conditions and §26 levels still apply.", "level": "should"} -->A changed system prompt SHOULD be delivered as an
 instructions append where the provider offers one; a reconnect reseeds a
-text-only history and loses the audio context.<!-- /rfc --> <!-- rfc: {"id": "RK-12.4.1-036", "kind": "behavior", "applies": "§12.4.1 The session is fixed at start, the realtime feature's provider contract, a provider that declares full_duplex and runs the backend in its service (the hosted mode): tools, the one field that may change after start, are forwarded to the backend without replacing the session. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->Tools, in the hosted mode
-below, are the one field that MAY change after start and MUST be forwarded to
-the backend without replacing the session.<!-- /rfc --> <!-- rfc: {"id": "RK-12.4.1-037", "kind": "behavior", "applies": "§12.4.1 The session is fixed at start, the realtime feature's provider contract, a provider that declares full_duplex and takes one audio format for both directions: it resamples so that the channel's declared input and output rates hold at the channel boundary. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A provider that takes one audio
+text-only history and loses the audio context.<!-- /rfc --> <!-- rfc: {"id": "RK-12.4.1-036", "kind": "behavior", "applies": "§12.4.1 The session is fixed at start, the realtime feature's provider contract, a provider that declares full_duplex and runs the backend in its service (the hosted mode): where the hosted backend supports updating its application tools after start, changes are forwarded without replacing the session. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->Where a hosted backend supports updating its application tools after start,
+changes MUST be forwarded without replacing the session.<!-- /rfc --> <!-- rfc: {"id": "RK-12.4.1-037", "kind": "behavior", "applies": "§12.4.1 The session is fixed at start, the realtime feature's provider contract, a provider that declares full_duplex and takes one audio format for both directions: it resamples so that the channel's declared input and output rates hold at the channel boundary. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A provider that takes one audio
 format for both directions MUST resample so that the channel's declared input
 and output rates hold at the channel boundary.
 <!-- /rfc -->
 
-<!-- rfc: {"id": "RK-12.4.1-038", "kind": "non_testable", "applies": "§12.4.1 Text injection is paraphrased, the realtime feature's provider contract, a provider that declares full_duplex: its inject_text documents that a spoken injection is context the model relays in its own words, with no verbatim primitive; only a review of its documentation shows it. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
-**Text injection is paraphrased.** On these providers a spoken injection is
+<!-- rfc: {"id": "RK-12.4.1-038", "kind": "non_testable", "applies": "§12.4.1 Text injection is paraphrased, the realtime feature's provider contract, a provider that declares full_duplex: where it supports a spoken context append, its inject_text documents that this is context the model relays in its own words, with no verbatim primitive; only a review of its documentation shows it. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+**Text injection.** On providers that support a spoken context append, it is
 context the model relays in its own words, not a script it reads; there is no
-verbatim primitive, and `inject_text` MUST document that.<!-- /rfc --> <!-- rfc: {"id": "RK-12.4.1-039", "kind": "behavior", "applies": "§12.4.1 Text injection is paraphrased, the realtime feature's provider contract, a provider that declares full_duplex: the session takes no user text once started, so a user injection is content the model voices as its own. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->Nor is there a user
-turn: the session takes no user text once started, so a `user` injection is
-content the model voices as its own, <!-- /rfc --><!-- rfc: {"id": "RK-12.4.1-085", "kind": "behavior", "applies": "§12.4.1 Text injection is paraphrased, the realtime feature's provider contract, a provider that declares full_duplex: an instruction, an opening greeting included, travels as an instructions append (the system intent, §12.4). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->and an instruction — an opening greeting
-included — MUST travel as an instructions append (the `system` intent, Section
+verbatim primitive, and `inject_text` MUST document that.<!-- /rfc --> <!-- rfc: {"id": "RK-12.4.1-039", "kind": "behavior", "applies": "§12.4.1 Text injection is paraphrased, the realtime feature's provider contract, a provider that declares full_duplex: where the session takes only context appends, a user injection is content the model voices as its own; some protocols accept a native typed user turn. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->Some protocols also accept a native typed user turn. Where the session
+accepts only context appends, a `user` injection is content the model voices as
+its own, <!-- /rfc --><!-- rfc: {"id": "RK-12.4.1-085", "kind": "behavior", "applies": "§12.4.1 Text injection is paraphrased, the realtime feature's provider contract, a provider that declares full_duplex: where the provider supports instructions appends, an instruction, an opening greeting included, travels as an instructions append (the system intent, §12.4). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->and, where instructions appends are supported, an instruction — an opening
+greeting included — MUST travel as an instructions append (the `system` intent, Section
 12.4).<!-- /rfc --> <!-- rfc: {"id": "RK-12.4.1-040", "kind": "behavior", "applies": "§12.4.1 Text injection is paraphrased, the realtime feature's provider contract, a provider that declares full_duplex and bounds the size of one append: a longer text is split on sentence boundaries into as many appends as it takes, rather than truncated or refused. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->Where the provider
 bounds the size of one append, an implementation MUST split a longer text on
 sentence boundaries into as many appends as it takes, rather than truncate or
@@ -14504,16 +14504,16 @@ instruction that quotes it), so that no piece of the text reaches the model
 outside its frame, an instructions append least of all.
 <!-- /rfc -->
 
-<!-- rfc: {"id": "RK-12.4.1-042", "kind": "behavior", "applies": "§12.4.1 Reasoning delegation, hosted backend, the realtime feature, a provider whose service runs the backend model (the tools passed to connect() are the backend's): every function call the backend emits reaches on_tool_call and passes the channel's pre-execution gate (§12.4) unchanged, ON_TOOL_CALL fires as always, and the result returns through submit_tool_result. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+<!-- rfc: {"id": "RK-12.4.1-042", "kind": "behavior", "applies": "§12.4.1 Reasoning delegation, hosted backend, the realtime feature, a provider whose service runs the backend model and exposes the channel's application tools to it: every function call the backend emits reaches on_tool_call and passes the channel's pre-execution gate (§12.4) unchanged, ON_TOOL_CALL fires as always, and the result returns through submit_tool_result. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 **Reasoning delegation, hosted backend (normative).** In the hosted mode the
-provider's service runs the backend model, and the `tools` passed to
-`connect()` are that backend's tools. The channel sees nothing new: every
+provider's service runs the backend model. Where the provider offers the
+channel's application tools to that backend, every
 function call the backend emits MUST reach `on_tool_call` and pass the
 pre-execution gate of this section unchanged, ON_TOOL_CALL fires as always,
-and the result returns through `submit_tool_result`.<!-- /rfc --> <!-- rfc: {"id": "RK-12.4.1-043", "kind": "behavior", "applies": "§12.4.1 Reasoning delegation, hosted backend, the realtime feature, a provider whose service runs the backend model (the tools passed to connect() are the backend's), its provider contract: the provider does not resume the backend while any call of the same delegation is unanswered, and resumes it once the last result is in, the rule of §12.4 counted per delegation. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->The provider MUST NOT
-resume the backend while any call of the same delegation is unanswered — the
+and the result returns through `submit_tool_result`.<!-- /rfc --> <!-- rfc: {"id": "RK-12.4.1-043", "kind": "behavior", "applies": "§12.4.1 Reasoning delegation, hosted backend, the realtime feature, a provider whose service runs the backend model and exposes the channel's tools to it, its provider contract: the provider does not resume the backend while any call of the same delegation is unanswered, and resumes it once the last result is in, the rule of §12.4 counted per delegation. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->For calls issued by that backend, the provider MUST NOT
+resume it while any call of the same delegation is unanswered — the
 hosted service rejects a partial continuation — and MUST resume it once the
-last result is in: the rule of Section 12.4, counted per delegation.<!-- /rfc --> <!-- rfc: {"id": "RK-12.4.1-044", "kind": "behavior", "applies": "§12.4.1 Reasoning delegation, hosted backend, the realtime feature, a provider whose service runs the backend model (the tools passed to connect() are the backend's), its provider contract: a result submitted after the session ended is dropped, as for any provider. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A result
+last result is in: the rule of Section 12.4, counted per delegation.<!-- /rfc --> <!-- rfc: {"id": "RK-12.4.1-044", "kind": "behavior", "applies": "§12.4.1 Reasoning delegation, hosted backend, the realtime feature, a provider whose service runs the backend model and exposes the channel's tools to it, its provider contract: a result submitted after the session ended is dropped, as for any provider. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A result
 submitted after the session ended is dropped, as for any provider.
 <!-- /rfc -->
 
