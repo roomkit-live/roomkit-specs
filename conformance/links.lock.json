@@ -26029,6 +26029,7 @@
       "acp/notifications-plan-and-tool-progress": "62b856407f6fab5346ca21870e52ae828ea41fb0c889d06cca9baefc0270a636",
       "acp/tools-completed-segments": "62b856407f6fab5346ca21870e52ae828ea41fb0c889d06cca9baefc0270a636",
       "acp/tools-display-result-fallback": "62b856407f6fab5346ca21870e52ae828ea41fb0c889d06cca9baefc0270a636",
+      "acp/tools-end-text-bounded": "62b856407f6fab5346ca21870e52ae828ea41fb0c889d06cca9baefc0270a636",
       "acp/tools-failed-result": "62b856407f6fab5346ca21870e52ae828ea41fb0c889d06cca9baefc0270a636",
       "acp/tools-interleaved-identifiers": "62b856407f6fab5346ca21870e52ae828ea41fb0c889d06cca9baefc0270a636",
       "acp/tools-terminal-start-duplicates": "62b856407f6fab5346ca21870e52ae828ea41fb0c889d06cca9baefc0270a636",

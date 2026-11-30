@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "bb9ae45c5d4c3626085f23300bc4f58f418b0826d6f039fe66e1b95620e24685",
-  "corpus_sha256": "816ef2ddfa168152fbca356d8c73a20cf50518a76a5c15226e0ad9d306708064",
+  "corpus_sha256": "b2f19e9d4821d5c95dac0afef8a71955583f6e0fe35892b648db04239529c959",
   "python_commit": "abe0d8f0d41e5b6d884273d8da9260d1a08795a0",
-  "scenario_count": 4661,
+  "scenario_count": 4662,
   "sections": [
     {
       "section": "0",
@@ -11294,6 +11294,7 @@
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
+        "acp/tools-end-text-bounded",
         "ai-external-handler/read-stored-result-stays-local-non-streaming",
         "ai-external-handler/read-stored-result-stays-local-streaming",
         "conference/a-conference-tool-result-is-bounded-as-a-realtime-one",
@@ -13098,6 +13099,7 @@
         "acp/tools-current-hook-context",
         "acp/tools-cut-during-report",
         "acp/tools-display-result-fallback",
+        "acp/tools-end-text-bounded",
         "acp/tools-error-closes-pending",
         "acp/tools-failed-report-chain",
         "acp/tools-failed-result",

@@ -1,7 +1,7 @@
 {
   "$schema": "../../scenario.schema.json",
   "id": "acp/tools-display-result-fallback",
-  "title": "ACP display content supplies the result only when no raw output exists",
+  "title": "ACP display content is an end row's structured copy alone when no raw output exists, and its reports' result",
   "rules": [
     "§6.4",
     "§9.3",
@@ -136,15 +136,7 @@
             "tool_name": "Read",
             "tool_id": "call-1",
             "status": "completed",
-            "result": [
-              {
-                "content": {
-                  "text": "Visible result",
-                  "type": "text"
-                },
-                "type": "content"
-              }
-            ],
+            "result": null,
             "structured_content": {
               "acp_content": [
                 {

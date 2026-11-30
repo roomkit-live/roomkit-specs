@@ -20561,22 +20561,22 @@
         {
           "scenario": "acp/tools-display-result-fallback",
           "pointer": "/expect/timeline",
-          "sha256": "05c7ce5693228b895f371b14e1c96b8ae13fe840e99a89e8224e3e629a18f0dd",
-          "scenario_sha256": "e542c2aec1a8273de17c890a5f202fcb3e0bb51d1dbf66781dba07bfee0d8435",
+          "sha256": "b2d8e1efb72a05460afded5fb488033bef8a79867898bdc1e77e009ffb6796db",
+          "scenario_sha256": "c00f3d965ec8a83bb1e2a7cedb320822ac0ff6ef48494791985953747433bd00",
           "proves": "The exact timeline list checks the asserted start/end rows and their result, arguments, identity, display copy or error where specified. Each row is a patch; unmentioned fields are not established."
         },
         {
           "scenario": "acp/tools-display-result-fallback",
           "pointer": "/expect/tool_events",
           "sha256": "5fe654aa15a5f4616e872828d42e81916999b3aff91919121dfaf003e5c354b9",
-          "scenario_sha256": "e542c2aec1a8273de17c890a5f202fcb3e0bb51d1dbf66781dba07bfee0d8435",
+          "scenario_sha256": "c00f3d965ec8a83bb1e2a7cedb320822ac0ff6ef48494791985953747433bd00",
           "proves": "The ordered publication list is exact for room-1. Its object patches check the specified start/end types, normalized tool identities, names, results and status where present; unmentioned fields are not established."
         },
         {
           "scenario": "acp/tools-display-result-fallback",
           "pointer": "/expect/hooks/response",
           "sha256": "59cef484f57787b368fc92d9f4d9c5ecae56bfd20809dc90b95c189373ef43d2",
-          "scenario_sha256": "e542c2aec1a8273de17c890a5f202fcb3e0bb51d1dbf66781dba07bfee0d8435",
+          "scenario_sha256": "c00f3d965ec8a83bb1e2a7cedb320822ac0ff6ef48494791985953747433bd00",
           "proves": "The exact response-hook list checks the stated text segments, joined response and distinct tool count of this consumed turn; it does not claim unasserted usage or timing."
         },
         {
@@ -20657,7 +20657,7 @@
       "clause_sha256": "62b856407f6fab5346ca21870e52ae828ea41fb0c889d06cca9baefc0270a636",
       "coverage": "partial",
       "tests": [],
-      "review": "Full independent review read Python source tests, scenarios, RFC and Rust. Missing tool output first failed on Rust, then passed after the port. Review additionally reproduced unbounded binary rows/errors and a stale hook room context; fixes have separate red/green evidence. Final gate and receipt status is recorded separately, not inferred from this review statement."
+      "review": "Full independent review read Python source tests, scenarios, RFC and Rust. Missing tool output first failed on Rust, then passed after the port. Review additionally reproduced unbounded binary rows/errors and a stale hook room context; fixes have separate red/green evidence. Final gate and receipt status is recorded separately, not inferred from this review statement. Reread 2026-11-30 for acp/tools-display-result-fallback after an ACP end row kept its display once: the timeline assertion now checks the row's null result beside its display copy, and the publication and response assertions, which still read the display as the result, are unchanged."
     },
     {
       "id": "acp-external-tool-report-chain",
