@@ -13977,19 +13977,18 @@ keeps failing does not loop on the reminder.
 | <!-- /rfc --><!-- rfc: {"id": "RK-12.4-064", "kind": "behavior", "applies": "§12.4 Callback to hook mapping, the realtime feature: on_tool_call fires ON_TOOL_CALL for the call, behind the pre-execution gate (ON_REALTIME_TOOL_CALL is superseded, §9.2). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->`on_tool_call` | ON_TOOL_CALL | Tool execution request from AI, behind the pre-execution gate below (ON_REALTIME_TOOL_CALL is superseded, Section 9.2) |
 | <!-- /rfc --><!-- rfc: {"id": "RK-12.4-065", "kind": "behavior", "applies": "§12.4 Callback to hook mapping, the realtime feature: on_tool_call_cancelled: the channel interrupts the handlers of the abandoned calls, sends nothing back for them, and reports them to ON_TOOL_CALL's observers with the cancelled marker, except a call whose own handler caused the reconnect (§9.3). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->`on_tool_call_cancelled` | ON_TOOL_CALL | Model abandoned outstanding calls; the channel interrupts their handlers, sends nothing back, and reports them to the observers with the cancelled marker, except a call whose own handler caused the reconnect (Section 9.3) |
 | <!-- /rfc --><!-- rfc: {"id": "RK-12.4-066", "kind": "behavior", "applies": "§12.4 Callback to hook mapping, the realtime feature: on_delegation fires ON_REALTIME_DELEGATION, for a hosted or an integrator target; the integrator target is served by the ReasoningBackend (§12.4.1). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->`on_delegation` | ON_REALTIME_DELEGATION | Model handed reasoning to a backend, hosted or integrator; the integrator target is served by the ReasoningBackend (Section 12.4.1) |
-| <!-- /rfc --><!-- rfc: {"id": "RK-12.4-067", "kind": "structural", "applies": "§12.4 Callback to hook mapping, the realtime feature: on_response_start, on_response_end and on_usage map to no hook (on_usage relays the provider's own usage report unaltered, §12.4.2). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->`on_response_start` | — | Internal lifecycle; no hook (use AFTER_BROADCAST for response tracking) |
-| `on_response_end` | — | Internal lifecycle; no hook (use AFTER_BROADCAST for response tracking) |
+| <!-- /rfc --><!-- rfc: {"id": "RK-12.4-067", "kind": "structural", "applies": "§12.4 Callback to hook mapping, the realtime feature: on_response_start, on_response_end and on_usage map to no hook (on_usage relays the provider's own usage report unaltered, §12.4.2). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->`on_response_start` | — | Provider lifecycle callback, including for audio-only responses |
+| `on_response_end` | — | Provider lifecycle callback, including for audio-only responses |
 | `on_usage` | — | The provider's own usage report, relayed unaltered; no hook (an integrator that bills a call reads it here, Section 12.4.2) |
 | <!-- /rfc --><!-- rfc: {"id": "RK-12.4-068", "kind": "behavior", "applies": "§12.4 Callback to hook mapping, the realtime feature: on_error fires the global ON_ERROR hook (§9.2). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->`on_error` | ON_ERROR | Mapped to the global ON_ERROR hook (Section 9.2) |
 <!-- /rfc -->
 
-<!-- rfc: {"id": "RK-12.4-005", "kind": "non_testable", "applies": "§12.4 Callback to hook mapping, the realtime feature: an integrator who needs response-level tracking uses AFTER_BROADCAST on the transcription events the provider emits; only the integrator keeps it (why on_response_start and on_response_end map to no hook, and the pointer to the boundaries a full-duplex provider synthesizes, §12.4.1, informative, folded in). Enclosing capability conditions and §26 levels still apply.", "level": "should"} -->
-**Note:** `on_response_start` and `on_response_end` are internal provider
-lifecycle callbacks used for audio routing and session bookkeeping. They do not
-map to hooks because they don't represent events the integrator needs to act on.
-Integrators who need response-level tracking SHOULD use AFTER_BROADCAST on the
-transcription events emitted by the provider. A full-duplex provider has no
-response boundaries on its wire and synthesizes them (Section 12.4.1).
+<!-- rfc: {"id": "RK-12.4-005", "kind": "non_testable", "applies": "§12.4 Callback to hook mapping, the realtime feature: an integrator tracks published transcripts with AFTER_BROADCAST and can observe response boundaries directly through the provider callbacks, including for audio-only responses. Enclosing capability conditions and §26 levels still apply.", "level": "should"} -->
+Integrators tracking published transcriptions SHOULD use AFTER_BROADCAST on the
+transcription events. To observe when a response starts or ends, including an
+audio-only response, register `on_response_start` and `on_response_end` on the
+provider. These lifecycle callbacks also drive channel bookkeeping. A full-duplex
+provider synthesizes the boundaries from its output (Section 12.4.1).
 <!-- /rfc -->
 
 <!-- rfc: {"id": "RK-12.4-069", "kind": "behavior", "applies": "§12.4 Session configuration, the realtime feature: a session starts with the configuration it was opened with (its own prompt, voice or tools), else the one set for its room (the active agent of a pipeline installed there, §19.5), else the channel's. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
@@ -14521,10 +14520,15 @@ last result is in: the rule of Section 12.4, counted per delegation.<!-- /rfc --
 submitted after the session ended is dropped, as for any provider.
 <!-- /rfc -->
 
-<!-- rfc: {"id": "RK-12.4.1-087", "kind": "behavior", "applies": "§12.4.1 Integrator delegation, a realtime voice channel configured with a ReasoningBackend whose provider cannot delegate to it: warn at configuration and keep no transcript for that backend.", "level": "must"} -->
-A provider sets `supports_integrator_delegation` when its configured mode can
-issue an `on_delegation` with target `integrator`. A provider offering only
-hosted delegation leaves it false. If a realtime voice channel is configured
+<!-- rfc: {"id": "RK-12.4.1-087", "kind": "behavior", "applies": "§12.4.1 Integrator delegation, the configured provider can declare integrator delegation only if it can deliver the caller's words for each new request. A realtime voice channel configured with a ReasoningBackend its provider cannot use warns at configuration and keeps no transcript for it.", "level": "must"} -->
+A provider MUST declare `supports_integrator_delegation` only when its
+configured mode can delegate to the application and deliver the caller's words
+as user transcript fragments before handing over each new request. It may
+announce a continuation without new caller words only for work on the same
+request already handed to that session's backend. The
+delegation notification carries an ID and a target. The backend learns the
+question from those fragments. Audio alone, an assistant transcript alone, and
+hosted reasoning alone leave this capability false. If a realtime voice channel is configured
 with a `ReasoningBackend` and this capability is false, the channel MUST warn
 at configuration and MUST NOT collect a delegation transcript for that backend.
 <!-- /rfc -->
@@ -14550,13 +14554,13 @@ ReasoningBackend (interface)
 ```
 <!-- /rfc -->
 
-<!-- rfc: {"id": "RK-12.4.1-049", "kind": "behavior", "applies": "§12.4.1 Reasoning delegation, integrator backend, the realtime feature, a delegation the provider hands over: the ReasoningRequest the channel hands the backend carries the session, the delegation id (opaque, returned unchanged with every output), the available transcript lines from either role since the previous request (the whole conversation on the session's first request, which first says; empty unless the provider declares full_duplex), the channel's declared catalogue as tools, the session tools the model is not offered with the refusal each call reads (unavailable, §21.1), execute_tool and execute_tool_call (one call through the gate and handler), report_refusal and report_call, and the session participant's role when the delegation was handed over. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+<!-- rfc: {"id": "RK-12.4.1-049", "kind": "behavior", "applies": "§12.4.1 Reasoning delegation, integrator backend, the realtime feature, a delegation the provider hands over: the ReasoningRequest the channel hands the backend carries the session, the delegation id (opaque, returned unchanged with every output), the transcript since the previous request (first marks the session's first handoff to this backend; a continuation can have no new lines), the channel's declared catalogue as tools, the session tools the model is not offered with the refusal each call reads (unavailable, §21.1), execute_tool and execute_tool_call (one call through the gate and handler), report_refusal and report_call, and the session participant's role when the delegation was handed over. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 ```
 ReasoningRequest
 ├── session: VoiceSession
 ├── delegation_id: string                   # Opaque; returned unchanged with every output
-├── transcript: list<TranscriptLine>        # Available lines from either role since the previous request;
-│                                           # empty unless the provider declares full_duplex
+├── transcript: list<TranscriptLine>        # Available lines since the previous handoff to this backend;
+│                                           # a continuation may have no new lines
 ├── first: bool                             # First request of the session: the transcript is the whole conversation
 ├── tools: list<ToolDefinition>             # The channel's declared catalogue, for the backend's model
 ├── unavailable: map<string, string>        # Session tools the model is not offered, each with the refusal its call reads (Section 21.1)
@@ -14590,11 +14594,13 @@ ReasoningOutput
 ```
 <!-- /rfc -->
 
-<!-- rfc: {"id": "RK-12.4.1-052", "kind": "behavior", "applies": "§12.4.1 Reasoning delegation, integrator backend, the realtime feature, a delegation the provider hands over: the channel hands the backend the transcript recorded since the previous request, all available user and assistant lines, the backend's only account of what was asked, where the provider declares full_duplex (under another provider the transcript is empty). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
-The channel MUST hand the backend the transcript recorded since the previous
-request, including all available lines from either speaker, where the provider declares
-`full_duplex` (under another provider the transcript is empty) — the backend
-has no other way to learn what was asked — <!-- /rfc --><!-- rfc: {"id": "RK-12.4.1-053", "kind": "behavior", "applies": "§12.4.1 Reasoning delegation, integrator backend, the realtime feature, a delegation the provider hands over: the channel returns every output of the backend through submit_delegation_output(session, delegation_id, text, spoken) as it arrives, so that a backend working in steps can tell the user what it learned on the way. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->and MUST return every output through
+<!-- rfc: {"id": "RK-12.4.1-052", "kind": "behavior", "applies": "§12.4.1 Reasoning delegation, integrator backend, the realtime feature, a delegation the provider hands over: the channel hands the backend the transcript recorded since the previous request, all available user and assistant lines. Each new request includes the caller's words; only continuation of a request already handed to that session's backend may have no new user line. An initial handoff without a user line is answered with a spoken request to repeat and leaves the backend's first request pending. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+Each new request MUST reach the backend with the caller's words and the available
+assistant lines since the previous handoff. A continuation of a request already
+handed to the same session's backend may have an empty transcript. If no caller
+words are available for the first handoff, the channel MUST ask the caller to
+repeat through a spoken delegation output and leave the backend's first request
+pending. For a request it hands over, the channel supplies the transcript <!-- /rfc --><!-- rfc: {"id": "RK-12.4.1-053", "kind": "behavior", "applies": "§12.4.1 Reasoning delegation, integrator backend, the realtime feature, a delegation the provider hands over: the channel returns every output of the backend through submit_delegation_output(session, delegation_id, text, spoken) as it arrives, so that a backend working in steps can tell the user what it learned on the way. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->and MUST return every output through
 `submit_delegation_output(session, delegation_id, text, spoken)` as it
 arrives, so that a backend working in steps can tell the user what it learned
 on the way.<!-- /rfc --> <!-- rfc: {"id": "RK-12.4.1-054", "kind": "behavior", "applies": "§12.4.1 Reasoning delegation, integrator backend, the realtime feature, a delegation the provider hands over: the transcript ledger is session state, not a RoomEvent, and is not stored. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->The transcript ledger is session state, not a RoomEvent: it MUST

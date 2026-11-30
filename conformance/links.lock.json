@@ -6348,13 +6348,14 @@
       "realtime/an-integrator-delegation-is-answered-by-the-channel-s-backend": "510007d5953011f592a399a20508e82cea9ac62d69a6d1ae2c9ec08e4c62a7a1"
     },
     "RK-12.4.1-049": {
-      "realtime/a-backend-s-request-carries-its-session-and-the-transcript-since-the-last": "d75b9fbcee1b6481de6438540081f4ac2baaa1f585aee1c4ba882f4caca53553"
+      "realtime/a-backend-s-request-carries-its-session-and-the-transcript-since-the-last": "50d1120449eb3c2306ff9dddabca15dd83c82613f797a9304116e4cac7c9fc3b"
     },
     "RK-12.4.1-050": {
       "realtime/a-backend-reads-each-call-s-outcome": "5fb04ae312c2c34f74ebdccc74f0f2c843974913b101f045d0ae85a80ba2b6b6"
     },
     "RK-12.4.1-052": {
-      "realtime/a-backend-s-request-carries-its-session-and-the-transcript-since-the-last": "480c04649ee0a934753d827a6a67bea9d98b64177b34e3e33b57c43c26318ac3"
+      "realtime/a-backend-s-request-carries-its-session-and-the-transcript-since-the-last": "60c0bb238fd09ee79a8cfd490dd1a226c43fdddb1447a575689a0b307deb6215",
+      "realtime/a-new-delegation-needs-the-caller-question-and-a-continuation-can-follow-in-silence": "60c0bb238fd09ee79a8cfd490dd1a226c43fdddb1447a575689a0b307deb6215"
     },
     "RK-12.4.1-053": {
       "realtime/each-backend-output-reaches-the-provider-as-it-arrives": "9c199922830d4fde16a47159e05f8552a7d6a9c38395d79792c1452f7ea36e24"

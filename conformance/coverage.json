@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "b7d319e48e46e47c351135372d110a10037f93b403491f3dd237d2b2592c4457",
-  "corpus_sha256": "caf8939a0bed599da1da514eebf2c61c2cb6e7e15c62371b2f48e2e96db08de8",
+  "rfc_sha256": "2b115bc49a9d3b7f58ef53936ff483dbc7297ef552dd9d853edee83a90e5392f",
+  "corpus_sha256": "ecf6f20ef6a2544665e0c88f326d727dfcbc661e47bf2b54e5bbb4c47b30b687",
   "python_commit": "abe0d8f0d41e5b6d884273d8da9260d1a08795a0",
-  "scenario_count": 4665,
+  "scenario_count": 4666,
   "sections": [
     {
       "section": "0",
@@ -7555,6 +7555,7 @@
         "realtime/a-host-that-sent-a-result-is-busy-until-the-answer-starts",
         "realtime/a-hosted-backend-s-call-passes-the-gate",
         "realtime/a-later-tool-under-a-name-the-agent-serves-is-not-declared",
+        "realtime/a-new-delegation-needs-the-caller-question-and-a-continuation-can-follow-in-silence",
         "realtime/a-queued-delegation-keeps-the-catalogue-of-its-hand-over-and-its-call-is-judged-as-the-role-stands",
         "realtime/a-reasoning-agent-s-policy-keeps-a-bare-name-off-a-server-it-does-not-admit",
         "realtime/a-reasoning-backend-s-agent-is-refused-for-what-a-session-never-serves",
