@@ -11864,6 +11864,9 @@
                 "type": "integer",
                 "minimum": 1
               },
+              "client_extensions": {
+                "description": "Passed to public construction as client_extensions, as given; a refusal there is the call's `invalid_argument`."
+              },
               "discover": {
                 "type": "boolean"
               },

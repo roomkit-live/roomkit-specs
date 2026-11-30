@@ -3038,7 +3038,9 @@ reads these files through the turns its `room_call`s run in the session.
 `mcp_session` runs public `MCPToolProvider` operations against a local HTTP
 peer. The entire connection belongs to the call's coroutine, including its
 explicit `connect`/`close` operations. It takes `peer`, `operations`, optional
-`discover` (default true), and optional `tool_filter` (the admitted names).
+`discover` (default true), optional `tool_filter` (the admitted names), and
+optional `client_extensions`, passed to public construction as given (a
+refusal there is the call's `invalid_argument`).
 No SDK request/resource method is replaced by a fake.
 
 The peer answers `initialize` with MCP `2025-11-25` (the last protocol
@@ -3088,9 +3090,13 @@ returned object before recording it, so the next read proves whether it was
 an owned copy. No provider private state is read.
 
 The call returns `results` (each `{result: value}` or `{error: name}`,
-plus the server message for MCP errors) and
+plus the server message for MCP errors),
 `requests` (wire method and params in order; `server/discover` and
-`initialize` are recorded by method only). Resources, request and information values are the public return values
+`initialize` are recorded by method only) and `client_extensions`: the
+`extensions` of the capabilities the client declared, those of its
+`initialize` request, or, on a 2026-07-28 connection, those each later request
+carries in `_meta` (a fixture error when two differ); `{}` when it declared
+none. Resources, request and information values are the public return values
 themselves: a resource read is the result as the peer sent it, explicit nulls
 and extension fields retained.
 Expected errors are `not_connected`, `mcp_error`, `timeout` and
