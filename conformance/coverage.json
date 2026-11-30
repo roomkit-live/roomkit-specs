@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "3cb10b45c8b297d6832fe211492c3bf7df4435d0dafb2088db06c5eb8e3ff90f",
-  "corpus_sha256": "cc996e1cc937c9cb7f26d75ff4b74a81839823543aa7c3db75edd363b034f590",
+  "corpus_sha256": "83f53eb2d43eb3144aab01f9f2777315b803d50b8c6d98e24bffd49426c74cdf",
   "python_commit": "abe0d8f0d41e5b6d884273d8da9260d1a08795a0",
-  "scenario_count": 4663,
+  "scenario_count": 4664,
   "sections": [
     {
       "section": "0",
@@ -743,7 +743,8 @@
         "routing/the-record-names-the-sender-on-an-attach-whatever-the-channel-wrote",
         "routing/two-messages-with-no-address-on-one-missing-room-hold-a-room-each",
         "routing/two-rooms-the-host-opened-each-take-their-own-correspondent",
-        "store/a-binding-finds-the-newest-room-naming-the-sender-on-its-channel"
+        "store/a-binding-finds-the-newest-room-naming-the-sender-on-its-channel",
+        "transports/a-telegram-channel-hands-its-provider-the-event-and-the-chat"
       ]
     },
     {
@@ -2683,6 +2684,7 @@
         "transports/a-channel-with-no-sender-or-subject-hands-its-provider-none",
         "transports/a-messenger-channel-hands-its-provider-the-event-and-the-recipient",
         "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient",
+        "transports/a-telegram-channel-hands-its-provider-the-event-and-the-chat",
         "transports/an-email-channel-hands-its-provider-the-event-the-recipient-the-sender-and-the-subject",
         "transports/an-email-channel-with-no-sender-or-subject-hands-its-provider-none",
         "transports/an-rcs-channel-hands-its-provider-its-fallback-setting",
@@ -5357,6 +5359,7 @@
         "transcoding/rich-text-reaches-a-text-channel-as-its-plain-text",
         "transports/a-messenger-channel-hands-its-provider-the-event-and-the-recipient",
         "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient",
+        "transports/a-telegram-channel-hands-its-provider-the-event-and-the-chat",
         "transports/an-email-channel-hands-its-provider-the-event-the-recipient-the-sender-and-the-subject",
         "transports/an-email-channel-with-no-sender-or-subject-hands-its-provider-none",
         "transports/an-sms-channel-hands-its-provider-the-event-the-recipient-and-the-sender",
@@ -13202,6 +13205,7 @@
       "candidate_scenarios": [
         "transports/a-platform-channel-declares-its-type-category-direction-and-media-types",
         "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient",
+        "transports/a-telegram-channel-hands-its-provider-the-event-and-the-chat",
         "transports/the-appendix-a-13-channel-declares-its-default-capabilities"
       ]
     },
