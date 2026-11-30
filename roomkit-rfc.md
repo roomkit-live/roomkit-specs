@@ -23413,6 +23413,25 @@ much as in the result: an implementation keeps them up to a size and states
 each one it leaves out. <!-- /rfc --><!-- rfc: {"id": "RK-21.5-020", "kind": "behavior", "applies": "Event-specific image bounds leave the model copy intact.", "level": "must"} -->The bound is on the event only; the model's
 copy keeps every image.
 <!-- /rfc -->
+<!-- rfc: {"id": "RK-21.5-021", "kind": "behavior", "applies": "Bounding the text of an external agent's tool-end event: one budget, every text counted, for its structured copy, its result and its error, in that order; a text past it shown as its first and last lines, or a single line's start, stating what it left out; a diff kept around its change; an error written from the output kept as the text of a value; short values kept whole; the call's report unbounded.", "level": "should"} -->
+A tool-end event that records an external agent's output (an ACP agent's,
+Appendix A.9.1) SHOULD NOT carry that output's text without bound either: the
+agent read the output itself, and no model reads the event's copy. The texts
+of its structured copy, its result and its error (a failed call's, often its
+output as text) share one budget, in that order, every text counted. A text
+past what is left is shown within it, or within a short floor once it is
+spent, as the preview of an evicted result shows one: its first and last
+lines, or the start of a single line, stating the lines and characters it left
+out; one that would lose only its line breaks is kept whole. A diff (a file's
+text before and after) keeps the lines around its change, the unchanged runs
+on either side stated alike in both texts, so the change stays readable while
+what remains fits; past it, each text is cut within an equal part. An error
+that is the output as text is written again from what the event keeps of the
+output, so it stays the text of a value. A short value (a block's type, an
+identifier, a path) is kept whole, so a payload of many values can pass the
+budget by those. Binary payloads keep their own bound, and what reports the
+call reads it whole.
+<!-- /rfc -->
 
 ### 21.6 Tool Call Timeout
 
@@ -26362,6 +26381,17 @@ report a non-success stop reason; an exception or abandoned stream is not a
 response. <!-- /rfc --><!-- rfc: {"id": "RK-A.9.1-042", "kind": "behavior", "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3), end of turn: intermediate usage observations, which an implementation may keep observable as ephemeral events when the turn errs or is abandoned, establish neither a successful completion nor durable accounting (the note that no tariff, credit policy or cost delta is specified folded in). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->Intermediate usage observations MAY remain observable as ephemeral
 events in those cases, but do not establish successful completion or durable
 accounting. No tariff, credit policy or inferred cost delta is specified here.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-A.9.1-044", "kind": "behavior", "applies": "§A.9.1 ACP Agent Channel, where an implementation offers one (Level 2, §26.3), a tool call's end: the TOOL_CALL_END row keeps the agent's raw output as its result and its display content as its structured copy, each once; a call with no raw output stores no result, and what reports the call reads the display as its result, and its error whole. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+A tool call's `TOOL_CALL_END` row keeps the agent's raw output as its
+`result` and the agent's display content (its ACP `content` blocks) as its
+structured copy, `structured_content.acp_content`, each once. A call whose
+agent sent no raw output stores no `result`: its display lives in the
+structured copy alone. What reports the call (its `ON_TOOL_CALL` firing,
+§9.3, and the room's ephemeral tool-call end, §8.4) still reads the display as
+its result when no raw output came, and its error whole. The row's text is
+bounded (§21.5).
 <!-- /rfc -->
 
 ### A.10 Voice Channel

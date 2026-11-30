@@ -13023,6 +13023,10 @@
     "RK-21.5-020": {
       "eviction/an-image-the-end-row-leaves-out-still-reaches-the-model": "1a6e02f3998c33bcb56fcd839de629de7c447df1416f150a82c2937e9b3e7e85"
     },
+    "RK-21.5-021": {
+      "acp/tools-end-text-bounded": "7abade30b13d94dfea01e0361a022d304b698bf72d696f6c738eeedbd0eca1af",
+      "acp/tools-failed-end-text-bounded": "7abade30b13d94dfea01e0361a022d304b698bf72d696f6c738eeedbd0eca1af"
+    },
     "RK-21.6-002": {
       "executors/a-turn-apart-silent-while-its-tool-runs-past-the-heartbeat-timeout-is-kept": "f44e9c9ce98eed4e4e4dd68fd38206036bdbff9c538bd1b94bace62ab479728b",
       "inputs/a-bound-named-for-a-person-s-tool-still-cuts-its-call": "f44e9c9ce98eed4e4e4dd68fd38206036bdbff9c538bd1b94bace62ab479728b",
@@ -25486,18 +25490,21 @@
       "video/a-vision-result-rides-the-turn-of-the-room-s-agent": "51b6fd9324c6db57664f5906d32b7a1bfb4b414960c3aa4322ee2ec1549cd07c"
     },
     "RK-A.13-002": {
-      "transports/a-platform-channel-declares-its-type-category-direction-and-media-types": "4ce088c39b0eb066e08776ece966c65a0e0ca8d3157f47baef2c0802af31075a"
+      "transports/a-platform-channel-declares-its-type-category-direction-and-media-types": "4ce088c39b0eb066e08776ece966c65a0e0ca8d3157f47baef2c0802af31075a",
+      "transports/the-appendix-a-13-channel-declares-its-default-capabilities": "4ce088c39b0eb066e08776ece966c65a0e0ca8d3157f47baef2c0802af31075a"
     },
     "RK-A.13-003": {
       "transports/the-appendix-a-13-channel-declares-its-default-capabilities": "a0ab8d2f2120fdac2812243db9657b138f5a1f5ad65d2f930cf098c62e018b69"
     },
     "RK-A.13-004": {
-      "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient": "127eda9db56ec64ee3cc2308e198a8d878bf301038f5fb3087b4b25d00441b9a"
+      "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient": "127eda9db56ec64ee3cc2308e198a8d878bf301038f5fb3087b4b25d00441b9a",
+      "transports/a-telegram-channel-hands-its-provider-the-event-and-the-chat": "127eda9db56ec64ee3cc2308e198a8d878bf301038f5fb3087b4b25d00441b9a"
     },
     "RK-A.13-005": {
       "routing/a-chat-id-written-as-an-integer-is-recorded-as-a-string": "5d0257652dfeb944343ebbe52296d814820315bdab47e0e7ebc60f7e8843d396",
       "routing/a-chat-message-without-its-chat-has-no-address": "5d0257652dfeb944343ebbe52296d814820315bdab47e0e7ebc60f7e8843d396",
-      "routing/each-channel-type-writes-its-addresses-in-its-own-form-under-its-own-keys": "5d0257652dfeb944343ebbe52296d814820315bdab47e0e7ebc60f7e8843d396"
+      "routing/each-channel-type-writes-its-addresses-in-its-own-form-under-its-own-keys": "5d0257652dfeb944343ebbe52296d814820315bdab47e0e7ebc60f7e8843d396",
+      "transports/a-telegram-channel-hands-its-provider-the-event-and-the-chat": "5d0257652dfeb944343ebbe52296d814820315bdab47e0e7ebc60f7e8843d396"
     },
     "RK-A.13-006": {
       "routing/a-chat-id-written-as-an-integer-is-recorded-as-a-string": "3021172583608e355a88e330d5b84f97fc2cd56231b6086292b3d079728e1d73",
@@ -25651,16 +25658,20 @@
       "routing/each-channel-type-writes-its-addresses-in-its-own-form-under-its-own-keys": "0a60d9a45ec37dd0b36bb8a9d5991b12c75177f54773542012ba50b67ed64152"
     },
     "RK-A.5-002": {
+      "transports/a-messenger-channel-declares-its-type-media-types-and-capabilities": "5af5c6dfa5cd0d5d36028ee30171469e76b10932ceab2ba74c6c119702d3b253",
       "transports/a-platform-channel-declares-its-type-category-direction-and-media-types": "5af5c6dfa5cd0d5d36028ee30171469e76b10932ceab2ba74c6c119702d3b253"
     },
     "RK-A.5-003": {
+      "transports/a-messenger-channel-declares-its-type-media-types-and-capabilities": "27f66f4eb784d1bb772f021f1bfc784725be1067e2f5e73ea3062ced2b2264e4",
       "transports/a-platform-channel-declares-its-type-s-default-capabilities": "27f66f4eb784d1bb772f021f1bfc784725be1067e2f5e73ea3062ced2b2264e4"
     },
     "RK-A.5-004": {
+      "transports/a-messenger-channel-hands-its-provider-the-event-and-the-recipient": "5738d560414cf88868471534fe28014214005e3aefd6b5a457732afa3e29e27e",
       "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient": "5738d560414cf88868471534fe28014214005e3aefd6b5a457732afa3e29e27e"
     },
     "RK-A.5-005": {
-      "routing/each-channel-type-writes-its-addresses-in-its-own-form-under-its-own-keys": "8b7fef6a011dd7284d7ad602a31656ba6458c01d01ab64e70520a4bc79910c8f"
+      "routing/each-channel-type-writes-its-addresses-in-its-own-form-under-its-own-keys": "8b7fef6a011dd7284d7ad602a31656ba6458c01d01ab64e70520a4bc79910c8f",
+      "transports/a-messenger-channel-hands-its-provider-the-event-and-the-recipient": "8b7fef6a011dd7284d7ad602a31656ba6458c01d01ab64e70520a4bc79910c8f"
     },
     "RK-A.6-002": {
       "transports/a-platform-channel-declares-its-type-category-direction-and-media-types": "30cb5367c8dbb90399a5e1b7a83039777d3cd756054d1254451ab8f5ebcf5238"
@@ -26028,6 +26039,8 @@
       "acp/notifications-plan-and-tool-progress": "62b856407f6fab5346ca21870e52ae828ea41fb0c889d06cca9baefc0270a636",
       "acp/tools-completed-segments": "62b856407f6fab5346ca21870e52ae828ea41fb0c889d06cca9baefc0270a636",
       "acp/tools-display-result-fallback": "62b856407f6fab5346ca21870e52ae828ea41fb0c889d06cca9baefc0270a636",
+      "acp/tools-end-text-bounded": "62b856407f6fab5346ca21870e52ae828ea41fb0c889d06cca9baefc0270a636",
+      "acp/tools-failed-end-text-bounded": "62b856407f6fab5346ca21870e52ae828ea41fb0c889d06cca9baefc0270a636",
       "acp/tools-failed-result": "62b856407f6fab5346ca21870e52ae828ea41fb0c889d06cca9baefc0270a636",
       "acp/tools-interleaved-identifiers": "62b856407f6fab5346ca21870e52ae828ea41fb0c889d06cca9baefc0270a636",
       "acp/tools-terminal-start-duplicates": "62b856407f6fab5346ca21870e52ae828ea41fb0c889d06cca9baefc0270a636",
@@ -26130,6 +26143,11 @@
     },
     "RK-A.9.1-043": {
       "acp/a-message-is-prompted-and-the-agents-text-answers-it": "dd4f5806ef1c3993fd8f5995e2bfc2bfaaac64f95851b43ab6f3cca7e21f92b6"
+    },
+    "RK-A.9.1-044": {
+      "acp/tools-display-result-fallback": "57a026cea486a76d66c6a4c6aac81c9f42b26d0336def5fd310e4828a1d3633f",
+      "acp/tools-end-text-bounded": "57a026cea486a76d66c6a4c6aac81c9f42b26d0336def5fd310e4828a1d3633f",
+      "acp/tools-failed-end-text-bounded": "57a026cea486a76d66c6a4c6aac81c9f42b26d0336def5fd310e4828a1d3633f"
     }
   }
 }

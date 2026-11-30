@@ -1353,9 +1353,9 @@
     },
     {
       "section": "21.5",
-      "sha256": "0dfc4f0b54740e6bf7a89a5dc200bf4441c7c15e97ee4532af34c8496fd3e76b",
+      "sha256": "4caba0474ad059f4029c66f79af6c37035b82e570566adb034b2306f27421810",
       "classification": "normative",
-      "review": "Large-result behavior is reviewed at the model, hook, storage and event boundaries. Read-back search permission and conditional behavior have separate levels, as do persistent IDs and model-versus-event image retention."
+      "review": "Large-result behavior is reviewed at the model, hook, storage and event boundaries. Read-back search permission and conditional behavior have separate levels, as do persistent IDs and model-versus-event image retention. Reread 2026-11-30: RK-21.5-021 (should) bounds the text of an external agent's tool-end event, its structured copy, result and error sharing one bound, the reports unbounded; it sits beside the image bound it shares its walk's order with."
     },
     {
       "section": "21.6",
@@ -1611,9 +1611,9 @@
     },
     {
       "section": "A.9.1",
-      "sha256": "3afcd6a7ffd68d560f4a1b00743450d8656a8f61485d36c7d6812f0fa04bf824",
+      "sha256": "c84812bd81f8d0fb9b67e92838c3b775edbf6a15ba3fba2ea6189115acc77c19",
       "classification": "normative",
-      "review": "Source inventory: ACP Agent Channel, split to one obligation per unit (RMK-1959). The reference tree, cut by closing and reopening the code block: identity; the protocol side; each transport, session, update mapping, end-of-turn and safety line; the configuration fields, one unit per field that states a rule or a default, the plain ones beside each other grouped. The usage paragraphs one unit per sentence: the optional usage_metadata (may), what it identifies once offered and the usage rules (must); the note that no tariff is specified is folded into the last unit. Every unit but RK-A.9.1-032 must where an implementation offers the channel. Every unit carries its level. Amended from Python by lot X2b (RMK-2233, probes of lot S0, HITL 3990944a): command or transport, one of the two (RK-A.9.1-011); env and inherit_env, not environment (RK-A.9.1-014)."
+      "review": "Source inventory: ACP Agent Channel, split to one obligation per unit (RMK-1959). The reference tree, cut by closing and reopening the code block: identity; the protocol side; each transport, session, update mapping, end-of-turn and safety line; the configuration fields, one unit per field that states a rule or a default, the plain ones beside each other grouped. The usage paragraphs one unit per sentence: the optional usage_metadata (may), what it identifies once offered and the usage rules (must); the note that no tariff is specified is folded into the last unit. Every unit but RK-A.9.1-032 must where an implementation offers the channel. Every unit carries its level. Amended from Python by lot X2b (RMK-2233, probes of lot S0, HITL 3990944a): command or transport, one of the two (RK-A.9.1-011); env and inherit_env, not environment (RK-A.9.1-014). Reread 2026-11-30: RK-A.9.1-044 (must) states what an ACP tool call's end row keeps, the raw output as its result and the display as its structured copy, each once, and what its reports read."
     },
     {
       "section": "A.10",
