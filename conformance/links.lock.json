@@ -25648,16 +25648,20 @@
       "routing/each-channel-type-writes-its-addresses-in-its-own-form-under-its-own-keys": "0a60d9a45ec37dd0b36bb8a9d5991b12c75177f54773542012ba50b67ed64152"
     },
     "RK-A.5-002": {
+      "transports/a-messenger-channel-declares-its-type-media-types-and-capabilities": "5af5c6dfa5cd0d5d36028ee30171469e76b10932ceab2ba74c6c119702d3b253",
       "transports/a-platform-channel-declares-its-type-category-direction-and-media-types": "5af5c6dfa5cd0d5d36028ee30171469e76b10932ceab2ba74c6c119702d3b253"
     },
     "RK-A.5-003": {
+      "transports/a-messenger-channel-declares-its-type-media-types-and-capabilities": "27f66f4eb784d1bb772f021f1bfc784725be1067e2f5e73ea3062ced2b2264e4",
       "transports/a-platform-channel-declares-its-type-s-default-capabilities": "27f66f4eb784d1bb772f021f1bfc784725be1067e2f5e73ea3062ced2b2264e4"
     },
     "RK-A.5-004": {
+      "transports/a-messenger-channel-hands-its-provider-the-event-and-the-recipient": "5738d560414cf88868471534fe28014214005e3aefd6b5a457732afa3e29e27e",
       "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient": "5738d560414cf88868471534fe28014214005e3aefd6b5a457732afa3e29e27e"
     },
     "RK-A.5-005": {
-      "routing/each-channel-type-writes-its-addresses-in-its-own-form-under-its-own-keys": "8b7fef6a011dd7284d7ad602a31656ba6458c01d01ab64e70520a4bc79910c8f"
+      "routing/each-channel-type-writes-its-addresses-in-its-own-form-under-its-own-keys": "8b7fef6a011dd7284d7ad602a31656ba6458c01d01ab64e70520a4bc79910c8f",
+      "transports/a-messenger-channel-hands-its-provider-the-event-and-the-recipient": "8b7fef6a011dd7284d7ad602a31656ba6458c01d01ab64e70520a4bc79910c8f"
     },
     "RK-A.6-002": {
       "transports/a-platform-channel-declares-its-type-category-direction-and-media-types": "30cb5367c8dbb90399a5e1b7a83039777d3cd756054d1254451ab8f5ebcf5238"
