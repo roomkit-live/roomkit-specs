@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "74f517ccef28cdad5fd1b82515fc501c9c30363c306281b27f7a920adb56ed4d",
-  "corpus_sha256": "a6fd3adfe0c616be24fafee9daf3ba2395ad7e4519cd5b20949224534ffdb992",
+  "rfc_sha256": "0230c15a1855ce797096aac55657a0fc04632a5420b078336d32514207758fe3",
+  "corpus_sha256": "0d314a059706a5e1651690a66c3b8ad6230bddedca86d82d645f73ed9c04c2bf",
   "python_commit": "abe0d8f0d41e5b6d884273d8da9260d1a08795a0",
-  "scenario_count": 4659,
+  "scenario_count": 4660,
   "sections": [
     {
       "section": "0",
@@ -7511,9 +7511,9 @@
       "section": "12.4.1",
       "title": "Full-Duplex Providers and Reasoning Delegation",
       "review": "normative",
-      "requirements": 75,
+      "requirements": 76,
       "mapping": {
-        "unmapped": 75
+        "unmapped": 76
       },
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
@@ -7539,6 +7539,7 @@
         "realtime/a-delivery-waiting-for-idle-waits-out-a-tool-call-the-answer-and-the-user-s-speech",
         "realtime/a-full-duplex-answer-starts-with-a-partial-transcript",
         "realtime/a-full-duplex-answer-starts-with-audible-audio",
+        "realtime/a-full-duplex-call-can-use-audio-alone",
         "realtime/a-full-duplex-provider-hears-the-pipeline-s-audio",
         "realtime/a-full-duplex-session-fires-no-barge-in",
         "realtime/a-full-duplex-session-s-pipeline-vad-only-observes",
@@ -31163,6 +31164,12 @@
     },
     {
       "id": "RK-12.4.1-044",
+      "section": "12.4.1",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-12.4.1-087",
       "section": "12.4.1",
       "mapping": "unmapped",
       "links": []

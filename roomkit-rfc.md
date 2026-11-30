@@ -13844,7 +13844,7 @@ used simultaneously:
 
 ### 12.4 Realtime Voice Channel (Speech-to-Speech)
 
-<!-- rfc: {"id": "RK-12.4-049", "kind": "structural", "applies": "§12.4 RealtimeVoiceProvider interface, the realtime feature: its identity and traits, name, model_name (default name), full_duplex (default false, §12.4.1), supports_tools (default true) and supports_mid_session_reconfigure (default true; false when reconfigure() would replace the session or lose its state) (the sentence on what the channel wraps, with its e.g. vendors, informative, folded in). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+<!-- rfc: {"id": "RK-12.4-049", "kind": "structural", "applies": "§12.4 RealtimeVoiceProvider interface, the realtime feature: its identity and traits, name, model_name (default name), full_duplex and supports_integrator_delegation (both default false, §12.4.1), supports_tools (default true) and supports_mid_session_reconfigure (default true; false when reconfigure() would replace the session or lose its state) (the sentence on what the channel wraps, with its e.g. vendors, informative, folded in). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 The Realtime Voice Channel wraps speech-to-speech APIs (e.g., OpenAI Realtime,
 Gemini Live) that handle audio processing natively, bypassing STT/TTS.
 
@@ -13855,6 +13855,8 @@ RealtimeVoiceProvider (interface)
 ├── name → string                           # Provider identifier
 ├── model_name → string                     # Model behind the session; defaults to name
 ├── full_duplex: bool (default false)       # Model listens and speaks at once; no boundaries on the wire (Section 12.4.1)
+├── supports_integrator_delegation: bool (default false)
+│       # The configured provider can hand reasoning to the integrator's backend
 ├── supports_tools: bool (default true)     # The model can call tools; false declares none to it
 ├── supports_mid_session_reconfigure: bool (default true)
 │       # Whether reconfigure() can run mid-session; false when it would
@@ -14383,20 +14385,22 @@ through the pipeline before being forwarded to the provider.
 
 #### 12.4.1 Full-Duplex Providers and Reasoning Delegation
 
-<!-- rfc: {"id": "RK-12.4.1-011", "kind": "behavior", "applies": "§12.4.1 Full-Duplex Providers and Reasoning Delegation, the realtime feature's provider contract: a provider that listens and speaks at once declares full_duplex = true; it may call application tools directly through the channel's tool gate or delegate work to a backend; what §12.4.1 asks of a provider binds only providers that declare it, and what it asks of the framework (a channel, a host, the orchestration) binds every realtime session, under the conditions each rule states (the definitions, informative, folded in). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
-Some speech-to-speech providers do not take turns. A **full-duplex provider**
-listens and speaks at the same time: it decides on its
-own when to answer, when to fall silent because the user spoke over it, and
-when to answer only with a backchannel and let the user keep talking. Its wire carries audio and
-transcript deltas in both directions and little else — no response start or
-end, no speech start or end, no request to respond, no interruption. A provider declares simultaneous speech and listening with `full_duplex = true`.
-The voice model can call application functions directly when its protocol offers
-them. It can also hand work to a backend model, a **reasoning delegation**,
-and keep talking while the backend works. Direct calls use the channel's
-existing tool gate (Section 12.4).
-What this section asks of a provider binds only providers that declare it;
-what it asks of the framework (a channel, a host, the orchestration) binds
-every realtime session, under the conditions each rule states.<!-- /rfc --> <!-- rfc: {"id": "RK-12.4.1-012", "kind": "behavior", "applies": "§12.4.1 Full-Duplex Providers and Reasoning Delegation, the realtime feature: support of full-duplex providers is optional within Conformance Level 3 (§26). Enclosing capability conditions and §26 levels still apply.", "level": "may"} -->Support is OPTIONAL within
+<!-- rfc: {"id": "RK-12.4.1-011", "kind": "behavior", "applies": "§12.4.1 Full-Duplex Providers and Reasoning Delegation, the realtime feature's provider contract: full_duplex declares simultaneous speech and listening with overlap managed by the model. Transcription for each speaker, direct tool calls and reasoning delegation are optional. Direct tool calls use the channel's tool gate. Delegation rules apply to the modes the provider offers. Framework rules apply to every realtime session under their stated conditions. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+A **full-duplex provider** listens while it speaks. When the caller speaks over
+it, the model decides whether to keep talking, yield, or acknowledge the caller.
+The model needs no request to respond or signal to stop. Its wire exposes no
+speech or response boundaries. The provider declares this behavior with
+`full_duplex = true`. The provider exchanges audio in both directions and may emit
+transcripts for either speaker.
+A provider can complete an entire duplex call with audio alone.
+
+Direct tool calls and **reasoning delegation** are optional. Direct calls use
+the channel's tool gate (Section 12.4). A model that delegates hands work to
+a backend while it continues the conversation. The delegation rules below
+apply to each mode the provider offers (hosted or integrator). Every provider
+that declares `full_duplex` follows the duplex audio rules, including a provider
+that offers neither delegation mode. Each rule for
+the framework applies to every realtime session that meets its conditions.<!-- /rfc --> <!-- rfc: {"id": "RK-12.4.1-012", "kind": "behavior", "applies": "§12.4.1 Full-Duplex Providers and Reasoning Delegation, the realtime feature: support of full-duplex providers is optional within Conformance Level 3 (§26). Enclosing capability conditions and §26 levels still apply.", "level": "may"} -->Support is OPTIONAL within
 Conformance Level 3.<!-- /rfc -->
 
 <!-- rfc: {"id": "RK-12.4.1-013", "kind": "behavior", "applies": "§12.4.1 Full-Duplex Providers and Reasoning Delegation, the realtime feature, a delegation the provider hands over: its backend may itself delegate a task (§23), the integrator's choice, which the implementation honours (what sets a reasoning delegation apart from Task Delegation, informative, folded in). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
@@ -14415,8 +14419,8 @@ utterance at a time on the bot track (Section 12.10.12) — hold on `on_response
 full-duplex provider has neither on its wire. The provider MUST synthesize
 them: `on_response_start` when assistant output (audio or transcript) resumes
 after quiet, `on_response_end` when assistant output has been quiet for a
-configurable gap.<!-- /rfc --> <!-- rfc: {"id": "RK-12.4.1-015", "kind": "behavior", "applies": "§12.4.1 Boundaries are synthesized, the realtime feature's provider contract, a provider that declares full_duplex: the gap exceeds the provider's transcript frame granularity, so that an ordinary pause inside a sentence does not close the response. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->The gap MUST exceed the provider's transcript frame
-granularity, or an ordinary pause inside a sentence would close the response.<!-- /rfc --> <!-- rfc: {"id": "RK-12.4.1-017", "kind": "behavior", "applies": "§12.4.1 Boundaries are synthesized, the realtime feature's provider contract, a provider that declares full_duplex: it may synthesize on_speech_start and on_speech_end from user-role transcript activity, as it synthesizes the response boundaries, so that ON_SPEECH_START and ON_SPEECH_END keep firing. Enclosing capability conditions and §26 levels still apply.", "level": "may"} -->A provider MAY synthesize `on_speech_start`
+configurable gap.<!-- /rfc --> <!-- rfc: {"id": "RK-12.4.1-015", "kind": "behavior", "applies": "§12.4.1 Boundaries are synthesized, the realtime feature's provider contract, a full-duplex provider that emits assistant transcript fragments: the gap exceeds its assistant transcript frame granularity, so that an ordinary pause inside a sentence does not close the response. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->When the provider emits assistant transcript fragments, the gap MUST exceed
+their frame duration so two consecutive fragments can belong to one response.<!-- /rfc --> <!-- rfc: {"id": "RK-12.4.1-017", "kind": "behavior", "applies": "§12.4.1 Boundaries are synthesized, the realtime feature's provider contract, a provider that declares full_duplex: it may synthesize on_speech_start and on_speech_end from user-role transcript activity, as it synthesizes the response boundaries, so that ON_SPEECH_START and ON_SPEECH_END keep firing. Enclosing capability conditions and §26 levels still apply.", "level": "may"} -->A provider MAY synthesize `on_speech_start`
 and `on_speech_end` from user-role transcript activity the same way, so that
 ON_SPEECH_START and ON_SPEECH_END keep firing;<!-- /rfc --> <!-- rfc: {"id": "RK-12.4.1-018", "kind": "behavior", "applies": "§12.4.1 Boundaries are synthesized, the realtime feature, on a provider that declares full_duplex: the channel treats synthesized speech starts and ends as observation, never as the entry to the interruption path (Interruption belongs to the model). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->the channel MUST treat them as
 observation, never as the entry to the interruption path below.<!-- /rfc --> <!-- rfc: {"id": "RK-12.4.1-019", "kind": "behavior", "applies": "§12.4.1 Boundaries are synthesized, the realtime feature, on a provider that declares full_duplex: synthesized boundaries lag the audio they describe by the gap, and a latency metric read from them accounts for that lag. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->Synthesized
@@ -14517,6 +14521,14 @@ last result is in: the rule of Section 12.4, counted per delegation.<!-- /rfc --
 submitted after the session ended is dropped, as for any provider.
 <!-- /rfc -->
 
+<!-- rfc: {"id": "RK-12.4.1-087", "kind": "behavior", "applies": "§12.4.1 Integrator delegation, a realtime voice channel configured with a ReasoningBackend whose provider cannot delegate to it: warn at configuration and keep no transcript for that backend.", "level": "must"} -->
+A provider sets `supports_integrator_delegation` when its configured mode can
+issue an `on_delegation` with target `integrator`. A provider offering only
+hosted delegation leaves it false. If a realtime voice channel is configured
+with a `ReasoningBackend` and this capability is false, the channel MUST warn
+at configuration and MUST NOT collect a delegation transcript for that backend.
+<!-- /rfc -->
+
 <!-- rfc: {"id": "RK-12.4.1-045", "kind": "behavior", "applies": "§12.4.1 Reasoning delegation, integrator backend, the realtime feature's provider contract, a provider that delegates: in the integrator mode it fires on_delegation(session, delegation_id, target) with target = \"integrator\", and the request carries no task text. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 **Reasoning delegation, integrator backend (normative).** In the integrator
 mode the model signals only that it is handing work over: the provider fires
@@ -14538,12 +14550,12 @@ ReasoningBackend (interface)
 ```
 <!-- /rfc -->
 
-<!-- rfc: {"id": "RK-12.4.1-049", "kind": "behavior", "applies": "§12.4.1 Reasoning delegation, integrator backend, the realtime feature, a delegation the provider hands over: the ReasoningRequest the channel hands the backend carries the session, the delegation id (opaque, returned unchanged with every output), the transcript of both roles since the previous request (the whole conversation on the session's first request, which first says; empty unless the provider declares full_duplex), the channel's declared catalogue as tools, the session tools the model is not offered with the refusal each call reads (unavailable, §21.1), execute_tool and execute_tool_call (one call through the gate and handler), report_refusal and report_call, and the session participant's role when the delegation was handed over. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+<!-- rfc: {"id": "RK-12.4.1-049", "kind": "behavior", "applies": "§12.4.1 Reasoning delegation, integrator backend, the realtime feature, a delegation the provider hands over: the ReasoningRequest the channel hands the backend carries the session, the delegation id (opaque, returned unchanged with every output), the available transcript lines from either role since the previous request (the whole conversation on the session's first request, which first says; empty unless the provider declares full_duplex), the channel's declared catalogue as tools, the session tools the model is not offered with the refusal each call reads (unavailable, §21.1), execute_tool and execute_tool_call (one call through the gate and handler), report_refusal and report_call, and the session participant's role when the delegation was handed over. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 ```
 ReasoningRequest
 ├── session: VoiceSession
 ├── delegation_id: string                   # Opaque; returned unchanged with every output
-├── transcript: list<TranscriptLine>        # Both roles, since the previous request;
+├── transcript: list<TranscriptLine>        # Available lines from either role since the previous request;
 │                                           # empty unless the provider declares full_duplex
 ├── first: bool                             # First request of the session: the transcript is the whole conversation
 ├── tools: list<ToolDefinition>             # The channel's declared catalogue, for the backend's model
@@ -14578,9 +14590,9 @@ ReasoningOutput
 ```
 <!-- /rfc -->
 
-<!-- rfc: {"id": "RK-12.4.1-052", "kind": "behavior", "applies": "§12.4.1 Reasoning delegation, integrator backend, the realtime feature, a delegation the provider hands over: the channel hands the backend the transcript recorded since the previous request, user and assistant lines both, the backend's only account of what was asked, where the provider declares full_duplex (under another provider the transcript is empty). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+<!-- rfc: {"id": "RK-12.4.1-052", "kind": "behavior", "applies": "§12.4.1 Reasoning delegation, integrator backend, the realtime feature, a delegation the provider hands over: the channel hands the backend the transcript recorded since the previous request, all available user and assistant lines, the backend's only account of what was asked, where the provider declares full_duplex (under another provider the transcript is empty). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 The channel MUST hand the backend the transcript recorded since the previous
-request, user and assistant lines both, where the provider declares
+request, including all available lines from either speaker, where the provider declares
 `full_duplex` (under another provider the transcript is empty) — the backend
 has no other way to learn what was asked — <!-- /rfc --><!-- rfc: {"id": "RK-12.4.1-053", "kind": "behavior", "applies": "§12.4.1 Reasoning delegation, integrator backend, the realtime feature, a delegation the provider hands over: the channel returns every output of the backend through submit_delegation_output(session, delegation_id, text, spoken) as it arrives, so that a backend working in steps can tell the user what it learned on the way. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->and MUST return every output through
 `submit_delegation_output(session, delegation_id, text, spoken)` as it

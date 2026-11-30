@@ -36,7 +36,7 @@ proof: a scenario can cite a unit without covering all of it.
 | [§9 Hook System](section-9.md) | 350 | 343 | 3 | 4 | 0 | 333 | 1343 | 0 | 0 | 0 | 0 | 0 |
 | [§10 Processing Pipelines](section-10.md) | 652 | 631 | 7 | 14 | 0 | 592 | 2278 | 0 | 0 | 0 | 0 | 0 |
 | [§11 Identity Resolution](section-11.md) | 110 | 108 | 2 | 0 | 0 | 102 | 392 | 0 | 0 | 0 | 0 | 0 |
-| [§12 Voice and Realtime Media](section-12.md) | 1299 | 1185 | 73 | 38 | 3 | 855 | 1144 | 0 | 1 | 2 | 0 | 0 |
+| [§12 Voice and Realtime Media](section-12.md) | 1300 | 1186 | 73 | 38 | 3 | 856 | 1145 | 0 | 1 | 2 | 0 | 0 |
 | [§13 Resilience and Error Handling](section-13.md) | 97 | 88 | 7 | 2 | 0 | 87 | 290 | 0 | 0 | 0 | 2 | 0 |
 | [§14 Storage Interface](section-14.md) | 117 | 114 | 1 | 2 | 0 | 107 | 191 | 0 | 0 | 0 | 0 | 0 |
 | [§15 Observability](section-15.md) | 71 | 58 | 11 | 1 | 1 | 54 | 80 | 0 | 0 | 0 | 1 | 2 |

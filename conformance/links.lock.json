@@ -6295,6 +6295,9 @@
     "RK-12.4-128": {
       "realtime/the-caller-s-audio-reaches-the-provider-and-the-provider-s-reaches-the-transport": "a0edacf304335864b98541381b542f48a8c0384d5a1312112469a951d67f129e"
     },
+    "RK-12.4.1-011": {
+      "realtime/a-full-duplex-call-can-use-audio-alone": "e1d6d197499588ca3d760c63f525b5bc8dfee1141fdb46e5ad998413697cdc5b"
+    },
     "RK-12.4.1-013": {
       "realtime/a-backend-may-delegate-a-task": "d56e5210316b5f3b494e34f63752c2afe75fa95cfd1b784bab24f3047911dcd3"
     },
@@ -6345,13 +6348,13 @@
       "realtime/an-integrator-delegation-is-answered-by-the-channel-s-backend": "510007d5953011f592a399a20508e82cea9ac62d69a6d1ae2c9ec08e4c62a7a1"
     },
     "RK-12.4.1-049": {
-      "realtime/a-backend-s-request-carries-its-session-and-the-transcript-since-the-last": "6c94f62e9221084b86ef77254cbd3415934193370648ac581839c0092f6cbcdf"
+      "realtime/a-backend-s-request-carries-its-session-and-the-transcript-since-the-last": "d75b9fbcee1b6481de6438540081f4ac2baaa1f585aee1c4ba882f4caca53553"
     },
     "RK-12.4.1-050": {
       "realtime/a-backend-reads-each-call-s-outcome": "5fb04ae312c2c34f74ebdccc74f0f2c843974913b101f045d0ae85a80ba2b6b6"
     },
     "RK-12.4.1-052": {
-      "realtime/a-backend-s-request-carries-its-session-and-the-transcript-since-the-last": "fcb0d8fa42737701576cafa195edd05ec9faf172d5799482484a04f09ecaa614"
+      "realtime/a-backend-s-request-carries-its-session-and-the-transcript-since-the-last": "480c04649ee0a934753d827a6a67bea9d98b64177b34e3e33b57c43c26318ac3"
     },
     "RK-12.4.1-053": {
       "realtime/each-backend-output-reaches-the-provider-as-it-arrives": "9c199922830d4fde16a47159e05f8552a7d6a9c38395d79792c1452f7ea36e24"
