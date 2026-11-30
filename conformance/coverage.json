@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "bb9ae45c5d4c3626085f23300bc4f58f418b0826d6f039fe66e1b95620e24685",
-  "corpus_sha256": "a6fd3adfe0c616be24fafee9daf3ba2395ad7e4519cd5b20949224534ffdb992",
+  "corpus_sha256": "816ef2ddfa168152fbca356d8c73a20cf50518a76a5c15226e0ad9d306708064",
   "python_commit": "abe0d8f0d41e5b6d884273d8da9260d1a08795a0",
-  "scenario_count": 4659,
+  "scenario_count": 4661,
   "sections": [
     {
       "section": "0",
@@ -792,6 +792,7 @@
         "transcoding/a-file-a-media-channel-does-not-take-reaches-it-as-its-text",
         "transcoding/a-media-channel-with-no-limit-takes-every-file-as-it-is",
         "transcoding/rich-text-reaches-a-text-channel-as-its-plain-text",
+        "transports/a-messenger-channel-declares-its-type-media-types-and-capabilities",
         "transports/a-platform-channel-declares-its-row-of-the-reference-capabilities",
         "transports/a-platform-channel-declares-its-type-category-direction-and-media-types",
         "transports/a-platform-channel-declares-its-type-s-default-capabilities",
@@ -989,6 +990,7 @@
         "tasks/a-failed-background-preparation-keeps-its-child-and-reports-no-task",
         "tasks/a-failed-inline-preparation-keeps-its-child-and-reports-no-task",
         "tools/a-room-the-agent-joins-again-replays-no-tool-image",
+        "transports/a-messenger-channel-declares-its-type-media-types-and-capabilities",
         "transports/a-platform-channel-declares-its-row-of-the-reference-capabilities",
         "transports/a-platform-channel-declares-its-type-category-direction-and-media-types",
         "transports/a-platform-channel-declares-its-type-s-default-capabilities",
@@ -1033,6 +1035,7 @@
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
+        "transports/a-messenger-channel-declares-its-type-media-types-and-capabilities",
         "transports/a-platform-channel-declares-its-row-of-the-reference-capabilities",
         "transports/a-platform-channel-declares-its-type-s-default-capabilities",
         "transports/an-email-channel-declares-its-type-media-types-and-capabilities",
@@ -2678,6 +2681,7 @@
         "tools/the-generation-reads-the-effort-a-hook-left",
         "tools/the-generation-reads-the-reasoning-settings-a-hook-left",
         "transports/a-channel-with-no-sender-or-subject-hands-its-provider-none",
+        "transports/a-messenger-channel-hands-its-provider-the-event-and-the-recipient",
         "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient",
         "transports/an-email-channel-hands-its-provider-the-event-the-recipient-the-sender-and-the-subject",
         "transports/an-email-channel-with-no-sender-or-subject-hands-its-provider-none",
@@ -5351,6 +5355,7 @@
         "transcoding/a-long-text-is-cut-with-a-marker",
         "transcoding/a-template-reaches-a-text-channel-as-its-body",
         "transcoding/rich-text-reaches-a-text-channel-as-its-plain-text",
+        "transports/a-messenger-channel-hands-its-provider-the-event-and-the-recipient",
         "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient",
         "transports/an-email-channel-hands-its-provider-the-event-the-recipient-the-sender-and-the-subject",
         "transports/an-email-channel-with-no-sender-or-subject-hands-its-provider-none",
@@ -12795,6 +12800,8 @@
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
+        "transports/a-messenger-channel-declares-its-type-media-types-and-capabilities",
+        "transports/a-messenger-channel-hands-its-provider-the-event-and-the-recipient",
         "transports/a-platform-channel-declares-its-type-category-direction-and-media-types",
         "transports/a-platform-channel-declares-its-type-s-default-capabilities",
         "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient"
