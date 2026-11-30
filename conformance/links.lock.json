@@ -25668,10 +25668,12 @@
       "routing/each-channel-type-writes-its-addresses-in-its-own-form-under-its-own-keys": "c95ade9e30a6eb30faa6964a704ab4fcf78fe726d0963dee7ea2aeaf6cca4191"
     },
     "RK-A.7-002": {
-      "transports/a-platform-channel-declares-its-type-category-direction-and-media-types": "51be9a26b33191fe0e190376f04e33d5a77d8cbe1deec371cbf6571d8158e9c3"
+      "transports/a-platform-channel-declares-its-type-category-direction-and-media-types": "51be9a26b33191fe0e190376f04e33d5a77d8cbe1deec371cbf6571d8158e9c3",
+      "transports/an-rcs-channel-declares-its-type-media-types-and-capabilities": "51be9a26b33191fe0e190376f04e33d5a77d8cbe1deec371cbf6571d8158e9c3"
     },
     "RK-A.7-003": {
-      "transports/a-platform-channel-declares-its-type-s-default-capabilities": "eabe3efbdd1fb418e70ba9cae738283596d2470b8666a7cf4eacb621da7c4800"
+      "transports/a-platform-channel-declares-its-type-s-default-capabilities": "eabe3efbdd1fb418e70ba9cae738283596d2470b8666a7cf4eacb621da7c4800",
+      "transports/an-rcs-channel-declares-its-type-media-types-and-capabilities": "eabe3efbdd1fb418e70ba9cae738283596d2470b8666a7cf4eacb621da7c4800"
     },
     "RK-A.7-004": {
       "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient": "24ecafa058b22438091b254737d8aeb18262bada1120fb91893f9638009e7229",
