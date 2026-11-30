@@ -25487,18 +25487,21 @@
       "video/a-vision-result-rides-the-turn-of-the-room-s-agent": "51b6fd9324c6db57664f5906d32b7a1bfb4b414960c3aa4322ee2ec1549cd07c"
     },
     "RK-A.13-002": {
-      "transports/a-platform-channel-declares-its-type-category-direction-and-media-types": "4ce088c39b0eb066e08776ece966c65a0e0ca8d3157f47baef2c0802af31075a"
+      "transports/a-platform-channel-declares-its-type-category-direction-and-media-types": "4ce088c39b0eb066e08776ece966c65a0e0ca8d3157f47baef2c0802af31075a",
+      "transports/the-appendix-a-13-channel-declares-its-default-capabilities": "4ce088c39b0eb066e08776ece966c65a0e0ca8d3157f47baef2c0802af31075a"
     },
     "RK-A.13-003": {
       "transports/the-appendix-a-13-channel-declares-its-default-capabilities": "a0ab8d2f2120fdac2812243db9657b138f5a1f5ad65d2f930cf098c62e018b69"
     },
     "RK-A.13-004": {
-      "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient": "127eda9db56ec64ee3cc2308e198a8d878bf301038f5fb3087b4b25d00441b9a"
+      "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient": "127eda9db56ec64ee3cc2308e198a8d878bf301038f5fb3087b4b25d00441b9a",
+      "transports/a-telegram-channel-hands-its-provider-the-event-and-the-chat": "127eda9db56ec64ee3cc2308e198a8d878bf301038f5fb3087b4b25d00441b9a"
     },
     "RK-A.13-005": {
       "routing/a-chat-id-written-as-an-integer-is-recorded-as-a-string": "5d0257652dfeb944343ebbe52296d814820315bdab47e0e7ebc60f7e8843d396",
       "routing/a-chat-message-without-its-chat-has-no-address": "5d0257652dfeb944343ebbe52296d814820315bdab47e0e7ebc60f7e8843d396",
-      "routing/each-channel-type-writes-its-addresses-in-its-own-form-under-its-own-keys": "5d0257652dfeb944343ebbe52296d814820315bdab47e0e7ebc60f7e8843d396"
+      "routing/each-channel-type-writes-its-addresses-in-its-own-form-under-its-own-keys": "5d0257652dfeb944343ebbe52296d814820315bdab47e0e7ebc60f7e8843d396",
+      "transports/a-telegram-channel-hands-its-provider-the-event-and-the-chat": "5d0257652dfeb944343ebbe52296d814820315bdab47e0e7ebc60f7e8843d396"
     },
     "RK-A.13-006": {
       "routing/a-chat-id-written-as-an-integer-is-recorded-as-a-string": "3021172583608e355a88e330d5b84f97fc2cd56231b6086292b3d079728e1d73",

@@ -159,9 +159,10 @@ which a scenario reaches by giving such a frontmatter (Local skills in a
 registry session). `transport_provider` requires the
 implementation's own channels of the platform types (§6.3, Appendix A),
 built by their factories over the implementation's public mock providers
-(Setup, `platform`): roomkit's; roomkit-rs's for the email, SMS, RCS and
-Messenger channels only (Appendix A.2, A.1, A.7, A.5), its runner listing
-the scenarios of the other platform types as known failures. `websocket_channel` requires the
+(Setup, `platform`): roomkit's; roomkit-rs's for the email, SMS, RCS,
+Messenger and Telegram channels only (Appendix A.2, A.1, A.7, A.5, A.13),
+its runner listing the scenarios of the other platform types as known
+failures. `websocket_channel` requires the
 implementation's WebSocket channel and its connection registry (Appendix
 A.8, §17.2), which a setup's `websocket` channel is, and the calls that
 register, subscribe, unsubscribe and unregister its connections (Calls,
