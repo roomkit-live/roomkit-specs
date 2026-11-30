@@ -13020,6 +13020,10 @@
     "RK-21.5-020": {
       "eviction/an-image-the-end-row-leaves-out-still-reaches-the-model": "1a6e02f3998c33bcb56fcd839de629de7c447df1416f150a82c2937e9b3e7e85"
     },
+    "RK-21.5-021": {
+      "acp/tools-end-text-bounded": "7abade30b13d94dfea01e0361a022d304b698bf72d696f6c738eeedbd0eca1af",
+      "acp/tools-failed-end-text-bounded": "7abade30b13d94dfea01e0361a022d304b698bf72d696f6c738eeedbd0eca1af"
+    },
     "RK-21.6-002": {
       "executors/a-turn-apart-silent-while-its-tool-runs-past-the-heartbeat-timeout-is-kept": "f44e9c9ce98eed4e4e4dd68fd38206036bdbff9c538bd1b94bace62ab479728b",
       "inputs/a-bound-named-for-a-person-s-tool-still-cuts-its-call": "f44e9c9ce98eed4e4e4dd68fd38206036bdbff9c538bd1b94bace62ab479728b",
@@ -26030,6 +26034,7 @@
       "acp/tools-completed-segments": "62b856407f6fab5346ca21870e52ae828ea41fb0c889d06cca9baefc0270a636",
       "acp/tools-display-result-fallback": "62b856407f6fab5346ca21870e52ae828ea41fb0c889d06cca9baefc0270a636",
       "acp/tools-end-text-bounded": "62b856407f6fab5346ca21870e52ae828ea41fb0c889d06cca9baefc0270a636",
+      "acp/tools-failed-end-text-bounded": "62b856407f6fab5346ca21870e52ae828ea41fb0c889d06cca9baefc0270a636",
       "acp/tools-failed-result": "62b856407f6fab5346ca21870e52ae828ea41fb0c889d06cca9baefc0270a636",
       "acp/tools-interleaved-identifiers": "62b856407f6fab5346ca21870e52ae828ea41fb0c889d06cca9baefc0270a636",
       "acp/tools-terminal-start-duplicates": "62b856407f6fab5346ca21870e52ae828ea41fb0c889d06cca9baefc0270a636",
@@ -26132,6 +26137,11 @@
     },
     "RK-A.9.1-043": {
       "acp/a-message-is-prompted-and-the-agents-text-answers-it": "dd4f5806ef1c3993fd8f5995e2bfc2bfaaac64f95851b43ab6f3cca7e21f92b6"
+    },
+    "RK-A.9.1-044": {
+      "acp/tools-display-result-fallback": "57a026cea486a76d66c6a4c6aac81c9f42b26d0336def5fd310e4828a1d3633f",
+      "acp/tools-end-text-bounded": "57a026cea486a76d66c6a4c6aac81c9f42b26d0336def5fd310e4828a1d3633f",
+      "acp/tools-failed-end-text-bounded": "57a026cea486a76d66c6a4c6aac81c9f42b26d0336def5fd310e4828a1d3633f"
     }
   }
 }

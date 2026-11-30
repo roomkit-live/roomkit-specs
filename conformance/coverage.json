@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "bb9ae45c5d4c3626085f23300bc4f58f418b0826d6f039fe66e1b95620e24685",
-  "corpus_sha256": "b2f19e9d4821d5c95dac0afef8a71955583f6e0fe35892b648db04239529c959",
+  "rfc_sha256": "3cb10b45c8b297d6832fe211492c3bf7df4435d0dafb2088db06c5eb8e3ff90f",
+  "corpus_sha256": "cc996e1cc937c9cb7f26d75ff4b74a81839823543aa7c3db75edd363b034f590",
   "python_commit": "abe0d8f0d41e5b6d884273d8da9260d1a08795a0",
-  "scenario_count": 4662,
+  "scenario_count": 4663,
   "sections": [
     {
       "section": "0",
@@ -11287,14 +11287,15 @@
       "section": "21.5",
       "title": "Large Tool Results",
       "review": "normative",
-      "requirements": 19,
+      "requirements": 20,
       "mapping": {
-        "unmapped": 19
+        "unmapped": 20
       },
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "acp/tools-end-text-bounded",
+        "acp/tools-failed-end-text-bounded",
         "ai-external-handler/read-stored-result-stays-local-non-streaming",
         "ai-external-handler/read-stored-result-stays-local-streaming",
         "conference/a-conference-tool-result-is-bounded-as-a-realtime-one",
@@ -12995,10 +12996,10 @@
       "section": "A.9.1",
       "title": "ACP Agent Channel",
       "review": "normative",
-      "requirements": 42,
+      "requirements": 43,
       "mapping": {
         "mapped_partial": 3,
-        "unmapped": 39
+        "unmapped": 40
       },
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
@@ -13101,6 +13102,7 @@
         "acp/tools-display-result-fallback",
         "acp/tools-end-text-bounded",
         "acp/tools-error-closes-pending",
+        "acp/tools-failed-end-text-bounded",
         "acp/tools-failed-report-chain",
         "acp/tools-failed-result",
         "acp/tools-interleaved-identifiers",
@@ -43574,6 +43576,12 @@
       "links": []
     },
     {
+      "id": "RK-21.5-021",
+      "section": "21.5",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
       "id": "RK-21.6-002",
       "section": "21.6",
       "mapping": "unmapped",
@@ -48221,6 +48229,12 @@
     },
     {
       "id": "RK-A.9.1-042",
+      "section": "A.9.1",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-A.9.1-044",
       "section": "A.9.1",
       "mapping": "unmapped",
       "links": []

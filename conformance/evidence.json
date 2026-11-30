@@ -20657,7 +20657,7 @@
       "clause_sha256": "62b856407f6fab5346ca21870e52ae828ea41fb0c889d06cca9baefc0270a636",
       "coverage": "partial",
       "tests": [],
-      "review": "Full independent review read Python source tests, scenarios, RFC and Rust. Missing tool output first failed on Rust, then passed after the port. Review additionally reproduced unbounded binary rows/errors and a stale hook room context; fixes have separate red/green evidence. Final gate and receipt status is recorded separately, not inferred from this review statement. Reread 2026-11-30 for acp/tools-display-result-fallback after an ACP end row kept its display once: the timeline assertion now checks the row's null result beside its display copy, and the publication and response assertions, which still read the display as the result, are unchanged."
+      "review": "Full independent review read Python source tests, scenarios, RFC and Rust. Missing tool output first failed on Rust, then passed after the port. Review additionally reproduced unbounded binary rows/errors and a stale hook room context; fixes have separate red/green evidence. Final gate and receipt status is recorded separately, not inferred from this review statement. Reread 2026-11-30 for acp/tools-display-result-fallback after an ACP end row kept its display once: the timeline assertion now checks the row's null result beside its display copy; the publication assertion, whose end still reads the display as the result, and the response assertion are unchanged."
     },
     {
       "id": "acp-external-tool-report-chain",
