@@ -1335,9 +1335,9 @@
     },
     {
       "section": "21.2",
-      "sha256": "65b0414a1e94e0003bbb7da665db1ad8b546754c0b2111e2c82fbd4ebfa67192",
+      "sha256": "e871478a6744235423e92a0ad004bc948eebe028338f9da77b5033e5fc746154",
       "classification": "normative",
-      "review": "The MCP support recommendation, provider interface, connection lifecycle, configuration, alias routing, bounded discovery, schema checks, server instructions, host requests and rendering of results have separate units. Prompt-composing text, realtime and conference paths retain their own conditions. RK-21.2-056 (RMK-664): the revision negotiation, discovery first and the handshake as its fallback, the protocol option, with the protocol _meta, headers and x-mcp-header rules of a 2026-07-28 connection. RK-21.2-057 (RMK-664): the host's trace context on a request, only when the provider propagates it."
+      "review": "The MCP support recommendation, provider interface, connection lifecycle, configuration, alias routing, bounded discovery, schema checks, server instructions, host requests and rendering of results have separate units. Prompt-composing text, realtime and conference paths retain their own conditions. RK-21.2-056 (RMK-664): the revision negotiation, discovery first and the handshake as its fallback, the protocol option, with the protocol _meta, headers and x-mcp-header rules of a 2026-07-28 connection. RK-21.2-057 (RMK-664): the host's trace context on a request, only when the provider propagates it. RK-21.2-058 (RMK-2298): a tool listed for its MCP App alone stays out of the model's tools and the handler, kept in the metadata and called by the host. RK-21.2-059 (RMK-2298): the client extensions a host declares, as given, refused at construction when they cannot be declared."
     },
     {
       "section": "21.3",

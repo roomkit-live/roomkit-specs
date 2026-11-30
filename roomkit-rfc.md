@@ -22969,9 +22969,11 @@ MCPToolProvider
 ├── connect_timeout: seconds = 60           # negotiation and listing, a command's start too
 ├── protocol: "auto" | "legacy" = "auto"    # How the connection agrees on the MCP revision
 ├── propagate_trace_context: bool = false   # Carry the kit's current span on each request
+├── client_extensions: map<string, object> | null # Extensions the client declares to the server
 ├── discover: bool = true                   # List the server's tools when connecting
 ├── label: string | null                    # The host's name for the server: the <server> of an MCP alias
 ├── tools() → list<ToolDefinition>          # Discover available tools
+├── tool_meta() → map<string, object>       # Each kept listed tool's _meta
 ├── call(name, arguments) → string          # Execute a tool
 ├── server_extensions → map<string, object> # Extensions the server declared
 ├── instructions → string | null           # What the server published for the model
@@ -23031,6 +23033,20 @@ header, or exceeds the bounds of the reference implementation (32 headers,
 8192 bytes a value).
 
 <!-- /rfc -->
+<!-- rfc: {"id": "RK-21.2-059", "kind": "behavior", "applies": "Declaring the host's client extensions, as given, in the capabilities the client gives the server, and refusing at construction an extension that cannot be declared.", "level": "must"} -->
+A provider given `client_extensions` declares each, by identifier and with its
+settings, in the capabilities its client gives the server: the handshake's
+and, on a 2026-07-28 connection, those every request carries; without it the
+client declares none. A host that renders MCP Apps declares
+`io.modelcontextprotocol/ui` with the `mimeTypes` it renders, which a server
+reads before it offers a tool with a view. The provider sends the declaration
+and does nothing else for it. A provider MUST be refused at construction when
+an identifier is not one or more labels joined by `.` (each a letter, then
+letters, digits or `-`, ending with a letter or digit), a `/` and a name
+(letters, digits, `.`, `_` or `-`, starting and ending with a letter or
+digit), the grammar of SEP-2133, or when its settings are not a JSON object.
+
+<!-- /rfc -->
 <!-- rfc: {"id": "RK-21.2-012", "kind": "behavior", "applies": "Validating a host-assigned server label and keeping the provider's identity independent of handshake metadata.", "level": "must"} -->
 `label` is the host's name for the server, never the name the server gives
 itself: an identifier (letters, digits, `_`, `.`, `-`, at most 64 characters)
@@ -23068,7 +23084,16 @@ characters at a word, leaves out a tool whose name is past 128 characters or
 whose parameters' schema, serialized, is past 32 KiB, and keeps 512 tools of a
 listing at most, each with a warning naming the server. <!-- /rfc --><!-- rfc: {"id": "RK-21.2-026", "kind": "behavior", "applies": "The first of duplicate discovered tool names wins and the others are reported.", "level": "must"} -->A name the listing
 gives twice keeps its first definition, the others left out with a warning
-(Section 21.1, One tool per name). <!-- /rfc --><!-- rfc: {"id": "RK-21.2-027", "kind": "behavior", "applies": "Ending a stalled, repeated or over-bound page sequence with a server warning.", "level": "must"} -->A listing that pages on without bringing anything new (an empty
+(Section 21.1, One tool per name). <!-- /rfc --><!-- rfc: {"id": "RK-21.2-058", "kind": "behavior", "applies": "A tool listed for its MCP App alone (a _meta.ui.visibility naming no model) is left out of the model's tools and every tool handler of the provider, kept in tool_meta under the same bounds and called by the host.", "level": "must"} -->A tool
+listed with a `_meta.ui.visibility` (MCP Apps) that is a list naming no
+`"model"` is its app's alone: it MUST NOT be among `tools()` nor served by any
+tool handler of the provider, one that forwards the names it never listed
+included, while `tool_meta()` keeps it and a `call` from the host reaches it,
+so the host can relay the app's calls once it has checked that the visibility
+names `"app"`. It is kept, or left out, as any other listed tool: the filter,
+the bounds and the one definition per name hold for it, and it counts among
+the tools a listing keeps. A tool with no visibility, or with one that is no
+list, has MCP Apps' default, `["model", "app"]`. <!-- /rfc --><!-- rfc: {"id": "RK-21.2-027", "kind": "behavior", "applies": "Ending a stalled, repeated or over-bound page sequence with a server warning.", "level": "must"} -->A listing that pages on without bringing anything new (an empty
 page that still carries a cursor, a cursor handed out twice) or past a bound
 of pages ends there, with a warning naming the server: a server that pages
 forever MUST NOT hold the connection open. <!-- /rfc --><!-- rfc: {"id": "RK-21.2-028", "kind": "behavior", "applies": "Connecting without discovery leaves the tool list empty and skips per-call result validation.", "level": "must"} -->With `discover` false it connects

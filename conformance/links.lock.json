@@ -12387,20 +12387,20 @@
       "mcp/a-tool-listed-twice-is-declared-once": "7b6045fe2924195a498848b0c3305e4c2de44432866d22cf3f3545522e592899"
     },
     "RK-21.2-004": {
-      "mcp-construction/direct-sse-discovery-empty-headers": "0a3e6019cf9427cf81afe458f2a9f577780aba0910c02af42e9ef617356d1cd6",
-      "mcp-construction/from-url-sse-discovery-empty-headers": "0a3e6019cf9427cf81afe458f2a9f577780aba0910c02af42e9ef617356d1cd6",
-      "mcp-construction/from-url-sse-requests-given-no-time-send-nothing": "0a3e6019cf9427cf81afe458f2a9f577780aba0910c02af42e9ef617356d1cd6",
-      "mcp-construction/from-url-sse-requests-given-up-are-cancelled": "0a3e6019cf9427cf81afe458f2a9f577780aba0910c02af42e9ef617356d1cd6",
-      "mcp-host/handshake-copies": "0a3e6019cf9427cf81afe458f2a9f577780aba0910c02af42e9ef617356d1cd6",
-      "mcp-host/listing-metadata": "0a3e6019cf9427cf81afe458f2a9f577780aba0910c02af42e9ef617356d1cd6",
-      "mcp-host/raw-results-json": "0a3e6019cf9427cf81afe458f2a9f577780aba0910c02af42e9ef617356d1cd6",
-      "mcp-host/raw-results-sse": "0a3e6019cf9427cf81afe458f2a9f577780aba0910c02af42e9ef617356d1cd6",
-      "mcp-host/requests-given-no-time-send-nothing": "0a3e6019cf9427cf81afe458f2a9f577780aba0910c02af42e9ef617356d1cd6",
-      "mcp-host/resource-results-json": "0a3e6019cf9427cf81afe458f2a9f577780aba0910c02af42e9ef617356d1cd6",
-      "mcp-host/resource-results-sse": "0a3e6019cf9427cf81afe458f2a9f577780aba0910c02af42e9ef617356d1cd6",
-      "mcp-host/tool-dictionaries-json": "0a3e6019cf9427cf81afe458f2a9f577780aba0910c02af42e9ef617356d1cd6",
-      "mcp-host/tool-dictionaries-sse": "0a3e6019cf9427cf81afe458f2a9f577780aba0910c02af42e9ef617356d1cd6",
-      "mcp-host/tool-dictionaries-without-discovery": "0a3e6019cf9427cf81afe458f2a9f577780aba0910c02af42e9ef617356d1cd6"
+      "mcp-construction/direct-sse-discovery-empty-headers": "eff329e21252dd06feb4ccbf0db6b3abe5c2be6f02a5af725ad6f5bcfeccf363",
+      "mcp-construction/from-url-sse-discovery-empty-headers": "eff329e21252dd06feb4ccbf0db6b3abe5c2be6f02a5af725ad6f5bcfeccf363",
+      "mcp-construction/from-url-sse-requests-given-no-time-send-nothing": "eff329e21252dd06feb4ccbf0db6b3abe5c2be6f02a5af725ad6f5bcfeccf363",
+      "mcp-construction/from-url-sse-requests-given-up-are-cancelled": "eff329e21252dd06feb4ccbf0db6b3abe5c2be6f02a5af725ad6f5bcfeccf363",
+      "mcp-host/handshake-copies": "eff329e21252dd06feb4ccbf0db6b3abe5c2be6f02a5af725ad6f5bcfeccf363",
+      "mcp-host/listing-metadata": "eff329e21252dd06feb4ccbf0db6b3abe5c2be6f02a5af725ad6f5bcfeccf363",
+      "mcp-host/raw-results-json": "eff329e21252dd06feb4ccbf0db6b3abe5c2be6f02a5af725ad6f5bcfeccf363",
+      "mcp-host/raw-results-sse": "eff329e21252dd06feb4ccbf0db6b3abe5c2be6f02a5af725ad6f5bcfeccf363",
+      "mcp-host/requests-given-no-time-send-nothing": "eff329e21252dd06feb4ccbf0db6b3abe5c2be6f02a5af725ad6f5bcfeccf363",
+      "mcp-host/resource-results-json": "eff329e21252dd06feb4ccbf0db6b3abe5c2be6f02a5af725ad6f5bcfeccf363",
+      "mcp-host/resource-results-sse": "eff329e21252dd06feb4ccbf0db6b3abe5c2be6f02a5af725ad6f5bcfeccf363",
+      "mcp-host/tool-dictionaries-json": "eff329e21252dd06feb4ccbf0db6b3abe5c2be6f02a5af725ad6f5bcfeccf363",
+      "mcp-host/tool-dictionaries-sse": "eff329e21252dd06feb4ccbf0db6b3abe5c2be6f02a5af725ad6f5bcfeccf363",
+      "mcp-host/tool-dictionaries-without-discovery": "eff329e21252dd06feb4ccbf0db6b3abe5c2be6f02a5af725ad6f5bcfeccf363"
     },
     "RK-21.2-005": {
       "mcp/a-command-s-server-starts-on-connect-with-its-arguments-as-a-list-and-stops-on-disconnect": "2e881815e64b2c8ace48bc004e46a51f1287e1b6bbfea148a7740578bf761b8c"
@@ -12650,6 +12650,13 @@
     "RK-21.2-057": {
       "mcp/a-request-carries-no-trace-context-the-kit-s-telemetry-does-not-give": "643f7388fb5e4d975ad9505c5e5868922ef25821bcfa4d8ba5f38d335320de41",
       "mcp/a-request-carries-the-kit-s-current-span-as-its-telemetry-names-it": "643f7388fb5e4d975ad9505c5e5868922ef25821bcfa4d8ba5f38d335320de41"
+    },
+    "RK-21.2-058": {
+      "mcp-host/a-tool-for-its-app-alone-is-not-offered-to-the-model": "2a7b42e957be5b891c3ba52548c766b9a4afb53afc66019421f5c70d408abd5b"
+    },
+    "RK-21.2-059": {
+      "mcp-host/a-host-declares-the-client-extensions-it-handles": "388d3fe5b72c266162d1062562f49bc097d81d03271f6629bc48eaea2c9abc3f",
+      "mcp-host/an-extension-the-client-cannot-declare-is-refused-at-construction": "388d3fe5b72c266162d1062562f49bc097d81d03271f6629bc48eaea2c9abc3f"
     },
     "RK-21.3-004": {
       "steering/a-cancel-aborts-a-generation-its-provider-holds": "d945d22457d5d6f02dfd0ec6ba46c83f2baa8f94e24f0400ed35c9ce5833b173"

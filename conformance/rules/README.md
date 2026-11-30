@@ -45,7 +45,7 @@ proof: a scenario can cite a unit without covering all of it.
 | [§18 Design Principles](section-18.md) | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [§19 Multi-Agent Orchestration](section-19.md) | 569 | 562 | 3 | 3 | 1 | 552 | 1998 | 0 | 0 | 0 | 0 | 0 |
 | [§20 Memory System](section-20.md) | 63 | 62 | 0 | 1 | 0 | 60 | 246 | 0 | 0 | 0 | 0 | 0 |
-| [§21 Tool Access Control](section-21.md) | 216 | 201 | 13 | 2 | 0 | 196 | 974 | 0 | 0 | 0 | 4 | 1 |
+| [§21 Tool Access Control](section-21.md) | 218 | 203 | 13 | 2 | 0 | 198 | 977 | 0 | 0 | 0 | 4 | 1 |
 | [§22 Delivery Strategies](section-22.md) | 144 | 130 | 5 | 8 | 1 | 123 | 327 | 0 | 0 | 0 | 0 | 1 |
 | [§23 Task Delegation](section-23.md) | 207 | 205 | 1 | 0 | 1 | 199 | 628 | 0 | 0 | 0 | 0 | 0 |
 | [§24 Skills Framework](section-24.md) | 184 | 174 | 3 | 6 | 1 | 170 | 803 | 0 | 0 | 0 | 0 | 0 |
