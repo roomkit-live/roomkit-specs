@@ -247,7 +247,7 @@ See [requirements.json](requirements.json) for exact clauses and applicability,
 | §21.1 ToolPolicy | normative | 69 | 66 | 3 | 0 | 271 | 0 | 0 | 0 | 0 |
 | §21.2 MCP Tool Provider | normative | 55 | 53 | 2 | 0 | 91 | 0 | 0 | 4 | 1 |
 | §21.3 AI Steering Directives | normative | 15 | 15 | 0 | 0 | 35 | 0 | 0 | 0 | 0 |
-| §21.4 Tool Call Context | normative | 42 | 39 | 3 | 0 | 137 | 0 | 0 | 1 | 0 |
+| §21.4 Tool Call Context | normative | 42 | 39 | 3 | 0 | 137 | 0 | 0 | 0 | 0 |
 | §21.5 Large Tool Results | normative | 19 | 19 | 0 | 0 | 35 | 0 | 0 | 0 | 0 |
 | §21.6 Tool Call Timeout | normative | 16 | 16 | 0 | 0 | 30 | 0 | 0 | 0 | 0 |
 | §22 Delivery Strategies | normative | 1 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
@@ -333,7 +333,6 @@ Units [gaps.json](gaps.json) lists: a scenario can test each, and none cites it 
 | RK-21.2-049 | §21.2 | step | RMK-1918 | Expose structured MCP handler response content to a vision-capable model for each accepted image format. |
 | RK-21.2-050 | §21.2 | step | RMK-1918 | Supply binary MCP handler content and inspect the short model-visible replacement for an unsupported or undecodable part. |
 | RK-21.2-052 | §21.2 | step | RMK-1918 | Supply MCP handler image results to a model and inspect the bounded result for that call. |
-| RK-21.4-006 | §21.4 | step | RMK-1918 | Supply a native non-JSON result value through a scripted handler, then inspect both the model-safe result and normal turn completion. |
 | RK-22.1-103 | §22.1 | phase6 | RMK-1917 | step: several realtime sessions per channel and across rooms: assert the IDs of sessions actually injected in a proactive real-time delivery, including more than one destination. |
 
 ## Recorded executions

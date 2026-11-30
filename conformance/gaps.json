@@ -76,11 +76,6 @@
       "card": "RMK-1918",
       "note": "Supply MCP handler image results to a model and inspect the bounded result for that call."
     },
-    "RK-21.4-006": {
-      "class": "step",
-      "card": "RMK-1918",
-      "note": "Supply a native non-JSON result value through a scripted handler, then inspect both the model-safe result and normal turn completion."
-    },
     "RK-22.1-103": {
       "class": "phase6",
       "card": "RMK-1917",

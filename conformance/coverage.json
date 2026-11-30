@@ -11130,9 +11130,7 @@
         "mapped_partial": 3,
         "unmapped": 39
       },
-      "decided_gaps": {
-        "step": 1
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "conference/a-bare-name-runs-only-on-the-server-the-conference-s-policy-admits",
@@ -46448,12 +46446,7 @@
       "id": "RK-21.4-006",
       "section": "21.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "step",
-        "card": "RMK-1918",
-        "note": "Supply a native non-JSON result value through a scripted handler, then inspect both the model-safe result and normal turn completion."
-      }
+      "links": []
     },
     {
       "id": "RK-21.4-007",
