@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "c0d7e1cb12fa6d00b9681fc61b8f68a51a7e359f4a3517a2fe0051521c133328",
-  "corpus_sha256": "ef5809c64bba8609edff0673ac9f52e799282c01155c159df29336570b1a97ac",
+  "corpus_sha256": "6b3ccf9ede712e13e5ce2c071339afd13c7ba45b2cd17f8fbc2207f3ced47c8b",
   "python_commit": "abe0d8f0d41e5b6d884273d8da9260d1a08795a0",
-  "scenario_count": 4652,
+  "scenario_count": 4655,
   "sections": [
     {
       "section": "0",
@@ -796,6 +796,7 @@
         "transports/a-platform-channel-declares-its-type-category-direction-and-media-types",
         "transports/a-platform-channel-declares-its-type-s-default-capabilities",
         "transports/an-email-channel-declares-its-type-media-types-and-capabilities",
+        "transports/an-sms-channel-declares-its-type-media-types-and-capabilities",
         "transports/the-appendix-a-13-channel-declares-its-default-capabilities",
         "transports/the-websocket-channel-declares-its-default-capabilities",
         "transports/the-websocket-channel-declares-its-type-category-direction-and-media-types"
@@ -994,6 +995,7 @@
         "transports/a-websocket-stream-cut-from-outside-ends-with-the-row-it-is-handed",
         "transports/a-websocket-stream-whose-row-is-blocked-ends-with-none-of-its-text",
         "transports/an-email-channel-declares-its-type-media-types-and-capabilities",
+        "transports/an-sms-channel-declares-its-type-media-types-and-capabilities",
         "transports/the-appendix-a-13-channel-declares-its-default-capabilities",
         "transports/the-websocket-channel-declares-its-default-capabilities",
         "transports/the-websocket-channel-declares-its-type-category-direction-and-media-types"
@@ -1033,6 +1035,7 @@
         "transports/a-platform-channel-declares-its-type-s-default-capabilities",
         "transports/an-email-channel-declares-its-type-media-types-and-capabilities",
         "transports/an-rcs-channel-hands-its-provider-its-fallback-setting",
+        "transports/an-sms-channel-declares-its-type-media-types-and-capabilities",
         "video/a-video-an-audio-video-and-a-conference-channel-bind-as-transports-of-their-media",
         "voice/a-voice-and-a-realtime-channel-bind-as-transports-of-audio-and-text"
       ]
@@ -2676,6 +2679,8 @@
         "transports/an-email-channel-hands-its-provider-the-event-the-recipient-the-sender-and-the-subject",
         "transports/an-email-channel-with-no-sender-or-subject-hands-its-provider-none",
         "transports/an-rcs-channel-hands-its-provider-its-fallback-setting",
+        "transports/an-sms-channel-hands-its-provider-the-event-the-recipient-and-the-sender",
+        "transports/an-sms-channel-with-no-sender-hands-its-provider-none",
         "transports/the-appendix-a-4-channel-hands-its-provider-the-event-and-the-binding-s-recipient",
         "turn-config/a-binding-s-reasoning-settings-read-as-the-context-reads-them",
         "turn-config/a-turn-config-sets-what-the-binding-leaves-unset",
@@ -5346,6 +5351,8 @@
         "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient",
         "transports/an-email-channel-hands-its-provider-the-event-the-recipient-the-sender-and-the-subject",
         "transports/an-email-channel-with-no-sender-or-subject-hands-its-provider-none",
+        "transports/an-sms-channel-hands-its-provider-the-event-the-recipient-and-the-sender",
+        "transports/an-sms-channel-with-no-sender-hands-its-provider-none",
         "transports/the-appendix-a-4-channel-hands-its-provider-the-event-and-the-binding-s-recipient"
       ]
     },
@@ -12714,7 +12721,10 @@
         "transports/a-channel-with-no-sender-or-subject-hands-its-provider-none",
         "transports/a-platform-channel-declares-its-type-category-direction-and-media-types",
         "transports/a-platform-channel-declares-its-type-s-default-capabilities",
-        "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient"
+        "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient",
+        "transports/an-sms-channel-declares-its-type-media-types-and-capabilities",
+        "transports/an-sms-channel-hands-its-provider-the-event-the-recipient-and-the-sender",
+        "transports/an-sms-channel-with-no-sender-hands-its-provider-none"
       ]
     },
     {
