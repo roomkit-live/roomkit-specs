@@ -25472,6 +25472,11 @@
     "RK-9.5.1-072": {
       "delivery-strategy/a-caller-holding-a-room-s-lock-has-its-delivery-into-it-reach-the-other-channels-while-it-holds-it": "7f91b598494e20d499deb66ccbe7a5e0abb97ad722d0032dc7101b27bf615516"
     },
+    "RK-9.5.1-073": {
+      "regenerate/a-caller-holding-a-room-s-lock-has-its-regenerated-turn-start-while-it-holds-it": "fff2d34eedbc4bc8618e8deefc69914bb2ca9caa50b30e19e902233cd55549f1",
+      "regenerate/a-regeneration-from-a-locked-hook-after-an-event-its-pass-injected-turns-while-its-body-runs": "fff2d34eedbc4bc8618e8deefc69914bb2ca9caa50b30e19e902233cd55549f1",
+      "regenerate/a-regeneration-from-a-locked-hook-turns-while-its-body-runs-and-answers-after-its-event": "fff2d34eedbc4bc8618e8deefc69914bb2ca9caa50b30e19e902233cd55549f1"
+    },
     "RK-9.6-002": {
       "hooks/a-block-stops-the-chain": "7a78fbdac3d94aa3d03c5bed1bee0684d9528381ce653a009a711edf78e94942"
     },

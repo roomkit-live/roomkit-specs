@@ -375,9 +375,9 @@
     },
     {
       "section": "9.5.1",
-      "sha256": "58ae0a4999a269bcbcfa29f3c12d6621273ec765028e1b89b79a7bacc3aef6bb",
+      "sha256": "be9ffd5a9884d45684a0346daa24ffbeffef74c6f03a276bec1baa850f86f122",
       "classification": "normative",
-      "review": "Source inventory: Off-lock checks (`needs_lock = false`), split to one obligation per unit (RMK-1781). The step 5a block stays with the sentence that introduces it (RK-9.5.1-002); each sentence of the Order, Release, Bound, Decision, Errors, Context, Reentrance, the room's work outside the lock, Past the cap, a message routed back and other commit paths rules is a unit, or one list item. Two clauses only an integrator keeps stand alone and are non_testable (RK-9.5.1-016, RK-9.5.1-057). Skipping a streamed row's room read is may (RK-9.5.1-070). Every unit carries its level. Amended (RMK-2295): a publication made by code under a room lock the host holds has its delivery wait in the room's lane only for the delivery sets ahead of it, never for the host's release (RK-9.5.1-072)."
+      "review": "Source inventory: Off-lock checks (`needs_lock = false`), split to one obligation per unit (RMK-1781). The step 5a block stays with the sentence that introduces it (RK-9.5.1-002); each sentence of the Order, Release, Bound, Decision, Errors, Context, Reentrance, the room's work outside the lock, Past the cap, a message routed back and other commit paths rules is a unit, or one list item. Two clauses only an integrator keeps stand alone and are non_testable (RK-9.5.1-016, RK-9.5.1-057). Skipping a streamed row's room read is may (RK-9.5.1-070). Every unit carries its level. Amended (RMK-2295): a publication made by code under a room lock the host holds has its delivery wait in the room's lane only for the delivery sets ahead of it, never for the host's release (RK-9.5.1-072). Amended (RMK-2322): a call that regenerates the room's last answer, made by code under a room lock the host holds or by the body of a locked hook on an inbound message's own pass in a room no discussion holds, has its re-broadcast wait in the lane only for the sets ahead of it, its answers taking the lock as any section does (RK-9.5.1-073)."
     },
     {
       "section": "9.6",

@@ -6752,7 +6752,16 @@ inbound pipeline (§10.1 step 5a) and on direct injection (§10.5):
   delivery (§22.1), though made under the lock, waits in the room's lane only
   for the delivery sets ahead of it, never for that release: unless one of
   those waits for the lock, the room's other channels receive it while the
-  host still holds the lock.<!-- /rfc --> <!-- rfc: {"id": "RK-9.5.1-026", "kind": "behavior", "applies": "§9.5.1 Reentrance: when an adopted call answers, and what. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->An adopted call answers at its commit, with its
+  host still holds the lock.<!-- /rfc --> <!-- rfc: {"id": "RK-9.5.1-073", "kind": "behavior", "applies": "§9.5.1 Reentrance: the turns and the answers of a call that regenerates the room's last answer (§13.6), in a room no discussion holds, made by code under a room lock the host holds outside any pass (§13.5) or by the body of a locked hook on an inbound message's own pass (§10.1), an exception to RK-9.5.1-030 and RK-9.5.1-040. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->For a call that
+  regenerates the room's last answer (§13.6), made by that code or by the
+  body of a locked hook on an inbound message's own pass (§10.1) in a room
+  no discussion holds, the re-broadcast waits in the room's lane only for
+  the delivery sets ahead of it, never for the host's release or for that
+  hook's section: unless one of those waits for the lock or for that hook's
+  work, the agents' regenerated turns start while the lock is still held.
+  Their answers take the lock as any section does: they commit once the
+  host has released it or, for a call from that hook, once its section
+  has, after the hook's event.<!-- /rfc --> <!-- rfc: {"id": "RK-9.5.1-026", "kind": "behavior", "applies": "§9.5.1 Reentrance: when an adopted call answers, and what. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->An adopted call answers at its commit, with its
   completion detached (§10.1 step 18) and no delivery results.<!-- /rfc --> <!-- rfc: {"id": "RK-9.5.1-027", "kind": "behavior", "applies": "§9.5.1 Reentrance: when a call adopted by an event's admission work answers, against the events its hooks inject. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->Made in an
   event's admission work, it answers only once the events its own hooks
   injected, and those their hooks injected, are committed too, each in a
