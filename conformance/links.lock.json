@@ -17404,7 +17404,8 @@
       "video/a-video-an-audio-video-and-a-conference-channel-bind-as-transports-of-their-media": "3d7ee55a88f1737c04160e32ab259d9acf582e04640ce59ba5b1496690ad5efe"
     },
     "RK-6.3-007": {
-      "transports/a-platform-channel-declares-its-row-of-the-reference-capabilities": "eeff0f9867ab20b8065d0fbd2e8d770f9b6ab7109457c5b03a82c9f9a436f58d"
+      "transports/a-platform-channel-declares-its-row-of-the-reference-capabilities": "eeff0f9867ab20b8065d0fbd2e8d770f9b6ab7109457c5b03a82c9f9a436f58d",
+      "transports/a-webhook-channel-declares-its-type-media-types-and-capabilities": "eeff0f9867ab20b8065d0fbd2e8d770f9b6ab7109457c5b03a82c9f9a436f58d"
     },
     "RK-6.3-008": {
       "transcoding/a-long-text-is-cut-with-a-marker": "cb9d00c34b1e7a83044743adf4f01540da7a600e21bb5234e8ab335b04ebc51f"
