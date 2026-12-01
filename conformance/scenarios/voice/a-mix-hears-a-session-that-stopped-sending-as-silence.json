@@ -8,7 +8,7 @@
   "requirements": [
     "RK-12.7.5-008"
   ],
-  "notes": "Alice and Bob feed a frame each in a first window; in a second, Bob alone feeds one. Carol receives the mix of both, then Bob's frame alone, the mix Alice receives of Bob's frame and Carol's silence in either window: Alice's frame counted for the first window only. A mix that kept each session's latest frame would give Carol the mix of both again. The scenario takes a mixing window to be 20 ms, the length of the frames it feeds, where the RFC sets no length (§12.7.5): frames fed in one step fall in one window, and each clock advance passes the end of the window they fell in, not the next one.",
+  "notes": "Alice and Bob feed a frame each in a first window; in a second, Bob alone feeds one. Carol receives the mix of both, then Bob's frame alone, the mix Alice receives of Bob's frame and Carol's silence in either window: Alice's frame counted for the first window only. A mix that kept each session's latest frame would give Carol the mix of both again. The scenario takes a mixing window to be 20 ms, the length of the frames it feeds, where the RFC sets no length (§12.7.5): frames fed between two clock advances fall in one window, and each advance passes the end of the window they fell in, not the next one.",
   "requires_features": [
     "voice"
   ],

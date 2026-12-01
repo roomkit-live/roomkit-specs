@@ -9,7 +9,7 @@
     "RK-12.7.5-006",
     "RK-12.7.8-008"
   ],
-  "notes": "In a first window Alice and Bob feed full-scale frames: Dave's mix of the two is clamped to full scale, with or without a headroom division of up to 2. In a second, Alice and Bob feed 12000 and Carol 14000: Dave's mix of the three, whose sum, 38000, a plain clamp would bring to that same full scale, is scaled below it, two $as names never matching equal values; Bob's, a mix of Alice's and Carol's, differs from it, so it is no frame passed on alone. How much it is scaled is the implementation's (the RFC's divide by sqrt(N-1) is an example). The scenario takes a mixing window to be 20 ms, the length of the frames it feeds, where the RFC sets no length (§12.7.5): frames fed in one step fall in one window, and each clock advance passes the end of the window they fell in, not the next one.",
+  "notes": "In a first window Alice and Bob feed full-scale frames: Dave's mix of the two is clamped to full scale, with or without a headroom division of up to 2. In a second, Alice and Bob feed 12000 and Carol 14000: Dave's mix of the three, whose sum, 38000, a plain clamp would bring to that same full scale, is scaled below it, two $as names never matching equal values; Bob's, a mix of Alice's and Carol's, differs from it, so it is no frame passed on alone. How much it is scaled is the implementation's (the RFC's divide by sqrt(N-1) is an example). The scenario takes a mixing window to be 20 ms, the length of the frames it feeds, where the RFC sets no length (§12.7.5): frames fed between two clock advances fall in one window, and each advance passes the end of the window they fell in, not the next one.",
   "requires_features": [
     "voice"
   ],
