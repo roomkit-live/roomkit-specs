@@ -12719,10 +12719,10 @@
       "mcp/an-announced-change-makes-a-fresh-listing-stale": "38d5acda3060ea4c1659fd0ff0dfe4d7ba5ea25b113db1946c2219e856d5cd88"
     },
     "RK-21.2-062": {
-      "mcp/an-output-schema-is-read-in-the-dialect-its-schema-names": "0177718ee96eacc4eb3c2d10ca204209fc8ab5cecbb41fdb2eec15de2cdc9f86",
-      "mcp/an-output-schema-reference-resolves-within-the-schema-and-the-held-meta-schemas": "0177718ee96eacc4eb3c2d10ca204209fc8ab5cecbb41fdb2eec15de2cdc9f86",
-      "mcp/an-output-schema-reference-to-a-document-not-held-fails-only-where-the-result-reaches-it": "0177718ee96eacc4eb3c2d10ca204209fc8ab5cecbb41fdb2eec15de2cdc9f86",
-      "mcp/an-output-schema-reference-whose-fragment-names-nothing-fails-the-call-reached-or-not": "0177718ee96eacc4eb3c2d10ca204209fc8ab5cecbb41fdb2eec15de2cdc9f86"
+      "mcp/an-output-schema-is-read-in-the-dialect-its-schema-names": "fc50fdb44fbe72c7da2caa9f746c33723b133a9cde14d8b90872fc47b6ab3847",
+      "mcp/an-output-schema-reference-resolves-within-the-schema-and-the-held-meta-schemas": "fc50fdb44fbe72c7da2caa9f746c33723b133a9cde14d8b90872fc47b6ab3847",
+      "mcp/an-output-schema-reference-to-a-document-not-held-fails-only-where-the-result-reaches-it": "fc50fdb44fbe72c7da2caa9f746c33723b133a9cde14d8b90872fc47b6ab3847",
+      "mcp/an-output-schema-reference-whose-fragment-names-nothing-fails-the-call-reached-or-not": "fc50fdb44fbe72c7da2caa9f746c33723b133a9cde14d8b90872fc47b6ab3847"
     },
     "RK-21.3-004": {
       "steering/a-cancel-aborts-a-generation-its-provider-holds": "d945d22457d5d6f02dfd0ec6ba46c83f2baa8f94e24f0400ed35c9ce5833b173"

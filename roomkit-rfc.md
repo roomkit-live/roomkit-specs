@@ -23155,7 +23155,13 @@ example or an annotation. A reference that is no URI reference (RFC 3986)
 invalidates the schema wherever a subschema writes it. A reference naming a
 whole document the host does not hold fails only a result that reaches it,
 the schema then invalid for that result. An invalid schema fails each
-successful result of its tool, as a result that breaks it does.
+successful result of its tool, as a result that breaks it does. Three
+readings are left to the host's engine, and may differ between
+implementations: whether an `$id`, or a nested `$schema`, that is no URI
+invalidates the schema (a format an engine's meta-schema may check); how a
+subschema or an embedded resource naming another dialect than the root's is
+read; and whether a reference to a whole document not held is reached under
+`not`, `anyOf` or `contains`, where an engine may stop evaluating early.
 <!-- /rfc -->
 <!-- rfc: {"id": "RK-21.2-060", "kind": "behavior", "applies": "An AI channel's tool sources: read at the start of each turn, their tools declared where each source stands, each call of a name the turn declared from a source served by that source's handler; a source that fails gives the turn none.", "level": "must"} -->
 A server's tools may change while it runs. An AI channel's tools MAY include
