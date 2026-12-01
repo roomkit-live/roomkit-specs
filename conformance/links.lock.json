@@ -7410,6 +7410,7 @@
     },
     "RK-13.6-026": {
       "regenerate/a-caller-holding-a-room-s-lock-has-its-regenerated-turn-start-while-it-holds-it": "f859d3a3a9cb8a764bdd3522a6403094f91943431057768db32b290e9b3d8760",
+      "regenerate/a-regeneration-from-a-hook-on-an-agent-s-answer-waits-for-the-hook-s-section": "f859d3a3a9cb8a764bdd3522a6403094f91943431057768db32b290e9b3d8760",
       "regenerate/a-regeneration-from-a-locked-hook-turns-while-its-body-runs-and-answers-after-its-event": "f859d3a3a9cb8a764bdd3522a6403094f91943431057768db32b290e9b3d8760",
       "regenerate/the-room-takes-a-message-while-its-agent-regenerates": "f859d3a3a9cb8a764bdd3522a6403094f91943431057768db32b290e9b3d8760",
       "verification/a-code-reply-s-release-is-answered-past-its-budget": "f859d3a3a9cb8a764bdd3522a6403094f91943431057768db32b290e9b3d8760",
@@ -7419,6 +7420,7 @@
       "regenerate/a-regeneration-past-process-timeout-is-refused-process-timeout": "0d1138cc53cec8194ae5c90a1a95f14e002223f6854496410e06800acd873f49"
     },
     "RK-13.6-028": {
+      "regenerate/a-regeneration-from-a-hook-on-an-agent-s-answer-waits-for-the-hook-s-section": "ec58689c5ec831b7256c7ccfa0f241893b149acbf057ac3e2c1e46ce2a0be3b9",
       "verification/a-release-from-a-hook-that-closes-the-room-is-answered-by-no-agent": "ec58689c5ec831b7256c7ccfa0f241893b149acbf057ac3e2c1e46ce2a0be3b9",
       "verification/a-release-whose-pass-goes-on-before-a-later-hook-closes-the-room-is-answered-by-no-agent": "ec58689c5ec831b7256c7ccfa0f241893b149acbf057ac3e2c1e46ce2a0be3b9"
     },
@@ -25435,6 +25437,7 @@
       "hooks/an-off-lock-allow-keeps-its-injection": "9e7f431b75b9c4103f57e74362831410e993b43ba57c3af7dea33e27ba60a240",
       "hooks/an-off-lock-block-keeps-its-injection": "9e7f431b75b9c4103f57e74362831410e993b43ba57c3af7dea33e27ba60a240",
       "hooks/an-off-lock-modify-keeps-its-injection": "9e7f431b75b9c4103f57e74362831410e993b43ba57c3af7dea33e27ba60a240",
+      "regenerate/a-regeneration-from-a-hook-on-an-agent-s-answer-waits-for-the-hook-s-section": "9e7f431b75b9c4103f57e74362831410e993b43ba57c3af7dea33e27ba60a240",
       "regenerate/a-regeneration-from-a-locked-hook-turns-while-its-body-runs-and-answers-after-its-event": "9e7f431b75b9c4103f57e74362831410e993b43ba57c3af7dea33e27ba60a240"
     },
     "RK-9.5.1-067": {
