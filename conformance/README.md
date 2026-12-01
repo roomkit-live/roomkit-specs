@@ -1191,9 +1191,10 @@ scripted.
   definitions as it listed them when it connected (the default);
   `aliases`, each under `mcp__<label>__<tool>` with the provider's
   description and parameters; `source`, the provider itself among the
-  agent's tools, ahead of the scripted ones: a tool source the agent reads
-  at the start of each turn, whose own handler serves the calls of the
-  tools it gives (§21.2); `none`, not at all. The servers' handlers are
+  agent's tools, where the server stands among the servers, all of them
+  ahead of the scripted tools: a tool source the agent reads at the start
+  of each turn, whose own handler serves the calls of the tools it gives
+  (§21.2); `none`, not at all. The servers' handlers are
   chained in the list's order, before the handler of the scripted `tools`;
   a `source` server's handler is the agent's to compose, not the chain's.
   A server also takes `server_name`, the name it gives itself in its
