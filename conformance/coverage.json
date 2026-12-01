@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "6343eea803ca972484cca1c5f40b8ff3dbf2d3f973f741425e2af29bcfc4b040",
-  "corpus_sha256": "29ef94eca1e0f973d4197fb2619988cc0b85fe14ccd3011a2a31b20ba1a10e7b",
+  "corpus_sha256": "25ee8e84eb8b8a3aaea4d04741201c24ddbfe9bba338e54f22cfd5f25b1fd3f3",
   "python_commit": "abe0d8f0d41e5b6d884273d8da9260d1a08795a0",
-  "scenario_count": 4668,
+  "scenario_count": 4672,
   "sections": [
     {
       "section": "0",
@@ -4501,6 +4501,7 @@
         "chain/the-reentry-budget-stops-a-delivery-loop",
         "delivery-strategy/a-caller-holding-a-room-s-lock-delivers-at-once-into-another-room-while-another-drains",
         "delivery-strategy/a-caller-holding-a-room-s-lock-delivers-at-once-into-it-while-another-drains",
+        "delivery-strategy/a-caller-holding-a-room-s-lock-has-its-delivery-s-hook-change-the-room-at-once",
         "delivery-strategy/a-caller-holding-a-room-s-lock-that-finds-no-drain-drains-as-any-caller",
         "delivery/a-blocked-event-returns-while-its-adopted-call-s-stream-is-read",
         "delivery/a-call-a-parse-awaits-before-its-commit-ends-at-its-message-s-deadline",
@@ -4638,6 +4639,7 @@
         "verification/a-release-from-a-hook-keeps-its-answer-named",
         "verification/a-release-from-a-hook-that-allows-its-event-is-answered-first",
         "verification/a-release-from-a-hook-that-closes-the-room-is-answered-by-no-agent",
+        "verification/a-release-under-a-lock-the-host-holds-that-closes-the-room-is-answered-by-no-agent",
         "verification/a-release-whose-pass-goes-on-before-a-later-hook-closes-the-room-is-answered-by-no-agent",
         "verification/an-adopted-held-message-is-named-until-its-release"
       ]
@@ -5301,6 +5303,7 @@
         "broadcast/an-inbound-only-transport-is-not-delivered-to",
         "broadcast/an-instruction-joins-no-delivery-set-s-context",
         "broadcast/one-event-reaches-twelve-transports",
+        "delivery-strategy/a-caller-holding-a-room-s-lock-has-its-delivery-into-it-reach-the-other-channels-while-it-holds-it",
         "delivery/a-call-cancelled-at-the-room-lock-waits-for-no-turn",
         "delivery/a-cancelled-call-returns-while-a-transport-still-delivers",
         "delivery/a-delivery-refused-for-want-of-a-recipient-is-no-failure-of-its-channel-s-breaker",
@@ -6669,6 +6672,7 @@
         "verification/a-release-from-a-hook-keeps-its-answer-named",
         "verification/a-release-from-a-hook-that-allows-its-event-is-answered-first",
         "verification/a-release-from-a-hook-that-closes-the-room-is-answered-by-no-agent",
+        "verification/a-release-under-a-lock-the-host-holds-that-closes-the-room-is-answered-by-no-agent",
         "verification/a-release-whose-pass-goes-on-before-a-later-hook-closes-the-room-is-answered-by-no-agent",
         "verification/a-released-message-s-turn-reads-what-came-after-it",
         "verification/a-rerun-whose-room-is-created-again-in-the-lane-is-refused",
@@ -8697,6 +8701,9 @@
       "candidate_scenarios": [
         "delivery-strategy/a-caller-holding-a-room-s-lock-delivers-at-once-into-another-room-while-another-drains",
         "delivery-strategy/a-caller-holding-a-room-s-lock-delivers-at-once-into-it-while-another-drains",
+        "delivery-strategy/a-caller-holding-a-room-s-lock-delivers-into-another-room-and-waits-for-its-turn",
+        "delivery-strategy/a-caller-holding-a-room-s-lock-has-its-delivery-into-it-reach-the-other-channels-while-it-holds-it",
+        "delivery-strategy/a-caller-holding-a-room-s-lock-has-its-delivery-s-hook-change-the-room-at-once",
         "delivery-strategy/a-caller-holding-a-room-s-lock-that-finds-no-drain-drains-as-any-caller",
         "delivery/a-delivery-the-closing-observer-placed-held-behind-another-process-s-set-is-dropped",
         "delivery/a-greeting-keeps-its-cursor-behind-its-held-delivery",
@@ -8815,6 +8822,7 @@
         "tasks/a-delegated-turn-s-shared-answer-follows-its-metadata-updates",
         "telemetry/the-delivery-cursor-s-store-spans-are-children-of-their-message-s-inbound-span",
         "turn-record/a-waiting-turn-leaves-the-room-s-delivery-lane-to-the-turn-before-it",
+        "verification/a-release-under-a-lock-the-host-holds-that-closes-the-room-is-answered-by-no-agent",
         "verification/a-rerun-whose-room-is-created-again-in-the-lane-is-refused",
         "verification/two-attempts-at-a-request-s-last-one-count-once"
       ]
@@ -11414,6 +11422,9 @@
         "conference/a-delivery-to-the-conference-is-injected-into-its-model-with-its-intent",
         "conference/a-delivery-waiting-for-idle-waits-for-the-model-s-answer-to-reach-the-bot-track",
         "conference/a-delivery-waiting-for-idle-waits-out-the-model-s-tool-call-its-answer-and-what-it-hears",
+        "delivery-strategy/a-caller-holding-a-room-s-lock-delivers-into-another-room-and-waits-for-its-turn",
+        "delivery-strategy/a-caller-holding-a-room-s-lock-has-its-delivery-into-it-reach-the-other-channels-while-it-holds-it",
+        "delivery-strategy/a-caller-holding-a-room-s-lock-has-its-delivery-s-hook-change-the-room-at-once",
         "delivery-strategy/a-custom-strategy-that-returns-no-outcome-is-reported-unknown",
         "delivery-strategy/queued-keeps-an-instruction-and-other-metadata-apart",
         "delivery-strategy/queued-publishes-each-keyed-request-under-its-own-key",
