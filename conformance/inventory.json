@@ -1587,7 +1587,7 @@
     },
     {
       "section": "A.6",
-      "sha256": "35b372c46c082c1efa3ae2dbaafba624d4c4540f074a72a41d30adfc320e608e",
+      "sha256": "63c058cee6c3a8a5650dd08d62c74712cf1893c7340b213b7f5c8a4142ea54ee",
       "classification": "normative",
       "review": "Source inventory: Teams Channel, split to one obligation per unit (RMK-1959) by closing and reopening the code block: the channel's type, category, direction and media types; its default capabilities; the TeamsProvider interface; the ConversationReferenceStore it requires; the recipient key teams_conversation_id; the chat key conversation_id. All must where an implementation offers the channel. Every unit carries its level. Amended from Python by lot X2b (RMK-2233, probes of lot S0, HITL 3990944a): send(event, to) and process_inbound, the webhook parsed by a function beside the interface (RK-A.6-004); the conversation references are the provider's to keep, and the channel takes no store (RK-A.6-005)."
     },
