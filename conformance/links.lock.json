@@ -15611,6 +15611,7 @@
       "served-skills/relisting-preserves-the-loaded-entry": "5e58395f7e36606a065d95d2f2c08631111bd1f39415075f4c080d97d863f5bf"
     },
     "RK-24.7-022": {
+      "served-skills/a-copy-narrowed-to-some-names-is-not-told-to-name-a-skill-by-uri": "68f7f80974f4bf2ecd9de505472e7cd43c6530491e0a0efeb70d11cb6df30177",
       "served-skills/a-skill-named-by-its-skill-md-uri-is-the-skill-its-path-names": "68f7f80974f4bf2ecd9de505472e7cd43c6530491e0a0efeb70d11cb6df30177",
       "served-skills/only-full-copies-fetch-unlisted": "68f7f80974f4bf2ecd9de505472e7cd43c6530491e0a0efeb70d11cb6df30177"
     },
@@ -15850,7 +15851,8 @@
       "served-skills/history-does-not-restore-served-activation": "a6365c0dd71d0b2fd7ceac5745e1df9542a1062118c4c5279b4116894d199257"
     },
     "RK-24.7-068": {
-      "served-skills/a-realtime-session-in-inline-full-mode-holds-a-served-skill-unavailable": "9b9a1037ddd26431dc8a9840d281c6058d57847270023989136cc1232a668ceb"
+      "served-skills/a-realtime-session-in-inline-full-mode-holds-a-served-skill-unavailable": "9b9a1037ddd26431dc8a9840d281c6058d57847270023989136cc1232a668ceb",
+      "served-skills/a-realtime-session-in-inline-full-mode-tells-nothing-of-a-server-that-lists-nothing": "9b9a1037ddd26431dc8a9840d281c6058d57847270023989136cc1232a668ceb"
     },
     "RK-24.7-069": {
       "served-skills/listing-reads-no-content-or-tool-grant": "7a3e0fe4b32092a1f54ab01bb94743658dc906231c48c21db7bf3e5f1214edaf"

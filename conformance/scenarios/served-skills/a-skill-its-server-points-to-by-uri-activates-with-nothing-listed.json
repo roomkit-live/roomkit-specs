@@ -137,9 +137,6 @@
               }
             }
           }
-        },
-        {
-          "method": "snapshot"
         }
       ],
       "expect": {
@@ -166,17 +163,6 @@
             },
             {
               "status": "ok"
-            },
-            {
-              "status": "ok",
-              "result": {
-                "has_entries": true,
-                "skill_names": [
-                  "docs:acme/refunds"
-                ],
-                "listed_names": [],
-                "manifest": ""
-              }
             }
           ],
           "requests": {
