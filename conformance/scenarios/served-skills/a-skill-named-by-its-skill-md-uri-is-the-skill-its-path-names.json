@@ -8,7 +8,9 @@
   "requirements": [
     "RK-24.7-022",
     "RK-24.7-033",
-    "RK-24.7-057"
+    "RK-24.7-057",
+    "RK-24.7-083",
+    "RK-24.7-084"
   ],
   "steps": [
     {
@@ -40,6 +42,11 @@
                       "uri": "github://o/r/guide/SKILL.md",
                       "digest": "sha256:a0f5cbce5cfdb05a47d0b6a147ed4215f0da111e5d132c63d7b6697af919fb6c",
                       "size": 67
+                    },
+                    {
+                      "uri": "github://o/r/guide/templates/form.md",
+                      "digest": "sha256:4c1f08af46efb763e14a5a4ccab1436bbb679a28463b178af633a37d47b090b2",
+                      "size": 7
                     }
                   ]
                 }
@@ -55,6 +62,20 @@
                   {
                     "uri": "github://o/r/guide/SKILL.md",
                     "text": "---\nname: guide\ndescription: Read the guide\n---\n\nFollow the steps.\n"
+                  }
+                ]
+              }
+            },
+            {
+              "method": "resources/read",
+              "params": {
+                "uri": "github://o/r/guide/templates/form.md"
+              },
+              "result": {
+                "contents": [
+                  {
+                    "uri": "github://o/r/guide/templates/form.md",
+                    "text": "# Form\n"
                   }
                 ]
               }
@@ -93,6 +114,11 @@
           "name": "docs:github://o/r/guide"
         },
         {
+          "method": "read_file",
+          "name": "docs:github://o/r/guide/SKILL.md",
+          "filename": "templates/form.md"
+        },
+        {
           "method": "copy",
           "target": "narrow",
           "names": []
@@ -128,6 +154,10 @@
               "status": "ok"
             },
             {
+              "status": "ok",
+              "result": "# Form\n"
+            },
+            {
               "status": "ok"
             },
             {
@@ -153,6 +183,12 @@
                 "method": "resources/read",
                 "params": {
                   "uri": "github://o/r/guide/SKILL.md"
+                }
+              },
+              {
+                "method": "resources/read",
+                "params": {
+                  "uri": "github://o/r/guide/templates/form.md"
                 }
               }
             ]

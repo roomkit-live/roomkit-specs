@@ -25094,6 +25094,23 @@ returns is registered as a listed one would be, kept out of the manifest
 (`mark_unlisted`), and activated; <!-- /rfc --><!-- rfc: {"id": "RK-24.7-059", "kind": "behavior", "applies": "A failed on-demand lookup reports that the server serves no such skill.", "level": "must"} -->an error answers that the server serves no
 such skill. A skill the server's own instructions point to is reached so.
 <!-- /rfc -->
+<!-- rfc: {"id": "RK-24.7-083", "kind": "behavior", "applies": "A served skill named by its label and its SKILL.md's URI is the skill its label and path name, for an activation, a reference read, load_skill and read_file.", "level": "must"} -->
+Those instructions give the skill's URI: an activation, a reference read,
+`load_skill` or `read_file` naming `<label>:<URI of its SKILL.md>` names
+`<label>:<path>` (Names; `hf:skill://refunds/SKILL.md` names `hf:refunds`),
+under which the activation is recorded. <!-- /rfc --><!-- rfc: {"id": "RK-24.7-084", "kind": "behavior", "applies": "A qualified name whose path is not the one Names gives a SKILL.md URI is not found, and no server is asked.", "level": "must"} -->A name whose path is not the one Names
+gives the URI it stands for (a path holding a `.` or `..` segment, ending in
+no skill name as `hf:refunds/SKILL.md` does, or written with `skill://`) is no
+skill's: it is not found, and no server is asked. <!-- /rfc --><!-- rfc: {"id": "RK-24.7-085", "kind": "behavior", "applies": "A registry that took a server whole declares the activation tools even when the server lists no skill, and only such a registry's preamble says how to name a skill by its URI; a narrowed copy and an inline-full realtime session do neither for the server.", "level": "must"} -->A registry
+that took a server whole has something to tell the model even when the
+server lists no skill (`has_entries`): the activation tools are declared, on
+every path, and the preamble of served skills says that a skill a server's
+instructions point to by the URI of its `SKILL.md`, listed or not, is
+activated as the server's label, a colon and that URI. A copy narrowed to
+some names asks its servers for no other skill, and a realtime session in
+`inline_full` mode activates no served skill (Lost record): neither is told so,
+and a server that lists nothing gives neither anything to tell.
+<!-- /rfc -->
 
 <!-- rfc: {"id": "RK-24.7-060", "kind": "behavior", "applies": "The registry holds the entry used to activate the skill for as long as it stays active.", "level": "must"} -->
 **Files.** While such a skill is active, the registry holds the entry it was

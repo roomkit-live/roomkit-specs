@@ -15902,6 +15902,18 @@
     "RK-24.7-082": {
       "served-skills/an-entry-past-512-files-or-16-mib-is-registered-unavailable": "b990bfbab20fd1a7487072b34b4ec236d4558a3712c386fec8123fb56182253c"
     },
+    "RK-24.7-083": {
+      "served-skills/a-skill-its-server-points-to-by-uri-activates-with-nothing-listed": "e18f506ca81c39247faa7e115ee3bfaaa559bdf7cb2d13cd0d9942d31389c389",
+      "served-skills/a-skill-named-by-its-skill-md-uri-is-the-skill-its-path-names": "e18f506ca81c39247faa7e115ee3bfaaa559bdf7cb2d13cd0d9942d31389c389"
+    },
+    "RK-24.7-084": {
+      "served-skills/a-skill-named-by-its-skill-md-uri-is-the-skill-its-path-names": "56e9956b56e401847282612019c2ce8c2261788064fbca26e4ad758fc59397ba"
+    },
+    "RK-24.7-085": {
+      "served-skills/a-copy-narrowed-to-some-names-is-not-told-to-name-a-skill-by-uri": "7b8668e820f1502dada5abbe8a6199b51e053db6dd5480392e743011cd22a7f0",
+      "served-skills/a-realtime-session-in-inline-full-mode-tells-nothing-of-a-server-that-lists-nothing": "7b8668e820f1502dada5abbe8a6199b51e053db6dd5480392e743011cd22a7f0",
+      "served-skills/a-skill-its-server-points-to-by-uri-activates-with-nothing-listed": "7b8668e820f1502dada5abbe8a6199b51e053db6dd5480392e743011cd22a7f0"
+    },
     "RK-25.3-005": {
       "author-images/a-call-streamed-before-a-refusal-refuses-no-image": "07d75a8f8eb1aeeda280d0ca8e88ce44897ee38777e0266c66e17d45e19951d9",
       "author-images/a-context-overflow-nothing-can-relieve-refuses-the-images": "07d75a8f8eb1aeeda280d0ca8e88ce44897ee38777e0266c66e17d45e19951d9",
