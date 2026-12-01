@@ -25411,6 +25411,9 @@
       "streaming/a-streamed-row-s-hook-effects-stand-whatever-it-decides-modify": "f7351b668ec88226ed73122d3419f1d7c583f51b9079e147c8b83a944c978d91",
       "streaming/a-streamed-row-the-persistence-policy-keeps-out-keeps-its-hook-s-effects": "f7351b668ec88226ed73122d3419f1d7c583f51b9079e147c8b83a944c978d91"
     },
+    "RK-9.5.1-072": {
+      "delivery-strategy/a-caller-holding-a-room-s-lock-has-its-delivery-into-it-reach-the-other-channels-while-it-holds-it": "7f91b598494e20d499deb66ccbe7a5e0abb97ad722d0032dc7101b27bf615516"
+    },
     "RK-9.6-002": {
       "hooks/a-block-stops-the-chain": "7a78fbdac3d94aa3d03c5bed1bee0684d9528381ce653a009a711edf78e94942"
     },
