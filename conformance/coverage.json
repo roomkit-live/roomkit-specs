@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "3cb10b45c8b297d6832fe211492c3bf7df4435d0dafb2088db06c5eb8e3ff90f",
-  "corpus_sha256": "83f53eb2d43eb3144aab01f9f2777315b803d50b8c6d98e24bffd49426c74cdf",
+  "rfc_sha256": "73b076194a1e7fa84f3466f22bf038a5639523f00499815081ed8cdc3346ce8f",
+  "corpus_sha256": "cb11bece82650e73de021713846207e562ed00e12f8b9e7771d48fd08b5b5ab1",
   "python_commit": "abe0d8f0d41e5b6d884273d8da9260d1a08795a0",
-  "scenario_count": 4664,
+  "scenario_count": 4666,
   "sections": [
     {
       "section": "0",
@@ -744,6 +744,7 @@
         "routing/two-messages-with-no-address-on-one-missing-room-hold-a-room-each",
         "routing/two-rooms-the-host-opened-each-take-their-own-correspondent",
         "store/a-binding-finds-the-newest-room-naming-the-sender-on-its-channel",
+        "transports/a-teams-channel-hands-its-provider-the-event-and-the-conversation",
         "transports/a-telegram-channel-hands-its-provider-the-event-and-the-chat"
       ]
     },
@@ -801,6 +802,7 @@
         "transports/an-rcs-channel-declares-its-type-media-types-and-capabilities",
         "transports/an-sms-channel-declares-its-type-media-types-and-capabilities",
         "transports/the-appendix-a-13-channel-declares-its-default-capabilities",
+        "transports/the-appendix-a-6-channel-declares-its-default-capabilities",
         "transports/the-websocket-channel-declares-its-default-capabilities",
         "transports/the-websocket-channel-declares-its-type-category-direction-and-media-types"
       ]
@@ -1002,6 +1004,7 @@
         "transports/an-rcs-channel-declares-its-type-media-types-and-capabilities",
         "transports/an-sms-channel-declares-its-type-media-types-and-capabilities",
         "transports/the-appendix-a-13-channel-declares-its-default-capabilities",
+        "transports/the-appendix-a-6-channel-declares-its-default-capabilities",
         "transports/the-websocket-channel-declares-its-default-capabilities",
         "transports/the-websocket-channel-declares-its-type-category-direction-and-media-types"
       ]
@@ -2684,6 +2687,7 @@
         "transports/a-channel-with-no-sender-or-subject-hands-its-provider-none",
         "transports/a-messenger-channel-hands-its-provider-the-event-and-the-recipient",
         "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient",
+        "transports/a-teams-channel-hands-its-provider-the-event-and-the-conversation",
         "transports/a-telegram-channel-hands-its-provider-the-event-and-the-chat",
         "transports/an-email-channel-hands-its-provider-the-event-the-recipient-the-sender-and-the-subject",
         "transports/an-email-channel-with-no-sender-or-subject-hands-its-provider-none",
@@ -5359,6 +5363,7 @@
         "transcoding/rich-text-reaches-a-text-channel-as-its-plain-text",
         "transports/a-messenger-channel-hands-its-provider-the-event-and-the-recipient",
         "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient",
+        "transports/a-teams-channel-hands-its-provider-the-event-and-the-conversation",
         "transports/a-telegram-channel-hands-its-provider-the-event-and-the-chat",
         "transports/an-email-channel-hands-its-provider-the-event-the-recipient-the-sender-and-the-subject",
         "transports/an-email-channel-with-no-sender-or-subject-hands-its-provider-none",
@@ -12825,7 +12830,9 @@
       "candidate_scenarios": [
         "transports/a-platform-channel-declares-its-type-category-direction-and-media-types",
         "transports/a-platform-channel-declares-its-type-s-default-capabilities",
-        "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient"
+        "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient",
+        "transports/a-teams-channel-hands-its-provider-the-event-and-the-conversation",
+        "transports/the-appendix-a-6-channel-declares-its-default-capabilities"
       ]
     },
     {
