@@ -107,7 +107,7 @@ interpreted as described in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119).
 | **Turn Detection** | The process of determining whether a speaker has finished their conversational turn, using acoustic and/or semantic signals. |
 | **Backchannel** | Short verbal acknowledgments ("mmhmm", "ok", "yes") that signal attention without requesting a turn change. |
 | **Full-Duplex Provider** | A speech-to-speech provider whose model listens and speaks at the same time, manages overlap itself, and exposes no response or speech boundaries on the wire (Section 12.4.1). |
-| **Reasoning Delegation** | A full-duplex provider's model handing reasoning and tool use to a backend model — hosted by the provider or supplied by the integrator — while it keeps the conversation going. Distinct from Task Delegation (Section 23). |
+| **Reasoning Delegation** | A realtime provider's model handing reasoning and tool use to a backend model — hosted by the provider or supplied by the integrator — while it keeps the conversation going. Distinct from Task Delegation (Section 23). |
 | **Protocol Trace** | An immutable record of a transport-level protocol exchange (e.g., SIP INVITE, 200 OK, BYE) emitted by a channel for observability and debugging. |
 | **Agent** | An AIChannel subclass with structured identity metadata (role, description, scope, voice) for multi-agent orchestration. |
 | **Orchestration** | The system that routes events to the correct agent, manages conversation phases, and handles agent-to-agent handoffs. |
@@ -10979,7 +10979,7 @@ Architecture 2: Speech-to-Speech (RealtimeVoiceChannel)
 | Criterion | VoiceChannel (STT/TTS) | RealtimeVoiceChannel (Speech-to-Speech) | VoiceChannel (Bridge) | ConferenceChannel (SFU) |
 |---|---|---|---|---|
 | **Latency** | Moderate (~500-800ms TTFA with streaming) | Lower — end-to-end streaming | Lowest — direct audio forwarding | Low — SFU forwards media directly between clients |
-| **Control** | Full — choose STT, LLM, TTS | Limited — provider bundles all; with reasoning delegation (Section 12.4.1) the reasoning model is the integrator's | Full pipeline, no AI required | Control plane only — media plane is external |
+| **Control** | Full — choose STT, LLM, TTS | Limited — the provider handles speech. For reasoning delegation, the provider can host the backend or the integrator can supply it (Section 12.4.1). | Full pipeline, no AI required | Control plane only — media plane is external |
 | **Text access** | Always — utterances become RoomEvents | Optional — if transcription configured | Optional — if STT configured | Per-track STT, attributed per participant |
 | **Multi-channel** | Native — text routes to any channel | Requires transcription | Requires STT for text routing | Native — transcripts are RoomEvents |
 | **AI involvement** | Required (generates responses) | Required (speech-to-speech) | Optional (observer/monitor) | Optional (bot participant) |

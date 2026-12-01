@@ -21,7 +21,7 @@
     },
     {
       "section": "1.2",
-      "sha256": "44316ab0730727166af6bb6f5aa81cdad896619c2e243650c3a6ed0025c3f41f",
+      "sha256": "05b9a41d1718d8d9f132f237b95c8de60c51d8f5b0404231856cbfdc580c74dc",
       "classification": "normative",
       "review": "Source inventory: Definitions. Complete source blocks are retained, including tables, interfaces/defaults, conditions, exceptions and examples. This is a contextual inventory, not an atomic obligation count or a review of implementation coverage; split a block before claiming narrower complete coverage. The Egress entry left with the egress recording mode (RMK-2080)."
     },
@@ -585,7 +585,7 @@
     },
     {
       "section": "12.1",
-      "sha256": "d43283c1a3555cca2414ea0aac4baa55e325ef1f8bb70cf847cd59ec0c1f5293",
+      "sha256": "631f5501160ac49555ecde936e3b82f3492e6cd38176b60fee80dd13db89bdb8",
       "classification": "normative",
       "review": "Source inventory: Architecture Overview, one unit (RMK-2014): RK-12.1-003, the four media architectures may coexist in one room, which an implementation allows (must). The architecture diagrams, the choice table and its latency figures are informative and folded into it. Every unit carries its level."
     },
