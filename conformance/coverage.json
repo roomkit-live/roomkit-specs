@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "aad79cc6f3790fa789d5c46e55df2399f1fa9c82378bdea95e658bdecf5efbdb",
-  "corpus_sha256": "d361d31ce7f0c9c8a5b112a9cbdde8c6c283fde9f614f3ecb0d21672412de2b1",
+  "corpus_sha256": "a8359b041f71e528261aa501ae4cb4c915d6d4297949be65be01aacf6b22184e",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
-  "scenario_count": 4678,
+  "scenario_count": 4679,
   "sections": [
     {
       "section": "0",
@@ -4630,6 +4630,7 @@
         "reentrancy/each-call-under-a-lock-the-host-holds-draws-on-a-budget-of-its-own",
         "reentrancy/replays-draw-nothing-on-a-hook-s-budget",
         "reentrancy/routed-calls-from-a-room-s-deliveries-draw-on-its-cascade-s-budget",
+        "regenerate/a-caller-holding-a-room-s-lock-has-its-regenerated-turn-start-while-it-holds-it",
         "rooms/a-channel-sends-into-the-room-it-is-told-of",
         "routing/a-message-a-delivery-sent-leaves-its-new-room-for-one-that-exists",
         "streaming/a-streamed-row-s-commit-waits-for-the-room-lock",
@@ -8816,6 +8817,7 @@
         "reentrancy/a-locked-hook-s-task-calling-once-its-body-returned-is-a-new-arrival",
         "reentrancy/a-locked-hook-updates-an-earlier-event",
         "reentrancy/each-call-under-a-lock-the-host-holds-draws-on-a-budget-of-its-own",
+        "regenerate/a-caller-holding-a-room-s-lock-has-its-regenerated-turn-start-while-it-holds-it",
         "regenerate/the-room-takes-a-message-while-its-agent-regenerates",
         "resilience/concurrent-messages-take-their-own-index",
         "rooms/a-hook-that-closes-the-room-refuses-its-event",
@@ -8886,6 +8888,7 @@
         "locks/the-streamed-answer-of-a-set-of-a-deleted-room-stays-out-of-the-room-created-again",
         "reentrancy/a-call-an-off-lock-hook-s-task-makes-outlives-the-event-refused-at-its-deadline",
         "regenerate/a-blocked-message-is-never-the-trigger",
+        "regenerate/a-caller-holding-a-room-s-lock-has-its-regenerated-turn-start-while-it-holds-it",
         "regenerate/a-closed-room-refuses-a-regeneration-before-the-agent-runs",
         "regenerate/a-closed-room-with-nothing-to-regenerate-refuses-it-too",
         "regenerate/a-message-landing-after-a-named-trigger-refuses-the-regeneration",
