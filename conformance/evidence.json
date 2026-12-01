@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "python_commit": "abe0d8f0d41e5b6d884273d8da9260d1a08795a0",
+  "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
   "retired": [
     "RK-1.4-001",
     "RK-10.1-002",
@@ -26515,6 +26515,115 @@
       "missing": [
         "A bound turn and work continuing after the prompt, a deleted or recreated room, other permission changes and other ephemeral event families remain outside this scenario."
       ]
+    },
+    {
+      "id": "realtime-duplex-audio-alone",
+      "requirement": "RK-12.4.1-011",
+      "clause_sha256": "e1d6d197499588ca3d760c63f525b5bc8dfee1141fdb46e5ad998413697cdc5b",
+      "scope": "A duplex session completes with audio in both directions.",
+      "coverage": "partial",
+      "review": "The scripted session starts, forwards caller and model audio, then ends. Its tool, delegation and transcript observations remain empty.",
+      "assertions": [
+        {
+          "scenario": "realtime/a-full-duplex-call-can-use-audio-alone",
+          "pointer": "/steps/8/expect/result",
+          "sha256": "084762a8423c72510b8f1cffab5c63e8b804bd71f04bbae806e7c358dc21adbb",
+          "scenario_sha256": "fa6224c1fc3af03885695a62850eaf4aa65ea13c3f09b680894343aa85032324",
+          "proves": "The session ends after audio reached the provider and transport, with no tool result, backend request or delegation output."
+        },
+        {
+          "scenario": "realtime/a-full-duplex-call-can-use-audio-alone",
+          "pointer": "/expect/hooks",
+          "sha256": "f70bcabeebe3f5a584dcdbb97038d83d3219e148b6723d5de5a66354c2b4ae7c",
+          "scenario_sha256": "fa6224c1fc3af03885695a62850eaf4aa65ea13c3f09b680894343aa85032324",
+          "proves": "The transcript and delegation observers received no events."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "The scenario uses scripted audio and does not exercise how a model handles overlapping speakers."
+      ]
+    },
+    {
+      "id": "realtime-integrator-caller-question",
+      "requirement": "RK-12.4.1-052",
+      "clause_sha256": "60c0bb238fd09ee79a8cfd490dd1a226c43fdddb1447a575689a0b307deb6215",
+      "scope": "The user transcript on a new integrator request and a continuation within the same session.",
+      "coverage": "partial",
+      "review": "The backend sees its first request only after real caller words arrive. The next handoff continues it silently and a subsequent question brings its own words.",
+      "assertions": [
+        {
+          "scenario": "realtime/a-new-delegation-needs-the-caller-question-and-a-continuation-can-follow-in-silence",
+          "pointer": "/steps/7/expect/result",
+          "sha256": "2e40bcb5a80c36d5678fff285d0214c630acd6026e9b3bdd170a59c5ba9575d5",
+          "scenario_sha256": "2b127283ad7fb43330605d22a023a23f9122d642e7d71bfbfb2894626bc3b10e",
+          "proves": "Empty and assistant-only handoffs produce spoken fallback outputs and no backend request."
+        },
+        {
+          "scenario": "realtime/a-new-delegation-needs-the-caller-question-and-a-continuation-can-follow-in-silence",
+          "pointer": "/steps/16/expect/result/backend_requests",
+          "sha256": "618424c28bb50a4a10f8207abd583a4ce1991736a3d930d9507d329ca8645d3b",
+          "scenario_sha256": "2b127283ad7fb43330605d22a023a23f9122d642e7d71bfbfb2894626bc3b10e",
+          "proves": "The backend receives the caller question as its first request, an empty continuation and a new question."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "The fallback expectation checks for a spoken output carrying a text field. The wording of the request to repeat is outside this assertion."
+      ]
+    },
+    {
+      "id": "realtime-configured-integrator-delegation",
+      "requirement": "RK-12.4.1-087",
+      "clause_sha256": "dc7e475f68d726cc697f4b7de8221af656ab620c918f8ddcc0426df2585c5690",
+      "scope": "Python provider capability by configured mode and channel ownership of an unused reasoning backend.",
+      "coverage": "partial",
+      "review": "Qwen is exercised through the channel with frontend tools both enabled and disabled. GPT-Live and a scripted turn-based provider exercise the advertised modes.",
+      "assertions": [],
+      "tests": [
+        {
+          "nodeid": "tests/voice/realtime/test_qwen_live.py::test_hosted_reasoning_warns_and_keeps_no_integrator_transcript",
+          "sha256": "28e6641e94d7e75f6f5e1f88bd32a10227d816f9bc201c13720035d4c45e0c09",
+          "proves": "A Qwen hosted handoff after a caller transcript warns once at configuration, keeps no integrator transcript and makes no call to the local backend."
+        },
+        {
+          "nodeid": "tests/test_openai_live.py::TestIdentity::test_capabilities",
+          "sha256": "45836e2cd5eb95a0e433a8af49fbd1766cfcfdb46218bcb382ec886959417f73",
+          "proves": "GPT-Live advertises integrator delegation in its default integrator mode."
+        },
+        {
+          "nodeid": "tests/test_openai_live.py::TestDelegation::test_hosted_tool_flow_resumes_after_the_last_result",
+          "sha256": "9798fff45752e2444dbff561e24ddb523cccba704a272978b42932fc26692599",
+          "proves": "GPT-Live in hosted mode leaves integrator delegation disabled."
+        },
+        {
+          "nodeid": "tests/test_realtime_reasoning.py::TestConfiguration::test_integrator_capability_keeps_the_caller_request_on_a_turn_based_provider",
+          "sha256": "288359bd8c297e2eaf4f87c2d00b95b9b2cf7803768b6c796ef5c0241c00a909",
+          "proves": "A turn-based provider can deliver caller words to the integrator backend."
+        }
+      ],
+      "missing": [
+        "Each provider is responsible for delivering the caller words before it announces a fresh request on its wire."
+      ]
+    },
+    {
+      "id": "realtime-audio-only-response-callbacks",
+      "requirement": "RK-12.4-067",
+      "clause_sha256": "9e4a40b316edb89bdbc12ea8df25a4835dee14bf933f47649a41476fd8c068f4",
+      "scope": "Start and end callbacks on GPT-Live audio output.",
+      "coverage": "partial",
+      "review": "The provider receives an audio delta on the test socket. Its quiet timer closes the response.",
+      "assertions": [],
+      "tests": [
+        {
+          "nodeid": "tests/test_openai_live.py::TestSynthesizedBoundaries::test_audio_only_response_has_both_boundaries",
+          "sha256": "1a330365998d4f4765b7a4923e1f4749cb8f822e5047dc3b5794c6925f849721",
+          "proves": "Both provider response callbacks occur with no transcript."
+        }
+      ],
+      "missing": [
+        "This test covers response boundaries alone. Usage reports have a separate contract."
+      ]
     }
   ],
   "executions": [
@@ -34597,6 +34706,97 @@
         "skipped": 791
       },
       "results_sha256": "b156470467495e3fdf89e1d395fe187b1d82a86ed0dadfaad4ed621477e9abd6"
+    },
+    {
+      "id": "python-realtime-duplex-b732050-memory",
+      "implementation": "python",
+      "implementation_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
+      "rfc_commit": "ba425dc1a5afa3df128eb5ec77ebc9f28333293b",
+      "corpus_commit": "28f2396116c8bff9a7a6d745a76b952559ea17ba",
+      "rfc_sha256": "a2c5e43c09b1912423c8ccaa787c26fe85795b49769f940f67f7be89e915f897",
+      "backend": "memory",
+      "runtime": "asyncio",
+      "command": [
+        "env",
+        "ROOMKIT_TEST_TURN_BACKEND=memory",
+        "uv",
+        "run",
+        "pytest",
+        "tests/conformance/test_conformance.py",
+        "-k",
+        "realtime/ and not sqlite",
+        "-q",
+        "--junitxml=python-duplex-delegation.xml"
+      ],
+      "artifact": {
+        "path": "conformance/executions/python-realtime-duplex-b732050.xml",
+        "format": "pytest_junit",
+        "sha256": "e598f991ea75efccb7d31c87629259e01844ac2332846d9faa2f3eb3174be0fb"
+      },
+      "counts": {
+        "passed": 203
+      },
+      "results_sha256": "3e9aba6152397f7796e7921858fc8d7ca7fe0465ad36f8a4382484351be36673"
+    },
+    {
+      "id": "rust-282f0c8-memory-current-thread",
+      "implementation": "rust",
+      "implementation_commit": "282f0c8ade70740ec0c7e07d8c3cf8ad14dee814",
+      "rfc_commit": "ba425dc1a5afa3df128eb5ec77ebc9f28333293b",
+      "corpus_commit": "ba425dc1a5afa3df128eb5ec77ebc9f28333293b",
+      "rfc_sha256": "a2c5e43c09b1912423c8ccaa787c26fe85795b49769f940f67f7be89e915f897",
+      "backend": "memory",
+      "runtime": "current_thread",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/conformance",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-282f0c8-memory-current-thread.xml",
+        "format": "cargo_junit",
+        "sha256": "38e26077d8835dae594c4b9609ea75a2f0343070b7d344e4760e388e2696f1a6"
+      },
+      "counts": {
+        "failed": 20,
+        "passed": 3855,
+        "skipped": 795
+      },
+      "results_sha256": "2a23263c9b626b038a4d915ba76e9dfc64a4159f83155a1ac2d7aea41013a889"
+    },
+    {
+      "id": "rust-282f0c8-memory-multi-thread-4",
+      "implementation": "rust",
+      "implementation_commit": "282f0c8ade70740ec0c7e07d8c3cf8ad14dee814",
+      "rfc_commit": "ba425dc1a5afa3df128eb5ec77ebc9f28333293b",
+      "corpus_commit": "ba425dc1a5afa3df128eb5ec77ebc9f28333293b",
+      "rfc_sha256": "a2c5e43c09b1912423c8ccaa787c26fe85795b49769f940f67f7be89e915f897",
+      "backend": "memory",
+      "runtime": "multi_thread_4",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/conformance",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-282f0c8-memory-multi-thread-4.xml",
+        "format": "cargo_junit",
+        "sha256": "89b9d75b11a0534029abb36ed890e18616baa9b942b7181d7e8d92e580073461"
+      },
+      "counts": {
+        "failed": 21,
+        "passed": 3854,
+        "skipped": 795
+      },
+      "results_sha256": "680e47c12a47c3f70ab294fb2ed960e9eef6c53cf8c01898a2e06dce10f6554f"
     }
   ]
 }
