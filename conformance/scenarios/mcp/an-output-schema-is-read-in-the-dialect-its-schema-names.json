@@ -8,7 +8,8 @@
   ],
   "requirements": [
     "RK-21.2-022",
-    "RK-21.2-030"
+    "RK-21.2-030",
+    "RK-21.2-062"
   ],
   "notes": "Python: tools/_mcp_result.py check_structured_content; roomkit-rs: roomkit-mcp's result check (RMK-2255, HITL bebe9512). Each tool answers with the structured content written, the server validating nothing; every call is a success on the server's side, so a failure is the host's check of the result against the schema the tool was listed with. Each tool's schema holds a keyword its own dialect reads and the one before it does not, so a host reading every schema in one dialect fails some: Draft 4's boolean `exclusiveMaximum` (an invalid schema from Draft 6 on), Draft 6's `const`, Draft 7's `if`/`then`, 2019-09's `dependentRequired`, 2020-12's `prefixItems` (also for a schema naming no dialect, an unknown one, and a dialect URI that is not one of the five exactly, `##`). Draft 3 (its `required: true` on a property) is an invalid schema, and so is a schema writing a reference to the Draft 3 meta-schema anywhere, reached by the result or not, an unused definition included. `dependencies` is no keyword of 2020-12: `{\"a\": 1}` passes a schema naming none. A `format` is an annotation: `not an email` passes.",
   "setup": {

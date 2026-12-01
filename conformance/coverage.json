@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "33018be589bc6b75ea71bc740344f3f0615a19525e5d3c2d350921ec8948b122",
-  "corpus_sha256": "72aec2c8d04d8339cb19c23b80bc35552f3268dbfde5a5b18d5a7f4a8db11710",
+  "rfc_sha256": "176a5b60ec3942c0781538abb0c0d81f81cb82e423f22459277201b885612f23",
+  "corpus_sha256": "29d6f71db329123b35b3a1be39760bed3f19379e7eee3fc21d08dc265f3c7760",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
-  "scenario_count": 4687,
+  "scenario_count": 4691,
   "sections": [
     {
       "section": "0",
@@ -4043,6 +4043,10 @@
         "mcp/a-tool-listed-with-an-output-schema-fails-a-result-that-breaks-it-or-carries-none",
         "mcp/an-is-error-result-is-a-failure-never-a-refusal-non-streaming",
         "mcp/an-is-error-result-is-a-failure-never-a-refusal-streaming",
+        "mcp/an-output-schema-is-read-in-the-dialect-its-schema-names",
+        "mcp/an-output-schema-reference-resolves-within-the-schema-and-the-held-meta-schemas",
+        "mcp/an-output-schema-reference-to-a-document-not-held-fails-only-where-the-result-reaches-it",
+        "mcp/an-output-schema-reference-whose-fragment-names-nothing-fails-the-call-reached-or-not",
         "orchestration/a-supervisor-s-background-team-that-fails-hands-back-its-failure",
         "orchestration/an-audited-call-is-recorded-by-how-it-ended",
         "orchestration/the-repeat-guard-holds-on-a-team-call",
@@ -11002,10 +11006,10 @@
       "section": "21.2",
       "title": "MCP Tool Provider",
       "review": "normative",
-      "requirements": 59,
+      "requirements": 60,
       "mapping": {
         "mapped_partial": 2,
-        "unmapped": 57
+        "unmapped": 58
       },
       "decided_gaps": {
         "phase6": 1,
@@ -11095,6 +11099,10 @@
         "mcp/an-announced-change-makes-a-fresh-listing-stale",
         "mcp/an-is-error-result-is-a-failure-never-a-refusal-non-streaming",
         "mcp/an-is-error-result-is-a-failure-never-a-refusal-streaming",
+        "mcp/an-output-schema-is-read-in-the-dialect-its-schema-names",
+        "mcp/an-output-schema-reference-resolves-within-the-schema-and-the-held-meta-schemas",
+        "mcp/an-output-schema-reference-to-a-document-not-held-fails-only-where-the-result-reaches-it",
+        "mcp/an-output-schema-reference-whose-fragment-names-nothing-fails-the-call-reached-or-not",
         "mcp/an-unlabelled-provider-serves-an-alias-whatever-server-it-names",
         "realtime/a-bare-name-runs-only-on-the-server-a-session-s-policy-admits",
         "realtime/a-pipeline-session-serves-the-channel-s-skills-human-input-and-server-instructions",
@@ -42991,6 +42999,12 @@
     },
     {
       "id": "RK-21.2-031",
+      "section": "21.2",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-21.2-062",
       "section": "21.2",
       "mapping": "unmapped",
       "links": []

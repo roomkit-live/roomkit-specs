@@ -8,7 +8,8 @@
   ],
   "requirements": [
     "RK-21.2-022",
-    "RK-21.2-030"
+    "RK-21.2-030",
+    "RK-21.2-062"
   ],
   "notes": "Python: tools/_mcp_result.py check_structured_content; roomkit-rs: roomkit-mcp's result check (RMK-2255, HITL bebe9512). Each tool answers with the structured content written, the server validating nothing; every call is a success on the server's side, so a failure is the host's check of the result against the schema the tool was listed with. A reference to a member of the schema, and one to the 2020-12 meta-schema, resolve: `{\"n\": \"many\"}` breaks the integer `n` names, `{\"type\": 9}` breaks the meta-schema, `{\"type\": \"object\"}` keeps it.",
   "setup": {

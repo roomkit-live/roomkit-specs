@@ -12514,7 +12514,11 @@
       "mcp/an-agent-given-a-provider-s-tools-keeps-them-as-listed-at-connect": "1158900dc7a7cc49f990c3a45a3d5783d5eacb263cf2fa72cd28ba2f3bf35a7a"
     },
     "RK-21.2-022": {
-      "mcp/a-tool-listed-with-an-output-schema-fails-a-result-that-breaks-it-or-carries-none": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362"
+      "mcp/a-tool-listed-with-an-output-schema-fails-a-result-that-breaks-it-or-carries-none": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362",
+      "mcp/an-output-schema-is-read-in-the-dialect-its-schema-names": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362",
+      "mcp/an-output-schema-reference-resolves-within-the-schema-and-the-held-meta-schemas": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362",
+      "mcp/an-output-schema-reference-to-a-document-not-held-fails-only-where-the-result-reaches-it": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362",
+      "mcp/an-output-schema-reference-whose-fragment-names-nothing-fails-the-call-reached-or-not": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362"
     },
     "RK-21.2-023": {
       "mcp/a-tool-description-reaches-the-model-as-the-server-wrote-it": "d5d32619d71f3b18d6daeb392a00a4388756caf8c48fb3be06f087db9df918b6",
@@ -12556,7 +12560,11 @@
       "mcp/an-announced-change-makes-a-fresh-listing-stale": "5e661120c9233852418a47148773b4a3e04611317ab97ffc410f4d70716c16e4"
     },
     "RK-21.2-030": {
-      "mcp/a-tool-listed-with-an-output-schema-fails-a-result-that-breaks-it-or-carries-none": "ed9f15d15d6af61f16752744b7e15d9d31b68d406480f8e0cf7883a473f4cc29"
+      "mcp/a-tool-listed-with-an-output-schema-fails-a-result-that-breaks-it-or-carries-none": "ed9f15d15d6af61f16752744b7e15d9d31b68d406480f8e0cf7883a473f4cc29",
+      "mcp/an-output-schema-is-read-in-the-dialect-its-schema-names": "ed9f15d15d6af61f16752744b7e15d9d31b68d406480f8e0cf7883a473f4cc29",
+      "mcp/an-output-schema-reference-resolves-within-the-schema-and-the-held-meta-schemas": "ed9f15d15d6af61f16752744b7e15d9d31b68d406480f8e0cf7883a473f4cc29",
+      "mcp/an-output-schema-reference-to-a-document-not-held-fails-only-where-the-result-reaches-it": "ed9f15d15d6af61f16752744b7e15d9d31b68d406480f8e0cf7883a473f4cc29",
+      "mcp/an-output-schema-reference-whose-fragment-names-nothing-fails-the-call-reached-or-not": "ed9f15d15d6af61f16752744b7e15d9d31b68d406480f8e0cf7883a473f4cc29"
     },
     "RK-21.2-031": {
       "mcp-construction/direct-sse-resource-only-empty-headers": "cbfbda3664278dea6dafb3f2258dced18f51b513c791a682bdc6242b7a37daa5",
@@ -12701,6 +12709,12 @@
       "mcp/a-server-reached-by-the-handshake-is-listed-again-on-its-notification-alone": "38d5acda3060ea4c1659fd0ff0dfe4d7ba5ea25b113db1946c2219e856d5cd88",
       "mcp/a-tool-a-server-adds-and-announces-is-offered-at-the-next-turn": "38d5acda3060ea4c1659fd0ff0dfe4d7ba5ea25b113db1946c2219e856d5cd88",
       "mcp/an-announced-change-makes-a-fresh-listing-stale": "38d5acda3060ea4c1659fd0ff0dfe4d7ba5ea25b113db1946c2219e856d5cd88"
+    },
+    "RK-21.2-062": {
+      "mcp/an-output-schema-is-read-in-the-dialect-its-schema-names": "0177718ee96eacc4eb3c2d10ca204209fc8ab5cecbb41fdb2eec15de2cdc9f86",
+      "mcp/an-output-schema-reference-resolves-within-the-schema-and-the-held-meta-schemas": "0177718ee96eacc4eb3c2d10ca204209fc8ab5cecbb41fdb2eec15de2cdc9f86",
+      "mcp/an-output-schema-reference-to-a-document-not-held-fails-only-where-the-result-reaches-it": "0177718ee96eacc4eb3c2d10ca204209fc8ab5cecbb41fdb2eec15de2cdc9f86",
+      "mcp/an-output-schema-reference-whose-fragment-names-nothing-fails-the-call-reached-or-not": "0177718ee96eacc4eb3c2d10ca204209fc8ab5cecbb41fdb2eec15de2cdc9f86"
     },
     "RK-21.3-004": {
       "steering/a-cancel-aborts-a-generation-its-provider-holds": "d945d22457d5d6f02dfd0ec6ba46c83f2baa8f94e24f0400ed35c9ce5833b173"

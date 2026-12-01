@@ -23133,6 +23133,30 @@ costs the whole catalogue every time, and a gateway that serves tools per
 caller never names them to the connection that calls them.
 
 <!-- /rfc -->
+<!-- rfc: {"id": "RK-21.2-062", "kind": "behavior", "applies": "Reading an output schema: its dialect by the exact URI $schema names (Draft 4 to 2020-12; none or an unknown one as 2020-12 with a warning; Draft 3 named anywhere, or its meta-schema referenced anywhere, invalid), formats unchecked, the dialect's references resolved within the schema and the held meta-schemas, nothing fetched; a fragment naming nothing invalidates the schema wherever the dialect applies a subschema, reached or not; a reference that is no URI reference invalidates it wherever written; a whole document not held fails only where reached.", "level": "must"} -->
+An output schema is read in the dialect its `$schema` names by one of these
+URIs exactly, with or without an empty fragment (`#`): JSON Schema Draft 4,
+6 and 7 (`http://json-schema.org/draft-0N/schema`), 2019-09 and 2020-12
+(`https://json-schema.org/draft/YYYY-MM/schema`). A schema naming none is
+read as 2020-12, and so is one naming any other URI, with a warning naming the
+tool. Draft 3 is not read: a schema naming it, at its root or in a subschema,
+or writing a reference to its meta-schema anywhere, is invalid. A `format` is
+an annotation, checked neither in the result nor in the schema. The dialect's
+references (`$ref`; `$recursiveRef` in 2019-09; `$dynamicRef` in 2020-12)
+resolve within the schema and the meta-schemas of the dialects read, which
+the host holds; nothing is fetched. A reference with a fragment (a JSON
+pointer, an anchor) that names nothing, in the schema or in a document the
+host does not hold, invalidates the schema as it is read, whether the result
+reaches it or not, wherever the dialect applies a subschema to a result: from
+the root and through what the references reach, a document the schema embeds
+included; not a definition no such reference reaches, a `then` or `else`
+without `if`, the siblings of a `$ref` before 2019-09, a `contentSchema`, an
+example or an annotation. A reference that is no URI reference (RFC 3986)
+invalidates the schema wherever a subschema writes it. A reference naming a
+whole document the host does not hold fails only a result that reaches it,
+the schema then invalid for that result. An invalid schema fails each
+successful result of its tool, as a result that breaks it does.
+<!-- /rfc -->
 <!-- rfc: {"id": "RK-21.2-060", "kind": "behavior", "applies": "An AI channel's tool sources: read at the start of each turn, their tools declared where each source stands, each call of a name the turn declared from a source served by that source's handler; a source that fails gives the turn none.", "level": "must"} -->
 A server's tools may change while it runs. An AI channel's tools MAY include
 **tool sources**: each gives, when asked, the tools to declare now
