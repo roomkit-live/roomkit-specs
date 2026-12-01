@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "73b076194a1e7fa84f3466f22bf038a5639523f00499815081ed8cdc3346ce8f",
-  "corpus_sha256": "cb11bece82650e73de021713846207e562ed00e12f8b9e7771d48fd08b5b5ab1",
+  "rfc_sha256": "6343eea803ca972484cca1c5f40b8ff3dbf2d3f973f741425e2af29bcfc4b040",
+  "corpus_sha256": "29ef94eca1e0f973d4197fb2619988cc0b85fe14ccd3011a2a31b20ba1a10e7b",
   "python_commit": "abe0d8f0d41e5b6d884273d8da9260d1a08795a0",
-  "scenario_count": 4666,
+  "scenario_count": 4668,
   "sections": [
     {
       "section": "0",
@@ -7753,14 +7753,14 @@
       "mapping": {
         "unmapped": 7
       },
-      "decided_gaps": {
-        "writable": 2
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "conference/a-window-no-track-spoke-in-is-never-sent-to-the-model",
         "conference/the-model-hears-each-window-of-its-tracks-mixed-with-headroom",
         "voice/a-mix-bridge-sends-each-participant-a-mix-of-the-others",
+        "voice/a-mix-hears-a-session-that-stopped-sending-as-silence",
+        "voice/a-mix-of-silence-alone-is-not-forwarded",
         "voice/a-mix-of-three-sources-is-scaled-for-headroom",
         "voice/a-mix-sums-the-others-samples-and-clamps-the-sum"
       ]
@@ -32087,23 +32087,13 @@
       "id": "RK-12.7.5-008",
       "section": "12.7.5",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "writable",
-        "card": "RMK-2051",
-        "note": "writable: voice.open bridge with mixing_strategy mix; Python keeps a quiet source's last frame in every mix, left as is by the maintainer (RMK-2051)."
-      }
+      "links": []
     },
     {
       "id": "RK-12.7.5-009",
       "section": "12.7.5",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "writable",
-        "card": "RMK-2051",
-        "note": "writable: voice.open bridge with mixing_strategy mix; Python forwards a mix made only of silence, left as is by the maintainer (RMK-2051)."
-      }
+      "links": []
     },
     {
       "id": "RK-12.7.6-001",
