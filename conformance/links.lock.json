@@ -7086,7 +7086,8 @@
     "RK-13.5-008": {
       "delivery-strategy/a-caller-holding-a-room-s-lock-has-its-delivery-into-it-reach-the-other-channels-while-it-holds-it": "91aecc070cb6de27949af8eddacb0b1e4829b47e81423edddf3063d5714e892b",
       "delivery/a-held-delivery-leaves-the-room-lock-to-the-next-message": "91aecc070cb6de27949af8eddacb0b1e4829b47e81423edddf3063d5714e892b",
-      "delivery/a-later-event-runs-after-a-held-greeting": "91aecc070cb6de27949af8eddacb0b1e4829b47e81423edddf3063d5714e892b"
+      "delivery/a-later-event-runs-after-a-held-greeting": "91aecc070cb6de27949af8eddacb0b1e4829b47e81423edddf3063d5714e892b",
+      "regenerate/a-caller-holding-a-room-s-lock-has-its-regenerated-turn-start-while-it-holds-it": "91aecc070cb6de27949af8eddacb0b1e4829b47e81423edddf3063d5714e892b"
     },
     "RK-13.5-009": {
       "delivery/a-held-delivery-leaves-the-room-lock-to-the-next-message": "0ea013e4e6c989c147aa656249432d3c5e9c7b4c0000980bdc8090a091eb7623",
@@ -7152,7 +7153,8 @@
       "delivery/a-keyed-delivery-s-parse-sends-into-its-room-within-its-section": "ef970209adea20ac1f43ffc9f0b0abf12b2f552537e7b6ea956aa0ba7d5c3f28",
       "orchestration/an-install-sends-into-the-room-it-holds": "ef970209adea20ac1f43ffc9f0b0abf12b2f552537e7b6ea956aa0ba7d5c3f28",
       "reentrancy/a-call-under-a-lock-the-host-holds-commits-what-its-hooks-inject-once-the-host-released-it": "ef970209adea20ac1f43ffc9f0b0abf12b2f552537e7b6ea956aa0ba7d5c3f28",
-      "reentrancy/each-call-under-a-lock-the-host-holds-draws-on-a-budget-of-its-own": "ef970209adea20ac1f43ffc9f0b0abf12b2f552537e7b6ea956aa0ba7d5c3f28"
+      "reentrancy/each-call-under-a-lock-the-host-holds-draws-on-a-budget-of-its-own": "ef970209adea20ac1f43ffc9f0b0abf12b2f552537e7b6ea956aa0ba7d5c3f28",
+      "regenerate/a-caller-holding-a-room-s-lock-has-its-regenerated-turn-start-while-it-holds-it": "ef970209adea20ac1f43ffc9f0b0abf12b2f552537e7b6ea956aa0ba7d5c3f28"
     },
     "RK-13.5-018": {
       "inbound/on-error-holds-no-room-lock": "b7a2ada8d0d52ef74954ebdf84dc903e5fbd4f1c387e583a94b844b06465a117",
@@ -7405,6 +7407,7 @@
       "rooms/a-room-step-2-creates-is-completed-when-its-caller-leaves": "f4dca85687f07d9cc648a8e2d6adb30ca4c85f2835fce5ed004bf20a67f2d972"
     },
     "RK-13.6-026": {
+      "regenerate/a-caller-holding-a-room-s-lock-has-its-regenerated-turn-start-while-it-holds-it": "f859d3a3a9cb8a764bdd3522a6403094f91943431057768db32b290e9b3d8760",
       "regenerate/the-room-takes-a-message-while-its-agent-regenerates": "f859d3a3a9cb8a764bdd3522a6403094f91943431057768db32b290e9b3d8760",
       "verification/a-code-reply-s-release-is-answered-past-its-budget": "f859d3a3a9cb8a764bdd3522a6403094f91943431057768db32b290e9b3d8760",
       "verification/a-link-s-release-is-answered-past-the-budget": "f859d3a3a9cb8a764bdd3522a6403094f91943431057768db32b290e9b3d8760"
@@ -25171,7 +25174,8 @@
     },
     "RK-9.5.1-025": {
       "reentrancy/a-call-under-a-lock-the-host-holds-commits-what-its-hooks-inject-once-the-host-released-it": "10a59a2aad8f525ab9c6a9f706583122c64361a2c60e6fad05f4bbb85e3a6e58",
-      "reentrancy/each-call-under-a-lock-the-host-holds-draws-on-a-budget-of-its-own": "10a59a2aad8f525ab9c6a9f706583122c64361a2c60e6fad05f4bbb85e3a6e58"
+      "reentrancy/each-call-under-a-lock-the-host-holds-draws-on-a-budget-of-its-own": "10a59a2aad8f525ab9c6a9f706583122c64361a2c60e6fad05f4bbb85e3a6e58",
+      "regenerate/a-caller-holding-a-room-s-lock-has-its-regenerated-turn-start-while-it-holds-it": "10a59a2aad8f525ab9c6a9f706583122c64361a2c60e6fad05f4bbb85e3a6e58"
     },
     "RK-9.5.1-026": {
       "delivery/a-reentrant-call-s-key-names-its-delivery-until-it-runs": "f64ff24b4ed94d43b70718ecfe9e2ab19d267fb7b0e9d5a0469e9259c7bbe5b3"
