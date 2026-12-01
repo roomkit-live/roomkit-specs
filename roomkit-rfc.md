@@ -14880,8 +14880,10 @@ AudioBridge
 ├── forward(session, audio_frame) → void
 │       # Forward audio from this session to all other sessions in the room
 │       # "forward": the frame goes unmixed to each other session
-│       # "mix": each other session receives a mix of every session's
-│       #   latest frame but its own
+│       # "mix": the frame is held for the room's mixing windows; at
+│       #   the end of each, each session gets at most one mix, of up
+│       #   to a window of what each other session sent, oldest first
+│       #   (Section 12.7.5)
 └── close() → void
         # Clean up all sessions
 ```
