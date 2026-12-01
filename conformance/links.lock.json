@@ -6746,6 +6746,12 @@
     "RK-12.7.5-007": {
       "voice/a-mix-sums-the-others-samples-and-clamps-the-sum": "cf618322c5cd2142f8d059d3e693a2d89c4d09ed74d1296b1ff9abeb5d0bdc12"
     },
+    "RK-12.7.5-008": {
+      "voice/a-mix-hears-a-session-that-stopped-sending-as-silence": "53694fa4ca5444f985bd846e878328f68076939727c94805620dd1f5fac3fc50"
+    },
+    "RK-12.7.5-009": {
+      "voice/a-mix-of-silence-alone-is-not-forwarded": "0b5bff9a1b01905ebe66c3101931d4b848899c666c043e6c6cf5c9f2165019a4"
+    },
     "RK-12.7.6-001": {
       "voice/a-bridge-forwards-only-the-frame-the-hook-admits": "22e2a4675e1474baa2c9192b4a31064458840adee96658d83dc68706b721b575"
     },
