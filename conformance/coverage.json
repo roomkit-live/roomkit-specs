@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "176a5b60ec3942c0781538abb0c0d81f81cb82e423f22459277201b885612f23",
-  "corpus_sha256": "3ff8840f2a1bd8c64d2224bb6ade60ec17f2162ad6f146d4a2c8b75f95bea981",
+  "corpus_sha256": "9f34b87cbaf26098d3a1826ffd3ae04d79a24eb0d30fdfdbbd23894696b6628c",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
-  "scenario_count": 4693,
+  "scenario_count": 4694,
   "sections": [
     {
       "section": "0",
@@ -4637,6 +4637,7 @@
         "reentrancy/routed-calls-from-a-room-s-deliveries-draw-on-its-cascade-s-budget",
         "regenerate/a-caller-holding-a-room-s-lock-has-its-regenerated-turn-start-while-it-holds-it",
         "regenerate/a-regeneration-from-a-hook-on-an-agent-s-answer-waits-for-the-hook-s-section",
+        "regenerate/a-regeneration-from-a-locked-hook-after-an-event-its-pass-injected-turns-while-its-body-runs",
         "regenerate/a-regeneration-from-a-locked-hook-turns-while-its-body-runs-and-answers-after-its-event",
         "rooms/a-channel-sends-into-the-room-it-is-told-of",
         "routing/a-message-a-delivery-sent-leaves-its-new-room-for-one-that-exists",
@@ -8825,6 +8826,7 @@
         "reentrancy/a-locked-hook-updates-an-earlier-event",
         "reentrancy/each-call-under-a-lock-the-host-holds-draws-on-a-budget-of-its-own",
         "regenerate/a-caller-holding-a-room-s-lock-has-its-regenerated-turn-start-while-it-holds-it",
+        "regenerate/a-regeneration-from-a-locked-hook-after-an-event-its-pass-injected-turns-while-its-body-runs",
         "regenerate/a-regeneration-from-a-locked-hook-turns-while-its-body-runs-and-answers-after-its-event",
         "regenerate/the-room-takes-a-message-while-its-agent-regenerates",
         "resilience/concurrent-messages-take-their-own-index",
@@ -8911,6 +8913,7 @@
         "regenerate/a-regeneration-answers-a-message-no-agent-answered",
         "regenerate/a-regeneration-answers-the-last-message-again",
         "regenerate/a-regeneration-from-a-hook-on-an-agent-s-answer-waits-for-the-hook-s-section",
+        "regenerate/a-regeneration-from-a-locked-hook-after-an-event-its-pass-injected-turns-while-its-body-runs",
         "regenerate/a-regeneration-from-a-locked-hook-turns-while-its-body-runs-and-answers-after-its-event",
         "regenerate/a-regeneration-hands-no-transport-the-message-again",
         "regenerate/a-regeneration-is-scoped-to-its-caller-s-organization",
