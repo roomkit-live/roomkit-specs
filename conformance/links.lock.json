@@ -4004,10 +4004,12 @@
       "verification/a-release-from-a-hook-keeps-its-answer-named": "e744a45e5d9b785173669fcfa825c00ea15b9e00c648626eff498aaee047419f",
       "verification/a-release-from-a-hook-that-allows-its-event-is-answered-first": "e744a45e5d9b785173669fcfa825c00ea15b9e00c648626eff498aaee047419f",
       "verification/a-release-from-a-hook-that-closes-the-room-is-answered-by-no-agent": "e744a45e5d9b785173669fcfa825c00ea15b9e00c648626eff498aaee047419f",
+      "verification/a-release-under-a-lock-the-host-holds-that-closes-the-room-is-answered-by-no-agent": "e744a45e5d9b785173669fcfa825c00ea15b9e00c648626eff498aaee047419f",
       "verification/a-release-whose-pass-goes-on-before-a-later-hook-closes-the-room-is-answered-by-no-agent": "e744a45e5d9b785173669fcfa825c00ea15b9e00c648626eff498aaee047419f"
     },
     "RK-11.7.6-010": {
       "verification/a-release-from-a-hook-that-closes-the-room-is-answered-by-no-agent": "993a50cae04d34171774af2e19228537df8228942c1396794a64b2a948d092e7",
+      "verification/a-release-under-a-lock-the-host-holds-that-closes-the-room-is-answered-by-no-agent": "993a50cae04d34171774af2e19228537df8228942c1396794a64b2a948d092e7",
       "verification/a-release-whose-pass-goes-on-before-a-later-hook-closes-the-room-is-answered-by-no-agent": "993a50cae04d34171774af2e19228537df8228942c1396794a64b2a948d092e7",
       "verification/a-rerun-whose-room-is-created-again-in-the-lane-is-refused": "993a50cae04d34171774af2e19228537df8228942c1396794a64b2a948d092e7",
       "verification/a-rerun-whose-room-is-deleted-in-the-lane-is-refused": "993a50cae04d34171774af2e19228537df8228942c1396794a64b2a948d092e7"
@@ -7141,6 +7143,7 @@
       "locks/the-section-after-a-failed-release-takes-the-lock-again": "6fbec849a157583aa677f84e1625ad317e24995f6d9f70b0e5f30caec7222964"
     },
     "RK-13.5-017": {
+      "delivery-strategy/a-caller-holding-a-room-s-lock-has-its-delivery-s-hook-change-the-room-at-once": "ef970209adea20ac1f43ffc9f0b0abf12b2f552537e7b6ea956aa0ba7d5c3f28",
       "delivery/a-keyed-delivery-s-parse-changes-its-room-under-the-lock": "ef970209adea20ac1f43ffc9f0b0abf12b2f552537e7b6ea956aa0ba7d5c3f28",
       "delivery/a-keyed-delivery-s-parse-sends-into-its-room-within-its-section": "ef970209adea20ac1f43ffc9f0b0abf12b2f552537e7b6ea956aa0ba7d5c3f28",
       "orchestration/an-install-sends-into-the-room-it-holds": "ef970209adea20ac1f43ffc9f0b0abf12b2f552537e7b6ea956aa0ba7d5c3f28",
@@ -13263,6 +13266,7 @@
       "tasks/a-hand-back-in-a-room-with-no-transport-reaches-no-agent": "264c11f35dc58047553b195dfd802d5c900f1cc7bceb24b7240616289ae8ad1b"
     },
     "RK-22.1-032": {
+      "delivery-strategy/a-caller-holding-a-room-s-lock-delivers-into-another-room-and-waits-for-its-turn": "69cca83e2677d4ed18d327be20c89458a14eec8460b578bf18e0099304ed120a",
       "delivery-strategy/a-caller-holding-a-room-s-lock-has-its-delivery-into-it-reach-the-other-channels-while-it-holds-it": "69cca83e2677d4ed18d327be20c89458a14eec8460b578bf18e0099304ed120a",
       "delivery/a-delivery-enters-the-room-as-the-framework-s-message": "69cca83e2677d4ed18d327be20c89458a14eec8460b578bf18e0099304ed120a",
       "delivery/a-keyed-delivery-from-an-off-lock-hook-waits-for-its-agent-s-answer": "69cca83e2677d4ed18d327be20c89458a14eec8460b578bf18e0099304ed120a",
@@ -13424,6 +13428,7 @@
       "delivery/a-keyed-delivery-takes-no-ticket-behind-an-off-lock-check": "fa778125fcffe976d199f62a266fbc89ab4fcb820edc026f09ee3b72e231a131"
     },
     "RK-22.1-068": {
+      "delivery-strategy/a-caller-holding-a-room-s-lock-has-its-delivery-s-hook-change-the-room-at-once": "3e9175a5a4e468adad9b278208b7cbf96330afcc595754b2823a513a516e202c",
       "delivery/a-keyed-delivery-s-off-lock-hook-changes-its-room-under-the-lock": "3e9175a5a4e468adad9b278208b7cbf96330afcc595754b2823a513a516e202c",
       "delivery/a-keyed-delivery-s-parse-changes-its-room-under-the-lock": "3e9175a5a4e468adad9b278208b7cbf96330afcc595754b2823a513a516e202c",
       "delivery/a-keyed-delivery-s-parse-sends-into-its-room-within-its-section": "3e9175a5a4e468adad9b278208b7cbf96330afcc595754b2823a513a516e202c",
