@@ -14898,8 +14898,10 @@ AudioBridge
 ├── forward(session, audio_frame) → void
 │       # Forward audio from this session to all other sessions in the room
 │       # "forward": the frame goes unmixed to each other session
-│       # "mix": each other session receives a mix of every session's
-│       #   latest frame but its own
+│       # "mix": the frame is held for the room's mixing windows; at
+│       #   the end of each, each session gets at most one mix, of up
+│       #   to a window of what each other session sent, oldest first
+│       #   (Section 12.7.5)
 └── close() → void
         # Clean up all sessions
 ```
@@ -25816,12 +25818,10 @@ TeamsChannel
 │   └── supports_delete: true
 ```
 <!-- /rfc -->
-<!-- rfc: {"id": "RK-A.6-004", "kind": "structural", "applies": "§A.6 Teams Channel, where an implementation offers one (Level 2, §26.3): the TeamsProvider interface: send(event, to), and process_inbound(payload, auth_header, on_turn), which authenticates an inbound request, then calls on_turn; the webhook's parsing, parse_teams_webhook(payload, channel_id) returning a list of InboundMessage, a function beside the interface, not one of its members. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+<!-- rfc: {"id": "RK-A.6-004", "kind": "structural", "applies": "§A.6 Teams Channel, where an implementation offers one (Level 2, §26.3): the TeamsProvider interface: send(event, to); the webhook's parsing, parse_teams_webhook(payload, channel_id) returning a list of InboundMessage, a function beside the interface, not one of its members. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 ```
 ├── provider_interface: TeamsProvider
-│   ├── send(event, to) → ProviderResult
-│   └── process_inbound(payload, auth_header, on_turn) → void
-│       # Authenticates the inbound request, then calls on_turn
+│   └── send(event, to) → ProviderResult
 ├── webhook parsing: a function beside the interface, not one of its members
 │   └── parse_teams_webhook(payload, channel_id) → list<InboundMessage>
 ```

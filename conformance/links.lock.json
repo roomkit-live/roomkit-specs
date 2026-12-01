@@ -6750,6 +6750,12 @@
     "RK-12.7.5-007": {
       "voice/a-mix-sums-the-others-samples-and-clamps-the-sum": "cf618322c5cd2142f8d059d3e693a2d89c4d09ed74d1296b1ff9abeb5d0bdc12"
     },
+    "RK-12.7.5-008": {
+      "voice/a-mix-hears-a-session-that-stopped-sending-as-silence": "53694fa4ca5444f985bd846e878328f68076939727c94805620dd1f5fac3fc50"
+    },
+    "RK-12.7.5-009": {
+      "voice/a-mix-of-silence-alone-is-not-forwarded": "0b5bff9a1b01905ebe66c3101931d4b848899c666c043e6c6cf5c9f2165019a4"
+    },
     "RK-12.7.6-001": {
       "voice/a-bridge-forwards-only-the-frame-the-hook-admits": "22e2a4675e1474baa2c9192b4a31064458840adee96658d83dc68706b721b575"
     },
@@ -25675,16 +25681,20 @@
       "transports/a-messenger-channel-hands-its-provider-the-event-and-the-recipient": "8b7fef6a011dd7284d7ad602a31656ba6458c01d01ab64e70520a4bc79910c8f"
     },
     "RK-A.6-002": {
-      "transports/a-platform-channel-declares-its-type-category-direction-and-media-types": "30cb5367c8dbb90399a5e1b7a83039777d3cd756054d1254451ab8f5ebcf5238"
+      "transports/a-platform-channel-declares-its-type-category-direction-and-media-types": "30cb5367c8dbb90399a5e1b7a83039777d3cd756054d1254451ab8f5ebcf5238",
+      "transports/the-appendix-a-6-channel-declares-its-default-capabilities": "30cb5367c8dbb90399a5e1b7a83039777d3cd756054d1254451ab8f5ebcf5238"
     },
     "RK-A.6-003": {
-      "transports/a-platform-channel-declares-its-type-s-default-capabilities": "24998ca7931025cf464cfef45f406b0bc0a9dc516946fef164d857fcf056b30f"
+      "transports/a-platform-channel-declares-its-type-s-default-capabilities": "24998ca7931025cf464cfef45f406b0bc0a9dc516946fef164d857fcf056b30f",
+      "transports/the-appendix-a-6-channel-declares-its-default-capabilities": "24998ca7931025cf464cfef45f406b0bc0a9dc516946fef164d857fcf056b30f"
     },
     "RK-A.6-004": {
-      "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient": "90a57d48343d702f331e546b9a708982e5f722b52df4be264f69ebba3e45d467"
+      "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient": "977532decafa408d2074c9f6f49ddcfc945fdba211dd119468dd23a4b171449e",
+      "transports/a-teams-channel-hands-its-provider-the-event-and-the-conversation": "977532decafa408d2074c9f6f49ddcfc945fdba211dd119468dd23a4b171449e"
     },
     "RK-A.6-006": {
-      "routing/each-channel-type-writes-its-addresses-in-its-own-form-under-its-own-keys": "040a64260ab1763d2907788d23453c13379ae0b1b5b3c0a4e254a07b2762d3f3"
+      "routing/each-channel-type-writes-its-addresses-in-its-own-form-under-its-own-keys": "040a64260ab1763d2907788d23453c13379ae0b1b5b3c0a4e254a07b2762d3f3",
+      "transports/a-teams-channel-hands-its-provider-the-event-and-the-conversation": "040a64260ab1763d2907788d23453c13379ae0b1b5b3c0a4e254a07b2762d3f3"
     },
     "RK-A.6-007": {
       "routing/each-channel-type-writes-its-addresses-in-its-own-form-under-its-own-keys": "c95ade9e30a6eb30faa6964a704ab4fcf78fe726d0963dee7ea2aeaf6cca4191"

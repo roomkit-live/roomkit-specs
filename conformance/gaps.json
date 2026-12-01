@@ -1,16 +1,6 @@
 {
   "version": 1,
   "units": {
-    "RK-12.7.5-008": {
-      "class": "writable",
-      "card": "RMK-2051",
-      "note": "writable: voice.open bridge with mixing_strategy mix; Python keeps a quiet source's last frame in every mix, left as is by the maintainer (RMK-2051)."
-    },
-    "RK-12.7.5-009": {
-      "class": "writable",
-      "card": "RMK-2051",
-      "note": "writable: voice.open bridge with mixing_strategy mix; Python forwards a mix made only of silence, left as is by the maintainer (RMK-2051)."
-    },
     "RK-13.1-001": {
       "class": "step",
       "card": "RMK-1965",
