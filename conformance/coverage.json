@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "rfc_sha256": "59a2343344e646e0421303faf964fc47ddcf2e4cacd6837f06f30a852cabb7bc",
+  "rfc_sha256": "aad79cc6f3790fa789d5c46e55df2399f1fa9c82378bdea95e658bdecf5efbdb",
   "corpus_sha256": "d361d31ce7f0c9c8a5b112a9cbdde8c6c283fde9f614f3ecb0d21672412de2b1",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
   "scenario_count": 4678,
@@ -4487,9 +4487,9 @@
       "section": "9.5.1",
       "title": "Off-lock checks (`needs_lock = false`)",
       "review": "normative",
-      "requirements": 70,
+      "requirements": 71,
       "mapping": {
-        "unmapped": 70
+        "unmapped": 71
       },
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
@@ -22919,6 +22919,12 @@
     },
     {
       "id": "RK-9.5.1-025",
+      "section": "9.5.1",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-9.5.1-072",
       "section": "9.5.1",
       "mapping": "unmapped",
       "links": []
