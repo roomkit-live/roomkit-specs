@@ -7078,6 +7078,7 @@
       "streaming/a-streamed-row-s-hooks-run-without-the-room-lock": "cbc32131dc8e512492051de80255a6988c75576df4501b4a2171a91f51d88971"
     },
     "RK-13.5-008": {
+      "delivery-strategy/a-caller-holding-a-room-s-lock-has-its-delivery-into-it-reach-the-other-channels-while-it-holds-it": "91aecc070cb6de27949af8eddacb0b1e4829b47e81423edddf3063d5714e892b",
       "delivery/a-held-delivery-leaves-the-room-lock-to-the-next-message": "91aecc070cb6de27949af8eddacb0b1e4829b47e81423edddf3063d5714e892b",
       "delivery/a-later-event-runs-after-a-held-greeting": "91aecc070cb6de27949af8eddacb0b1e4829b47e81423edddf3063d5714e892b"
     },
@@ -13262,6 +13263,7 @@
       "tasks/a-hand-back-in-a-room-with-no-transport-reaches-no-agent": "264c11f35dc58047553b195dfd802d5c900f1cc7bceb24b7240616289ae8ad1b"
     },
     "RK-22.1-032": {
+      "delivery-strategy/a-caller-holding-a-room-s-lock-has-its-delivery-into-it-reach-the-other-channels-while-it-holds-it": "69cca83e2677d4ed18d327be20c89458a14eec8460b578bf18e0099304ed120a",
       "delivery/a-delivery-enters-the-room-as-the-framework-s-message": "69cca83e2677d4ed18d327be20c89458a14eec8460b578bf18e0099304ed120a",
       "delivery/a-keyed-delivery-from-an-off-lock-hook-waits-for-its-agent-s-answer": "69cca83e2677d4ed18d327be20c89458a14eec8460b578bf18e0099304ed120a",
       "delivery/a-keyed-delivery-is-one-publication": "69cca83e2677d4ed18d327be20c89458a14eec8460b578bf18e0099304ed120a",
@@ -13402,6 +13404,7 @@
       "delivery/concurrent-replays-on-two-transports-publish-once": "0b59d45dbda0fe9c5f0fa20170398159ed174ca4416b5ab56ce84ea5169aa425"
     },
     "RK-22.1-064": {
+      "delivery-strategy/a-caller-holding-a-room-s-lock-has-its-delivery-into-it-reach-the-other-channels-while-it-holds-it": "8d0f75c85fcbdc5c5a01b565806b5acda7c3b9afc0be5f97a142dc48e4808ad4",
       "delivery/a-keyed-delivery-from-an-off-lock-hook-waits-for-its-agent-s-answer": "8d0f75c85fcbdc5c5a01b565806b5acda7c3b9afc0be5f97a142dc48e4808ad4",
       "delivery/a-keyed-delivery-from-an-off-lock-hook-waits-for-the-lock-in-its-queue": "8d0f75c85fcbdc5c5a01b565806b5acda7c3b9afc0be5f97a142dc48e4808ad4",
       "delivery/a-keyed-delivery-s-off-lock-hook-changes-its-room-under-the-lock": "8d0f75c85fcbdc5c5a01b565806b5acda7c3b9afc0be5f97a142dc48e4808ad4",
