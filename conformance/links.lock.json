@@ -15611,6 +15611,7 @@
       "served-skills/relisting-preserves-the-loaded-entry": "5e58395f7e36606a065d95d2f2c08631111bd1f39415075f4c080d97d863f5bf"
     },
     "RK-24.7-022": {
+      "served-skills/a-skill-named-by-its-skill-md-uri-is-the-skill-its-path-names": "68f7f80974f4bf2ecd9de505472e7cd43c6530491e0a0efeb70d11cb6df30177",
       "served-skills/only-full-copies-fetch-unlisted": "68f7f80974f4bf2ecd9de505472e7cd43c6530491e0a0efeb70d11cb6df30177"
     },
     "RK-24.7-023": {
@@ -15644,6 +15645,7 @@
       "served-skills/a-dynamic-skill-a-host-allows-is-taken-unverified": "c19cd6a5f2eee3ea04849384c727b15e2bd12f261a5dfb0ea965c8d78c253d72"
     },
     "RK-24.7-033": {
+      "served-skills/a-skill-named-by-its-skill-md-uri-is-the-skill-its-path-names": "278e7ed78fbf148807e8d4a832544986fb88f89e56652fcaf6549462253aaa04",
       "served-skills/first-uri-wins-across-pages": "278e7ed78fbf148807e8d4a832544986fb88f89e56652fcaf6549462253aaa04",
       "served-skills/listing-reads-no-content-or-tool-grant": "278e7ed78fbf148807e8d4a832544986fb88f89e56652fcaf6549462253aaa04",
       "served-skills/only-full-copies-fetch-unlisted": "278e7ed78fbf148807e8d4a832544986fb88f89e56652fcaf6549462253aaa04",
@@ -15801,9 +15803,12 @@
       "served-skills/text-repeated-activation-acknowledges-server-content": "a4c74a19c0395bc0e9e5803d38b283885f6e3ec87cfbb728dd9901f03e12526e"
     },
     "RK-24.7-057": {
+      "served-skills/a-skill-its-server-points-to-by-uri-activates-with-nothing-listed": "e5a9480268402cee40ec851b8d0684307ba2c9a324063c7b574b5f8a6cbf14f6",
+      "served-skills/a-skill-named-by-its-skill-md-uri-is-the-skill-its-path-names": "e5a9480268402cee40ec851b8d0684307ba2c9a324063c7b574b5f8a6cbf14f6",
       "served-skills/only-full-copies-fetch-unlisted": "e5a9480268402cee40ec851b8d0684307ba2c9a324063c7b574b5f8a6cbf14f6"
     },
     "RK-24.7-058": {
+      "served-skills/a-skill-its-server-points-to-by-uri-activates-with-nothing-listed": "eb67744da4a43d9634139468b9e9840341f9a2614deb8375fc9dd6863913e825",
       "served-skills/only-full-copies-fetch-unlisted": "eb67744da4a43d9634139468b9e9840341f9a2614deb8375fc9dd6863913e825"
     },
     "RK-24.7-059": {
