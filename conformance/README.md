@@ -1188,15 +1188,28 @@ scripted.
   with `is_error: true` (false by default), a result that says `isError`
   (§9.3), its text `returns`.
   `declare` says how the agent declares them: `bare`, the provider's own
-  definitions (the default); `aliases`, each under `mcp__<label>__<tool>`
-  with the provider's description and parameters; `none`, not at all. The
-  servers' handlers are chained in the list's order, before the handler of
-  the scripted `tools`.
+  definitions as it listed them when it connected (the default);
+  `aliases`, each under `mcp__<label>__<tool>` with the provider's
+  description and parameters; `source`, the provider itself among the
+  agent's tools, ahead of the scripted ones: a tool source the agent reads
+  at the start of each turn, whose own handler serves the calls of the
+  tools it gives (§21.2); `none`, not at all. The servers' handlers are
+  chained in the list's order, before the handler of the scripted `tools`;
+  a `source` server's handler is the agent's to compose, not the chain's.
   A server also takes `server_name`, the name it gives itself in its
   handshake (its label when absent, `scripted` without one);
   `instructions`, what it publishes when it connects (§21.2, none when
-  absent); and `propagate_trace_context`, passed to the provider's
-  constructor (false by default). A tool also takes `output_schema`, the
+  absent); `propagate_trace_context`, passed to the provider's
+  constructor (false by default); `protocol`, passed to it as well
+  (`auto` by default, or `legacy`); `ttl_ms`, the `ttlMs` its tool listing
+  carries when it speaks MCP 2026-07-28 (0 when absent); and
+  `list_changed`, true for a server that declares `tools.listChanged` and
+  announces each change a call makes to its tools: on a
+  `subscriptions/listen` stream that asked for it (2026-07-28), or as
+  `notifications/tools/list_changed` on the connection (an earlier
+  revision). A tool takes `changes_tools`: what a call of it changes in
+  the server's tools before it answers, `add` the tools appended to the
+  listing (each written as a tool), then `remove` the names taken out. A tool also takes `output_schema`, the
   output schema it is listed with (none when absent), and answers with
   `content` in place of `returns`: the result's content blocks as MCP
   writes them on the wire, where a block may give a fixture's shorthand
@@ -1217,7 +1230,9 @@ scripted.
   chooses.
   `expect.mcp_calls`, under each server's label: each `tools/call` request
   the server received, in order: `{name, arguments, _meta}`, `_meta` the
-  request's as it was sent, `{}` for none.
+  request's as it was sent, `{}` for none. `expect.mcp_listings`, under
+  each server's label: how many times it was asked for its tool listing
+  from the start (`tools/list` without a cursor).
 - `server_instructions`: the instructions of the MCP servers whose tools the
   agent serves, as its host hands them to its constructor (§21.2): an
   object of the host's labels, in order, each mapped to that server's text
@@ -2625,6 +2640,7 @@ stores a simulated plan nor derives its tool result from these observations.
 | `acp_permissions` | Per ACP channel, actual replies to awaited permission requests, each `{session_id, tool_call_id, result}` or `error` (Scripted ACP agents) |
 | `processes` | Per fixture process, each time it was started: `{argv, env, exited}` (Scripted ACP agents; Scripted agents, `mcp_servers`) |
 | `mcp_calls` | Per MCP server of an agent, by its label, each `tools/call` request it received, in order: `{name, arguments, _meta}` (Scripted agents, `mcp_servers`) |
+| `mcp_listings` | Per MCP server of an agent, by its label, how many times it was asked for its tool listing from the start (Scripted agents, `mcp_servers`) |
 | `executors` | Per executor of the setup, what it did, in order: `{call, channel_id, build}`, and `room_id` for a call about a room: `built` (a copy of the channel made, `build` counting them per executor and channel), `on_event` (with its `tools`: the names of the scripted agent's own tools, its `tools`, whose handler that turn ran on the executor, in the order called: a host's tool runs where its turn does, §10.6.5), `on_room_attached`, `on_room_detached`, `channel_call` (with its `verb`) and `close`. A detach from a room this build never saw let go of nothing and is not listed |
 | `turn_ends` | Per channel with `holds_end`, each of its turns its owner cut, in the order cut: `room_id`, `cut`, the first of `close` and `cancel` the owner sent the turn's executor, and `read`, whether the owner read the turn's `end` once the gate opened: false when it had let go of the turn first, dropping its later frames (§10.6.8) |
 | `reserved_turns` | Per executor an `executor.reserve` step reserved, each turn the kit submitted to it, in order: `room_id`, `error`, the reason the submission failed with (`no_executor`, `executor_lost`), null when it returned the turn's link, and `handed`, whether the request was marked handed once the submission returned (§10.6.2, §10.6.7) |

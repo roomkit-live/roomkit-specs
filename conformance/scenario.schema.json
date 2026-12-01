@@ -12987,6 +12987,14 @@
             ]
           }
         },
+        "mcp_listings": {
+          "description": "Per MCP server of an agent, by its label, how many times it was asked for its tool listing from the start (`tools/list` without a cursor) (README, \"Scripted agents\", `mcp_servers`).",
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
         "acp_wire": {
           "description": "Per ACP channel, the requests and notifications its scripted agent received, in order: each `{method, params}`, `params` as the client wrote them (README, \"Scripted ACP agents\").",
           "type": "object",
@@ -14024,10 +14032,11 @@
           "type": "boolean"
         },
         "declare": {
-          "description": "How the agent declares the server's tools: `bare`, the provider's own definitions (the default); `aliases`, each under its alias mcp__<label>__<tool> with the provider's description and parameters; `none`, not at all.",
+          "description": "How the agent declares the server's tools: `bare`, the provider's own definitions as it listed them when it connected (the default); `aliases`, each under its alias mcp__<label>__<tool> with the provider's description and parameters; `source`, the provider itself among the agent's tools, a tool source the agent reads at the start of each turn and whose handler serves the calls of the tools it gives (\u00a721.2); `none`, not at all.",
           "enum": [
             "bare",
             "aliases",
+            "source",
             "none"
           ]
         },
@@ -14047,6 +14056,22 @@
         },
         "propagate_trace_context": {
           "description": "Passed to the provider's constructor (\u00a721.2); false by default.",
+          "type": "boolean"
+        },
+        "protocol": {
+          "description": "Passed to the provider's constructor (\u00a721.2): `auto`, a discovery first (the default), or `legacy`, the handshake alone.",
+          "enum": [
+            "auto",
+            "legacy"
+          ]
+        },
+        "ttl_ms": {
+          "description": "The `ttlMs` the server's tool listing carries when it speaks MCP 2026-07-28; 0 when absent.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "list_changed": {
+          "description": "Whether the server declares `tools.listChanged` and announces each change a call makes to its tools: on a `subscriptions/listen` stream that asked for it (MCP 2026-07-28), or as `notifications/tools/list_changed` on the connection (an earlier revision); false by default.",
           "type": "boolean"
         },
         "process": {
@@ -14133,6 +14158,25 @@
         "structured_content": {
           "description": "The result's `structuredContent`, sent as written; none when absent.",
           "type": "object"
+        },
+        "changes_tools": {
+          "description": "What a call of the tool changes in the server's tools before it answers: `add`, tools appended to its listing, each as a tool here, then `remove`, the names taken out of it. The server announces the change when it declares `list_changed`.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "add": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/mcp_tool"
+              }
+            },
+            "remove": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
         }
       }
     },
