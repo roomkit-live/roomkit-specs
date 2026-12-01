@@ -376,6 +376,8 @@ class SchemaTests(unittest.TestCase):
             ({"do": [call]}, False),
             ({"under_lock": "room-1", "do": [{**call, "background": True, "as": "x"}]}, False),
             ({"under_lock": "room-1", "do": [call], "waiters": 1}, False),
+            ({"under_lock": "room-1", "do": [call], "until": "delivered"}, True),
+            ({"under_lock": "room-1", "do": [call], "until": 1}, False),
         ):
             with self.subTest(step=step):
                 scenario = json.loads(fixture.read_text())

@@ -35,9 +35,9 @@ proof: a scenario can cite a unit without covering all of it.
 | [§8 Event System](section-8.md) | 179 | 178 | 1 | 0 | 0 | 175 | 1279 | 0 | 0 | 0 | 0 | 0 |
 | [§9 Hook System](section-9.md) | 350 | 343 | 3 | 4 | 0 | 333 | 1343 | 0 | 0 | 0 | 0 | 0 |
 | [§10 Processing Pipelines](section-10.md) | 652 | 631 | 7 | 14 | 0 | 592 | 2278 | 0 | 0 | 0 | 0 | 0 |
-| [§11 Identity Resolution](section-11.md) | 110 | 108 | 2 | 0 | 0 | 102 | 392 | 0 | 0 | 0 | 0 | 0 |
+| [§11 Identity Resolution](section-11.md) | 110 | 108 | 2 | 0 | 0 | 102 | 394 | 0 | 0 | 0 | 0 | 0 |
 | [§12 Voice and Realtime Media](section-12.md) | 1300 | 1186 | 73 | 38 | 3 | 858 | 1148 | 0 | 0 | 0 | 0 | 0 |
-| [§13 Resilience and Error Handling](section-13.md) | 97 | 88 | 7 | 2 | 0 | 87 | 290 | 0 | 0 | 0 | 2 | 0 |
+| [§13 Resilience and Error Handling](section-13.md) | 97 | 88 | 7 | 2 | 0 | 87 | 292 | 0 | 0 | 0 | 2 | 0 |
 | [§14 Storage Interface](section-14.md) | 117 | 114 | 1 | 2 | 0 | 107 | 191 | 0 | 0 | 0 | 0 | 0 |
 | [§15 Observability](section-15.md) | 71 | 58 | 11 | 1 | 1 | 54 | 80 | 0 | 0 | 0 | 1 | 2 |
 | [§16 Integration Surfaces](section-16.md) | 12 | 4 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -46,7 +46,7 @@ proof: a scenario can cite a unit without covering all of it.
 | [§19 Multi-Agent Orchestration](section-19.md) | 569 | 562 | 3 | 3 | 1 | 552 | 1998 | 0 | 0 | 0 | 0 | 0 |
 | [§20 Memory System](section-20.md) | 63 | 62 | 0 | 1 | 0 | 60 | 246 | 0 | 0 | 0 | 0 | 0 |
 | [§21 Tool Access Control](section-21.md) | 219 | 203 | 14 | 2 | 0 | 199 | 979 | 0 | 0 | 0 | 4 | 1 |
-| [§22 Delivery Strategies](section-22.md) | 144 | 130 | 5 | 8 | 1 | 123 | 327 | 0 | 0 | 0 | 0 | 1 |
+| [§22 Delivery Strategies](section-22.md) | 144 | 130 | 5 | 8 | 1 | 123 | 331 | 0 | 0 | 0 | 0 | 1 |
 | [§23 Task Delegation](section-23.md) | 207 | 205 | 1 | 0 | 1 | 199 | 628 | 0 | 0 | 0 | 0 | 0 |
 | [§24 Skills Framework](section-24.md) | 184 | 174 | 3 | 6 | 1 | 170 | 803 | 0 | 0 | 0 | 0 | 0 |
 | [§25 Image Generation](section-25.md) | 38 | 30 | 0 | 7 | 1 | 1 | 15 | 0 | 0 | 0 | 0 | 0 |

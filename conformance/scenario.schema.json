@@ -3615,12 +3615,16 @@
               "type": "string"
             },
             "do": {
-              "description": "The calls made under the lock, in order, each waited for and checked by its expect; the lock is released after the last.",
+              "description": "The calls made under the lock, in order, each waited for and checked by its expect; the lock is released after the last, or once until's gate is reached.",
               "type": "array",
               "minItems": 1,
               "items": {
                 "$ref": "#/$defs/under_lock_call"
               }
+            },
+            "until": {
+              "description": "A gate: once the calls returned, the host keeps the lock until a call reaches it (fails after 5 s, as wait_for), then releases it.",
+              "type": "string"
             }
           }
         },
