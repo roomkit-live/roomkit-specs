@@ -7,7 +7,8 @@
   ],
   "requirements": [
     "RK-21.2-021",
-    "RK-21.2-029"
+    "RK-21.2-029",
+    "RK-21.2-060"
   ],
   "notes": "Python: tools/mcp.py (MCPToolProvider as a ToolSource) and channels/ai.py (the turn's tool sources). The server speaks 2026-07-28, lists with ttlMs 0 and declares tools.listChanged; `grow` adds `b` and announces it. The agent holds the definitions get_tools() gave when it was built: the second turn offers no `b`, and the model's call of it fails, `b` being declared nowhere, and the provider lists nothing again. One listing.",
   "setup": {

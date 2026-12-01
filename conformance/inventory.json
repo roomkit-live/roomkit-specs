@@ -1329,15 +1329,15 @@
     },
     {
       "section": "21.1",
-      "sha256": "f500a5383391658ce0192c26056f47aaf09cbe3bd443fca2b96139ae99285546",
+      "sha256": "558f7c62682bbbaf45b680484188c88b03df06e115f255aea5356363a3494b84",
       "classification": "normative",
-      "review": "Tool policy is reviewed separately for the configuration, glob and role resolution, channel ownership, declaration and dispatch, refusal order and messages, collisions and search. Realtime and conference entry points are scoped explicitly. Vendor cleanup (RMK-1991): the nameless native tool's example is a vendor's built-in search, with no vendor literal."
+      "review": "Tool policy is reviewed separately for the configuration, glob and role resolution, channel ownership, declaration and dispatch, refusal order and messages, collisions and search. Realtime and conference entry points are scoped explicitly. Vendor cleanup (RMK-1991): the nameless native tool's example is a vendor's built-in search, with no vendor literal. RK-21.1-057 (RMK-2318): a tool source's tools arrive with the turn."
     },
     {
       "section": "21.2",
-      "sha256": "e871478a6744235423e92a0ad004bc948eebe028338f9da77b5033e5fc746154",
+      "sha256": "8ffdcf90d555d372c9d125bd63310261f1dfc501dbb2b091150d0a37a917d586",
       "classification": "normative",
-      "review": "The MCP support recommendation, provider interface, connection lifecycle, configuration, alias routing, bounded discovery, schema checks, server instructions, host requests and rendering of results have separate units. Prompt-composing text, realtime and conference paths retain their own conditions. RK-21.2-056 (RMK-664): the revision negotiation, discovery first and the handshake as its fallback, the protocol option, with the protocol _meta, headers and x-mcp-header rules of a 2026-07-28 connection. RK-21.2-057 (RMK-664): the host's trace context on a request, only when the provider propagates it. RK-21.2-058 (RMK-2298): a tool listed for its MCP App alone stays out of the model's tools and the handler, kept in the metadata and called by the host. RK-21.2-059 (RMK-2298): the client extensions a host declares, as given, refused at construction when they cannot be declared."
+      "review": "The MCP support recommendation, provider interface, connection lifecycle, configuration, alias routing, bounded discovery, schema checks, server instructions, host requests and rendering of results have separate units. Prompt-composing text, realtime and conference paths retain their own conditions. RK-21.2-056 (RMK-664): the revision negotiation, discovery first and the handshake as its fallback, the protocol option, with the protocol _meta, headers and x-mcp-header rules of a 2026-07-28 connection. RK-21.2-057 (RMK-664): the host's trace context on a request, only when the provider propagates it. RK-21.2-058 (RMK-2298): a tool listed for its MCP App alone stays out of the model's tools and the handler, kept in the metadata and called by the host. RK-21.2-059 (RMK-2298): the client extensions a host declares, as given, refused at construction when they cannot be declared. RK-21.2-060 (RMK-2318): an AI channel's tool sources, read at the start of each turn, a name declared from a source served by that source. RK-21.2-061 (RMK-2318): when a provider lists its server again, stale on an announced change or an elapsed ttlMs, a zero ttlMs heard by a subscriptions/listen stream, never on a timer; RK-21.2-021 lists at connect, no longer once."
     },
     {
       "section": "21.3",

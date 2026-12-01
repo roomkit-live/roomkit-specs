@@ -6,8 +6,9 @@
     "§21.2"
   ],
   "requirements": [
-    "RK-21.2-021",
-    "RK-21.2-029"
+    "RK-21.2-029",
+    "RK-21.2-060",
+    "RK-21.2-061"
   ],
   "notes": "Python: tools/mcp.py (MCPToolProvider as a ToolSource) and channels/ai.py (the turn's tool sources). The server speaks 2026-07-28 and does not declare tools.listChanged: the provider listens for nothing, and its listing is stale as soon as taken. `grow` adds `b` and removes `a` without a word. Each of the three turns lists: four listings with the one at connect.",
   "setup": {

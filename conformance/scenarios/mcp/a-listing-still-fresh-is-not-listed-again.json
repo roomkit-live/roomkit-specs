@@ -6,7 +6,8 @@
     "§21.2"
   ],
   "requirements": [
-    "RK-21.2-021"
+    "RK-21.2-060",
+    "RK-21.2-061"
   ],
   "notes": "Python: tools/mcp.py (MCPToolProvider as a ToolSource) and channels/ai.py (the turn's tool sources). The server speaks 2026-07-28, lists with ttlMs a day and announces nothing. `grow` adds `b` unannounced: the next turn offers the listing taken at connect, which is the only one.",
   "setup": {

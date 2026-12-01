@@ -22923,8 +22923,8 @@ already carries (two tool servers exposing the same name), <!-- /rfc --><!-- rfc
 orchestration sets up over the host's, over the channel's, or over another
 setup's for the same room (a setup for one room does not collide with another
 room's; <!-- /rfc --><!-- rfc: {"id": "RK-21.1-056", "kind": "behavior", "applies": "Reinstalling a strategy in its room replaces its own installation.", "level": "must"} -->the same strategy installed again for a room replaces its own). <!-- /rfc --><!-- rfc: {"id": "RK-21.1-057", "kind": "behavior", "applies": "Late binding, configuration or hook tools that collide with reserved declarations are omitted and named in a warning.", "level": "must"} -->A tool
-that arrives with the turn (a binding's or a config provider's tools, a
-generation hook's) comes too late to be refused: under a name the channel or a
+that arrives with the turn (a binding's or a config provider's tools, a tool
+source's, a generation hook's) comes too late to be refused: under a name the channel or a
 setup already serves it MUST NOT be declared, and a warning names it, <!-- /rfc --><!-- rfc: {"id": "RK-21.1-058", "kind": "behavior", "applies": "Realtime feature: accepting a setup's own late declarations in a per-agent pipeline session.", "level": "must"} -->unless it
 is that setup's own declaration (a realtime pipeline gives each agent's
 session its own handoff and tools this way, Section 19.5); <!-- /rfc --><!-- rfc: {"id": "RK-21.1-059", "kind": "behavior", "applies": "The later definition wins for duplicate names supplied by a turn.", "level": "must"} -->a name it gives
@@ -22997,6 +22997,7 @@ MCPToolProvider
 ├── discover: bool = true                   # List the server's tools when connecting
 ├── label: string | null                    # The host's name for the server: the <server> of an MCP alias
 ├── tools() → list<ToolDefinition>          # Discover available tools
+├── current_tools() → list<ToolDefinition>  # The tools now, listed again when stale (a tool source)
 ├── tool_meta() → map<string, object>       # Each kept listed tool's _meta
 ├── call(name, arguments) → string          # Execute a tool
 ├── server_extensions → map<string, object> # Extensions the server declared
@@ -23095,8 +23096,8 @@ drives for it, <!-- /rfc --><!-- rfc: {"id": "RK-21.2-055", "kind": "behavior", 
 runs (Section 21.4). <!-- /rfc --><!-- rfc: {"id": "RK-21.2-020", "kind": "non_testable", "applies": "Recommended server labelling by a host that composes multiple providers.", "level": "should"} -->A host that composes several servers SHOULD label each.
 
 <!-- /rfc -->
-<!-- rfc: {"id": "RK-21.2-021", "kind": "behavior", "applies": "Discovering tools once at connection and following every valid page cursor.", "level": "must"} -->
-A provider lists the server's tools once, when it connects, following the
+<!-- rfc: {"id": "RK-21.2-021", "kind": "behavior", "applies": "Discovering tools at connection and following every valid page cursor.", "level": "must"} -->
+A provider lists the server's tools when it connects, following the
 listing's cursor across every page, <!-- /rfc --><!-- rfc: {"id": "RK-21.2-022", "kind": "behavior", "applies": "Retaining the output schema from each tool's discovery entry.", "level": "must"} -->and keeps the output schema each tool was
 listed with. <!-- /rfc --><!-- rfc: {"id": "RK-21.2-023", "kind": "behavior", "applies": "Passing the server's declared name, description and parameters through provider declarations, outside the runtime prompt.", "level": "must"} -->A listed tool is its server's declaration: its name, its
 description and its parameters reach the model as the server wrote them,
@@ -23131,6 +23132,43 @@ without validation. Listing again on each call of an unnamed tool
 costs the whole catalogue every time, and a gateway that serves tools per
 caller never names them to the connection that calls them.
 
+<!-- /rfc -->
+<!-- rfc: {"id": "RK-21.2-060", "kind": "behavior", "applies": "An AI channel's tool sources: read at the start of each turn, their tools declared where each source stands, each call of a name the turn declared from a source served by that source's handler; a source that fails gives the turn none.", "level": "must"} -->
+A server's tools may change while it runs. An AI channel's tools MAY include
+**tool sources**: each gives, when asked, the tools to declare now
+(`current_tools()`), and a handler that serves their calls. The channel asks
+each source as a turn starts, and the turn declares its tools where the source
+stands among the channel's tools, as tools that arrive with the turn
+(Section 21.1, One tool per name: a name given twice keeps its later
+definition). A call of a name the turn declared from a source is served by
+that source's handler, before any handler the host gave, so the server whose
+definition the model was shown runs it. A source that fails to answer gives
+the turn none of its tools, with a warning naming it, and the turn goes on. A
+provider is a tool source; a host that declares the provider's `tools()`
+instead keeps them as listed when it connected.
+<!-- /rfc -->
+<!-- rfc: {"id": "RK-21.2-061", "kind": "behavior", "applies": "A provider's current tools: listing the server again when the listing held is stale (an announced change, one during its reading included, an elapsed ttlMs, a zero ttlMs unless a subscriptions/listen stream open since before it heard it), never on a timer, keeping the tools held when it fails.", "level": "must"} -->
+A provider's `current_tools()` lists the server's tools again before it
+answers when the listing it holds is stale: once the server announced a change
+to its tools (`notifications/tools/list_changed`) after the listing was asked
+for, one announced while it was being read included, or, on a connection that
+speaks MCP 2026-07-28, once the listing's `ttlMs` (the least of its pages')
+elapsed since it was taken. A `ttlMs` of 0 makes the listing stale as soon as
+it is taken, unless the provider hears the server's announcements: with a
+server that declares `tools.listChanged` on 2026-07-28, the provider opens a
+`subscriptions/listen` stream asking for them at its first `current_tools()`,
+which therefore lists once more, the listing taken at connect having come
+before the stream; a listing taken while that stream is open stays fresh
+until an announcement or the stream's end. A stream lost (its transport ends
+without the server's response) is opened again at the next `current_tools()`,
+which lists again. On an earlier revision a listing carries no time: it stays
+as taken until the server announces a change. The time is read when the tools
+are asked for; a provider MUST NOT list on a timer. A listing taken again is
+bounded as the first was (`connect_timeout`); one that fails keeps the tools
+held, with a warning naming the server, and stays stale. A server that
+refuses the stream, ends it itself, leaves it unacknowledged within
+`connect_timeout` or acknowledges it without the tools' changes is not asked
+for it again on that connection: its listing is read by its time.
 <!-- /rfc -->
 <!-- rfc: {"id": "RK-21.2-032", "kind": "behavior", "applies": "The local tool policy also applies to tools supplied by MCP.", "level": "must"} -->
 MCP tools are subject to the same `ToolPolicy` as local tools.

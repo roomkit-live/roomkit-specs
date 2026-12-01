@@ -24262,10 +24262,10 @@
     {
       "id": "phase4-mcp-discovery",
       "requirement": "RK-21.2-021",
-      "clause_sha256": "b76ba61215992b6221fd416e598767f81049eb02a2450badcf1cf0545535c1c9",
+      "clause_sha256": "1158900dc7a7cc49f990c3a45a3d5783d5eacb263cf2fa72cd28ba2f3bf35a7a",
       "scope": "Connection/discovery, admitted tool metadata and owned copies; native stdio complements shared HTTP observations.",
       "coverage": "partial",
-      "review": "Full independent production and fixture reviews accepted the MCP host slice after reproduced model-boundary and fixture-oracle defects were corrected. Source mapping retains 10 full, 4 partial and 1 unclosed selected source contracts. No historical execution receipt is changed. Reviewed again after 07fd11f clarified server-aware bare-name policy and listing bounds. The host access assertions are unchanged; this link does not certify those additional policy or listing-bound contracts.",
+      "review": "Full independent production and fixture reviews accepted the MCP host slice after reproduced model-boundary and fixture-oracle defects were corrected. Source mapping retains 10 full, 4 partial and 1 unclosed selected source contracts. No historical execution receipt is changed. Reviewed again after 07fd11f clarified server-aware bare-name policy and listing bounds. The host access assertions are unchanged; this link does not certify those additional policy or listing-bound contracts. Reviewed again for RMK-2318: RK-21.2-021 now says the provider lists when it connects, no longer once, a tool source being listed again at a turn's start (RK-21.2-060/-061); these assertions are of the connect listing and of snapshots that list nothing, which still hold.",
       "assertions": [
         {
           "scenario": "mcp-host/listing-metadata",
@@ -24505,10 +24505,10 @@
     {
       "id": "phase4-mcp-tool-dictionaries",
       "requirement": "RK-21.2-021",
-      "clause_sha256": "b76ba61215992b6221fd416e598767f81049eb02a2450badcf1cf0545535c1c9",
+      "clause_sha256": "1158900dc7a7cc49f990c3a45a3d5783d5eacb263cf2fa72cd28ba2f3bf35a7a",
       "scope": "Public get_tools_as_dicts: connected filtered and paged catalogue snapshots with all six AITool model fields; native witnesses establish detached ownership.",
       "coverage": "partial",
-      "review": "Full independent production, API, scenario and source review accepted this narrow slice. JSON and SSE are response framing over streamable HTTP. The four exact canonical oracles were independently checked. One existing source function is covered in full and one only for its dictionary guard; the new specialized ownership test is separate source evidence.",
+      "review": "Full independent production, API, scenario and source review accepted this narrow slice. JSON and SSE are response framing over streamable HTTP. The four exact canonical oracles were independently checked. One existing source function is covered in full and one only for its dictionary guard; the new specialized ownership test is separate source evidence. Reviewed again for RMK-2318: RK-21.2-021 now says the provider lists when it connects, no longer once, a tool source being listed again at a turn's start (RK-21.2-060/-061); these assertions are of the connect listing and of snapshots that list nothing, which still hold.",
       "assertions": [
         {
           "scenario": "mcp-host/tool-dictionaries-empty-catalogue",

@@ -6,9 +6,10 @@
     "§21.2"
   ],
   "requirements": [
-    "RK-21.2-021",
     "RK-21.2-029",
-    "RK-21.2-056"
+    "RK-21.2-056",
+    "RK-21.2-060",
+    "RK-21.2-061"
   ],
   "notes": "Python: tools/mcp.py (MCPToolProvider as a ToolSource) and channels/ai.py (the turn's tool sources). The provider reaches the server by the handshake alone (`protocol: legacy`), where a listing carries no time. `announcing` declares tools.listChanged and sends notifications/tools/list_changed when `grow` adds `b`: the next turn lists it again. `silent` announces nothing: its listing at connect is kept, as before a tool source existed. Three listings in all, two for `announcing`.",
   "setup": {

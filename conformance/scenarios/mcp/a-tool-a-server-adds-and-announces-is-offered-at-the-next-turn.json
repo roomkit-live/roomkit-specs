@@ -7,7 +7,9 @@
   ],
   "requirements": [
     "RK-21.2-021",
-    "RK-21.2-029"
+    "RK-21.2-029",
+    "RK-21.2-060",
+    "RK-21.2-061"
   ],
   "notes": "Python: tools/mcp.py (MCPToolProvider as a ToolSource) and channels/ai.py (the turn's tool sources). The server speaks 2026-07-28, lists with ttlMs 0 and declares tools.listChanged. The provider lists at connect, then, at the first turn's read, listens for tools-list changes and lists once more, its first listing being stale (ttlMs 0) and taken before it listened. `grow` adds `b` and announces it: the second turn lists again and offers `b`, which the provider's handler serves. The third turn reads a listing no announcement made stale: three listings in all.",
   "setup": {

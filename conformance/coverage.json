@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "aad79cc6f3790fa789d5c46e55df2399f1fa9c82378bdea95e658bdecf5efbdb",
-  "corpus_sha256": "a8359b041f71e528261aa501ae4cb4c915d6d4297949be65be01aacf6b22184e",
+  "rfc_sha256": "33018be589bc6b75ea71bc740344f3f0615a19525e5d3c2d350921ec8948b122",
+  "corpus_sha256": "72aec2c8d04d8339cb19c23b80bc35552f3268dbfde5a5b18d5a7f4a8db11710",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
-  "scenario_count": 4679,
+  "scenario_count": 4687,
   "sections": [
     {
       "section": "0",
@@ -10737,6 +10737,7 @@
         "mcp/a-bare-name-runs-only-on-the-server-the-policy-admits",
         "mcp/a-catalogue-of-aliases-holds-a-policy-that-names-a-server",
         "mcp/a-forwarding-handler-runs-no-bare-name-the-policy-keeps-off-its-server",
+        "mcp/a-name-two-tool-sources-give-is-declared-and-served-by-the-later",
         "mcp/a-policy-that-names-no-server-leaves-a-bare-name-on-the-first-server",
         "mcp/a-tool-listed-twice-is-declared-once",
         "mcp/an-unlabelled-provider-serves-an-alias-whatever-server-it-names",
@@ -11001,10 +11002,10 @@
       "section": "21.2",
       "title": "MCP Tool Provider",
       "review": "normative",
-      "requirements": 57,
+      "requirements": 59,
       "mapping": {
         "mapped_partial": 2,
-        "unmapped": 55
+        "unmapped": 57
       },
       "decided_gaps": {
         "phase6": 1,
@@ -11075,15 +11076,23 @@
         "mcp/a-catalogue-of-aliases-holds-a-policy-that-names-a-server",
         "mcp/a-command-s-server-starts-on-connect-with-its-arguments-as-a-list-and-stops-on-disconnect",
         "mcp/a-forwarding-handler-runs-no-bare-name-the-policy-keeps-off-its-server",
+        "mcp/a-listing-a-server-gives-no-time-is-listed-again-at-each-turn",
+        "mcp/a-listing-still-fresh-is-not-listed-again",
+        "mcp/a-listing-whose-time-elapsed-is-listed-again",
+        "mcp/a-name-two-tool-sources-give-is-declared-and-served-by-the-later",
         "mcp/a-policy-that-names-no-server-leaves-a-bare-name-on-the-first-server",
         "mcp/a-request-carries-no-trace-context-the-kit-s-telemetry-does-not-give",
         "mcp/a-request-carries-the-kit-s-current-span-as-its-telemetry-names-it",
         "mcp/a-result-shows-the-model-four-images-at-most-each-past-as-its-note",
         "mcp/a-result-the-model-sees-an-image-of-holds-its-texts-within-100000-characters",
+        "mcp/a-server-reached-by-the-handshake-is-listed-again-on-its-notification-alone",
+        "mcp/a-tool-a-server-adds-and-announces-is-offered-at-the-next-turn",
         "mcp/a-tool-description-reaches-the-model-as-the-server-wrote-it",
         "mcp/a-tool-listed-twice-is-declared-once",
         "mcp/a-tool-listed-with-an-output-schema-fails-a-result-that-breaks-it-or-carries-none",
+        "mcp/an-agent-given-a-provider-s-tools-keeps-them-as-listed-at-connect",
         "mcp/an-alias-reads-the-host-s-label-never-the-name-the-server-gives-itself",
+        "mcp/an-announced-change-makes-a-fresh-listing-stale",
         "mcp/an-is-error-result-is-a-failure-never-a-refusal-non-streaming",
         "mcp/an-is-error-result-is-a-failure-never-a-refusal-streaming",
         "mcp/an-unlabelled-provider-serves-an-alias-whatever-server-it-names",
@@ -42982,6 +42991,18 @@
     },
     {
       "id": "RK-21.2-031",
+      "section": "21.2",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-21.2-060",
+      "section": "21.2",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-21.2-061",
       "section": "21.2",
       "mapping": "unmapped",
       "links": []

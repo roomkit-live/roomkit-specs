@@ -7,7 +7,8 @@
     "§21.2"
   ],
   "requirements": [
-    "RK-21.1-059"
+    "RK-21.1-059",
+    "RK-21.2-060"
   ],
   "notes": "Python: tools/mcp.py (MCPToolProvider as a ToolSource) and channels/_tool_sources.py (the turn's tool sources). §21.1, One tool per name: a name that arrives twice with a turn keeps its later definition, and the server whose definition is declared serves the call, whatever the order of the handlers. Two servers list `search`, each with its own description and parameters; the turn declares the second's, and the model's call reaches the second server, never the first.",
   "setup": {
