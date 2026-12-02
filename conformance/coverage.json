@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "a42441b7dc0cd253bda4f7ea7992029c09df1aa9547a9fd5be8cf8c458ef9984",
-  "corpus_sha256": "5542aa168389e337d2071cf2550ef5efd47e035ca7d48cd96d86e3b5ba568b66",
+  "corpus_sha256": "9bdad80032375ba1e6fb33c89682e7d6fd5a9fdf01e996856399c4696ef6f63f",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
-  "scenario_count": 4706,
+  "scenario_count": 4707,
   "sections": [
     {
       "section": "0",
@@ -878,7 +878,8 @@
         "permissions/buffered-streams-obey-the-answer-scope",
         "permissions/work-that-leaves-a-scoped-cascade-is-not-scoped",
         "streaming/an-answer-scope-of-none-streams-to-no-target",
-        "streaming/an-answer-scope-streams-only-to-a-target-it-names"
+        "streaming/an-answer-scope-streams-only-to-a-target-it-names",
+        "transports/a-discord-channel-keeps-the-message-a-reply-answers-as-its-thread"
       ]
     },
     {
@@ -5166,6 +5167,7 @@
         "tenancy/routing-stays-within-the-organization",
         "tools/a-call-that-returns-once-its-turn-is-cut-ends-aborted",
         "tools/a-turn-cut-while-its-call-runs-ends-the-call-s-start",
+        "transports/a-discord-channel-keeps-the-message-a-reply-answers-as-its-thread",
         "transports/a-websocket-stream-whose-row-is-blocked-ends-with-none-of-its-text",
         "turn-record/a-deferred-wait-reads-what-the-stream-wrote",
         "turn-record/a-message-a-turn-sends-into-its-own-room-is-answered-after-it",
