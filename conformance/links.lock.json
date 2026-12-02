@@ -7428,6 +7428,7 @@
     },
     "RK-13.6-028": {
       "regenerate/a-regeneration-from-a-hook-on-an-agent-s-answer-waits-for-the-hook-s-section": "ec58689c5ec831b7256c7ccfa0f241893b149acbf057ac3e2c1e46ce2a0be3b9",
+      "regenerate/a-regeneration-from-a-hook-on-an-event-an-answer-s-hooks-injected-waits-for-the-answer-s-round": "ec58689c5ec831b7256c7ccfa0f241893b149acbf057ac3e2c1e46ce2a0be3b9",
       "regenerate/a-regeneration-the-lane-refuses-behind-a-set-is-reported-before-that-set-s-event-processed": "ec58689c5ec831b7256c7ccfa0f241893b149acbf057ac3e2c1e46ce2a0be3b9",
       "verification/a-release-from-a-hook-that-closes-the-room-is-answered-by-no-agent": "ec58689c5ec831b7256c7ccfa0f241893b149acbf057ac3e2c1e46ce2a0be3b9",
       "verification/a-release-whose-pass-goes-on-before-a-later-hook-closes-the-room-is-answered-by-no-agent": "ec58689c5ec831b7256c7ccfa0f241893b149acbf057ac3e2c1e46ce2a0be3b9"
@@ -16422,6 +16423,7 @@
       "locks/a-regeneration-refused-room-closed-carries-its-lock-s-failed-release": "a61211edb31063f535c918492bfcb9fecfde68023b47d34372be542c2b7e1735",
       "regenerate/a-closed-room-refuses-a-regeneration-before-the-agent-runs": "a61211edb31063f535c918492bfcb9fecfde68023b47d34372be542c2b7e1735",
       "regenerate/a-closed-room-with-nothing-to-regenerate-refuses-it-too": "a61211edb31063f535c918492bfcb9fecfde68023b47d34372be542c2b7e1735",
+      "regenerate/a-regeneration-from-a-hook-on-an-event-an-answer-s-hooks-injected-waits-for-the-answer-s-round": "a61211edb31063f535c918492bfcb9fecfde68023b47d34372be542c2b7e1735",
       "regenerate/a-regeneration-the-lane-refuses-behind-a-set-is-reported-before-that-set-s-event-processed": "a61211edb31063f535c918492bfcb9fecfde68023b47d34372be542c2b7e1735",
       "regenerate/an-archived-room-refuses-a-regeneration": "a61211edb31063f535c918492bfcb9fecfde68023b47d34372be542c2b7e1735",
       "rooms/a-closed-room-refuses-a-post": "a61211edb31063f535c918492bfcb9fecfde68023b47d34372be542c2b7e1735",
@@ -25046,11 +25048,13 @@
       "hooks/an-injection-from-a-direct-injection-waits-for-the-outer-pass": "5d2c35e4758cfaaee060a9443fa9a490912a76b05e0aac786acb49160da168e7",
       "hooks/an-injection-takes-its-own-lock-after-its-blocked-cause": "5d2c35e4758cfaaee060a9443fa9a490912a76b05e0aac786acb49160da168e7",
       "hooks/an-injection-takes-its-own-lock-after-its-delivered-cause": "5d2c35e4758cfaaee060a9443fa9a490912a76b05e0aac786acb49160da168e7",
+      "regenerate/a-regeneration-from-a-hook-on-an-event-an-answer-s-hooks-injected-waits-for-the-answer-s-round": "5d2c35e4758cfaaee060a9443fa9a490912a76b05e0aac786acb49160da168e7",
       "regenerate/a-regeneration-from-a-hook-on-an-injected-event-that-names-what-it-answers-turns-while-its-body-runs": "5d2c35e4758cfaaee060a9443fa9a490912a76b05e0aac786acb49160da168e7",
       "regenerate/a-regeneration-from-a-hook-on-an-injected-event-turns-while-its-body-runs": "5d2c35e4758cfaaee060a9443fa9a490912a76b05e0aac786acb49160da168e7"
     },
     "RK-9.4-022": {
       "hooks/an-injected-event-runs-the-hooks": "1c8bffb62036fc8371bd1b9453b327f5ccf8748470bbad4657118073a618033f",
+      "regenerate/a-regeneration-from-a-hook-on-an-event-an-answer-s-hooks-injected-waits-for-the-answer-s-round": "1c8bffb62036fc8371bd1b9453b327f5ccf8748470bbad4657118073a618033f",
       "regenerate/a-regeneration-from-a-hook-on-an-injected-event-that-names-what-it-answers-turns-while-its-body-runs": "1c8bffb62036fc8371bd1b9453b327f5ccf8748470bbad4657118073a618033f",
       "regenerate/a-regeneration-from-a-hook-on-an-injected-event-turns-while-its-body-runs": "1c8bffb62036fc8371bd1b9453b327f5ccf8748470bbad4657118073a618033f"
     },
@@ -25457,6 +25461,7 @@
       "hooks/an-off-lock-modify-keeps-its-injection": "9e7f431b75b9c4103f57e74362831410e993b43ba57c3af7dea33e27ba60a240",
       "regenerate/a-regeneration-from-a-hook-on-a-delegated-answer-turns-while-its-body-runs": "9e7f431b75b9c4103f57e74362831410e993b43ba57c3af7dea33e27ba60a240",
       "regenerate/a-regeneration-from-a-hook-on-an-agent-s-answer-waits-for-the-hook-s-section": "9e7f431b75b9c4103f57e74362831410e993b43ba57c3af7dea33e27ba60a240",
+      "regenerate/a-regeneration-from-a-hook-on-an-event-an-answer-s-hooks-injected-waits-for-the-answer-s-round": "9e7f431b75b9c4103f57e74362831410e993b43ba57c3af7dea33e27ba60a240",
       "regenerate/a-regeneration-from-a-hook-on-an-injected-event-that-names-what-it-answers-turns-while-its-body-runs": "9e7f431b75b9c4103f57e74362831410e993b43ba57c3af7dea33e27ba60a240",
       "regenerate/a-regeneration-from-a-hook-on-an-injected-event-turns-while-its-body-runs": "9e7f431b75b9c4103f57e74362831410e993b43ba57c3af7dea33e27ba60a240",
       "regenerate/a-regeneration-from-a-locked-hook-turns-while-its-body-runs-and-answers-after-its-event": "9e7f431b75b9c4103f57e74362831410e993b43ba57c3af7dea33e27ba60a240"
