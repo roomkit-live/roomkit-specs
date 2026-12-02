@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "rfc_sha256": "a42441b7dc0cd253bda4f7ea7992029c09df1aa9547a9fd5be8cf8c458ef9984",
-  "corpus_sha256": "9bdad80032375ba1e6fb33c89682e7d6fd5a9fdf01e996856399c4696ef6f63f",
+  "rfc_sha256": "44527bc04fa23b4114d16d5b1a3ba8279ebb3d06c4a4f7f5b2323a46fb24dc55",
+  "corpus_sha256": "133ff6a59772ae6e2d3c69c685388d61a918b254e0639c301c8495b8ce6cc329",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
   "scenario_count": 4707,
   "sections": [
@@ -13367,6 +13367,23 @@
       "candidate_scenarios": [
         "transports/a-webhook-channel-declares-its-type-media-types-and-capabilities",
         "transports/a-webhook-channel-hands-its-provider-the-event-and-the-recipient"
+      ]
+    },
+    {
+      "section": "A.17",
+      "title": "Discord Channel",
+      "review": "normative",
+      "requirements": 7,
+      "mapping": {
+        "unmapped": 7
+      },
+      "decided_gaps": {},
+      "unannotated_keyword_lines": [],
+      "candidate_scenarios": [
+        "transports/a-discord-channel-declares-its-type-media-types-and-capabilities",
+        "transports/a-discord-channel-hands-its-provider-the-event-and-the-channel",
+        "transports/a-discord-channel-keeps-the-message-a-reply-answers-as-its-thread",
+        "transports/a-discord-channel-routes-a-message-by-its-discord-channel"
       ]
     },
     {
@@ -48934,6 +48951,48 @@
     {
       "id": "RK-A.16-005",
       "section": "A.16",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-A.17-002",
+      "section": "A.17",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-A.17-003",
+      "section": "A.17",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-A.17-004",
+      "section": "A.17",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-A.17-005",
+      "section": "A.17",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-A.17-006",
+      "section": "A.17",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-A.17-007",
+      "section": "A.17",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-A.17-008",
+      "section": "A.17",
       "mapping": "unmapped",
       "links": []
     }
