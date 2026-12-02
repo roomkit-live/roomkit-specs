@@ -1664,6 +1664,12 @@
       "review": "Source inventory: HTTP Webhook Channel, written from the scenarios of the channel on its own (RMK-2326) in the shape of A.5, one obligation per unit: the channel's type, category, direction and media types (RK-A.16-002); its default capabilities, no length limit and none of the key features (RK-A.16-003); the HTTPProvider interface, send(event, to) and close(), the webhook parsed by a function beside it returning one InboundMessage (RK-A.16-004); the recipient its provider is handed, recipient_id or an empty recipient, which names no conversation (RK-A.16-005, §5.7). All must where an implementation offers the channel, Level 1 (§26.2). Every unit carries its level."
     },
     {
+      "section": "A.17",
+      "sha256": "d6c501c0eefe0c86c881be27853a926f9af3f2f521dccb7a964d250a659df7f8",
+      "classification": "normative",
+      "review": "Source inventory: Discord Channel, written from the scenarios of the channel on its own (RMK-2347) in the shape of A.13, one obligation per unit: the channel's type discord (§6.2), category, direction and media types (RK-A.17-002); its default capabilities, a length limit, rich text, media, threading and reactions, none of buttons, quick replies, read receipts, edit or delete (RK-A.17-003); the DiscordProvider interface, send(event, to), send_reaction(channel_id, message_id, emoji) and close(), messages read over a persistent connection and parsed by parse_discord_message beside it (RK-A.17-004); the recipient under discord_channel_id (RK-A.17-005, §5.7); the chat key channel_id (RK-A.17-006, §5.7); an inbound reply's thread kept as channel_data.thread_id (RK-A.17-007, §5.12, §5.4); the provider replying to a platform message id and sending any other event as a message of its own (RK-A.17-008). All must where an implementation offers the channel, Level 2 (§26.3). Every unit carries its level."
+    },
+    {
       "section": "B",
       "sha256": "960b4e386cbdc5a3b262f44af32a4aa737bf50fb310b85ec193865b5d092893d",
       "classification": "informative",

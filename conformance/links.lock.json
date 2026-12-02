@@ -25749,6 +25749,25 @@
     "RK-A.16-005": {
       "transports/a-webhook-channel-hands-its-provider-the-event-and-the-recipient": "957bf19542d1634cb394e8679a0fb71858d374fa9feb8772b62b6a5353b92104"
     },
+    "RK-A.17-002": {
+      "transports/a-discord-channel-declares-its-type-media-types-and-capabilities": "9896a5923ba05ad5923b5a1f2c18674420837dadfe9c3e9a1c4e5f0eab77f600"
+    },
+    "RK-A.17-003": {
+      "transports/a-discord-channel-declares-its-type-media-types-and-capabilities": "e04faac9a3bc7ed6a8a949a8ad03de8c00d31ecabc275338910b0a5d0f784ed6"
+    },
+    "RK-A.17-004": {
+      "transports/a-discord-channel-hands-its-provider-the-event-and-the-channel": "54b3a3a4b32dc5622ae39832d623a93bb5acdec1d3aa48656c98d325d2db08c1"
+    },
+    "RK-A.17-005": {
+      "transports/a-discord-channel-hands-its-provider-the-event-and-the-channel": "2bfb107aa82c138b95b9271307b474d2c384b3be46f5b26137bd69fb5c07fb14",
+      "transports/a-discord-channel-routes-a-message-by-its-discord-channel": "2bfb107aa82c138b95b9271307b474d2c384b3be46f5b26137bd69fb5c07fb14"
+    },
+    "RK-A.17-006": {
+      "transports/a-discord-channel-routes-a-message-by-its-discord-channel": "9a0c44609d436cdd99a9aa563f663bbc42469599d649da1b1b46116d8f706da0"
+    },
+    "RK-A.17-007": {
+      "transports/a-discord-channel-keeps-the-message-a-reply-answers-as-its-thread": "f3de59087d1bd81588b5b4cc2b2ea9ab381f5116ad7ca39cfc469e2189e91b4e"
+    },
     "RK-A.2-002": {
       "transports/a-platform-channel-declares-its-type-category-direction-and-media-types": "f77ba77ef1a06c5a41b35a77f0508ec3b10d2af6917a80706d82502c82935c47",
       "transports/an-email-channel-declares-its-type-media-types-and-capabilities": "f77ba77ef1a06c5a41b35a77f0508ec3b10d2af6917a80706d82502c82935c47"

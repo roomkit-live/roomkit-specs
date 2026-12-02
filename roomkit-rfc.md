@@ -27060,6 +27060,75 @@ HTTPChannel
 ```
 <!-- /rfc -->
 
+### A.17 Discord Channel
+
+<!-- rfc: {"id": "RK-A.17-002", "kind": "structural", "applies": "§A.17 Discord Channel, where an implementation offers one (Level 2, §26.3): its type discord, a name an implementation MAY ship beside the table's (§6.2), category TRANSPORT, direction BIDIRECTIONAL and media types TEXT, RICH and MEDIA. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+```
+DiscordChannel
+├── type: discord (a name an implementation MAY ship, §6.2)
+├── category: TRANSPORT
+├── direction: BIDIRECTIONAL
+├── media_types: [TEXT, RICH, MEDIA]
+```
+<!-- /rfc -->
+<!-- rfc: {"id": "RK-A.17-003", "kind": "structural", "applies": "§A.17 Discord Channel, where an implementation offers one (Level 2, §26.3): its default capabilities: max_length the platform's limit (stated in the implementation's documentation), rich text, media, threading (a reply answers a message) and reactions supported; none of buttons, quick replies, read receipts, edit or delete. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+```
+├── capabilities:
+│   ├── max_length: int (the platform's limit, in the implementation's documentation)
+│   ├── supports_rich_text: true
+│   ├── supports_media: true
+│   ├── supports_threading: true (a reply answers a message)
+│   ├── supports_reactions: true
+│   ├── supports_buttons: false
+│   ├── supports_quick_replies: false
+│   ├── supports_read_receipts: false
+│   ├── supports_edit: false
+│   └── supports_delete: false
+```
+<!-- /rfc -->
+<!-- rfc: {"id": "RK-A.17-004", "kind": "structural", "applies": "§A.17 Discord Channel, where an implementation offers one (Level 2, §26.3): the DiscordProvider interface: send(event, to), send_reaction(channel_id, message_id, emoji) and close(); messages read over a persistent connection to the platform, not a webhook, their parsing parse_discord_message(message, channel_id, bot_user_id, ignore_bots) returning one InboundMessage or none (a message with neither text nor an attachment URL, one by bot_user_id, another bot's while ignore_bots, which defaults to true), a function beside the interface, not one of its members. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+```
+├── provider_interface: DiscordProvider
+│   ├── send(event, to) → ProviderResult
+│   ├── send_reaction(channel_id, message_id, emoji)
+│   └── close()
+├── inbound: read over a persistent connection to the platform, not a
+│   webhook; its parsing, a function beside the interface, not one of
+│   its members
+│   └── parse_discord_message(message, channel_id, bot_user_id?,
+│       ignore_bots = true) → InboundMessage | none
+│       (none for a message with neither text nor an attachment URL,
+│       one by bot_user_id, another bot's while ignore_bots)
+```
+<!-- /rfc -->
+<!-- rfc: {"id": "RK-A.17-005", "kind": "behavior", "applies": "§A.17 Discord Channel, where an implementation offers one (Level 2, §26.3): its recipient, the platform's channel, under the binding metadata key discord_channel_id, a string or an integer, the framework writing a string (§5.7). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+```
+├── binding_metadata:
+│   └── discord_channel_id: string | int (recipient: the platform's
+│       channel, §5.7; the framework writes a string)
+```
+<!-- /rfc -->
+<!-- rfc: {"id": "RK-A.17-006", "kind": "behavior", "applies": "§A.17 Discord Channel, where an implementation offers one (Level 2, §26.3): its chat key channel_id, the inbound metadata key naming the platform's channel a message was posted in, which is its conversation (§5.7). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+```
+├── chat_key: channel_id (inbound metadata: the platform's channel a
+│   message was posted in, its conversation, §5.7)
+```
+<!-- /rfc -->
+<!-- rfc: {"id": "RK-A.17-007", "kind": "behavior", "applies": "§A.17 Discord Channel, where an implementation offers one (Level 2, §26.3): an inbound reply's thread_id, the id of the message it answers (§5.12), kept as its event's channel_data.thread_id (§5.4). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+```
+├── replies in: an inbound reply carries the id of the message it answers
+│   as its thread_id (§5.12), kept as its event's channel_data.thread_id
+│   (§5.4)
+```
+<!-- /rfc -->
+<!-- rfc: {"id": "RK-A.17-008", "kind": "behavior", "applies": "§A.17 Discord Channel, where an implementation offers one (Level 2, §26.3): the provider sending an event whose channel_data.thread_id is a platform message id (ASCII digits, within 64 bits) as a reply to that message, and any other event as a message of its own. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+```
+└── replies out: the provider sends an event whose channel_data.thread_id
+    is a platform message id (ASCII digits, within 64 bits) as a reply to
+    that message, any other event as a message of its own
+```
+<!-- /rfc -->
+
 ## Appendix B: Complete Event Flow Examples
 
 The indexes of these examples assume an implementation that writes no
