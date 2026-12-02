@@ -160,9 +160,8 @@ registry session). `transport_provider` requires the
 implementation's own channels of the platform types (§6.3, Appendix A),
 built by their factories over the implementation's public mock providers
 (Setup, `platform`): roomkit's; roomkit-rs's for the email, SMS, RCS,
-Messenger, Telegram, Teams and webhook channels only (Appendix A.2, A.1,
-A.7, A.5, A.13, A.6, A.16),
-its runner listing the scenarios of the other platform types as known
+Messenger, Telegram, Teams, webhook and Discord channels only (Appendix
+A.2, A.1, A.7, A.5, A.13, A.6, A.16; §6.2), its runner listing the scenarios of the other platform types as known
 failures. `websocket_channel` requires the
 implementation's WebSocket channel and its connection registry (Appendix
 A.8, §17.2), which a setup's `websocket` channel is, and the calls that
@@ -359,21 +358,21 @@ room callbacks of the setup are not compared.
     channel's registration (`invalid_argument`). A channel with
     `addressing` takes neither `recipient_key` nor `addresses`, and is
     neither a host channel, a scripted agent nor an ACP channel;
-  - with `platform`, it is no scripted channel but the implementation's own
-    channel of its type, a platform type (§6.3, Appendix A): `sms`, `email`,
-    `whatsapp`, `whatsapp_personal`, `messenger`, `teams`, `rcs`,
-    `telegram`, `webhook` or `cli`, built by that type's factory with the
-    factory's options `platform` names, each the factory's default when
-    absent: `from_number` (`sms`), `from_address` (`email`) and
-    `fallback` (`rcs`). Its category, direction, capabilities, parse,
-    delivery and address methods are the implementation's. Its provider is
-    the implementation's public mock of the type's provider interface
-    (§6.7, Appendix A), which records each send the channel hands it under
-    `provider_sends`: a `whatsapp_personal` channel's is the `whatsapp`
-    one's, the interface its provider implements (Appendix A.4); a `cli`
-    channel, a terminal, takes none. It takes no member but `id`, `type`
-    and `platform`, and a scenario that has one requires
-    `transport_provider`;
+  - with `platform`, it is no scripted channel but the implementation's
+    own channel of its type, a platform type (§6.3, Appendix A): `sms`,
+    `email`, `whatsapp`, `whatsapp_personal`, `messenger`, `teams`, `rcs`,
+    `telegram`, `webhook`, `discord` or `cli`, built by that type's
+    factory with the factory's options `platform` names, each the
+    factory's default when absent: `from_number` (`sms`), `from_address`
+    (`email`) and `fallback` (`rcs`). Its category, direction,
+    capabilities, parse, delivery and address methods are the
+    implementation's. Its provider is the implementation's public mock of
+    the type's provider interface (§6.7, Appendix A), which records each
+    send the channel hands it under `provider_sends`: a
+    `whatsapp_personal` channel's is the `whatsapp` one's, the interface
+    its provider implements (Appendix A.4); a `cli` channel, a terminal,
+    takes none. It takes no member but `id`, `type` and `platform`, and a
+    scenario that has one requires `transport_provider`;
   - with `websocket`, `{}`, it is no scripted channel but the
     implementation's WebSocket channel (Appendix A.8), of type `websocket`,
     built with its defaults. Its category, direction, capabilities, parse and

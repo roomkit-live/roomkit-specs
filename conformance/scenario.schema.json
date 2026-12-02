@@ -1846,6 +1846,7 @@
                 "rcs",
                 "telegram",
                 "webhook",
+                "discord",
                 "cli"
               ]
             }

@@ -17083,7 +17083,8 @@
     "RK-5.7-009": {
       "routing/a-custom-router-receives-the-chat-address": "a3e39fd798cf453567195626083446ac95725bf3784adcf2cb5dee28cccd1b29",
       "routing/a-message-is-routed-by-the-channel-s-conversation": "a3e39fd798cf453567195626083446ac95725bf3784adcf2cb5dee28cccd1b29",
-      "routing/a-user-s-private-chat-and-a-group-are-two-conversations": "a3e39fd798cf453567195626083446ac95725bf3784adcf2cb5dee28cccd1b29"
+      "routing/a-user-s-private-chat-and-a-group-are-two-conversations": "a3e39fd798cf453567195626083446ac95725bf3784adcf2cb5dee28cccd1b29",
+      "transports/a-discord-channel-routes-a-message-by-its-discord-channel": "a3e39fd798cf453567195626083446ac95725bf3784adcf2cb5dee28cccd1b29"
     },
     "RK-5.7-010": {
       "routing/a-room-prepared-for-a-chat-takes-no-one-else": "0bd7197594dceb1258c0b1384a1f6307f07109440c1cae3f1e611f0d0e1673fb"
@@ -17095,7 +17096,8 @@
       "routing/a-message-routed-on-a-webhook-writes-nothing-as-its-recipient": "ad4bf6cb4f3b918899b036fbb6962e756e7812ad840b5024c5185b931b7b4587"
     },
     "RK-5.7-013": {
-      "routing/each-channel-type-writes-its-addresses-in-its-own-form-under-its-own-keys": "356d2eef818c784dd6c5bcb27a3fa744658750a13cfb9f3fdfba529c3c33f354"
+      "routing/each-channel-type-writes-its-addresses-in-its-own-form-under-its-own-keys": "356d2eef818c784dd6c5bcb27a3fa744658750a13cfb9f3fdfba529c3c33f354",
+      "transports/a-discord-channel-routes-a-message-by-its-discord-channel": "356d2eef818c784dd6c5bcb27a3fa744658750a13cfb9f3fdfba529c3c33f354"
     },
     "RK-5.7-014": {
       "routing/a-message-routed-on-a-webhook-writes-nothing-as-its-recipient": "65f580851c66bf0915f297a0b24c52aa1f285577fb4ce204e914e22a5ce89a82",
@@ -17111,7 +17113,8 @@
       "routing/a-room-opened-for-no-one-keeps-its-first-sender": "fa9340b1a496c301414c651de8cfcdfa45b2059909af55e59944ba800d34a07f",
       "routing/a-value-under-the-key-that-is-not-a-recipient-admits-no-one": "fa9340b1a496c301414c651de8cfcdfa45b2059909af55e59944ba800d34a07f",
       "routing/an-integer-under-the-key-in-another-form-is-read-in-the-channel-s-form": "fa9340b1a496c301414c651de8cfcdfa45b2059909af55e59944ba800d34a07f",
-      "routing/an-integer-under-the-key-of-a-channel-reading-no-recipient-names-its-conversation": "fa9340b1a496c301414c651de8cfcdfa45b2059909af55e59944ba800d34a07f"
+      "routing/an-integer-under-the-key-of-a-channel-reading-no-recipient-names-its-conversation": "fa9340b1a496c301414c651de8cfcdfa45b2059909af55e59944ba800d34a07f",
+      "transports/a-discord-channel-hands-its-provider-the-event-and-the-channel": "fa9340b1a496c301414c651de8cfcdfa45b2059909af55e59944ba800d34a07f"
     },
     "RK-5.7-016": {
       "delivery/a-status-for-the-key-s-value-is-not-the-room-the-channel-reads-another-in": "eee16ad69aee23e10c57caa8c3f8865214b3b5d575f72ee2869486e8190af56c",
