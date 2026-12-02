@@ -12539,6 +12539,7 @@
     },
     "RK-21.2-022": {
       "mcp/a-tool-listed-with-an-output-schema-fails-a-result-that-breaks-it-or-carries-none": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362",
+      "mcp/an-output-schema-cycle-of-references-fails-only-a-result-whose-check-goes-round-it": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362",
       "mcp/an-output-schema-is-read-in-the-dialect-its-schema-names": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362",
       "mcp/an-output-schema-reference-resolves-within-the-schema-and-the-held-meta-schemas": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362",
       "mcp/an-output-schema-reference-to-a-document-not-held-fails-only-where-the-result-reaches-it": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362",
@@ -12585,6 +12586,7 @@
     },
     "RK-21.2-030": {
       "mcp/a-tool-listed-with-an-output-schema-fails-a-result-that-breaks-it-or-carries-none": "ed9f15d15d6af61f16752744b7e15d9d31b68d406480f8e0cf7883a473f4cc29",
+      "mcp/an-output-schema-cycle-of-references-fails-only-a-result-whose-check-goes-round-it": "ed9f15d15d6af61f16752744b7e15d9d31b68d406480f8e0cf7883a473f4cc29",
       "mcp/an-output-schema-is-read-in-the-dialect-its-schema-names": "ed9f15d15d6af61f16752744b7e15d9d31b68d406480f8e0cf7883a473f4cc29",
       "mcp/an-output-schema-reference-resolves-within-the-schema-and-the-held-meta-schemas": "ed9f15d15d6af61f16752744b7e15d9d31b68d406480f8e0cf7883a473f4cc29",
       "mcp/an-output-schema-reference-to-a-document-not-held-fails-only-where-the-result-reaches-it": "ed9f15d15d6af61f16752744b7e15d9d31b68d406480f8e0cf7883a473f4cc29",
@@ -12735,6 +12737,7 @@
       "mcp/an-announced-change-makes-a-fresh-listing-stale": "38d5acda3060ea4c1659fd0ff0dfe4d7ba5ea25b113db1946c2219e856d5cd88"
     },
     "RK-21.2-062": {
+      "mcp/an-output-schema-cycle-of-references-fails-only-a-result-whose-check-goes-round-it": "fc50fdb44fbe72c7da2caa9f746c33723b133a9cde14d8b90872fc47b6ab3847",
       "mcp/an-output-schema-is-read-in-the-dialect-its-schema-names": "fc50fdb44fbe72c7da2caa9f746c33723b133a9cde14d8b90872fc47b6ab3847",
       "mcp/an-output-schema-reference-resolves-within-the-schema-and-the-held-meta-schemas": "fc50fdb44fbe72c7da2caa9f746c33723b133a9cde14d8b90872fc47b6ab3847",
       "mcp/an-output-schema-reference-to-a-document-not-held-fails-only-where-the-result-reaches-it": "fc50fdb44fbe72c7da2caa9f746c33723b133a9cde14d8b90872fc47b6ab3847",
