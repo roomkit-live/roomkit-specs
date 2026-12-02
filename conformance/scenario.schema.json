@@ -1847,6 +1847,7 @@
                 "telegram",
                 "webhook",
                 "discord",
+                "buzz",
                 "cli"
               ]
             }
