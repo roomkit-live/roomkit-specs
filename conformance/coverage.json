@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "a42441b7dc0cd253bda4f7ea7992029c09df1aa9547a9fd5be8cf8c458ef9984",
-  "corpus_sha256": "461f97fbd423b8be3e934bbb5082046186a83e3759ea6d22282282d70f9a1a9c",
+  "corpus_sha256": "5542aa168389e337d2071cf2550ef5efd47e035ca7d48cd96d86e3b5ba568b66",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
-  "scenario_count": 4703,
+  "scenario_count": 4706,
   "sections": [
     {
       "section": "0",
@@ -749,6 +749,8 @@
         "routing/two-messages-with-no-address-on-one-missing-room-hold-a-room-each",
         "routing/two-rooms-the-host-opened-each-take-their-own-correspondent",
         "store/a-binding-finds-the-newest-room-naming-the-sender-on-its-channel",
+        "transports/a-discord-channel-hands-its-provider-the-event-and-the-channel",
+        "transports/a-discord-channel-routes-a-message-by-its-discord-channel",
         "transports/a-teams-channel-hands-its-provider-the-event-and-the-conversation",
         "transports/a-telegram-channel-hands-its-provider-the-event-and-the-chat"
       ]
@@ -799,6 +801,7 @@
         "transcoding/a-file-a-media-channel-does-not-take-reaches-it-as-its-text",
         "transcoding/a-media-channel-with-no-limit-takes-every-file-as-it-is",
         "transcoding/rich-text-reaches-a-text-channel-as-its-plain-text",
+        "transports/a-discord-channel-declares-its-type-media-types-and-capabilities",
         "transports/a-messenger-channel-declares-its-type-media-types-and-capabilities",
         "transports/a-platform-channel-declares-its-row-of-the-reference-capabilities",
         "transports/a-platform-channel-declares-its-type-category-direction-and-media-types",
@@ -999,6 +1002,7 @@
         "tasks/a-failed-background-preparation-keeps-its-child-and-reports-no-task",
         "tasks/a-failed-inline-preparation-keeps-its-child-and-reports-no-task",
         "tools/a-room-the-agent-joins-again-replays-no-tool-image",
+        "transports/a-discord-channel-declares-its-type-media-types-and-capabilities",
         "transports/a-messenger-channel-declares-its-type-media-types-and-capabilities",
         "transports/a-platform-channel-declares-its-row-of-the-reference-capabilities",
         "transports/a-platform-channel-declares-its-type-category-direction-and-media-types",
@@ -1031,6 +1035,7 @@
         "inbound/a-channel-of-a-type-no-table-lists-keeps-that-type-on-its-records",
         "inbound/a-channel-type-holding-a-character-outside-the-grammar-is-refused",
         "permissions/a-channel-claiming-the-system-type-is-refused",
+        "transports/a-discord-channel-declares-its-type-media-types-and-capabilities",
         "video/a-video-an-audio-video-and-a-conference-channel-bind-as-transports-of-their-media",
         "voice/a-voice-and-a-realtime-channel-bind-as-transports-of-audio-and-text"
       ]
@@ -2693,6 +2698,7 @@
         "tools/the-generation-reads-the-effort-a-hook-left",
         "tools/the-generation-reads-the-reasoning-settings-a-hook-left",
         "transports/a-channel-with-no-sender-or-subject-hands-its-provider-none",
+        "transports/a-discord-channel-hands-its-provider-the-event-and-the-channel",
         "transports/a-messenger-channel-hands-its-provider-the-event-and-the-recipient",
         "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient",
         "transports/a-teams-channel-hands-its-provider-the-event-and-the-conversation",
@@ -5394,6 +5400,7 @@
         "transcoding/a-long-text-is-cut-with-a-marker",
         "transcoding/a-template-reaches-a-text-channel-as-its-body",
         "transcoding/rich-text-reaches-a-text-channel-as-its-plain-text",
+        "transports/a-discord-channel-hands-its-provider-the-event-and-the-channel",
         "transports/a-messenger-channel-hands-its-provider-the-event-and-the-recipient",
         "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient",
         "transports/a-teams-channel-hands-its-provider-the-event-and-the-conversation",
@@ -5695,7 +5702,8 @@
         "store/a-participant-record-finds-the-newest-room-reaching-the-sender-through-the-channel",
         "store/a-read-leaves-the-message-delivered",
         "store/an-unlink-changes-whom-a-later-message-resolves-to-not-the-conversation",
-        "tenancy/routing-stays-within-the-organization"
+        "tenancy/routing-stays-within-the-organization",
+        "transports/a-discord-channel-routes-a-message-by-its-discord-channel"
       ]
     },
     {
