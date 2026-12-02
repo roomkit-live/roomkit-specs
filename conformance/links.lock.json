@@ -677,7 +677,8 @@
     },
     "RK-10.1-094": {
       "delivery/an-event-that-leaves-its-adopted-call-unwaited-returns-while-its-stream-is-read": "7d78a31436bc15460e3844e3e45bf5a55754897877523247eb72cb150182cbbb",
-      "inbound/on-error-holds-no-room-lock": "7d78a31436bc15460e3844e3e45bf5a55754897877523247eb72cb150182cbbb"
+      "inbound/on-error-holds-no-room-lock": "7d78a31436bc15460e3844e3e45bf5a55754897877523247eb72cb150182cbbb",
+      "regenerate/a-regeneration-the-lane-refuses-behind-a-set-is-reported-before-that-set-s-event-processed": "7d78a31436bc15460e3844e3e45bf5a55754897877523247eb72cb150182cbbb"
     },
     "RK-10.1-095": {
       "chain/the-hook-calls-stop-an-after-broadcast-loop": "ec519ddde286873a06fbbf9d0a6f8de8c43a5bf7a1122f608015ae68b9a459c2",
@@ -7427,6 +7428,7 @@
     },
     "RK-13.6-028": {
       "regenerate/a-regeneration-from-a-hook-on-an-agent-s-answer-waits-for-the-hook-s-section": "ec58689c5ec831b7256c7ccfa0f241893b149acbf057ac3e2c1e46ce2a0be3b9",
+      "regenerate/a-regeneration-the-lane-refuses-behind-a-set-is-reported-before-that-set-s-event-processed": "ec58689c5ec831b7256c7ccfa0f241893b149acbf057ac3e2c1e46ce2a0be3b9",
       "verification/a-release-from-a-hook-that-closes-the-room-is-answered-by-no-agent": "ec58689c5ec831b7256c7ccfa0f241893b149acbf057ac3e2c1e46ce2a0be3b9",
       "verification/a-release-whose-pass-goes-on-before-a-later-hook-closes-the-room-is-answered-by-no-agent": "ec58689c5ec831b7256c7ccfa0f241893b149acbf057ac3e2c1e46ce2a0be3b9"
     },
@@ -16420,6 +16422,7 @@
       "locks/a-regeneration-refused-room-closed-carries-its-lock-s-failed-release": "a61211edb31063f535c918492bfcb9fecfde68023b47d34372be542c2b7e1735",
       "regenerate/a-closed-room-refuses-a-regeneration-before-the-agent-runs": "a61211edb31063f535c918492bfcb9fecfde68023b47d34372be542c2b7e1735",
       "regenerate/a-closed-room-with-nothing-to-regenerate-refuses-it-too": "a61211edb31063f535c918492bfcb9fecfde68023b47d34372be542c2b7e1735",
+      "regenerate/a-regeneration-the-lane-refuses-behind-a-set-is-reported-before-that-set-s-event-processed": "a61211edb31063f535c918492bfcb9fecfde68023b47d34372be542c2b7e1735",
       "regenerate/an-archived-room-refuses-a-regeneration": "a61211edb31063f535c918492bfcb9fecfde68023b47d34372be542c2b7e1735",
       "rooms/a-closed-room-refuses-a-post": "a61211edb31063f535c918492bfcb9fecfde68023b47d34372be542c2b7e1735",
       "rooms/a-closed-room-refuses-chain-depth-replacement-records": "a61211edb31063f535c918492bfcb9fecfde68023b47d34372be542c2b7e1735",
@@ -22195,6 +22198,7 @@
       "regenerate/a-regeneration-hands-no-transport-the-message-again": "f1ce66b22c1900d0c7f0916c3bfb88ecef180b30a19afb50499502089c12a495",
       "regenerate/a-regeneration-is-scoped-to-its-caller-s-organization": "f1ce66b22c1900d0c7f0916c3bfb88ecef180b30a19afb50499502089c12a495",
       "regenerate/a-regeneration-repeats-nothing-of-its-trigger-s-first-pass": "f1ce66b22c1900d0c7f0916c3bfb88ecef180b30a19afb50499502089c12a495",
+      "regenerate/a-regeneration-the-lane-refuses-behind-a-set-is-reported-before-that-set-s-event-processed": "f1ce66b22c1900d0c7f0916c3bfb88ecef180b30a19afb50499502089c12a495",
       "regenerate/an-archived-room-refuses-a-regeneration": "f1ce66b22c1900d0c7f0916c3bfb88ecef180b30a19afb50499502089c12a495",
       "regenerate/past-the-depth-limit-a-regeneration-asks-no-agent": "f1ce66b22c1900d0c7f0916c3bfb88ecef180b30a19afb50499502089c12a495",
       "rooms/a-closed-room-refuses-a-post": "f1ce66b22c1900d0c7f0916c3bfb88ecef180b30a19afb50499502089c12a495",
