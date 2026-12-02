@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "rfc_sha256": "55b275963a61544f594e7db8673e105c1aeeecd9add4380ae873f49934955133",
-  "corpus_sha256": "699c70b32af9427058d2c695e59df8a04469a5ce65e2a19950cad1cdb4e890c2",
+  "rfc_sha256": "a42441b7dc0cd253bda4f7ea7992029c09df1aa9547a9fd5be8cf8c458ef9984",
+  "corpus_sha256": "b72a2e683d6859503cd8466febd602a5cec702734eae9ee61744d73d76e162d3",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
   "scenario_count": 4696,
   "sections": [
@@ -13317,6 +13317,21 @@
         "conference/a-detach-leaves-the-room-and-closes-it-only-with-close-room-on-detach",
         "conference/a-lane-with-no-pipeline-delimits-each-utterance-and-hands-it-on-at-16-khz",
         "conference/an-attach-ensures-the-room-and-the-bot-joins-later-with-its-explicit-or-derived-grants"
+      ]
+    },
+    {
+      "section": "A.16",
+      "title": "HTTP Webhook Channel",
+      "review": "normative",
+      "requirements": 4,
+      "mapping": {
+        "unmapped": 4
+      },
+      "decided_gaps": {},
+      "unannotated_keyword_lines": [],
+      "candidate_scenarios": [
+        "transports/a-webhook-channel-declares-its-type-media-types-and-capabilities",
+        "transports/a-webhook-channel-hands-its-provider-the-event-and-the-recipient"
       ]
     },
     {
@@ -48860,6 +48875,30 @@
     {
       "id": "RK-A.15-030",
       "section": "A.15",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-A.16-002",
+      "section": "A.16",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-A.16-003",
+      "section": "A.16",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-A.16-004",
+      "section": "A.16",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-A.16-005",
+      "section": "A.16",
       "mapping": "unmapped",
       "links": []
     }
