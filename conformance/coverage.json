@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "44527bc04fa23b4114d16d5b1a3ba8279ebb3d06c4a4f7f5b2323a46fb24dc55",
-  "corpus_sha256": "133ff6a59772ae6e2d3c69c685388d61a918b254e0639c301c8495b8ce6cc329",
+  "corpus_sha256": "42a4cf2ad27a53c0a5f9be1ff465ca0935f7b7a5d849bfdfe1390dbf6f1b0760",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
-  "scenario_count": 4707,
+  "scenario_count": 4711,
   "sections": [
     {
       "section": "0",
@@ -749,6 +749,8 @@
         "routing/two-messages-with-no-address-on-one-missing-room-hold-a-room-each",
         "routing/two-rooms-the-host-opened-each-take-their-own-correspondent",
         "store/a-binding-finds-the-newest-room-naming-the-sender-on-its-channel",
+        "transports/a-buzz-channel-hands-its-provider-the-event-and-the-channel",
+        "transports/a-buzz-channel-routes-a-message-by-its-buzz-channel",
         "transports/a-discord-channel-hands-its-provider-the-event-and-the-channel",
         "transports/a-discord-channel-routes-a-message-by-its-discord-channel",
         "transports/a-teams-channel-hands-its-provider-the-event-and-the-conversation",
@@ -801,6 +803,7 @@
         "transcoding/a-file-a-media-channel-does-not-take-reaches-it-as-its-text",
         "transcoding/a-media-channel-with-no-limit-takes-every-file-as-it-is",
         "transcoding/rich-text-reaches-a-text-channel-as-its-plain-text",
+        "transports/a-buzz-channel-declares-its-type-media-types-and-capabilities",
         "transports/a-discord-channel-declares-its-type-media-types-and-capabilities",
         "transports/a-messenger-channel-declares-its-type-media-types-and-capabilities",
         "transports/a-platform-channel-declares-its-row-of-the-reference-capabilities",
@@ -879,6 +882,7 @@
         "permissions/work-that-leaves-a-scoped-cascade-is-not-scoped",
         "streaming/an-answer-scope-of-none-streams-to-no-target",
         "streaming/an-answer-scope-streams-only-to-a-target-it-names",
+        "transports/a-buzz-channel-keeps-the-message-a-reply-answers-as-its-thread",
         "transports/a-discord-channel-keeps-the-message-a-reply-answers-as-its-thread"
       ]
     },
@@ -1003,6 +1007,7 @@
         "tasks/a-failed-background-preparation-keeps-its-child-and-reports-no-task",
         "tasks/a-failed-inline-preparation-keeps-its-child-and-reports-no-task",
         "tools/a-room-the-agent-joins-again-replays-no-tool-image",
+        "transports/a-buzz-channel-declares-its-type-media-types-and-capabilities",
         "transports/a-discord-channel-declares-its-type-media-types-and-capabilities",
         "transports/a-messenger-channel-declares-its-type-media-types-and-capabilities",
         "transports/a-platform-channel-declares-its-row-of-the-reference-capabilities",
@@ -1036,6 +1041,7 @@
         "inbound/a-channel-of-a-type-no-table-lists-keeps-that-type-on-its-records",
         "inbound/a-channel-type-holding-a-character-outside-the-grammar-is-refused",
         "permissions/a-channel-claiming-the-system-type-is-refused",
+        "transports/a-buzz-channel-declares-its-type-media-types-and-capabilities",
         "transports/a-discord-channel-declares-its-type-media-types-and-capabilities",
         "video/a-video-an-audio-video-and-a-conference-channel-bind-as-transports-of-their-media",
         "voice/a-voice-and-a-realtime-channel-bind-as-transports-of-audio-and-text"
@@ -2698,6 +2704,7 @@
         "tools/a-tool-name-no-vendor-accepts-is-refused-when-the-tool-is-defined",
         "tools/the-generation-reads-the-effort-a-hook-left",
         "tools/the-generation-reads-the-reasoning-settings-a-hook-left",
+        "transports/a-buzz-channel-hands-its-provider-the-event-and-the-channel",
         "transports/a-channel-with-no-sender-or-subject-hands-its-provider-none",
         "transports/a-discord-channel-hands-its-provider-the-event-and-the-channel",
         "transports/a-messenger-channel-hands-its-provider-the-event-and-the-recipient",
@@ -5167,6 +5174,7 @@
         "tenancy/routing-stays-within-the-organization",
         "tools/a-call-that-returns-once-its-turn-is-cut-ends-aborted",
         "tools/a-turn-cut-while-its-call-runs-ends-the-call-s-start",
+        "transports/a-buzz-channel-keeps-the-message-a-reply-answers-as-its-thread",
         "transports/a-discord-channel-keeps-the-message-a-reply-answers-as-its-thread",
         "transports/a-websocket-stream-whose-row-is-blocked-ends-with-none-of-its-text",
         "turn-record/a-deferred-wait-reads-what-the-stream-wrote",
@@ -5402,6 +5410,7 @@
         "transcoding/a-long-text-is-cut-with-a-marker",
         "transcoding/a-template-reaches-a-text-channel-as-its-body",
         "transcoding/rich-text-reaches-a-text-channel-as-its-plain-text",
+        "transports/a-buzz-channel-hands-its-provider-the-event-and-the-channel",
         "transports/a-discord-channel-hands-its-provider-the-event-and-the-channel",
         "transports/a-messenger-channel-hands-its-provider-the-event-and-the-recipient",
         "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient",
@@ -5705,6 +5714,7 @@
         "store/a-read-leaves-the-message-delivered",
         "store/an-unlink-changes-whom-a-later-message-resolves-to-not-the-conversation",
         "tenancy/routing-stays-within-the-organization",
+        "transports/a-buzz-channel-routes-a-message-by-its-buzz-channel",
         "transports/a-discord-channel-routes-a-message-by-its-discord-channel"
       ]
     },

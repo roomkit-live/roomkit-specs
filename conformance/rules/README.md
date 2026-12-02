@@ -29,7 +29,7 @@ proof: a scenario can cite a unit without covering all of it.
 | [§2 Introduction](section-2.md) | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [§3 Architecture Overview](section-3.md) | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [§4 Core Concepts](section-4.md) | 11 | 0 | 0 | 0 | 11 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| [§5 Data Models](section-5.md) | 184 | 171 | 9 | 4 | 0 | 169 | 685 | 0 | 0 | 0 | 0 | 0 |
+| [§5 Data Models](section-5.md) | 184 | 171 | 9 | 4 | 0 | 169 | 689 | 0 | 0 | 0 | 0 | 0 |
 | [§6 Channel System](section-6.md) | 661 | 644 | 7 | 10 | 0 | 589 | 2884 | 0 | 0 | 0 | 2 | 0 |
 | [§7 Permission Model](section-7.md) | 85 | 84 | 0 | 1 | 0 | 83 | 351 | 0 | 0 | 0 | 0 | 0 |
 | [§8 Event System](section-8.md) | 179 | 178 | 1 | 0 | 0 | 175 | 1280 | 0 | 0 | 0 | 0 | 0 |
