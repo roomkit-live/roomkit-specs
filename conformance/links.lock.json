@@ -16644,7 +16644,8 @@
       "streaming/an-answer-streams-to-its-first-streaming-target-and-is-delivered-whole-to-the-others": "5494f4eded2e49a2bbcfd96f2a59c6052c4f44969653d36dd44bc8416ded7a9e"
     },
     "RK-5.12-004": {
-      "inbound/a-field-the-parse-set-stands": "3b633253a0c67ff7689a5114f1c6a1267f113811dd5b5c4e7d4f2b8052bc908f"
+      "inbound/a-field-the-parse-set-stands": "3b633253a0c67ff7689a5114f1c6a1267f113811dd5b5c4e7d4f2b8052bc908f",
+      "transports/a-discord-channel-keeps-the-message-a-reply-answers-as-its-thread": "3b633253a0c67ff7689a5114f1c6a1267f113811dd5b5c4e7d4f2b8052bc908f"
     },
     "RK-5.12-005": {
       "inbound/a-field-the-parse-set-stands": "e968b5cba38366773fe51557f6804448bd6b035fbc20ba4ccbc1ea3525cdccdd"
