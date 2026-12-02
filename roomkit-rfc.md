@@ -27018,6 +27018,48 @@ ConferenceChannel
 ```
 <!-- /rfc -->
 
+### A.16 HTTP Webhook Channel
+
+<!-- rfc: {"id": "RK-A.16-002", "kind": "structural", "applies": "§A.16 HTTP Webhook Channel, where an implementation offers one (Level 1, §26.2): its type WEBHOOK, category TRANSPORT, direction BIDIRECTIONAL and media types TEXT and RICH. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+```
+HTTPChannel
+├── type: WEBHOOK
+├── category: TRANSPORT
+├── direction: BIDIRECTIONAL
+├── media_types: [TEXT, RICH]
+```
+<!-- /rfc -->
+<!-- rfc: {"id": "RK-A.16-003", "kind": "structural", "applies": "§A.16 HTTP Webhook Channel, where an implementation offers one (Level 1, §26.2): its default capabilities: no max_length, a generic HTTP POST stating no limit, and none of buttons, quick replies, read receipts, media, edit or delete. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+```
+├── capabilities:
+│   ├── max_length: null (a generic HTTP POST states no limit)
+│   ├── supports_buttons: false
+│   ├── supports_quick_replies: false
+│   ├── supports_read_receipts: false
+│   ├── supports_media: false
+│   ├── supports_edit: false
+│   └── supports_delete: false
+```
+<!-- /rfc -->
+<!-- rfc: {"id": "RK-A.16-004", "kind": "structural", "applies": "§A.16 HTTP Webhook Channel, where an implementation offers one (Level 1, §26.2): the HTTPProvider interface: send(event, to) and close(); the webhook's parsing, parse_http_webhook(payload, channel_id) returning one InboundMessage, a function beside the interface, not one of its members. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+```
+├── provider_interface: HTTPProvider
+│   ├── send(event, to) → ProviderResult
+│   └── close()
+├── webhook parsing: a function beside the interface, not one of its members
+│   └── parse_http_webhook(payload, channel_id) → InboundMessage
+```
+<!-- /rfc -->
+<!-- rfc: {"id": "RK-A.16-005", "kind": "behavior", "applies": "§A.16 HTTP Webhook Channel, where an implementation offers one (Level 1, §26.2): the recipient its provider is handed: the recipient the binding holds under the metadata key recipient_id (§5.7), else an empty recipient; recipient_id is no recipient key of §5.7, it names no conversation, the provider posting to its configured URL. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+```
+└── binding_metadata:
+    └── recipient_id: optional; the recipient it holds (§5.7) is handed to
+        the provider as `to`, an empty recipient otherwise. It is no
+        recipient key of §5.7: it names no conversation, the provider
+        posting to its configured URL
+```
+<!-- /rfc -->
+
 ## Appendix B: Complete Event Flow Examples
 
 The indexes of these examples assume an implementation that writes no

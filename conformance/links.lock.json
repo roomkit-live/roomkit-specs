@@ -25703,6 +25703,18 @@
     "RK-A.15-028": {
       "conference/a-grant-change-applied-in-place-is-announced": "9f985aa9c429448af62880bd0d802a8a2186215b731275521a45005208804b1b"
     },
+    "RK-A.16-002": {
+      "transports/a-webhook-channel-declares-its-type-media-types-and-capabilities": "21269d82aaaf97802e6e9249e9ca438836329dfbe9cce29c6990350579dfb3c5"
+    },
+    "RK-A.16-003": {
+      "transports/a-webhook-channel-declares-its-type-media-types-and-capabilities": "0c5c57a073d085dd20d4b70524245a84e340f6d53eadd09b150129dc761dc75c"
+    },
+    "RK-A.16-004": {
+      "transports/a-webhook-channel-hands-its-provider-the-event-and-the-recipient": "7ae95dac255470dc2bb13656d4770040b58a41e4430f94bf01cdc79ef71c2736"
+    },
+    "RK-A.16-005": {
+      "transports/a-webhook-channel-hands-its-provider-the-event-and-the-recipient": "957bf19542d1634cb394e8679a0fb71858d374fa9feb8772b62b6a5353b92104"
+    },
     "RK-A.2-002": {
       "transports/a-platform-channel-declares-its-type-category-direction-and-media-types": "f77ba77ef1a06c5a41b35a77f0508ec3b10d2af6917a80706d82502c82935c47",
       "transports/an-email-channel-declares-its-type-media-types-and-capabilities": "f77ba77ef1a06c5a41b35a77f0508ec3b10d2af6917a80706d82502c82935c47"

@@ -1658,6 +1658,12 @@
       "review": "Source inventory: Conference Channel (media feature conference), split to one obligation per unit (RMK-1959) by closing and reopening the code block: identity; the required backend with the optional STT and TTS; one unit per requirement field that states a default or a rule, the plain ones beside each other grouped (the planned vision folded into the pipeline unit); each lifecycle line; one unit per hook line and per framework event line; the mock backend and the SFU provider backends (vendor named in the text). All must. Every unit carries its level."
     },
     {
+      "section": "A.16",
+      "sha256": "4a5c9d183ce7a0133e19957ca61d3be0d30d731b1c7824ab2aac9bda7bddd6c0",
+      "classification": "normative",
+      "review": "Source inventory: HTTP Webhook Channel, written from the scenarios of the channel on its own (RMK-2326) in the shape of A.5, one obligation per unit: the channel's type, category, direction and media types (RK-A.16-002); its default capabilities, no length limit and none of the key features (RK-A.16-003); the HTTPProvider interface, send(event, to) and close(), the webhook parsed by a function beside it returning one InboundMessage (RK-A.16-004); the recipient its provider is handed, recipient_id or an empty recipient, which names no conversation (RK-A.16-005, §5.7). All must where an implementation offers the channel, Level 1 (§26.2). Every unit carries its level."
+    },
+    {
       "section": "B",
       "sha256": "960b4e386cbdc5a3b262f44af32a4aa737bf50fb310b85ec193865b5d092893d",
       "classification": "informative",
