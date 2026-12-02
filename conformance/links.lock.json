@@ -7412,7 +7412,10 @@
     },
     "RK-13.6-026": {
       "regenerate/a-caller-holding-a-room-s-lock-has-its-regenerated-turn-start-while-it-holds-it": "f859d3a3a9cb8a764bdd3522a6403094f91943431057768db32b290e9b3d8760",
+      "regenerate/a-regeneration-from-a-hook-on-a-delegated-answer-turns-while-its-body-runs": "f859d3a3a9cb8a764bdd3522a6403094f91943431057768db32b290e9b3d8760",
       "regenerate/a-regeneration-from-a-hook-on-an-agent-s-answer-waits-for-the-hook-s-section": "f859d3a3a9cb8a764bdd3522a6403094f91943431057768db32b290e9b3d8760",
+      "regenerate/a-regeneration-from-a-hook-on-an-injected-event-that-names-what-it-answers-turns-while-its-body-runs": "f859d3a3a9cb8a764bdd3522a6403094f91943431057768db32b290e9b3d8760",
+      "regenerate/a-regeneration-from-a-hook-on-an-injected-event-turns-while-its-body-runs": "f859d3a3a9cb8a764bdd3522a6403094f91943431057768db32b290e9b3d8760",
       "regenerate/a-regeneration-from-a-locked-hook-after-an-event-its-pass-injected-turns-while-its-body-runs": "f859d3a3a9cb8a764bdd3522a6403094f91943431057768db32b290e9b3d8760",
       "regenerate/a-regeneration-from-a-locked-hook-turns-while-its-body-runs-and-answers-after-its-event": "f859d3a3a9cb8a764bdd3522a6403094f91943431057768db32b290e9b3d8760",
       "regenerate/the-room-takes-a-message-while-its-agent-regenerates": "f859d3a3a9cb8a764bdd3522a6403094f91943431057768db32b290e9b3d8760",
@@ -13966,6 +13969,7 @@
       "streaming/another-agent-s-message-in-a-task-s-room-publishes-no-text": "912078ed8a87df8cea4163fca66bf1bae6ecb797746f7ade3691457314da581c"
     },
     "RK-23.3-021": {
+      "regenerate/a-regeneration-from-a-hook-on-a-delegated-answer-turns-while-its-body-runs": "89a87f00adc8151038d71d0085693b239b6353400eb70d364524cc1985e60e87",
       "tasks/a-shared-binding-s-access-decides-what-it-is-told": "89a87f00adc8151038d71d0085693b239b6353400eb70d364524cc1985e60e87",
       "tasks/a-shared-room-reads-the-stream-of-an-answer-s-answer": "89a87f00adc8151038d71d0085693b239b6353400eb70d364524cc1985e60e87",
       "tasks/a-shared-room-s-failed-streams-are-each-their-agent-s": "89a87f00adc8151038d71d0085693b239b6353400eb70d364524cc1985e60e87",
@@ -25037,10 +25041,14 @@
       "hooks/an-injection-commits-its-own-hook-injection-after-it": "5d2c35e4758cfaaee060a9443fa9a490912a76b05e0aac786acb49160da168e7",
       "hooks/an-injection-from-a-direct-injection-waits-for-the-outer-pass": "5d2c35e4758cfaaee060a9443fa9a490912a76b05e0aac786acb49160da168e7",
       "hooks/an-injection-takes-its-own-lock-after-its-blocked-cause": "5d2c35e4758cfaaee060a9443fa9a490912a76b05e0aac786acb49160da168e7",
-      "hooks/an-injection-takes-its-own-lock-after-its-delivered-cause": "5d2c35e4758cfaaee060a9443fa9a490912a76b05e0aac786acb49160da168e7"
+      "hooks/an-injection-takes-its-own-lock-after-its-delivered-cause": "5d2c35e4758cfaaee060a9443fa9a490912a76b05e0aac786acb49160da168e7",
+      "regenerate/a-regeneration-from-a-hook-on-an-injected-event-that-names-what-it-answers-turns-while-its-body-runs": "5d2c35e4758cfaaee060a9443fa9a490912a76b05e0aac786acb49160da168e7",
+      "regenerate/a-regeneration-from-a-hook-on-an-injected-event-turns-while-its-body-runs": "5d2c35e4758cfaaee060a9443fa9a490912a76b05e0aac786acb49160da168e7"
     },
     "RK-9.4-022": {
-      "hooks/an-injected-event-runs-the-hooks": "1c8bffb62036fc8371bd1b9453b327f5ccf8748470bbad4657118073a618033f"
+      "hooks/an-injected-event-runs-the-hooks": "1c8bffb62036fc8371bd1b9453b327f5ccf8748470bbad4657118073a618033f",
+      "regenerate/a-regeneration-from-a-hook-on-an-injected-event-that-names-what-it-answers-turns-while-its-body-runs": "1c8bffb62036fc8371bd1b9453b327f5ccf8748470bbad4657118073a618033f",
+      "regenerate/a-regeneration-from-a-hook-on-an-injected-event-turns-while-its-body-runs": "1c8bffb62036fc8371bd1b9453b327f5ccf8748470bbad4657118073a618033f"
     },
     "RK-9.4-023": {
       "hooks/an-injected-event-runs-the-hooks": "36c6f2649bae14aeee86b87d0fcc65ba75b3727bf8533066f65de6da9ef08483",
@@ -25443,7 +25451,10 @@
       "hooks/an-off-lock-allow-keeps-its-injection": "9e7f431b75b9c4103f57e74362831410e993b43ba57c3af7dea33e27ba60a240",
       "hooks/an-off-lock-block-keeps-its-injection": "9e7f431b75b9c4103f57e74362831410e993b43ba57c3af7dea33e27ba60a240",
       "hooks/an-off-lock-modify-keeps-its-injection": "9e7f431b75b9c4103f57e74362831410e993b43ba57c3af7dea33e27ba60a240",
+      "regenerate/a-regeneration-from-a-hook-on-a-delegated-answer-turns-while-its-body-runs": "9e7f431b75b9c4103f57e74362831410e993b43ba57c3af7dea33e27ba60a240",
       "regenerate/a-regeneration-from-a-hook-on-an-agent-s-answer-waits-for-the-hook-s-section": "9e7f431b75b9c4103f57e74362831410e993b43ba57c3af7dea33e27ba60a240",
+      "regenerate/a-regeneration-from-a-hook-on-an-injected-event-that-names-what-it-answers-turns-while-its-body-runs": "9e7f431b75b9c4103f57e74362831410e993b43ba57c3af7dea33e27ba60a240",
+      "regenerate/a-regeneration-from-a-hook-on-an-injected-event-turns-while-its-body-runs": "9e7f431b75b9c4103f57e74362831410e993b43ba57c3af7dea33e27ba60a240",
       "regenerate/a-regeneration-from-a-locked-hook-turns-while-its-body-runs-and-answers-after-its-event": "9e7f431b75b9c4103f57e74362831410e993b43ba57c3af7dea33e27ba60a240"
     },
     "RK-9.5.1-067": {
