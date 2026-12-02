@@ -29,15 +29,15 @@ proof: a scenario can cite a unit without covering all of it.
 | [§2 Introduction](section-2.md) | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [§3 Architecture Overview](section-3.md) | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [§4 Core Concepts](section-4.md) | 11 | 0 | 0 | 0 | 11 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| [§5 Data Models](section-5.md) | 184 | 171 | 9 | 4 | 0 | 169 | 677 | 0 | 0 | 0 | 0 | 0 |
+| [§5 Data Models](section-5.md) | 184 | 171 | 9 | 4 | 0 | 169 | 681 | 0 | 0 | 0 | 0 | 0 |
 | [§6 Channel System](section-6.md) | 661 | 644 | 7 | 10 | 0 | 589 | 2884 | 0 | 0 | 0 | 2 | 0 |
 | [§7 Permission Model](section-7.md) | 85 | 84 | 0 | 1 | 0 | 83 | 351 | 0 | 0 | 0 | 0 | 0 |
-| [§8 Event System](section-8.md) | 179 | 178 | 1 | 0 | 0 | 175 | 1279 | 0 | 0 | 0 | 0 | 0 |
-| [§9 Hook System](section-9.md) | 352 | 345 | 3 | 4 | 0 | 335 | 1352 | 0 | 0 | 0 | 0 | 0 |
-| [§10 Processing Pipelines](section-10.md) | 652 | 631 | 7 | 14 | 0 | 592 | 2278 | 0 | 0 | 0 | 0 | 0 |
+| [§8 Event System](section-8.md) | 179 | 178 | 1 | 0 | 0 | 175 | 1280 | 0 | 0 | 0 | 0 | 0 |
+| [§9 Hook System](section-9.md) | 352 | 345 | 3 | 4 | 0 | 335 | 1368 | 0 | 0 | 0 | 0 | 0 |
+| [§10 Processing Pipelines](section-10.md) | 652 | 631 | 7 | 14 | 0 | 592 | 2279 | 0 | 0 | 0 | 0 | 0 |
 | [§11 Identity Resolution](section-11.md) | 110 | 108 | 2 | 0 | 0 | 102 | 394 | 0 | 0 | 0 | 0 | 0 |
 | [§12 Voice and Realtime Media](section-12.md) | 1300 | 1186 | 73 | 38 | 3 | 858 | 1148 | 0 | 0 | 0 | 0 | 0 |
-| [§13 Resilience and Error Handling](section-13.md) | 97 | 88 | 7 | 2 | 0 | 87 | 303 | 0 | 0 | 0 | 2 | 0 |
+| [§13 Resilience and Error Handling](section-13.md) | 97 | 88 | 7 | 2 | 0 | 87 | 310 | 0 | 0 | 0 | 2 | 0 |
 | [§14 Storage Interface](section-14.md) | 117 | 114 | 1 | 2 | 0 | 107 | 191 | 0 | 0 | 0 | 0 | 0 |
 | [§15 Observability](section-15.md) | 71 | 58 | 11 | 1 | 1 | 54 | 80 | 0 | 0 | 0 | 1 | 2 |
 | [§16 Integration Surfaces](section-16.md) | 12 | 4 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -47,7 +47,7 @@ proof: a scenario can cite a unit without covering all of it.
 | [§20 Memory System](section-20.md) | 63 | 62 | 0 | 1 | 0 | 60 | 246 | 0 | 0 | 0 | 0 | 0 |
 | [§21 Tool Access Control](section-21.md) | 222 | 206 | 14 | 2 | 0 | 202 | 1014 | 0 | 0 | 0 | 4 | 1 |
 | [§22 Delivery Strategies](section-22.md) | 144 | 130 | 5 | 8 | 1 | 123 | 331 | 0 | 0 | 0 | 0 | 1 |
-| [§23 Task Delegation](section-23.md) | 207 | 205 | 1 | 0 | 1 | 199 | 628 | 0 | 0 | 0 | 0 | 0 |
+| [§23 Task Delegation](section-23.md) | 207 | 205 | 1 | 0 | 1 | 199 | 629 | 0 | 0 | 0 | 0 | 0 |
 | [§24 Skills Framework](section-24.md) | 187 | 177 | 3 | 6 | 1 | 173 | 816 | 0 | 0 | 0 | 0 | 0 |
 | [§25 Image Generation](section-25.md) | 38 | 30 | 0 | 7 | 1 | 1 | 15 | 0 | 0 | 0 | 0 | 0 |
 | [§26 Conformance Levels](section-26.md) | 24 | 21 | 0 | 0 | 3 | 20 | 229 | 0 | 0 | 0 | 0 | 0 |
