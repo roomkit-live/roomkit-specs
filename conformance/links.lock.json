@@ -7428,6 +7428,7 @@
     },
     "RK-13.6-028": {
       "regenerate/a-regeneration-from-a-hook-on-an-agent-s-answer-waits-for-the-hook-s-section": "ec58689c5ec831b7256c7ccfa0f241893b149acbf057ac3e2c1e46ce2a0be3b9",
+      "regenerate/a-regeneration-from-a-hook-on-an-event-a-send-a-task-of-an-answer-s-hook-made-caused-waits-for-the-answer-s-round": "ec58689c5ec831b7256c7ccfa0f241893b149acbf057ac3e2c1e46ce2a0be3b9",
       "regenerate/a-regeneration-from-a-hook-on-an-event-a-send-from-an-answer-s-hook-caused-waits-for-the-answer-s-round": "ec58689c5ec831b7256c7ccfa0f241893b149acbf057ac3e2c1e46ce2a0be3b9",
       "regenerate/a-regeneration-from-a-hook-on-an-event-an-answer-s-hooks-injected-waits-for-the-answer-s-round": "ec58689c5ec831b7256c7ccfa0f241893b149acbf057ac3e2c1e46ce2a0be3b9",
       "regenerate/a-regeneration-the-lane-refuses-behind-a-set-is-reported-before-that-set-s-event-processed": "ec58689c5ec831b7256c7ccfa0f241893b149acbf057ac3e2c1e46ce2a0be3b9",
@@ -16424,6 +16425,7 @@
       "locks/a-regeneration-refused-room-closed-carries-its-lock-s-failed-release": "a61211edb31063f535c918492bfcb9fecfde68023b47d34372be542c2b7e1735",
       "regenerate/a-closed-room-refuses-a-regeneration-before-the-agent-runs": "a61211edb31063f535c918492bfcb9fecfde68023b47d34372be542c2b7e1735",
       "regenerate/a-closed-room-with-nothing-to-regenerate-refuses-it-too": "a61211edb31063f535c918492bfcb9fecfde68023b47d34372be542c2b7e1735",
+      "regenerate/a-regeneration-from-a-hook-on-an-event-a-send-a-task-of-an-answer-s-hook-made-caused-waits-for-the-answer-s-round": "a61211edb31063f535c918492bfcb9fecfde68023b47d34372be542c2b7e1735",
       "regenerate/a-regeneration-from-a-hook-on-an-event-a-send-from-an-answer-s-hook-caused-waits-for-the-answer-s-round": "a61211edb31063f535c918492bfcb9fecfde68023b47d34372be542c2b7e1735",
       "regenerate/a-regeneration-from-a-hook-on-an-event-an-answer-s-hooks-injected-waits-for-the-answer-s-round": "a61211edb31063f535c918492bfcb9fecfde68023b47d34372be542c2b7e1735",
       "regenerate/a-regeneration-the-lane-refuses-behind-a-set-is-reported-before-that-set-s-event-processed": "a61211edb31063f535c918492bfcb9fecfde68023b47d34372be542c2b7e1735",
@@ -25050,6 +25052,7 @@
       "hooks/an-injection-from-a-direct-injection-waits-for-the-outer-pass": "5d2c35e4758cfaaee060a9443fa9a490912a76b05e0aac786acb49160da168e7",
       "hooks/an-injection-takes-its-own-lock-after-its-blocked-cause": "5d2c35e4758cfaaee060a9443fa9a490912a76b05e0aac786acb49160da168e7",
       "hooks/an-injection-takes-its-own-lock-after-its-delivered-cause": "5d2c35e4758cfaaee060a9443fa9a490912a76b05e0aac786acb49160da168e7",
+      "regenerate/a-regeneration-from-a-hook-on-an-event-a-send-a-task-of-an-answer-s-hook-made-caused-waits-for-the-answer-s-round": "5d2c35e4758cfaaee060a9443fa9a490912a76b05e0aac786acb49160da168e7",
       "regenerate/a-regeneration-from-a-hook-on-an-event-a-send-from-an-answer-s-hook-caused-waits-for-the-answer-s-round": "5d2c35e4758cfaaee060a9443fa9a490912a76b05e0aac786acb49160da168e7",
       "regenerate/a-regeneration-from-a-hook-on-an-event-an-answer-s-hooks-injected-waits-for-the-answer-s-round": "5d2c35e4758cfaaee060a9443fa9a490912a76b05e0aac786acb49160da168e7",
       "regenerate/a-regeneration-from-a-hook-on-an-injected-event-that-names-what-it-answers-turns-while-its-body-runs": "5d2c35e4758cfaaee060a9443fa9a490912a76b05e0aac786acb49160da168e7",
@@ -25057,6 +25060,7 @@
     },
     "RK-9.4-022": {
       "hooks/an-injected-event-runs-the-hooks": "1c8bffb62036fc8371bd1b9453b327f5ccf8748470bbad4657118073a618033f",
+      "regenerate/a-regeneration-from-a-hook-on-an-event-a-send-a-task-of-an-answer-s-hook-made-caused-waits-for-the-answer-s-round": "1c8bffb62036fc8371bd1b9453b327f5ccf8748470bbad4657118073a618033f",
       "regenerate/a-regeneration-from-a-hook-on-an-event-a-send-from-an-answer-s-hook-caused-waits-for-the-answer-s-round": "1c8bffb62036fc8371bd1b9453b327f5ccf8748470bbad4657118073a618033f",
       "regenerate/a-regeneration-from-a-hook-on-an-event-an-answer-s-hooks-injected-waits-for-the-answer-s-round": "1c8bffb62036fc8371bd1b9453b327f5ccf8748470bbad4657118073a618033f",
       "regenerate/a-regeneration-from-a-hook-on-an-injected-event-that-names-what-it-answers-turns-while-its-body-runs": "1c8bffb62036fc8371bd1b9453b327f5ccf8748470bbad4657118073a618033f",
@@ -25230,6 +25234,7 @@
       "delivery/an-adopted-call-waited-in-its-parse-reads-its-turn": "05af4c6c597b6ac1a361ffd54e368e5dd0d7aa2eb188b09dcc7b4be8ef2439d4",
       "reentrancy/a-locked-hook-s-injection-commits-ahead": "05af4c6c597b6ac1a361ffd54e368e5dd0d7aa2eb188b09dcc7b4be8ef2439d4",
       "reentrancy/an-off-lock-hook-s-injection-commits-ahead": "05af4c6c597b6ac1a361ffd54e368e5dd0d7aa2eb188b09dcc7b4be8ef2439d4",
+      "regenerate/a-regeneration-from-a-hook-on-an-event-a-send-a-task-of-an-answer-s-hook-made-caused-waits-for-the-answer-s-round": "05af4c6c597b6ac1a361ffd54e368e5dd0d7aa2eb188b09dcc7b4be8ef2439d4",
       "regenerate/a-regeneration-from-a-hook-on-an-event-a-send-from-an-answer-s-hook-caused-waits-for-the-answer-s-round": "05af4c6c597b6ac1a361ffd54e368e5dd0d7aa2eb188b09dcc7b4be8ef2439d4",
       "regenerate/a-regeneration-from-a-locked-hook-after-an-event-its-pass-injected-turns-while-its-body-runs": "05af4c6c597b6ac1a361ffd54e368e5dd0d7aa2eb188b09dcc7b4be8ef2439d4"
     },
