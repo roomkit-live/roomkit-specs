@@ -6141,6 +6141,10 @@
     "RK-12.4-052": {
       "realtime/an-injection-reports-what-the-provider-knows-of-its-sending": "252e4df7744f46f63fb966059d34dac0ce178115a424025b72352a5fa978e83b"
     },
+    "RK-12.4-053": {
+      "realtime/a-realtime-image-retains-its-bytes-and-injection-options": "d124c6502f3da6cbe1e80b8d93142f9dc369e6367332e1fa7e0136071c282dff",
+      "realtime/an-unsupported-realtime-image-leaves-the-session-active": "d124c6502f3da6cbe1e80b8d93142f9dc369e6367332e1fa7e0136071c282dff"
+    },
     "RK-12.4-055": {
       "realtime/a-call-whose-arguments-came-as-text-is-refused-before-the-gate": "64d93ef2e3622745a8cbb3b681c212e2f2fd5f0849f7b599bb56f748f34707fd"
     },

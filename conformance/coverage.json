@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "5e0e982bf463d9574738ee4b25ac97474b89e276533f7ee2b0959f24b8023c25",
-  "corpus_sha256": "fcd07d0202188d3de0294c611b663b5f49fdd1027d3fbd6815975db285bdb819",
+  "corpus_sha256": "94211cd993cee4419b1f106dae4d1606e4e5fcccab232075aed0e72688f0c7b8",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
-  "scenario_count": 4711,
+  "scenario_count": 4713,
   "sections": [
     {
       "section": "0",
@@ -7506,6 +7506,7 @@
         "realtime/a-realtime-channel-set-up-for-delegation-declares-the-tool-in-its-sessions-and-serves-it",
         "realtime/a-realtime-handler-reads-its-session-s-room-and-participant-and-no-response-record",
         "realtime/a-realtime-handler-reads-the-tools-its-session-declares-and-admits-and-none-without-a-catalogue",
+        "realtime/a-realtime-image-retains-its-bytes-and-injection-options",
         "realtime/a-realtime-session-carries-no-task-notes",
         "realtime/a-realtime-tool-call-is-as-deep-as-the-model-s-answer-and-so-is-what-its-hooks-post",
         "realtime/a-realtime-tool-call-s-depth-is-its-session-s-answer-s",
@@ -7534,6 +7535,7 @@
         "realtime/an-observer-s-post-at-the-limit-enters-the-session-silently-and-leaves-no-record",
         "realtime/an-undeclared-tool-is-refused-and-still-reported",
         "realtime/an-unknown-name-under-tool-search-reads-that-no-such-tool-exists-on-every-entry",
+        "realtime/an-unsupported-realtime-image-leaves-the-session-active",
         "realtime/an-utterance-replayed-from-its-mark-is-discarded-when-the-handshake-fails",
         "realtime/an-utterance-replayed-from-its-mark-reaches-the-provider-ahead-of-the-live-audio",
         "realtime/at-the-depth-limit-a-broadcast-or-a-delivery-enters-the-session-silently",

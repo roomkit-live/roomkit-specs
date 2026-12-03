@@ -418,6 +418,10 @@
         }
       ],
       "properties": {
+        "accepts_images": {
+          "description": "Whether the scripted provider records images injected into a session. The default provider reports image injection as unsupported.",
+          "type": "boolean"
+        },
         "full_duplex": {
           "type": "boolean"
         },
@@ -3873,6 +3877,7 @@
             "realtime.end",
             "realtime.read",
             "realtime.inject",
+            "realtime.image",
             "realtime.tool_call",
             "realtime.cancel",
             "realtime.delegate",
@@ -7604,6 +7609,38 @@
                 "items": {
                   "type": "string"
                 }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "realtime.image"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "channel_id",
+              "image"
+            ],
+            "properties": {
+              "channel_id": {
+                "type": "string"
+              },
+              "image": {
+                "type": "string"
+              },
+              "mime_type": {
+                "type": "string"
+              },
+              "prompt": {
+                "type": "string"
+              },
+              "silent": {
+                "type": "boolean"
               }
             }
           }
