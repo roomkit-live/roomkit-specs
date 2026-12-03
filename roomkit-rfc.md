@@ -4304,7 +4304,11 @@ full stops counted within the limit, so that the reader sees the cut: with a
 limit of 8, "Thank you for calling" becomes "Thank...". <!-- /rfc --><!-- rfc: {"id": "RK-6.6-034", "kind": "behavior", "applies": "§6.6 Max length enforcement: a limit below 4 code points cuts without the marker. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A limit below 4 code
 points cuts without the marker: with a limit of 3, the same text becomes
 "Tha". <!-- /rfc --><!-- rfc: {"id": "RK-6.6-035", "kind": "behavior", "applies": "§6.6 Max length enforcement: the marker is never U+2026 (HORIZONTAL ELLIPSIS). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->The marker is not U+2026 (HORIZONTAL ELLIPSIS): outside the GSM 7-bit
-alphabet, that character would turn an SMS into UCS-2.
+alphabet, that character would turn an SMS into UCS-2. <!-- /rfc --><!-- rfc: {"id": "RK-6.6-037", "kind": "behavior", "applies": "§6.6 Max length enforcement: a SystemContent, delivered unchanged, has its body truncated as a TextContent is, alone or as a part of a composite that keeps its parts, its code and data kept. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A SystemContent,
+which reaches any target unchanged (the table above), MUST have its body
+truncated the same way, alone or as a part of a composite that keeps its
+parts, its `code` and `data` kept: a transport sends that body. With a limit
+of 8, the notice "Maintenance at noon" becomes "Maint...".
 
 <!-- /rfc -->
 <!-- rfc: {"id": "RK-6.6-036", "kind": "behavior", "applies": "§6.6: a custom transcoding strategy an integrator provides. Enclosing capability conditions and §26 levels still apply.", "level": "should"} -->

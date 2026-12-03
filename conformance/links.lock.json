@@ -20782,13 +20782,18 @@
       "transcoding/a-limit-counts-code-points-and-a-cut-splits-none": "462bf8c55db9b280b76b6fe4a8a7236060bb6f87a9244fbf57d8ecb3e5e14fe3"
     },
     "RK-6.6-033": {
+      "transcoding/a-long-system-notice-is-cut-with-a-marker": "5df55f18fc66efeed07b12ceb0d52acab7e95cb384543fe0969c0432c2673d19",
       "transcoding/a-long-text-is-cut-with-a-marker": "5df55f18fc66efeed07b12ceb0d52acab7e95cb384543fe0969c0432c2673d19"
     },
     "RK-6.6-034": {
+      "transcoding/a-long-system-notice-is-cut-with-a-marker": "065ca7d553c3b8f192bad561a011a31c655b749658bfd36d98e1de0fed5970d2",
       "transcoding/a-long-text-is-cut-with-a-marker": "065ca7d553c3b8f192bad561a011a31c655b749658bfd36d98e1de0fed5970d2"
     },
     "RK-6.6-035": {
       "transcoding/a-long-text-is-cut-with-a-marker": "d6cd246222ec39bc2ba6bbbe47ad8d3f383f63754cdaa1d493d85015b09fb954"
+    },
+    "RK-6.6-037": {
+      "transcoding/a-long-system-notice-is-cut-with-a-marker": "c659832d5efe7c72b232e05798a13b72489207fbaaca9a4e871c134f5663b662"
     },
     "RK-6.7-018": {
       "turn-record/a-generation-the-fallback-served-names-it-on-the-record": "0295ccfe022f300ae55acc5153c112aa401b41167cb0693e1bbd34c4839b3d6a",
