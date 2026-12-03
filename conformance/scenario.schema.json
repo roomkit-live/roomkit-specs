@@ -43,6 +43,7 @@
         "enum": [
           "voice",
           "realtime",
+          "realtime_pipeline",
           "conference",
           "video",
           "recording",
@@ -97,6 +98,28 @@
     }
   },
   "allOf": [
+    {
+      "if": {
+        "required": ["setup"],
+        "properties": {
+          "setup": {
+            "required": ["channels"],
+            "properties": {
+              "channels": {
+                "contains": {
+                  "required": ["realtime"],
+                  "properties": {"realtime": {"required": ["pipeline"]}}
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "required": ["requires_features"],
+        "properties": {"requires_features": {"contains": {"const": "realtime_pipeline"}}}
+      }
+    },
     {
       "if": {
         "required": [
@@ -157,7 +180,7 @@
         "properties": {
           "requires_features": {
             "contains": {
-              "const": "capture_source"
+              "enum": ["capture_source", "realtime_pipeline"]
             }
           }
         }

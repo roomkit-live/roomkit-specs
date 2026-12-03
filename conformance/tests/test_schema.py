@@ -192,6 +192,8 @@ class SchemaTests(unittest.TestCase):
         for required, valid in (
             (["message_session", "protocol_trace"], True),
             (["scoring"], True),
+            (["realtime", "realtime_pipeline"], True),
+            (["realtime_pipeline"], False),
             (["unknown"], False),
             (["voice", "voice"], False),
             ([], False),
@@ -1262,6 +1264,9 @@ class SchemaTests(unittest.TestCase):
             with self.subTest(member=member, value=value):
                 scenario = json.loads(fixture.read_text())
                 scenario["setup"]["channels"][0]["realtime"][member] = value
+                if member == "pipeline":
+                    self.assertFalse(validator.is_valid(scenario))
+                    scenario["requires_features"].append("realtime_pipeline")
                 self.assertEqual(validator.is_valid(scenario), valid)
         for step, valid in (
             ({"call": "realtime.start", "channel_id": "turns", "room_id": "r1",

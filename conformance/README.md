@@ -131,11 +131,14 @@ scenario. `notes` says in prose what the scenario relies on when the RFC's text
 alone does not make it plain.
 
 A scenario can list the features it needs in `requires_features`. The defined
-names are `message_session`, `protocol_trace`, `voice`, `realtime`,
+names are `message_session`, `protocol_trace`, `voice`, `realtime`, `realtime_pipeline`,
 `conference`, `video`, `recording`, `executor_media`, `scoring`,
 `source_provider`, `call_recovery`, `capture_source`, `classifier_dispatch`,
 `serving_arguments`, `frontmatter_lines`, `transport_provider` and
 `websocket_channel`.
+`realtime_pipeline` requires the audio processing stages of §12.3 on a realtime
+channel (§12.4). A setup that configures `realtime.pipeline` declares both
+`realtime` and `realtime_pipeline`.
 `executor_media` requires a standalone executor that accepts both host media
 readers (§10.6.2). `scoring` requires a turn scoring hook that can attach to a
 kit or a standalone executor (§10.6.6). `source_provider` requires scripted
