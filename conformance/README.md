@@ -137,7 +137,8 @@ names are `message_session`, `protocol_trace`, `voice`, `realtime`, `realtime_pi
 `serving_arguments`, `frontmatter_lines`, `transport_provider` and
 `websocket_channel`.
 `realtime_pipeline` requires the audio processing stages of §12.3 on a realtime
-channel (§12.4). A setup that configures `realtime.pipeline` declares both
+channel (§12.4). A scenario that configures `realtime.pipeline` on any channel,
+including one registered during a step or a nested action, declares both
 `realtime` and `realtime_pipeline`.
 `executor_media` requires a standalone executor that accepts both host media
 readers (§10.6.2). `scoring` requires a turn scoring hook that can attach to a

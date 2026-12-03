@@ -203,6 +203,31 @@ class SchemaTests(unittest.TestCase):
                 candidate = {**scenario, "requires_features": required}
                 self.assertEqual(validator.is_valid(candidate), valid)
 
+    def test_any_realtime_channel_pipeline_requires_the_feature(self) -> None:
+        validator = Draft202012Validator(json.loads((ROOT / "scenario.schema.json").read_text()))
+        channel = {"id": "rt", "type": "realtime_voice", "realtime": {"pipeline": {}}}
+        register = {"call": "register_channel", "channel": channel}
+        create = {"call": "create_room", "room": {"id": "r"}}
+        hook = {"name": "observer", "trigger": "before_broadcast", "reactions": [{"do": [register]}]}
+        base = {
+            "id": "realtime/example", "title": "Example", "rules": ["§12.4"],
+            "steps": [{"idle": True}],
+        }
+        for location, fields in (
+            ("setup", {"setup": {"channels": [channel]}}),
+            ("register", {"steps": [register]}),
+            ("concurrent", {"steps": [{"concurrent": [register, create]}]}),
+            ("reaction", {"setup": {"hooks": [hook]}}),
+        ):
+            with self.subTest(location=location):
+                scenario = {**base, **fields, "requires_features": ["realtime"]}
+                self.assertFalse(validator.is_valid(scenario))
+                scenario["requires_features"].append("realtime_pipeline")
+                self.assertTrue(validator.is_valid(scenario))
+        # A payload may contain the same JSON without declaring a channel.
+        payload = {"call": "create_room", "room": {"id": "r", "metadata": register}}
+        self.assertTrue(validator.is_valid({**base, "steps": [payload]}))
+
     def test_requirements_cite_unique_unit_ids(self) -> None:
         schema = json.loads((ROOT / "scenario.schema.json").read_text())
         validator = Draft202012Validator(schema)

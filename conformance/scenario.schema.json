@@ -83,16 +83,8 @@
     "notes": {
       "type": "string"
     },
-    "setup": {
-      "$ref": "#/$defs/setup"
-    },
-    "steps": {
-      "type": "array",
-      "minItems": 1,
-      "items": {
-        "$ref": "#/$defs/step"
-      }
-    },
+    "setup": {"type": "object"},
+    "steps": {"type": "array"},
     "expect": {
       "$ref": "#/$defs/expect"
     }
@@ -100,25 +92,11 @@
   "allOf": [
     {
       "if": {
-        "required": ["setup"],
-        "properties": {
-          "setup": {
-            "required": ["channels"],
-            "properties": {
-              "channels": {
-                "contains": {
-                  "required": ["realtime"],
-                  "properties": {"realtime": {"required": ["pipeline"]}}
-                }
-              }
-            }
-          }
-        }
-      },
-      "then": {
         "required": ["requires_features"],
         "properties": {"requires_features": {"contains": {"const": "realtime_pipeline"}}}
-      }
+      },
+      "then": {"$ref": "#/$defs/scenario_operations"},
+      "else": {"$ref": "#/$defs/without_realtime_pipeline"}
     },
     {
       "if": {
@@ -388,6 +366,24 @@
     }
   ],
   "$defs": {
+    "scenario_operations": {
+      "properties": {
+        "setup": {"$ref": "#/$defs/setup"},
+        "steps": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/step"}}
+      }
+    },
+    "without_realtime_pipeline": {
+      "$id": "without-realtime-pipeline",
+      "$comment": "Apply the same channel constraint to setup, registration and nested actions while leaving arbitrary JSON payloads alone.",
+      "$ref": "scenario.schema.json#/$defs/scenario_operations",
+      "$defs": {
+        "disabled": {"$dynamicAnchor": "realtimePipelineAllowed", "not": {}}
+      }
+    },
+    "realtime_pipeline_allowed": {
+      "$id": "realtime-pipeline-allowed",
+      "$dynamicAnchor": "realtimePipelineAllowed"
+    },
     "cell": {
       "enum": [
         "inject@locked",
@@ -541,6 +537,7 @@
           "type": "boolean"
         },
         "pipeline": {
+          "$dynamicRef": "realtime-pipeline-allowed#realtimePipelineAllowed",
           "type": "object",
           "additionalProperties": false,
           "properties": {
