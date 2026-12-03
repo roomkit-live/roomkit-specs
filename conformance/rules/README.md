@@ -51,4 +51,4 @@ proof: a scenario can cite a unit without covering all of it.
 | [§24 Skills Framework](section-24.md) | 187 | 177 | 3 | 6 | 1 | 173 | 816 | 0 | 0 | 0 | 0 | 0 |
 | [§25 Image Generation](section-25.md) | 38 | 30 | 0 | 7 | 1 | 1 | 15 | 0 | 0 | 0 | 0 | 0 |
 | [§26 Conformance Levels](section-26.md) | 24 | 21 | 0 | 0 | 3 | 20 | 229 | 0 | 0 | 0 | 0 | 0 |
-| [Appendix A: Channel Reference](appendix-A.md) | 215 | 213 | 0 | 2 | 0 | 190 | 407 | 0 | 0 | 0 | 0 | 0 |
+| [Appendix A: Channel Reference](appendix-A.md) | 222 | 220 | 0 | 2 | 0 | 196 | 414 | 0 | 0 | 0 | 0 | 0 |

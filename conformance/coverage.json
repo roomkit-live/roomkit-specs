@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "rfc_sha256": "44527bc04fa23b4114d16d5b1a3ba8279ebb3d06c4a4f7f5b2323a46fb24dc55",
-  "corpus_sha256": "f12840198520a7f814ab3b0e62953eb4e77b33fe84c29f2439596d580068f5c2",
+  "rfc_sha256": "5e0e982bf463d9574738ee4b25ac97474b89e276533f7ee2b0959f24b8023c25",
+  "corpus_sha256": "fcd07d0202188d3de0294c611b663b5f49fdd1027d3fbd6815975db285bdb819",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
   "scenario_count": 4711,
   "sections": [
@@ -13394,6 +13394,23 @@
         "transports/a-discord-channel-hands-its-provider-the-event-and-the-channel",
         "transports/a-discord-channel-keeps-the-message-a-reply-answers-as-its-thread",
         "transports/a-discord-channel-routes-a-message-by-its-discord-channel"
+      ]
+    },
+    {
+      "section": "A.18",
+      "title": "Buzz Channel",
+      "review": "normative",
+      "requirements": 7,
+      "mapping": {
+        "unmapped": 7
+      },
+      "decided_gaps": {},
+      "unannotated_keyword_lines": [],
+      "candidate_scenarios": [
+        "transports/a-buzz-channel-declares-its-type-media-types-and-capabilities",
+        "transports/a-buzz-channel-hands-its-provider-the-event-and-the-channel",
+        "transports/a-buzz-channel-keeps-the-message-a-reply-answers-as-its-thread",
+        "transports/a-buzz-channel-routes-a-message-by-its-buzz-channel"
       ]
     },
     {
@@ -49003,6 +49020,48 @@
     {
       "id": "RK-A.17-008",
       "section": "A.17",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-A.18-002",
+      "section": "A.18",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-A.18-003",
+      "section": "A.18",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-A.18-004",
+      "section": "A.18",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-A.18-005",
+      "section": "A.18",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-A.18-006",
+      "section": "A.18",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-A.18-007",
+      "section": "A.18",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-A.18-008",
+      "section": "A.18",
       "mapping": "unmapped",
       "links": []
     }
