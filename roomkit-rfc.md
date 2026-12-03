@@ -27129,6 +27129,82 @@ DiscordChannel
 ```
 <!-- /rfc -->
 
+### A.18 Buzz Channel
+
+<!-- rfc: {"id": "RK-A.18-002", "kind": "structural", "applies": "§A.18 Buzz Channel, where an implementation offers one (Level 2, §26.3): its type buzz (a chat over a Nostr relay), a name an implementation MAY ship beside the table's (§6.2), category TRANSPORT, direction BIDIRECTIONAL and media type TEXT alone. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+```
+BuzzChannel
+├── type: buzz (a chat over a Nostr relay; a name an implementation MAY
+│   ship, §6.2)
+├── category: TRANSPORT
+├── direction: BIDIRECTIONAL
+├── media_types: [TEXT]
+```
+<!-- /rfc -->
+<!-- rfc: {"id": "RK-A.18-003", "kind": "structural", "applies": "§A.18 Buzz Channel, where an implementation offers one (Level 2, §26.3): its default capabilities: a max_length (its figure stated in the implementation's documentation), threading (a reply belongs to the thread a relay event roots) and reactions supported; none of rich text, media, buttons, quick replies, read receipts, edit or delete. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+```
+├── capabilities:
+│   ├── max_length: int (its figure in the implementation's documentation)
+│   ├── supports_threading: true (a reply belongs to the thread a relay
+│   │   event roots)
+│   ├── supports_reactions: true
+│   ├── supports_rich_text: false
+│   ├── supports_media: false
+│   ├── supports_buttons: false
+│   ├── supports_quick_replies: false
+│   ├── supports_read_receipts: false
+│   ├── supports_edit: false
+│   └── supports_delete: false
+```
+<!-- /rfc -->
+<!-- rfc: {"id": "RK-A.18-004", "kind": "structural", "applies": "§A.18 Buzz Channel, where an implementation offers one (Level 2, §26.3): the BuzzRelayProvider interface: send(event, to), send_reaction(target_event_id, emoji), remove_reaction(reaction_event_id), which retracts the provider's own reaction, the provider_message_id a successful send_reaction returned, and close(); messages read over a persistent connection to the relay, not a webhook, their parsing parse_buzz_event(event, channel_id, own_pubkey, ignore_own) returning one InboundMessage or none (an event with no text, one by own_pubkey while ignore_own, which defaults to true), a function beside the interface, not one of its members. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+```
+├── provider_interface: BuzzRelayProvider
+│   ├── send(event, to) → ProviderResult
+│   ├── send_reaction(target_event_id, emoji) → ProviderResult
+│   ├── remove_reaction(reaction_event_id) → ProviderResult
+│   │   # the provider's own reaction: the provider_message_id a
+│   │   # successful send_reaction returned
+│   └── close()
+├── inbound: read over a persistent connection to the relay, not a
+│   webhook; its parsing, a function beside the interface, not one of
+│   its members
+│   └── parse_buzz_event(event, channel_id, own_pubkey?,
+│       ignore_own = true) → InboundMessage | none
+│       (none for an event with no text, or one by own_pubkey while
+│       ignore_own)
+```
+<!-- /rfc -->
+<!-- rfc: {"id": "RK-A.18-005", "kind": "behavior", "applies": "§A.18 Buzz Channel, where an implementation offers one (Level 2, §26.3): its recipient, the platform's channel, named by its UUID, under the binding metadata key buzz_channel_id (§5.7). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+```
+├── binding_metadata:
+│   └── buzz_channel_id: string (recipient: the platform's channel, its
+│       UUID, §5.7)
+```
+<!-- /rfc -->
+<!-- rfc: {"id": "RK-A.18-006", "kind": "behavior", "applies": "§A.18 Buzz Channel, where an implementation offers one (Level 2, §26.3): its chat key buzz_channel_id, the recipient key too, the inbound metadata key naming the platform's channel a message was posted in, which is its conversation (§5.7). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+```
+├── chat_key: buzz_channel_id, the recipient key too (inbound metadata:
+│   the platform's channel a message was posted in, its conversation,
+│   §5.7)
+```
+<!-- /rfc -->
+<!-- rfc: {"id": "RK-A.18-007", "kind": "behavior", "applies": "§A.18 Buzz Channel, where an implementation offers one (Level 2, §26.3): an inbound reply's thread_id (§5.12), the id of the relay event that roots its thread, kept as its event's channel_data.thread_id (§5.4). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+```
+├── replies in: an inbound reply carries the id of the relay event that
+│   roots its thread as its thread_id (§5.12), kept as its event's
+│   channel_data.thread_id (§5.4)
+```
+<!-- /rfc -->
+<!-- rfc: {"id": "RK-A.18-008", "kind": "behavior", "applies": "§A.18 Buzz Channel, where an implementation offers one (Level 2, §26.3): the provider sending an event whose channel_data.thread_id is a relay event id (64 ASCII hexadecimal digits, of any case) as a reply to that event, in the thread it roots, and any other event it sends as a message of its own. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+```
+└── replies out: the provider sends an event whose channel_data.thread_id
+    is a relay event id (64 ASCII hexadecimal digits, of any case) as a
+    reply to that event, in the thread it roots, and any other event it
+    sends as a message of its own
+```
+<!-- /rfc -->
+
 ## Appendix B: Complete Event Flow Examples
 
 The indexes of these examples assume an implementation that writes no

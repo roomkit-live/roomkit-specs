@@ -25772,6 +25772,25 @@
     "RK-A.17-007": {
       "transports/a-discord-channel-keeps-the-message-a-reply-answers-as-its-thread": "f3de59087d1bd81588b5b4cc2b2ea9ab381f5116ad7ca39cfc469e2189e91b4e"
     },
+    "RK-A.18-002": {
+      "transports/a-buzz-channel-declares-its-type-media-types-and-capabilities": "191744f3bcc97a681085da674de54c00cb1ca042a2f34058c4c6789614e34e8c"
+    },
+    "RK-A.18-003": {
+      "transports/a-buzz-channel-declares-its-type-media-types-and-capabilities": "1b0c8c28befc5f3c9a946454dab6b4e2dfd557caf9b03166d14adcfe7a3f804e"
+    },
+    "RK-A.18-004": {
+      "transports/a-buzz-channel-hands-its-provider-the-event-and-the-channel": "ebb2a7a3f8917e162f91d15046467e5ccf2cd6ae70bb24ddcf1e4df56af079f2"
+    },
+    "RK-A.18-005": {
+      "transports/a-buzz-channel-hands-its-provider-the-event-and-the-channel": "f6280ae20119ee91ab2f128e0159b9257af6de98cff9f713285a1d0a3280e3c6",
+      "transports/a-buzz-channel-routes-a-message-by-its-buzz-channel": "f6280ae20119ee91ab2f128e0159b9257af6de98cff9f713285a1d0a3280e3c6"
+    },
+    "RK-A.18-006": {
+      "transports/a-buzz-channel-routes-a-message-by-its-buzz-channel": "b1f002ccd96e7734df2ed3068e4b146b1c1e58b30e4d0bf899b8238ad410bf85"
+    },
+    "RK-A.18-007": {
+      "transports/a-buzz-channel-keeps-the-message-a-reply-answers-as-its-thread": "6fdcd1d00615ab4b1d156cf312c015a0b17231d89986225ae8b49877d63c48d6"
+    },
     "RK-A.2-002": {
       "transports/a-platform-channel-declares-its-type-category-direction-and-media-types": "f77ba77ef1a06c5a41b35a77f0508ec3b10d2af6917a80706d82502c82935c47",
       "transports/an-email-channel-declares-its-type-media-types-and-capabilities": "f77ba77ef1a06c5a41b35a77f0508ec3b10d2af6917a80706d82502c82935c47"
