@@ -540,7 +540,10 @@ room callbacks of the setup are not compared.
   requests under `<agent>/summarizer`. With `verification_policy`, written
   as `kit.verification_policy`, its kit is built with that identity
   verification policy (§11.7), and so is the kit a `restart_process` step
-  opens for it. With `store: own` (`shared` by default), the process's kit
+  opens for it; with `close_grace_ms`, written as `kit.close_grace_ms`,
+  its kit's close gives its running work that grace (§12.10.4), and so
+  does the close of the kit a `restart_process` step opens for it. With
+  `store: own` (`shared` by default), the process's kit
   is built over a store and a lock manager of its own instead, the
   implementation's in-memory ones, made anew each time the process starts,
   its `restart_process` included, which no other kit reads, as a

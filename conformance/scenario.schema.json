@@ -1615,6 +1615,11 @@
                   }
                 }
               },
+              "close_grace_ms": {
+                "description": "The grace the process's kit gives its running work when it closes (\u00a712.10.4), and so does the kit a restart_process step opens for it, written as kit.close_grace_ms; the implementation's default (5 s) when absent.",
+                "type": "integer",
+                "minimum": 1
+              },
               "store": {
                 "description": "The store the process's kit is built over: shared (the default), the run's store and lock manager; own, an in-memory store and lock manager of its own, made anew each time the process starts, which no other kit reads (\u00a722.1).",
                 "enum": [
