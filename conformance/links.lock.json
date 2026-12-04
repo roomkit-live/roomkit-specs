@@ -20117,6 +20117,7 @@
       "acp/a-room-keeps-its-session-across-turns": "d4fa26e0bf4732e418327111b1fa3e5c0d4ead0816bad2f11364325b3aff9778"
     },
     "RK-6.4-473": {
+      "acp/a-turn-reaching-a-closed-channel-fails-as-the-channel-is-closed": "808851c107ce6e264532a64c19586fa70c1c75c9e874d8ab9bfbaebcb95d30c7",
       "acp/cancel-running-prompt-keeps-its-outcome": "808851c107ce6e264532a64c19586fa70c1c75c9e874d8ab9bfbaebcb95d30c7",
       "acp/mcp-close-during-callback": "808851c107ce6e264532a64c19586fa70c1c75c9e874d8ab9bfbaebcb95d30c7",
       "acp/standalone-cancel-active": "808851c107ce6e264532a64c19586fa70c1c75c9e874d8ab9bfbaebcb95d30c7",
@@ -20199,6 +20200,7 @@
     },
     "RK-6.4-478": {
       "acp/a-prompt-the-agent-fails-fails-the-turn": "12d61c9ca1991b443b90c88a6e9ae6f47f93345c06742dd77ef4dcb5d24493bb",
+      "acp/a-turn-reaching-a-closed-channel-fails-as-the-channel-is-closed": "12d61c9ca1991b443b90c88a6e9ae6f47f93345c06742dd77ef4dcb5d24493bb",
       "acp/mcp-close-during-callback": "12d61c9ca1991b443b90c88a6e9ae6f47f93345c06742dd77ef4dcb5d24493bb",
       "acp/rebuild-activity-plan-forbids-replay": "12d61c9ca1991b443b90c88a6e9ae6f47f93345c06742dd77ef4dcb5d24493bb",
       "acp/rebuild-activity-text-forbids-replay": "12d61c9ca1991b443b90c88a6e9ae6f47f93345c06742dd77ef4dcb5d24493bb",
