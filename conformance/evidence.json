@@ -18032,35 +18032,35 @@
           "scenario": "acp/session-two-host-settings-share-one-opening",
           "pointer": "/expect/acp_wire",
           "sha256": "7012210797b79e9c2a9965bbfafaffbe1d6da9555ce87a58e667311423d69083",
-          "scenario_sha256": "70e259b036becddf09f3c0e103bbf836eccd8a40885b2188d9f563090d365e12",
+          "scenario_sha256": "f546827aa4a4db65ca63c71181baf7ddca1e9fcc1d2da89351f647993ab9bbf4",
           "proves": "Two host settings share one room opening: the raw ACP requests use the sessions and settings asserted here."
         },
         {
           "scenario": "acp/session-two-host-settings-share-one-opening",
           "pointer": "/expect/rooms",
           "sha256": "2695ab1dbf7a3608549b7e201de4a30b157a0c18cf8411a9e319beff3b5c85ba",
-          "scenario_sha256": "70e259b036becddf09f3c0e103bbf836eccd8a40885b2188d9f563090d365e12",
+          "scenario_sha256": "f546827aa4a4db65ca63c71181baf7ddca1e9fcc1d2da89351f647993ab9bbf4",
           "proves": "The successful host settings asserted here are stored with the named rooms."
         },
         {
           "scenario": "acp/session-two-host-settings-share-one-opening",
-          "pointer": "/steps/4/expect",
-          "sha256": "3ffb003630f3230ba33371448a0a87d76ee053b9579f91c3ae2506b8dc98651f",
-          "scenario_sha256": "70e259b036becddf09f3c0e103bbf836eccd8a40885b2188d9f563090d365e12",
-          "proves": "Two host settings share one room opening: the caller observes this value, failure or stored room state."
-        },
-        {
-          "scenario": "acp/session-two-host-settings-share-one-opening",
           "pointer": "/steps/5/expect",
-          "sha256": "b640c845871609abf9b6f0677324e28920a51f7e2c94acaaadf207a0649240f0",
-          "scenario_sha256": "70e259b036becddf09f3c0e103bbf836eccd8a40885b2188d9f563090d365e12",
+          "sha256": "3ffb003630f3230ba33371448a0a87d76ee053b9579f91c3ae2506b8dc98651f",
+          "scenario_sha256": "f546827aa4a4db65ca63c71181baf7ddca1e9fcc1d2da89351f647993ab9bbf4",
           "proves": "Two host settings share one room opening: the caller observes this value, failure or stored room state."
         },
         {
           "scenario": "acp/session-two-host-settings-share-one-opening",
-          "pointer": "/steps/6/expect",
+          "pointer": "/steps/7/expect",
           "sha256": "b640c845871609abf9b6f0677324e28920a51f7e2c94acaaadf207a0649240f0",
-          "scenario_sha256": "70e259b036becddf09f3c0e103bbf836eccd8a40885b2188d9f563090d365e12",
+          "scenario_sha256": "f546827aa4a4db65ca63c71181baf7ddca1e9fcc1d2da89351f647993ab9bbf4",
+          "proves": "Two host settings share one room opening: the caller observes this value, failure or stored room state."
+        },
+        {
+          "scenario": "acp/session-two-host-settings-share-one-opening",
+          "pointer": "/steps/8/expect",
+          "sha256": "b640c845871609abf9b6f0677324e28920a51f7e2c94acaaadf207a0649240f0",
+          "scenario_sha256": "f546827aa4a4db65ca63c71181baf7ddca1e9fcc1d2da89351f647993ab9bbf4",
           "proves": "Two host settings share one room opening: the caller observes this value, failure or stored room state."
         },
         {
@@ -18338,7 +18338,7 @@
         }
       ],
       "tests": [],
-      "review": "Read with the Python reference, paired Rust code and the RFC. Independent review separated public outcomes from native contention evidence and required atomic Rust state comparisons. The concurrent-state defect was reproduced before correction; Python passed first.",
+      "review": "Read with the Python reference, paired Rust code and the RFC. Independent review separated public outcomes from native contention evidence and required atomic Rust state comparisons. The concurrent-state defect was reproduced before correction; Python passed first. Re-read after acp/session-two-host-settings-share-one-opening held the second setting's answer at a gate until the first call answered (RMK-2410): the same values, at the steps the two gate steps moved.",
       "missing": [
         "Background owner calls alone do not establish lock contention: four native Rust opening tests poll the actual channel work while session/new is unanswered; their logs are not formal scenario receipts.",
         "Authorized invalidation/rebuild, standalone, per-room MCP sources and directories, detach/cancellation matrices and agent-originated publications remain separate contracts.",
