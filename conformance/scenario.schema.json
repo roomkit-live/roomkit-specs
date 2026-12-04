@@ -4317,6 +4317,9 @@
                       "supports_diarization": {
                         "type": "boolean"
                       },
+                      "supports_speech_end": {
+                        "type": "boolean"
+                      },
                       "keeps_stream_across_turns": {
                         "type": "boolean"
                       },
@@ -4343,6 +4346,9 @@
                                     "type": "string"
                                   },
                                   "speech_start": {
+                                    "type": "boolean"
+                                  },
+                                  "speech_end": {
                                     "type": "boolean"
                                   },
                                   "gate": {
@@ -4392,6 +4398,9 @@
                                     "type": "string"
                                   },
                                   "speech_start": {
+                                    "type": "boolean"
+                                  },
+                                  "speech_end": {
                                     "type": "boolean"
                                   },
                                   "segments": {
@@ -6377,6 +6386,9 @@
                     "supports_diarization": {
                       "type": "boolean"
                     },
+                    "supports_speech_end": {
+                      "type": "boolean"
+                    },
                     "keeps_stream_across_turns": {
                       "type": "boolean"
                     },
@@ -6403,6 +6415,9 @@
                                   "type": "string"
                                 },
                                 "speech_start": {
+                                  "type": "boolean"
+                                },
+                                "speech_end": {
                                   "type": "boolean"
                                 },
                                 "gate": {
@@ -6452,6 +6467,9 @@
                                   "type": "string"
                                 },
                                 "speech_start": {
+                                  "type": "boolean"
+                                },
+                                "speech_end": {
                                   "type": "boolean"
                                 },
                                 "segments": {

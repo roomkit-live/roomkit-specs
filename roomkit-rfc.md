@@ -11306,6 +11306,10 @@ STTProvider (interface)
 │       # Whether transcribe/transcribe_stream honour a per-call language
 ├── supports_diarization: bool (default false)
 │       # Whether final results say who spoke (Section 12.2.3)
+├── supports_speech_end: bool (default false)
+│       # In continuous mode, stable segments form one turn at is_speech_end.
+│       # Include words on the boundary; an empty duplicate boundary creates no turn.
+│       # Without this capability each nonempty final completes a turn.
 ├── keeps_stream_across_turns: bool (default false)
 │       # Whether one stream carries turn after turn, a final for each
 ├── transcribe(audio_chunk, language: string | null) → TranscriptionResult

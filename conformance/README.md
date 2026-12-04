@@ -2207,13 +2207,13 @@ real channel input. The optional inputs on `voice.open` script its providers:
   recognizer streams these partial words on the first audio of the segment and
   returns its final at the end of the segment.
 - `stt`, in place of `transcripts`, scripts a streaming recognizer: its
-  `supports_diarization`, `keeps_stream_across_turns` and
+  `supports_speech_end`, `supports_diarization`, `keeps_stream_across_turns` and
   `supports_language_override` (all false by default), and in `streams` one
   entry per stream the channel opens, in order (a stream past them hears and
   answers nothing). A stream gives its next `results` item on each chunk with
   a nonzero sample it receives: a result has `text`, optional `final`
   (default true), `language` (what the recognizer reports), `speech_start`
-  (it signals the start of speech) and `segments` (`speaker`, a label or null
+  (it signals the start of speech), `speech_end` (an utterance boundary) and `segments` (`speaker`, a label or null
   for nobody, and `text`, §12.2.3); a result's `gate` holds it at that gate,
   its chunk read, until a step opens it. Once its results are given (at once when
   it has none), a stream with `then` holds at its `gate`, reading no more

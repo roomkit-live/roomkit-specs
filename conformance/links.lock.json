@@ -5444,9 +5444,10 @@
       "voice/a-participant-who-comes-back-gets-a-new-session": "f07a095d9866f10f7e535b693752b658bbe6fc003aa07b5942fa7fc0aa8f0122"
     },
     "RK-12.2-056": {
-      "stt/a-final-segment-alone-does-not-end-the-utterance": "f047c0c166929fdcd4e2eee8b68cd91a86e26c9875603290f960c834e6ba633f",
-      "voice/a-recognizer-s-speech-start-fires-the-speech-start-hooks": "f047c0c166929fdcd4e2eee8b68cd91a86e26c9875603290f960c834e6ba633f",
-      "voice/speech-the-recognizer-starts-once-nothing-plays-is-nobody-s-echo": "f047c0c166929fdcd4e2eee8b68cd91a86e26c9875603290f960c834e6ba633f"
+      "stt/a-final-segment-alone-does-not-end-the-utterance": "fc5af1bf108ecb69cf357270b83dd441bd5d933a46475ee642ffe627e0f090d6",
+      "voice/a-recognizer-s-speech-start-fires-the-speech-start-hooks": "fc5af1bf108ecb69cf357270b83dd441bd5d933a46475ee642ffe627e0f090d6",
+      "voice/speech-the-recognizer-starts-once-nothing-plays-is-nobody-s-echo": "fc5af1bf108ecb69cf357270b83dd441bd5d933a46475ee642ffe627e0f090d6",
+      "voice/stable-segments-form-one-turn-at-the-recognizer-s-speech-end": "fc5af1bf108ecb69cf357270b83dd441bd5d933a46475ee642ffe627e0f090d6"
     },
     "RK-12.2-058": {
       "voice/no-language-reaches-a-recognizer-that-cannot-take-one": "19403f6a9ebe73e46c5eb9972c3382c3e665ed83d7dda22ceff6c89cc77cc693"
