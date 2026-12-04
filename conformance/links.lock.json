@@ -6999,7 +6999,8 @@
     "RK-13.1-013": {
       "delivery/a-delivery-refused-for-want-of-a-recipient-is-no-failure-of-its-channel-s-breaker": "8c7b838d07e167f268d2e36e2b3769be3b567b4d628391614a7e08847d4bfe73",
       "delivery/a-probe-refused-as-final-leaves-the-breaker-half-open-for-the-next-delivery": "8c7b838d07e167f268d2e36e2b3769be3b567b4d628391614a7e08847d4bfe73",
-      "delivery/a-refusal-its-provider-declares-final-neither-opens-nor-resets-its-channel-s-breaker": "8c7b838d07e167f268d2e36e2b3769be3b567b4d628391614a7e08847d4bfe73"
+      "delivery/a-refusal-its-provider-declares-final-neither-opens-nor-resets-its-channel-s-breaker": "8c7b838d07e167f268d2e36e2b3769be3b567b4d628391614a7e08847d4bfe73",
+      "delivery/an-error-that-says-whether-it-may-be-retried-is-believed-by-the-retries-and-the-breaker": "8c7b838d07e167f268d2e36e2b3769be3b567b4d628391614a7e08847d4bfe73"
     },
     "RK-13.2-002": {
       "delivery/a-declared-retryable-error-is-believed-whatever-the-binding-s-retry-policy-names": "3867cca1470777e4521ac8cc7f504c624ff6996402c7cb533005c937cd7ed850"
@@ -7011,10 +7012,12 @@
       "delivery/a-retried-delivery-keeps-its-successful-provider-receipt": "8504abca107b13da520b70284632b270c3d86c86a32db7cb46bd3f96555880da"
     },
     "RK-13.2-005": {
-      "delivery/a-declared-retryable-error-is-believed-whatever-the-binding-s-retry-policy-names": "d22135727fe885d760a6a31b18098232b3907dc8dc3c18993493b5b0249f9f0b"
+      "delivery/a-declared-retryable-error-is-believed-whatever-the-binding-s-retry-policy-names": "d22135727fe885d760a6a31b18098232b3907dc8dc3c18993493b5b0249f9f0b",
+      "delivery/an-error-that-says-whether-it-may-be-retried-is-believed-by-the-retries-and-the-breaker": "d22135727fe885d760a6a31b18098232b3907dc8dc3c18993493b5b0249f9f0b"
     },
     "RK-13.2-006": {
-      "delivery/a-delivery-error-is-retried-when-the-policy-names-its-type-or-a-type-it-derives-from": "9905cf8c989c2d3373dce236ae6ee26797a7665181f84a4ff53beb101afa34aa"
+      "delivery/a-delivery-error-is-retried-when-the-policy-names-its-type-or-a-type-it-derives-from": "9905cf8c989c2d3373dce236ae6ee26797a7665181f84a4ff53beb101afa34aa",
+      "delivery/an-error-that-says-whether-it-may-be-retried-is-believed-by-the-retries-and-the-breaker": "9905cf8c989c2d3373dce236ae6ee26797a7665181f84a4ff53beb101afa34aa"
     },
     "RK-13.3-002": {
       "delivery/deliveries-past-a-binding-s-rate-limit-are-queued-not-dropped": "94b984dddec8c4da0466dad473228c9faf6299f674ecf0c564c0613525501b14"

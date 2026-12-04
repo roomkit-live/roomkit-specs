@@ -3056,7 +3056,7 @@
           "type": "string"
         },
         "raises": {
-          "description": "In a `deliver` reaction: then raise an error of the built-in class `kind` names, with its `message`: an error that says nothing of whether it may be retried, which a binding's retry policy reads by its type and the types it derives from (\u00a713.2).",
+          "description": "In a `deliver` reaction: then raise an error of the built-in class `kind` names, with its `message`: without `retryable`, an error that says nothing of whether it may be retried, which a binding's retry policy reads by its type and the types it derives from (\u00a713.2).",
           "type": "object",
           "additionalProperties": false,
           "required": [
@@ -3072,6 +3072,10 @@
             },
             "message": {
               "type": "string"
+            },
+            "retryable": {
+              "description": "The `retryable` attribute the error carries, as an integrator's or a provider's own error class says whether it may be retried: the retry policy and the channel's breaker believe it (\u00a713.1, \u00a713.2). roomkit: an attribute of the raised instance; roomkit-rs: one of the attributes of a `ClassedError` of that class.",
+              "type": "boolean"
             }
           }
         },

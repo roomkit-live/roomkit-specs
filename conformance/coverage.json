@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "b93a1a8fafc829aac10c3ebafeba36ad89ac9f319d2d3291e537fad2ae5e353a",
-  "corpus_sha256": "6b0f7373b896b2cc3f461aafade943007d693c140bbdb99a32c3bcbe5e1092b7",
+  "corpus_sha256": "78db14d160506e0a9e9a381d428076d68e98c6f138432566ce67f1dd2570438b",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
-  "scenario_count": 4724,
+  "scenario_count": 4725,
   "sections": [
     {
       "section": "0",
@@ -8674,6 +8674,7 @@
         "delivery/a-probe-that-fails-opens-the-breaker-again-for-another-cooldown",
         "delivery/a-probe-that-succeeds-closes-the-breaker-which-says-so",
         "delivery/a-refusal-its-provider-declares-final-neither-opens-nor-resets-its-channel-s-breaker",
+        "delivery/an-error-that-says-whether-it-may-be-retried-is-believed-by-the-retries-and-the-breaker",
         "delivery/an-open-breaker-fails-a-delivery-at-once-without-sending-it",
         "delivery/an-open-breaker-lets-a-delivery-through-once-sixty-seconds-passed"
       ]
@@ -8692,6 +8693,7 @@
         "delivery/a-binding-s-retries-wait-the-base-delay-grown-by-its-exponent-up-to-the-most",
         "delivery/a-declared-retryable-error-is-believed-whatever-the-binding-s-retry-policy-names",
         "delivery/a-delivery-error-is-retried-when-the-policy-names-its-type-or-a-type-it-derives-from",
+        "delivery/an-error-that-says-whether-it-may-be-retried-is-believed-by-the-retries-and-the-breaker",
         "delivery/the-worker-retries-an-unavailable-destination"
       ]
     },
