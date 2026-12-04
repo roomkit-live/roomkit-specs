@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "218674ba4a8f89a7bb4c1150e4990cfd16754cf3d0266366c1c8241942c91132",
-  "corpus_sha256": "3ca21d814920a919e8336ba668b1f0af0a5e52026531f264c04e14a46f82eb04",
+  "rfc_sha256": "2785f7f9f1eb763d329c852688af980d38c5d7bf2ed95340c15121123e6731c1",
+  "corpus_sha256": "70fada0c5087b007af223c29a21323a7ced7bc06fde1cc29622ceaf71f891bd2",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
-  "scenario_count": 4717,
+  "scenario_count": 4718,
   "sections": [
     {
       "section": "0",
@@ -6887,6 +6887,7 @@
         "streaming/stream-fails-mid-answer",
         "streaming/the-stream-goes-to-the-first-streaming-transport-bound",
         "streaming/what-a-target-s-outputs-leave-in-the-room",
+        "stt/a-final-segment-alone-does-not-end-the-utterance",
         "stt/a-stream-reports-the-language-the-recognizer-heard",
         "stt/a-stream-with-no-reported-language-leaves-it-unset",
         "tasks/a-delegated-agent-s-failed-stream-fails-its-task-once-every-stream-is-kept",
