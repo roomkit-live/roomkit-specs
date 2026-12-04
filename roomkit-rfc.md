@@ -4024,7 +4024,17 @@ An ACP agent channel:
    from the moment it holds its Room, while the agent is started and its
    session is opened, set up or rebuilt: cancelled then, it MUST end without
    prompting, its response metadata marked `interrupted`, and a session
-   opened for it alone (a standalone turn's) MUST be closed. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-475", "kind": "behavior", "applies": "§6.4 ACP agent channel, item 7: a steering Cancel for the turn (Section 10.6.8) is that cancellation. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A steering
+   opened for it alone (a standalone turn's) MUST be closed. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-547", "kind": "behavior", "applies": "§6.4 ACP agent channel, item 7: a Room session whose setup that cancellation cut, opened for the turn, the first time or in a rebuild, is closed before the Room's next session: no session/new until the agent answered its session/close, a refusal included, or the connection ended, whatever cancellation reaches the turn meanwhile; an agent that does not announce session/close keeps it, and the next opening does not wait; the close has no time bound of its own. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A Room
+   session whose setup that cancellation cut, opened for the turn, the first
+   time or in a rebuild, MUST be closed before the Room's next session: the
+   channel MUST NOT ask for the next one (`session/new`) until the agent
+   answered the cut session's `session/close`, a refusal included, or the
+   agent's connection ended, whatever cancellation reaches the turn
+   meanwhile. Closing is optional in ACP: an agent that does not announce
+   `session/close` keeps the cut session until its connection ends, and the
+   next opening does not wait. The close has no time bound of its own: the
+   agent's answer ends it, and so does the end of the connection (the agent
+   exiting, the channel closing). <!-- /rfc --><!-- rfc: {"id": "RK-6.4-475", "kind": "behavior", "applies": "§6.4 ACP agent channel, item 7: a steering Cancel for the turn (Section 10.6.8) is that cancellation. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A steering
    `Cancel` for the turn (§10.6.8) is that cancellation;<!-- /rfc --><!-- rfc: {"id": "RK-6.4-476", "kind": "behavior", "applies": "§6.4 ACP agent channel, item 8: generated text and tool activity go through the standard persistence, visibility, chain-depth and re-broadcast behaviour. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 8. MUST NOT bypass the standard RoomKit persistence, visibility, chain-depth,
    or re-broadcast behavior for generated text and tool activity; and<!-- /rfc --><!-- rfc: {"id": "RK-6.4-477", "kind": "behavior", "applies": "§6.4 ACP agent channel, item 9: ON_AI_RESPONSE on a completed Room turn, with its text, tool call count, duration and loop_end_reason (the agent's stop reason, completed for end_turn). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->

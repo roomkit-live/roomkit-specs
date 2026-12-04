@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "rfc_sha256": "e35f76b3be48d62c9b681e568e0fd963d9e73005429572edb3f8cf1908e2c5fa",
+  "rfc_sha256": "09851d68ca0644d58e629c282fb52f25f10bcb844680b6d4217e346e179e3fae",
   "corpus_sha256": "2f2f34347462bd70e4087ebdfa5c6a88d40aa0611815442b2c83a719bb128d1a",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
   "scenario_count": 4722,
@@ -1077,10 +1077,10 @@
       "section": "6.4",
       "title": "Intelligence Channels",
       "review": "normative",
-      "requirements": 498,
+      "requirements": 499,
       "mapping": {
         "mapped_partial": 22,
-        "unmapped": 476
+        "unmapped": 477
       },
       "decided_gaps": {
         "step": 1
@@ -18090,6 +18090,12 @@
           "executions": []
         }
       ]
+    },
+    {
+      "id": "RK-6.4-547",
+      "section": "6.4",
+      "mapping": "unmapped",
+      "links": []
     },
     {
       "id": "RK-6.4-475",

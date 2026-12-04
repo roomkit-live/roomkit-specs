@@ -20682,6 +20682,12 @@
     "RK-6.4-544": {
       "steering/an-instruction-while-an-instructed-turn-runs-waits-a-turn-of-its-own": "066884a636f58dfc9c3be580461aade48e7432953eed33a50bf884c03599b2b5"
     },
+    "RK-6.4-547": {
+      "acp/cancel-during-configuration": "410170f9b6498e5259515cd71c844badabc095fc0a1817f5aa7567086ae9c070",
+      "acp/cancel-during-rebuild-configuration": "410170f9b6498e5259515cd71c844badabc095fc0a1817f5aa7567086ae9c070",
+      "acp/steer-during-configuration": "410170f9b6498e5259515cd71c844badabc095fc0a1817f5aa7567086ae9c070",
+      "acp/steer-during-rebuild-configuration": "410170f9b6498e5259515cd71c844badabc095fc0a1817f5aa7567086ae9c070"
+    },
     "RK-6.5-005": {
       "sources/a-message-a-source-emits-goes-through-the-inbound-pipeline": "5fcf69b93713b0b1c3d75cb8eefc67f4ad1e3fea0377b3079497afd502d9225e"
     },
