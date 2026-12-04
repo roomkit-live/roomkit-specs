@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "2785f7f9f1eb763d329c852688af980d38c5d7bf2ed95340c15121123e6731c1",
-  "corpus_sha256": "70fada0c5087b007af223c29a21323a7ced7bc06fde1cc29622ceaf71f891bd2",
+  "rfc_sha256": "64c17b0926c006eda7b0f5d33b8d091a53b0b3837135a6e2e78f22c6ddfafe4e",
+  "corpus_sha256": "c681b11ad6672df0fa4b913fe2caf5eba1aa7a12cb9bf594b273e27ccb43144b",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
-  "scenario_count": 4718,
+  "scenario_count": 4719,
   "sections": [
     {
       "section": "0",
@@ -2560,9 +2560,9 @@
       "section": "6.6",
       "title": "Content Transcoding",
       "review": "normative",
-      "requirements": 33,
+      "requirements": 37,
       "mapping": {
-        "unmapped": 33
+        "unmapped": 37
       },
       "decided_gaps": {
         "step": 1
@@ -2591,6 +2591,7 @@
         "transcoding/a-media-channel-with-no-limit-takes-every-file-as-it-is",
         "transcoding/a-media-reaches-a-text-channel-as-its-label",
         "transcoding/a-post-reaches-each-transport-transcoded-for-what-it-carries",
+        "transcoding/a-rich-text-a-caption-and-a-native-edit-are-cut-with-a-marker",
         "transcoding/a-template-reaches-a-text-channel-as-its-body",
         "transcoding/a-text-reaches-every-channel-unchanged-whatever-it-declares",
         "transcoding/a-tool-call-content-reaches-a-text-only-channel-unchanged",
@@ -18684,6 +18685,30 @@
     },
     {
       "id": "RK-6.6-037",
+      "section": "6.6",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-6.6-038",
+      "section": "6.6",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-6.6-039",
+      "section": "6.6",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-6.6-040",
+      "section": "6.6",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-6.6-041",
       "section": "6.6",
       "mapping": "unmapped",
       "links": []
