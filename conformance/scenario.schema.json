@@ -8203,7 +8203,7 @@
           "if": {"properties": {"call": {"const": "stt.transcribe_stream"}}},
           "then": {
             "$dynamicRef": "stt-provider-allowed#sttProviderAllowed",
-            "description": "Recognize a nonempty PCM stream with a scripted recognizer and return the language reported for each final.",
+            "description": "Recognize a nonempty PCM stream with a scripted recognizer and return the final languages and each result's segment-final and speech-end flags.",
             "required": ["reply"],
             "propertyNames": {"enum": ["call", "reply", "language", "as", "expect"]},
             "properties": {

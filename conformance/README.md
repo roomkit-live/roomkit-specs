@@ -138,7 +138,8 @@ names are `message_session`, `protocol_trace`, `voice`, `realtime`, `realtime_pi
 `websocket_channel` and `stt_provider`.
 A scenario that calls `stt.transcribe_stream` declares `stt_provider`. Its
 scripted recognizer receives a nonempty PCM stream and an optional requested
-language. The step returns the languages of its final results in order. The
+language. The step returns the languages of its final results in order and the
+flags `is_final` and `is_speech_end` for each entry in `results`. The
 recognizer's `reply.language` may be absent even when the caller requested a language.
 `realtime_pipeline` requires the audio processing stages of §12.3 on a realtime
 channel (§12.4). A scenario that configures `realtime.pipeline` on any channel,

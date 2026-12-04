@@ -11263,8 +11263,11 @@ TranscriptionResult
 │                                           # a Voice Channel fires its speech-start hooks and,
 │                                           # when nothing plays, ends the echo verdict
 │                                           # (Section 12.3.13, Echo guard)
-└── segments: list<SpeakerSegment>          # Who spoke which part of text (Section 12.2.3);
-                                            # empty when the provider attributes nothing
+├── segments: list<SpeakerSegment>          # Who spoke which part of text (Section 12.2.3);
+│                                           # empty when the provider attributes nothing
+└── is_speech_end: bool (default false)     # The provider detected the end of the utterance.
+                                            # Independent of is_final for a transcript segment;
+                                            # a boundary may carry empty text.
 
 SpeakerSegment
 ├── speaker: string | null                  # Provider label, stable within one stream; null = unattributed
