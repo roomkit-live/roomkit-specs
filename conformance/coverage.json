@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "ad7aabfc3e15e991259674b4a9b7c98cc0bdb2b426e236d5c093c8d915dd6ce1",
-  "corpus_sha256": "05d6197b70e3ab71f118c5d585b372af49f4cbf2e234701e8f836d3e6d000d84",
+  "rfc_sha256": "489eb5e5d9ccaa53a62b97b0290a273639bc973d535436f0898dd2b373b91873",
+  "corpus_sha256": "c2c8bead33d9caa59ca12b996f56c327a5210aabc1b0507532161bab9b5b81d1",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
-  "scenario_count": 4739,
+  "scenario_count": 4742,
   "sections": [
     {
       "section": "0",
@@ -8400,6 +8400,9 @@
         "tasks/a-closing-kit-hands-a-cut-task-back-to-no-one-and-still-fires-its-completion",
         "tasks/a-completion-callback-running-as-the-kit-closes-is-given-the-close-s-grace",
         "tasks/a-completion-callback-still-running-past-the-close-s-grace-is-cut",
+        "tasks/a-delegation-the-close-holds-is-let-go-at-the-close-s-grace",
+        "tasks/a-delegation-the-close-holds-is-let-go-once-delegate-returns-though-its-caller-goes-on",
+        "tasks/a-delegation-the-close-holds-stays-held-though-the-other-work-the-close-waits-for-ends",
         "tasks/a-hand-back-under-way-as-the-kit-closes-is-cut-with-its-turn",
         "tasks/a-task-announced-as-the-kit-s-close-began-ends-cancelled-before-it-runs",
         "tasks/an-unannounced-child-s-terminal-write-outlives-its-caller-and-holds-the-close",
@@ -11755,10 +11758,10 @@
       "section": "23.3",
       "title": "Delegation Protocol",
       "review": "normative",
-      "requirements": 120,
+      "requirements": 121,
       "mapping": {
         "mapped_partial": 5,
-        "unmapped": 115
+        "unmapped": 116
       },
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
@@ -11870,6 +11873,9 @@
         "tasks/a-delegation-outside-a-turn-opens-a-chain-at-depth-0",
         "tasks/a-delegation-s-span-ends-with-its-task-s-status",
         "tasks/a-delegation-sets-how-much-of-its-result-is-handed-back",
+        "tasks/a-delegation-the-close-holds-is-let-go-at-the-close-s-grace",
+        "tasks/a-delegation-the-close-holds-is-let-go-once-delegate-returns-though-its-caller-goes-on",
+        "tasks/a-delegation-the-close-holds-stays-held-though-the-other-work-the-close-waits-for-ends",
         "tasks/a-delegation-whose-child-room-was-never-written-creates-none-to-record-its-end",
         "tasks/a-delegation-whose-worker-fails-ends-failed",
         "tasks/a-failed-background-preparation-keeps-its-child-and-reports-no-task",
@@ -45570,6 +45576,12 @@
     },
     {
       "id": "RK-23.3-087",
+      "section": "23.3",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-23.3-124",
       "section": "23.3",
       "mapping": "unmapped",
       "links": []

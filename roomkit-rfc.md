@@ -24380,7 +24380,15 @@ releases the store. <!-- /rfc --><!-- rfc: {"id": "RK-23.3-086", "kind": "behavi
 (Section 12.10.4): given the close's grace, then cut, and one that ignores
 its cut is abandoned once the unwind ran out and named in the log. <!-- /rfc --><!-- rfc: {"id": "RK-23.3-087", "kind": "behavior", "applies": "A delegation announced just as close begins ends cancelled before running.", "level": "must"} -->A task
 its delegation announced as the close began ends the same way, before it
-runs. <!-- /rfc --><!-- rfc: {"id": "RK-23.3-088", "kind": "behavior", "applies": "Completion and hand-back survive cancellation within the close budget before propagating the cancellation.", "level": "must"} -->Steps 7 and 8 still run, to their end though the task is being
+runs. <!-- /rfc --><!-- rfc: {"id": "RK-23.3-124", "kind": "behavior", "applies": "A close that begins in one of a delegation's setup calls holds the delegation, within its grace, until its task's end has started or the delegation has returned.", "level": "must"} -->A close that begins while
+the delegation is in one of the calls that set its task up (the child
+room's creation, its agent's attach, a shared channel's attach) holds the
+delegation, within its grace, until the task's end has started or the
+delegation has returned: other work the close waits for ending meanwhile
+does not let it go, and the caller's own work past the delegation's
+return is not held. Once the grace has run out the close goes on without
+it (Section 12.10.4). A close called from one of those calls does not
+wait for the delegation it is called from. <!-- /rfc --><!-- rfc: {"id": "RK-23.3-088", "kind": "behavior", "applies": "Completion and hand-back survive cancellation within the close budget before propagating the cancellation.", "level": "must"} -->Steps 7 and 8 still run, to their end though the task is being
 cancelled (the completion callback within the close's grace when the
 framework closes, then cut), and a notified agent is told the task was
 cancelled; then the cancellation goes on. <!-- /rfc --><!-- rfc: {"id": "RK-23.3-089", "kind": "behavior", "applies": "Suppress a cancellation hand-back to the agent whose own cancel_task already answered.", "level": "must"} -->The one exception is

@@ -7,9 +7,10 @@
     "§12.10.4"
   ],
   "requirements": [
-    "RK-23.3-087"
+    "RK-23.3-087",
+    "RK-23.3-124"
   ],
-  "notes": "An asynchronous AFTER_BROADCAST hook holds at a gate, work the close waits for. The delegation shares a transport into its child room, whose attach holds at a gate; the close starts meanwhile, with a grace longer than a call may take. The attach returns and the announcement's read of the parent room's context holds at a gate; the hook then ends, the close's other work over, before the read goes on: the close still holds the delegation, which announces its task, finds the close begun and ends it cancelled. Python: core/mixins/delegation.py delegate (its close hold); roomkit-rs: kit/preparation.rs CloseHold.",
+  "notes": "An asynchronous AFTER_BROADCAST hook holds at a gate, work the close waits for. The delegation shares a transport into its child room, whose attach holds at a gate; the close starts meanwhile, with a grace longer than a call may take. The attach returns and the announcement's read of the parent room's context holds at a gate; the hook then ends, the close's other work over, before the read goes on: the close still holds the delegation (RK-23.3-124), which announces its task, finds the close begun and ends it cancelled (RK-23.3-087). Python: core/_close_hold.py CloseHold; roomkit-rs: kit/preparation.rs CloseHold.",
   "setup": {
     "kit": {
       "close_grace_ms": 30000,

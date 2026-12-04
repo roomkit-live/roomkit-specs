@@ -7,9 +7,9 @@
     "§12.10.4"
   ],
   "requirements": [
-    "RK-23.3-087"
+    "RK-23.3-124"
   ],
-  "notes": "The delegation shares a transport into its child room, whose attach holds at a gate; the close starts meanwhile. The attach returns, and the announcement's read of the parent room's context holds at a gate no step opens before the close returned: the close's grace runs out, its cut ends its hold of the delegation, and it returns. Python: core/mixins/delegation.py delegate (its close hold, ended at the close's cut); roomkit-rs: kit/preparation.rs CloseHold (Kind::Hold, ended at the cut). The read then goes on, the store the kit's close released: the delegation fails with the store's refusal.",
+  "notes": "The delegation shares a transport into its child room, whose attach holds at a gate; the close starts meanwhile. The attach returns, and the announcement's read of the parent room's context holds at a gate no step opens before the close returned: the close's grace runs out, and it goes on without the delegation and returns (RK-23.3-124). Python: core/_close_hold.py CloseHold (counted in the close's grace alone); roomkit-rs: kit/preparation.rs CloseHold (Kind::Hold, ended at the cut). The read then goes on, the store the kit's close released: the delegation fails with the store's refusal.",
   "setup": {
     "kit": {
       "close_grace_ms": 500,

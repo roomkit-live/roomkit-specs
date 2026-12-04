@@ -47,7 +47,7 @@ proof: a scenario can cite a unit without covering all of it.
 | [§20 Memory System](section-20.md) | 63 | 62 | 0 | 1 | 0 | 60 | 246 | 0 | 0 | 0 | 0 | 0 |
 | [§21 Tool Access Control](section-21.md) | 222 | 206 | 14 | 2 | 0 | 202 | 1017 | 0 | 0 | 0 | 4 | 1 |
 | [§22 Delivery Strategies](section-22.md) | 144 | 130 | 5 | 8 | 1 | 123 | 331 | 0 | 0 | 0 | 0 | 1 |
-| [§23 Task Delegation](section-23.md) | 207 | 205 | 1 | 0 | 1 | 199 | 629 | 0 | 0 | 0 | 0 | 0 |
+| [§23 Task Delegation](section-23.md) | 208 | 206 | 1 | 0 | 1 | 200 | 634 | 0 | 0 | 0 | 0 | 0 |
 | [§24 Skills Framework](section-24.md) | 187 | 177 | 3 | 6 | 1 | 173 | 816 | 0 | 0 | 0 | 0 | 0 |
 | [§25 Image Generation](section-25.md) | 38 | 30 | 0 | 7 | 1 | 1 | 15 | 0 | 0 | 0 | 0 | 0 |
 | [§26 Conformance Levels](section-26.md) | 24 | 21 | 0 | 0 | 3 | 20 | 229 | 0 | 0 | 0 | 0 | 0 |

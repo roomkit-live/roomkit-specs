@@ -14397,6 +14397,8 @@
       "tasks/a-completion-callback-still-running-past-the-close-s-grace-is-cut": "1dcb695dbe04dc4ad6a7382d951f93eed863dec27a22d83f4499ed5eab7f0cee"
     },
     "RK-23.3-087": {
+      "tasks/a-delegation-the-close-holds-is-let-go-once-delegate-returns-though-its-caller-goes-on": "a8d0624aea7644e909bebf55f1fc2cbf78aaf6679b0d14411dbb003d2a24327c",
+      "tasks/a-delegation-the-close-holds-stays-held-though-the-other-work-the-close-waits-for-ends": "a8d0624aea7644e909bebf55f1fc2cbf78aaf6679b0d14411dbb003d2a24327c",
       "tasks/a-task-announced-as-the-kit-s-close-began-ends-cancelled-before-it-runs": "a8d0624aea7644e909bebf55f1fc2cbf78aaf6679b0d14411dbb003d2a24327c"
     },
     "RK-23.3-088": {
@@ -14549,6 +14551,11 @@
       "executors/a-worker-cut-on-its-executor-tells-its-requester-why": "283cbe9da49b5c4e4dab3b9d6d8312ec4cd1c530aa094cbd839608d4f592904f",
       "tasks/a-task-s-end-reason-tells-a-cut-a-cancel-an-error-and-a-success-apart": "283cbe9da49b5c4e4dab3b9d6d8312ec4cd1c530aa094cbd839608d4f592904f",
       "tasks/a-worker-cut-at-its-round-cap-tells-its-requester-why": "283cbe9da49b5c4e4dab3b9d6d8312ec4cd1c530aa094cbd839608d4f592904f"
+    },
+    "RK-23.3-124": {
+      "tasks/a-delegation-the-close-holds-is-let-go-at-the-close-s-grace": "21ad53c03f4a5f0ecaaa4301542367d9f0adbf3b16ed365d47d30c9284bff0e7",
+      "tasks/a-delegation-the-close-holds-is-let-go-once-delegate-returns-though-its-caller-goes-on": "21ad53c03f4a5f0ecaaa4301542367d9f0adbf3b16ed365d47d30c9284bff0e7",
+      "tasks/a-delegation-the-close-holds-stays-held-though-the-other-work-the-close-waits-for-ends": "21ad53c03f4a5f0ecaaa4301542367d9f0adbf3b16ed365d47d30c9284bff0e7"
     },
     "RK-23.4-003": {
       "executors/a-declared-agent-s-delegate-task-is-kept-by-the-owner-for-each-build": "91b52c482f044574f044d2b51115199de87160cf9722f8d47c494402029fcfbc",
