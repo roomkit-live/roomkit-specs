@@ -23146,7 +23146,7 @@ costs the whole catalogue every time, and a gateway that serves tools per
 caller never names them to the connection that calls them.
 
 <!-- /rfc -->
-<!-- rfc: {"id": "RK-21.2-062", "kind": "behavior", "applies": "Reading an output schema: its dialect by the exact URI $schema names (Draft 4 to 2020-12; none or an unknown one as 2020-12 with a warning; Draft 3 named anywhere, or its meta-schema referenced anywhere, invalid), formats unchecked, the dialect's references resolved within the schema and the held meta-schemas, nothing fetched; a fragment naming nothing invalidates the schema wherever the dialect applies a subschema, reached or not; a reference that is no URI reference invalidates it wherever written; a whole document not held fails only where reached.", "level": "must"} -->
+<!-- rfc: {"id": "RK-21.2-062", "kind": "behavior", "applies": "Reading an output schema: its dialect by the exact URI $schema names (Draft 4 to 2020-12; none or an unknown one as 2020-12 with a warning; Draft 3 named anywhere, or its meta-schema referenced anywhere, invalid), formats unchecked, the dialect's references resolved within the schema and the held meta-schemas, nothing fetched; a fragment naming nothing invalidates the schema wherever the dialect applies a subschema, reached or not; a reference that is no URI reference invalidates it wherever written; a whole document not held fails only where reached; a cycle of references that comes back to the same place of the result fails a result whose check goes round it.", "level": "must"} -->
 An output schema is read in the dialect its `$schema` names by one of these
 URIs exactly, with or without an empty fragment (`#`): JSON Schema Draft 4,
 6 and 7 (`http://json-schema.org/draft-0N/schema`), 2019-09 and 2020-12
@@ -23167,14 +23167,25 @@ without `if`, the siblings of a `$ref` before 2019-09, a `contentSchema`, an
 example or an annotation. A reference that is no URI reference (RFC 3986)
 invalidates the schema wherever a subschema writes it. A reference naming a
 whole document the host does not hold fails only a result that reaches it,
-the schema then invalid for that result. An invalid schema fails each
+the schema then invalid for that result. References that lead back, as they
+resolve for a value, to a subschema already applied to that value, without
+stepping into the result (into an object's member or an array's item), never
+end for it: a result whose check goes round such a cycle fails, the schema
+then invalid for that result, whatever else the result breaks. A result the
+cycle is never applied to (one without the member it applies to, or one an
+`if` it does not pass keeps out of the branch that holds the cycle) is checked
+against the rest. A recursive schema that steps into the result at each turn
+is no such cycle. An invalid schema fails each
 successful result of its tool, as a result that breaks it does. Three
 readings are left to the host's engine, and may differ between
 implementations: whether an `$id`, or a nested `$schema`, that is no URI
 invalidates the schema (a format an engine's meta-schema may check); how a
 subschema or an embedded resource naming another dialect than the root's is
-read; and whether a reference to a whole document not held is reached under
-`not`, `anyOf` or `contains`, where an engine may stop evaluating early.
+read; and whether a reference to a whole document not held, or a cycle of
+references, is reached where an engine may stop evaluating early: under
+`not`, an `if`'s condition, `anyOf`, `oneOf` or `contains`, after another
+keyword of the same subschema already fails, or as `unevaluatedProperties` and
+`unevaluatedItems` gather what was evaluated.
 <!-- /rfc -->
 <!-- rfc: {"id": "RK-21.2-060", "kind": "behavior", "applies": "An AI channel's tool sources: read at the start of each turn, their tools declared where each source stands, each call of a name the turn declared from a source served by that source's handler; a source that fails gives the turn none.", "level": "must"} -->
 A server's tools may change while it runs. An AI channel's tools MAY include

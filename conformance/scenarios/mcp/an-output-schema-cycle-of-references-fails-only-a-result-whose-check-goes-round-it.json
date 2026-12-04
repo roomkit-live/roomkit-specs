@@ -11,7 +11,7 @@
     "RK-21.2-030",
     "RK-21.2-062"
   ],
-  "notes": "Python: tools/_mcp_result.py check_structured_content; roomkit-rs: roomkit-mcp's result check (RMK-2255, HITL bebe9512). Each tool answers with the structured content written, the server validating nothing; every call is a success on the server's side, so a failure is the host's check of the result against the schema the tool was listed with. A cycle of references that comes back to a subschema without stepping into the result (into an object's member or an array's item) never ends for the value it is applied to: a result whose check goes round it fails, the schema read as invalid for that result. A result the cycle is never applied to (no `x`), or one a condition keeps out of it (`1` does not pass the `if` that leads into it, `\"s\"` does), is checked against the rest. A recursive schema that steps into the result at each turn (a list of nested `next`, 60 deep) is no such cycle. The cycle runs through `$ref` at the root, through two members, through `$dynamicRef` (2020-12) and `$recursiveRef` (2019-09), through a `$ref` with siblings (2019-09) and a Draft 7 `$ref` alone, and in Draft 4 and 6, which have no `if`: there an `anyOf` whose first branch takes a string keeps `\"s\"` out of the cycle its second branch holds, and lets `1` in; `branching` (and `draft4_branching`) nests ten such targets in one another and applies them all at each level, which an engine evaluating every path round them would take exponential time on.",
+  "notes": "Python: tools/_mcp_result.py check_structured_content; roomkit-rs: roomkit-mcp's result check (RMK-2255, HITL bebe9512). Each tool answers with the structured content written, the server validating nothing; every call is a success on the server's side, so a failure is the host's check of the result against the schema the tool was listed with. A cycle of references that comes back to a subschema without stepping into the result (into an object's member or an array's item) never ends for the value it is applied to: a result whose check goes round it fails, the schema read as invalid for that result. A result the cycle is never applied to (no `x`), or one a condition keeps out of it (`1` does not pass the `if` that leads into it, `\"s\"` does), is checked against the rest. A recursive schema that steps into the result at each turn (a list of nested `next`, 60 deep) is no such cycle. The cycle runs through `$ref` at the root, through two members, through `$dynamicRef` (2020-12) and `$recursiveRef` (2019-09), through a `$ref` with siblings (2019-09) and a Draft 7 `$ref` alone, and in Draft 4 and 6, which have no `if`: there an `anyOf` whose first branch fails lets `1` into the cycle its second branch holds (whether an engine goes into a branch it need not evaluate, a passing earlier branch, is left to it); `branching` (and `draft4_branching`) nests ten such targets in one another and applies them all at each level, which an engine evaluating every path round them would take exponential time on.",
   "setup": {
     "channels": [
       {
@@ -108,16 +108,11 @@
                 },
                 {
                   "id": "call-17",
-                  "name": "draft6_kept_out_by_any_of",
-                  "arguments": {}
-                },
-                {
-                  "id": "call-18",
                   "name": "draft6_let_in_by_any_of",
                   "arguments": {}
                 },
                 {
-                  "id": "call-19",
+                  "id": "call-18",
                   "name": "draft4_branching",
                   "arguments": {}
                 }
@@ -771,35 +766,6 @@
                 }
               },
               {
-                "name": "draft6_kept_out_by_any_of",
-                "description": "Count.",
-                "output_schema": {
-                  "$schema": "http://json-schema.org/draft-06/schema#",
-                  "type": "object",
-                  "definitions": {
-                    "a": {
-                      "anyOf": [
-                        {
-                          "type": "string"
-                        },
-                        {
-                          "$ref": "#/definitions/a"
-                        }
-                      ]
-                    }
-                  },
-                  "properties": {
-                    "x": {
-                      "$ref": "#/definitions/a"
-                    }
-                  }
-                },
-                "returns": "{\"x\": \"s\"}",
-                "structured_content": {
-                  "x": "s"
-                }
-              },
-              {
                 "name": "draft6_let_in_by_any_of",
                 "description": "Count.",
                 "output_schema": {
@@ -1107,17 +1073,11 @@
             },
             {
               "tool_call_id": "call-17",
-              "name": "draft6_kept_out_by_any_of",
-              "is_error": false,
-              "content": "{\"x\": \"s\"}"
-            },
-            {
-              "tool_call_id": "call-18",
               "name": "draft6_let_in_by_any_of",
               "is_error": true
             },
             {
-              "tool_call_id": "call-19",
+              "tool_call_id": "call-18",
               "name": "draft4_branching",
               "is_error": true
             }
@@ -1308,19 +1268,8 @@
             "trigger": "on_tool_call",
             "room_id": "room-1",
             "tool_call": {
-              "name": "draft6_kept_out_by_any_of",
-              "tool_call_id": "call-17",
-              "is_error": false,
-              "refused": false,
-              "cancelled": false
-            }
-          },
-          {
-            "trigger": "on_tool_call",
-            "room_id": "room-1",
-            "tool_call": {
               "name": "draft6_let_in_by_any_of",
-              "tool_call_id": "call-18",
+              "tool_call_id": "call-17",
               "is_error": true,
               "refused": false,
               "cancelled": false
@@ -1331,7 +1280,7 @@
             "room_id": "room-1",
             "tool_call": {
               "name": "draft4_branching",
-              "tool_call_id": "call-19",
+              "tool_call_id": "call-18",
               "is_error": true,
               "refused": false,
               "cancelled": false
