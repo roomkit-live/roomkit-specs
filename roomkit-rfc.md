@@ -1781,9 +1781,9 @@ ProviderResult                              # What a provider's send() returns
 <!-- rfc: {"id": "RK-5.13-003", "kind": "behavior", "applies": "§5.13 Delivery Result, a target whose call raised an error, or whose provider refused explicitly: its DeliveryError's code and retryable. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 A target whose call raised an error reads, in its `DeliveryError`, the
 `code` the error declares (its type when it declares none) and whether it
-declares a retry may succeed (`retryable` true when it says nothing), each
-on its own; a provider's explicit refusal declares them in its result's
-metadata. <!-- /rfc --><!-- rfc: {"id": "RK-5.13-004", "kind": "behavior", "applies": "§5.13 Delivery Result, an agent's error across the turn backend (§10.6.8). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->An agent's error keeps them across the turn backend (§10.6.8),
+declares a retry may succeed (`retryable` true when it says nothing, and a
+`retryable` that is not a boolean says nothing, §13.2), each on its own; a
+provider's explicit refusal declares them in its result's metadata. <!-- /rfc --><!-- rfc: {"id": "RK-5.13-004", "kind": "behavior", "applies": "§5.13 Delivery Result, an agent's error across the turn backend (§10.6.8). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->An agent's error keeps them across the turn backend (§10.6.8),
 its provider's message id and answer left out.<!-- /rfc --><!-- rfc: {"id": "RK-5.13-005", "kind": "behavior", "applies": "§5.13 Delivery Result, the delivery set of a message or of an event the host sends, with a failure in it (§10.1 step 18, §14.3); a turn the kit's close cuts leaves no outcome (RK-5.13-007). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 
 The delivery set of a message or of an event the host sends, with a failure in
@@ -18731,10 +18731,11 @@ Retry delay formula: `delay = min(base_delay * exponential_base ^ attempt, max_d
 <!-- /rfc -->
 
 <!-- rfc: {"id": "RK-13.2-004", "kind": "behavior", "applies": "§13.2: a retry policy is set on a channel binding. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
-Retry policies are configured per-channel-binding.<!-- /rfc --> <!-- rfc: {"id": "RK-13.2-005", "kind": "behavior", "applies": "§13.2: a delivery error that says whether it may be retried (a DeliveryError's retryable, a provider error's own) is believed whatever the policy names, a permanent refusal never replayed with the backoff. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->An error that says whether
-it may be retried (a DeliveryError's `retryable`, a provider error's own) is
-believed, whatever the policy names: a permanent refusal is not replayed with
-the full backoff.<!-- /rfc --> <!-- rfc: {"id": "RK-13.2-006", "kind": "behavior", "applies": "§13.2: a delivery error that does not say whether it may be retried, retried when retryable_errors is null or names its type or a type it derives from, otherwise failed on its first attempt. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->Another error is retried when `retryable_errors` is null, or
+Retry policies are configured per-channel-binding.<!-- /rfc --> <!-- rfc: {"id": "RK-13.2-005", "kind": "behavior", "applies": "§13.2: a delivery error that says whether it may be retried, by a boolean retryable (a DeliveryError's, a provider error's own), is believed whatever the policy names, a permanent refusal never replayed with the backoff; a retryable that is not a boolean says nothing. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->An error that says whether
+it may be retried, by a boolean `retryable` (a DeliveryError's, a provider
+error's own), is believed, whatever the policy names: a permanent refusal is
+not replayed with the full backoff. A `retryable` that is not a boolean says
+nothing.<!-- /rfc --> <!-- rfc: {"id": "RK-13.2-006", "kind": "behavior", "applies": "§13.2: a delivery error that does not say whether it may be retried, retried when retryable_errors is null or names its type or a type it derives from, otherwise failed on its first attempt. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->Another error is retried when `retryable_errors` is null, or
 when the list names its type or a type it derives from; any other error fails
 on its first attempt.
 <!-- /rfc -->

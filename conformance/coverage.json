@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "fb7a450ac4ec7941286b4aeaebf7e9dabcbc75afcd3a73de96a3b5edba673a72",
-  "corpus_sha256": "aad622e5ca09271d81316ffac8e8617dad7b26cd9f5f7d99565718df0f15cf85",
+  "rfc_sha256": "100b7919355368485aaa4c5d6eddb1e1d473788205aff4df717124b435a490a2",
+  "corpus_sha256": "a3b14df4f031e549b97ecf6ebc625597d1b8bbb07fe0dbcad1c4c4639a370c69",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
-  "scenario_count": 4756,
+  "scenario_count": 4757,
   "sections": [
     {
       "section": "0",
@@ -907,6 +907,7 @@
         "delivery/a-probe-refused-as-final-leaves-the-breaker-half-open-for-the-next-delivery",
         "delivery/a-refusal-its-provider-declares-final-neither-opens-nor-resets-its-channel-s-breaker",
         "delivery/a-retried-delivery-keeps-its-successful-provider-receipt",
+        "delivery/a-retryable-that-is-not-a-boolean-says-nothing-of-whether-the-error-may-be-retried",
         "delivery/a-set-a-keyed-delivery-s-hook-sends-records-its-failure-after-the-section",
         "delivery/a-stream-its-set-hands-the-cut-cascade-is-closed-unread-and-not-joined",
         "delivery/a-successful-provider-receipt-reaches-the-caller",
@@ -8737,6 +8738,7 @@
         "delivery/a-binding-s-retries-wait-the-base-delay-grown-by-its-exponent-up-to-the-most",
         "delivery/a-declared-retryable-error-is-believed-whatever-the-binding-s-retry-policy-names",
         "delivery/a-delivery-error-is-retried-when-the-policy-names-its-type-or-a-type-it-derives-from",
+        "delivery/a-retryable-that-is-not-a-boolean-says-nothing-of-whether-the-error-may-be-retried",
         "delivery/an-error-that-says-whether-it-may-be-retried-is-believed-by-the-retries-and-the-breaker",
         "delivery/the-worker-retries-an-unavailable-destination"
       ]

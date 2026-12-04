@@ -201,7 +201,7 @@
     },
     {
       "section": "5.13",
-      "sha256": "13787dad129700c62ee31eb159b4244841cc4464c3d50a6faa2fee8b959e2279",
+      "sha256": "cbbb088704bc39b78c9b22df9c82f6c18fa08d4a7e12ce8a2682481464a0f750",
       "classification": "normative",
       "review": "Source inventory: Delivery Result, split to one obligation per unit (RMK-1782): the DeliveryResult, DeliveryError and ProviderResult block as a structural unit, then one unit per sentence on a failed target's code and retryable, an agent's error across the turn backend, and the record of a delivery set. Every unit carries its level."
     },
@@ -981,7 +981,7 @@
     },
     {
       "section": "13.2",
-      "sha256": "b69229a7d2cb543be4e7dbacc779ccb70b79996fb6693ddf82dd4bf6d828c6ad",
+      "sha256": "970685f0772eda2fcc617cb99b145d08c8efcea8921a43f68ba038b70623bb87",
       "classification": "normative",
       "review": "Source inventory: Retry Policy, split to one obligation per unit (RMK-1960): the RetryPolicy model (structural), the delay formula, the policy set per binding, an error that says whether it may be retried, and the retryable_errors rule for any other error. Every unit carries its level, must."
     },
