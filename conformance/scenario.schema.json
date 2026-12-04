@@ -94,10 +94,10 @@
     {
       "if": {
         "required": ["requires_features"],
-        "properties": {"requires_features": {"contains": {"const": "realtime_pipeline"}}}
+        "properties": {"requires_features": {"contains": {"const": "stt_provider"}}}
       },
-      "then": {"$ref": "#/$defs/scenario_operations"},
-      "else": {"$ref": "#/$defs/without_realtime_pipeline"}
+      "then": {"$ref": "#/$defs/with_stt_provider"},
+      "else": {"$ref": "#/$defs/by_realtime_feature"}
     },
     {
       "if": {
@@ -364,18 +364,27 @@
         "required": ["requires_features"],
         "properties": {"requires_features": {"contains": {"const": "websocket_channel"}}}
       }
-    },
-    {
-      "if": {"properties": {"steps": {"contains": {
-        "required": ["call"], "properties": {"call": {"const": "stt.stream_to_batch"}}
-      }}}},
-      "then": {
-        "required": ["requires_features"],
-        "properties": {"requires_features": {"contains": {"const": "stt_provider"}}}
-      }
     }
   ],
   "$defs": {
+    "by_realtime_feature": {
+      "if": {
+        "required": ["requires_features"],
+        "properties": {"requires_features": {"contains": {"const": "realtime_pipeline"}}}
+      },
+      "then": {"$ref": "#/$defs/scenario_operations"},
+      "else": {"$ref": "#/$defs/without_realtime_pipeline"}
+    },
+    "with_stt_provider": {
+      "$id": "with-stt-provider",
+      "$ref": "scenario.schema.json#/$defs/by_realtime_feature",
+      "$defs": {"enabled": {"$dynamicAnchor": "sttProviderAllowed"}}
+    },
+    "stt_provider_allowed": {
+      "$id": "stt-provider-allowed",
+      "$dynamicAnchor": "sttProviderAllowed",
+      "not": {}
+    },
     "scenario_operations": {
       "properties": {
         "setup": {"$ref": "#/$defs/setup"},
@@ -3875,7 +3884,7 @@
             "voice.dtmf_received",
             "voice.set_stt_language",
             "voice.flush_stt",
-            "stt.stream_to_batch",
+            "stt.transcribe_stream",
             "voice.add_backend",
             "voice.connect",
             "voice.client_disconnected",
@@ -8191,24 +8200,18 @@
           }
         },
         {
-          "if": {"properties": {"call": {"const": "stt.stream_to_batch"}}},
+          "if": {"properties": {"call": {"const": "stt.transcribe_stream"}}},
           "then": {
-            "description": "Read a finite audio stream through the default streaming interface of a batch-only recognizer. Inspect the batch call and the results the stream yields.",
-            "required": ["chunks", "reply"],
-            "propertyNames": {"enum": ["call", "chunks", "reply", "language", "as", "expect"]},
+            "$dynamicRef": "stt-provider-allowed#sttProviderAllowed",
+            "description": "Recognize a nonempty PCM stream with a scripted recognizer and return the language reported for each final.",
+            "required": ["reply"],
+            "propertyNames": {"enum": ["call", "reply", "language", "as", "expect"]},
             "properties": {
-              "chunks": {"type": "array", "items": {
-                "type": "object", "required": ["pcm_hex", "sample_rate"], "additionalProperties": false,
-                "properties": {
-                  "pcm_hex": {"type": "string", "pattern": "^(?:[0-9a-f]{4})*$"},
-                  "sample_rate": {"type": "integer", "minimum": 1, "maximum": 192000}
-                }
-              }},
               "language": {"type": ["string", "null"]},
               "reply": {
                 "type": "object", "required": ["text"], "additionalProperties": false,
                 "properties": {
-                  "text": {"type": "string"}, "confidence": {"type": ["number", "null"]},
+                  "text": {"type": "string"},
                   "language": {"type": ["string", "null"]}
                 }
               }

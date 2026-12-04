@@ -203,6 +203,20 @@ class SchemaTests(unittest.TestCase):
                 candidate = {**scenario, "requires_features": required}
                 self.assertEqual(validator.is_valid(candidate), valid)
 
+    def test_stt_calls_require_the_provider_feature_at_any_depth(self) -> None:
+        validator = Draft202012Validator(json.loads((ROOT / "scenario.schema.json").read_text()))
+        step = {"call": "stt.transcribe_stream", "reply": {"text": "hello"}}
+        hook = {"name": "observer", "trigger": "before_broadcast", "reactions": [{"do": [step]}]}
+        base = {"id": "stt/example", "title": "Example", "rules": ["§12.2"],
+                "steps": [{"idle": True}]}
+        for fields in ({"steps": [step]}, {"steps": [{"concurrent": [step, step]}]},
+                       {"setup": {"hooks": [hook]}}):
+            scenario = {**base, **fields}
+            self.assertFalse(validator.is_valid(scenario))
+            self.assertTrue(validator.is_valid({**scenario, "requires_features": ["stt_provider"]}))
+        payload = {"call": "create_room", "room": {"id": "r", "metadata": step}}
+        self.assertTrue(validator.is_valid({**base, "steps": [payload]}))
+
     def test_any_realtime_channel_pipeline_requires_the_feature(self) -> None:
         validator = Draft202012Validator(json.loads((ROOT / "scenario.schema.json").read_text()))
         channel = {"id": "rt", "type": "realtime_voice", "realtime": {"pipeline": {}}}

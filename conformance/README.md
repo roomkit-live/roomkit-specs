@@ -134,8 +134,12 @@ A scenario can list the features it needs in `requires_features`. The defined
 names are `message_session`, `protocol_trace`, `voice`, `realtime`, `realtime_pipeline`,
 `conference`, `video`, `recording`, `executor_media`, `scoring`,
 `source_provider`, `call_recovery`, `capture_source`, `classifier_dispatch`,
-`serving_arguments`, `frontmatter_lines`, `transport_provider` and
-`websocket_channel`.
+`serving_arguments`, `frontmatter_lines`, `transport_provider`,
+`websocket_channel` and `stt_provider`.
+A scenario that calls `stt.transcribe_stream` declares `stt_provider`. Its
+scripted recognizer receives a nonempty PCM stream and an optional requested
+language. The step returns the languages of its final results in order. The
+recognizer's `reply.language` may be absent even when the caller requested a language.
 `realtime_pipeline` requires the audio processing stages of §12.3 on a realtime
 channel (§12.4). A scenario that configures `realtime.pipeline` on any channel,
 including one registered during a step or a nested action, declares both
