@@ -17268,6 +17268,10 @@
       "routing/a-hook-s-group-binding-takes-the-sender-who-created-the-room": "b641c0163900e095298ae70842ee72c213956de577952a21330cf3091ffc7924",
       "routing/every-sender-on-a-group-binding-shares-its-room": "b641c0163900e095298ae70842ee72c213956de577952a21330cf3091ffc7924"
     },
+    "RK-5.7-037": {
+      "transports/a-telegram-channel-hands-its-provider-the-event-and-the-chat": "94bebe3e0c0911847b06f6bcda62dd8a0fc98a96353a433e5137f1d6a0eea181",
+      "transports/a-webhook-channel-hands-its-provider-the-event-and-the-recipient": "94bebe3e0c0911847b06f6bcda62dd8a0fc98a96353a433e5137f1d6a0eea181"
+    },
     "RK-5.8-001": {
       "ai-context/a-disabled-target-still-supplies-capabilities-non-streaming": "2193aad306d5b1f7a6f123e45789b2ea61d3b2cf14aaa1c28759a2878de797b7",
       "ai-context/a-disabled-target-still-supplies-capabilities-streaming": "2193aad306d5b1f7a6f123e45789b2ea61d3b2cf14aaa1c28759a2878de797b7",

@@ -1448,7 +1448,9 @@ metadata read the recipient the same way. <!-- /rfc --><!-- rfc: {"id": "RK-5.7-
 it rests on (§14.1), read the key as stored: a binding whose channel reads its
 recipient elsewhere is found through the correspondent its attach names, or at
 step 3 as the one room bound to the channel. <!-- /rfc --><!-- rfc: {"id": "RK-5.7-019", "kind": "behavior", "applies": "§5.7 ChannelBinding, a delivery to a binding with no recipient or a value that is not one (§10.2 step 3d). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A delivery is refused for no value
-and for a value that is not a recipient alike (§10.2 step 3d). <!-- /rfc --><!-- rfc: {"id": "RK-5.7-020", "kind": "behavior", "applies": "§5.7 ChannelBinding, routing's read of no value and of a value that is not a recipient (§10.1 step 2, §10.4); a binding naming its correspondent, and a group binding, excepted. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->Routing reads no value as no
+and for a value that is not a recipient alike (§10.2 step 3d). <!-- /rfc --><!-- rfc: {"id": "RK-5.7-037", "kind": "behavior", "applies": "§5.7 ChannelBinding, a delivery: the recipient its provider is handed, an integer one included (§6.7). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A delivery hands its provider the recipient as a
+string, an integer in its decimal form: `42` as `"42"`, `-100777` as
+`"-100777"`. <!-- /rfc --><!-- rfc: {"id": "RK-5.7-020", "kind": "behavior", "applies": "§5.7 ChannelBinding, routing's read of no value and of a value that is not a recipient (§10.1 step 2, §10.4); a binding naming its correspondent, and a group binding, excepted. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->Routing reads no value as no
 correspondent, and a value that is not a recipient as the address of someone
 other than the sender, whoever writes (§10.1 step 2, §10.4): no sender is
 found through it at step 1; on a binding naming no participant and not

@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "rfc_sha256": "c43729cc112f209b2477a892e9c7d9a5ccc6eca961d33d0da80b5da168169884",
-  "corpus_sha256": "dab941f6c75da939b6e4ceb751ef8a02b82d9037b7fce8bfaee0a0c05394f9a4",
+  "rfc_sha256": "96b53ef9059860aff63bc6d938f9b289c7aa06d84f5b603987c391133cc28d6a",
+  "corpus_sha256": "fe8e1595ccb6d9f0aaf7bd59040f393a29cb985dbbfaa4837bda7adb4328fe60",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
   "scenario_count": 4726,
   "sections": [
@@ -629,9 +629,9 @@
       "section": "5.7",
       "title": "ChannelBinding",
       "review": "normative",
-      "requirements": 34,
+      "requirements": 35,
       "mapping": {
-        "unmapped": 34
+        "unmapped": 35
       },
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
@@ -754,7 +754,8 @@
         "transports/a-discord-channel-hands-its-provider-the-event-and-the-channel",
         "transports/a-discord-channel-routes-a-message-by-its-discord-channel",
         "transports/a-teams-channel-hands-its-provider-the-event-and-the-conversation",
-        "transports/a-telegram-channel-hands-its-provider-the-event-and-the-chat"
+        "transports/a-telegram-channel-hands-its-provider-the-event-and-the-chat",
+        "transports/a-webhook-channel-hands-its-provider-the-event-and-the-recipient"
       ]
     },
     {
@@ -14647,6 +14648,12 @@
     },
     {
       "id": "RK-5.7-019",
+      "section": "5.7",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-5.7-037",
       "section": "5.7",
       "mapping": "unmapped",
       "links": []

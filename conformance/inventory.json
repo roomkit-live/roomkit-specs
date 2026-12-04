@@ -165,9 +165,9 @@
     },
     {
       "section": "5.7",
-      "sha256": "a800ec547ddb67e32a5cf9358d4f4c91f6d92ceecb615a5590b2ad45d723db63",
+      "sha256": "ceb3a1e4c9a7e0ba7ddb5fa0faa059a0d11440c9e04ad71aa5106aac361ad20c",
       "classification": "normative",
-      "review": "Source inventory: ChannelBinding, split to one obligation per unit (RMK-1782). The ChannelBinding block, with the sentence that introduces it, is a structural unit; the addresses table, with its introduction, is one unit, and a declaration's MAY (other keys, or none) is a choice the implementation honours, so must. The correspondent, recipient, chat and group rules are split by sentence; a rationale or an example stays with the rule it explains, and an exception with the rule it excepts. The phone number rules are one unit per list item. Every unit carries its level."
+      "review": "Source inventory: ChannelBinding, split to one obligation per unit (RMK-1782). The ChannelBinding block, with the sentence that introduces it, is a structural unit; the addresses table, with its introduction, is one unit, and a declaration's MAY (other keys, or none) is a choice the implementation honours, so must. The correspondent, recipient, chat and group rules are split by sentence; a rationale or an example stays with the rule it explains, and an exception with the rule it excepts. The phone number rules are one unit per list item. Every unit carries its level. Amended on Python, the reference, as roomkit-rs: a delivery hands its provider the recipient as a string, an integer in its decimal form (RK-5.7-037, RMK-2345, HITL ea63d3cb)."
     },
     {
       "section": "5.8",

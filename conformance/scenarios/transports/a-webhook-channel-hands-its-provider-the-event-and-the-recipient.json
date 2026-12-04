@@ -9,6 +9,7 @@
     "Appendix A.16"
   ],
   "requirements": [
+    "RK-5.7-037",
     "RK-A.16-004",
     "RK-A.16-005"
   ],
