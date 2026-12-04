@@ -1304,6 +1304,7 @@
       "acp/standalone-refused-close-is-forgotten": "be4747e7bda4e598c53bf5959ee3c11215b72551916cace3c7f395ad911c2ae3",
       "acp/standalone-required-configuration": "be4747e7bda4e598c53bf5959ee3c11215b72551916cace3c7f395ad911c2ae3",
       "acp/standalone-second-cancel-during-the-cut-session-s-close": "be4747e7bda4e598c53bf5959ee3c11215b72551916cace3c7f395ad911c2ae3",
+      "acp/standalone-two-cancels-in-a-row-during-its-setup": "be4747e7bda4e598c53bf5959ee3c11215b72551916cace3c7f395ad911c2ae3",
       "acp/standalone-two-host-calls-open-one-room": "be4747e7bda4e598c53bf5959ee3c11215b72551916cace3c7f395ad911c2ae3",
       "acp/standalone-updates-do-not-describe-room": "be4747e7bda4e598c53bf5959ee3c11215b72551916cace3c7f395ad911c2ae3"
     },
@@ -1325,6 +1326,7 @@
       "acp/standalone-refused-close-is-forgotten": "39f538d16a22b395db747c08729b4aad585e041303133cec469d74613b9c1686",
       "acp/standalone-response-before-session-close": "39f538d16a22b395db747c08729b4aad585e041303133cec469d74613b9c1686",
       "acp/standalone-second-cancel-during-the-cut-session-s-close": "39f538d16a22b395db747c08729b4aad585e041303133cec469d74613b9c1686",
+      "acp/standalone-two-cancels-in-a-row-during-its-setup": "39f538d16a22b395db747c08729b4aad585e041303133cec469d74613b9c1686",
       "acp/standalone-unclosable-is-never-reused": "39f538d16a22b395db747c08729b4aad585e041303133cec469d74613b9c1686"
     },
     "RK-10.1.1-038": {
@@ -20132,6 +20134,7 @@
       "acp/mcp-cancel-during-callback": "5489a4ff517c0218211951feed31dad183f342ef12df9e29af1c8495b603a1b0",
       "acp/standalone-cancel-during-config": "5489a4ff517c0218211951feed31dad183f342ef12df9e29af1c8495b603a1b0",
       "acp/standalone-second-cancel-during-the-cut-session-s-close": "5489a4ff517c0218211951feed31dad183f342ef12df9e29af1c8495b603a1b0",
+      "acp/standalone-two-cancels-in-a-row-during-its-setup": "5489a4ff517c0218211951feed31dad183f342ef12df9e29af1c8495b603a1b0",
       "acp/steer-during-configuration": "5489a4ff517c0218211951feed31dad183f342ef12df9e29af1c8495b603a1b0",
       "acp/steer-during-opening": "5489a4ff517c0218211951feed31dad183f342ef12df9e29af1c8495b603a1b0",
       "acp/steer-during-rebuild-configuration": "5489a4ff517c0218211951feed31dad183f342ef12df9e29af1c8495b603a1b0"
