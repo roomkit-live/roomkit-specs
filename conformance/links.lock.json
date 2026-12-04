@@ -20788,17 +20788,31 @@
     },
     "RK-6.6-033": {
       "transcoding/a-long-system-notice-is-cut-with-a-marker": "5df55f18fc66efeed07b12ceb0d52acab7e95cb384543fe0969c0432c2673d19",
-      "transcoding/a-long-text-is-cut-with-a-marker": "5df55f18fc66efeed07b12ceb0d52acab7e95cb384543fe0969c0432c2673d19"
+      "transcoding/a-long-text-is-cut-with-a-marker": "5df55f18fc66efeed07b12ceb0d52acab7e95cb384543fe0969c0432c2673d19",
+      "transcoding/a-rich-text-a-caption-and-a-native-edit-are-cut-with-a-marker": "5df55f18fc66efeed07b12ceb0d52acab7e95cb384543fe0969c0432c2673d19"
     },
     "RK-6.6-034": {
       "transcoding/a-long-system-notice-is-cut-with-a-marker": "065ca7d553c3b8f192bad561a011a31c655b749658bfd36d98e1de0fed5970d2",
-      "transcoding/a-long-text-is-cut-with-a-marker": "065ca7d553c3b8f192bad561a011a31c655b749658bfd36d98e1de0fed5970d2"
+      "transcoding/a-long-text-is-cut-with-a-marker": "065ca7d553c3b8f192bad561a011a31c655b749658bfd36d98e1de0fed5970d2",
+      "transcoding/a-rich-text-a-caption-and-a-native-edit-are-cut-with-a-marker": "065ca7d553c3b8f192bad561a011a31c655b749658bfd36d98e1de0fed5970d2"
     },
     "RK-6.6-035": {
       "transcoding/a-long-text-is-cut-with-a-marker": "d6cd246222ec39bc2ba6bbbe47ad8d3f383f63754cdaa1d493d85015b09fb954"
     },
     "RK-6.6-037": {
       "transcoding/a-long-system-notice-is-cut-with-a-marker": "b1951c717a7b6a1bfc47e6652d25cad7a91653aa34c912e541222a3398d8809c"
+    },
+    "RK-6.6-038": {
+      "transcoding/a-rich-text-a-caption-and-a-native-edit-are-cut-with-a-marker": "70b77d9fe3cbfc8cf810252c0eba5cae5be331392b48f45be501f02ee195e553"
+    },
+    "RK-6.6-039": {
+      "transcoding/a-rich-text-a-caption-and-a-native-edit-are-cut-with-a-marker": "1a08e133aed4ef4a4907efd01c49299362f38bda29a9568d237f3b8a47d00e06"
+    },
+    "RK-6.6-040": {
+      "transcoding/a-rich-text-a-caption-and-a-native-edit-are-cut-with-a-marker": "36c9584d51470152ed08298d110a2533e3f1c2413e1e979f08f0fb8da3485829"
+    },
+    "RK-6.6-041": {
+      "transcoding/a-rich-text-a-caption-and-a-native-edit-are-cut-with-a-marker": "39e1de97779267120668367ad3abd54cca36e1ee315437c82590264b6bb688f2"
     },
     "RK-6.7-018": {
       "turn-record/a-generation-the-fallback-served-names-it-on-the-record": "0295ccfe022f300ae55acc5153c112aa401b41167cb0693e1bbd34c4839b3d6a",

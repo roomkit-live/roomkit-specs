@@ -4308,7 +4308,23 @@ alphabet, that character would turn an SMS into UCS-2. <!-- /rfc --><!-- rfc: {"
 which reaches any target unchanged (the table above), MUST have its body
 truncated as a text is (above), alone or as a part of a composite that
 keeps its parts, its `code` and `data` kept: a transport sends that body.
-With a limit of 8, the notice "Maintenance at noon" becomes "Maint...".
+With a limit of 8, the notice "Maintenance at noon" becomes "Maint...". <!-- /rfc --><!-- rfc: {"id": "RK-6.6-038", "kind": "behavior", "applies": "§6.6 Max length enforcement: a RichContent delivered as such has its body and its plain_text each truncated as a text is, with no regard for the body's markup (a cut may leave a markdown fence open or end inside an HTML tag), alone or as a part of a composite that keeps its parts, its format, buttons, cards and quick replies kept. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A RichContent
+delivered as such MUST have its body and its `plain_text` each truncated
+as a text is, alone or as a part of a composite that keeps its parts, its
+`format`, buttons, cards and quick replies kept: a transport sends the one
+or the other. The cut has no regard for the body's markup and may leave a
+markdown fence open or end inside an HTML tag: with a limit of 8, the body
+`**Thank you** for calling` becomes `**Tha...`, and
+`<a href="https://example.com">pricing</a>` becomes `<a hr...`. <!-- /rfc --><!-- rfc: {"id": "RK-6.6-039", "kind": "behavior", "applies": "§6.6 Max length enforcement: a MediaContent delivered as such has its caption truncated as a text is, alone or as a part of a composite that keeps its parts, its file and other fields kept. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A
+MediaContent delivered as such MUST have its caption truncated as a text
+is, alone or as a part of a composite that keeps its parts, its file and
+other fields kept. <!-- /rfc --><!-- rfc: {"id": "RK-6.6-040", "kind": "behavior", "applies": "§6.6 Max length enforcement: an EditContent delivered natively has its new content truncated by the same max length rules, a composite's parts included. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->An EditContent delivered natively
+(above) MUST have its new content truncated by the same rules, a
+composite's parts included. <!-- /rfc --><!-- rfc: {"id": "RK-6.6-041", "kind": "behavior", "applies": "§6.6 Max length enforcement: a TemplateContent delivered as such is never truncated, alone, as a part of a composite that keeps its parts, or as a native edit's new content, its body and parameters kept whole. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A
+TemplateContent delivered as such, alone, as a part of a composite that
+keeps its parts, or as a native edit's new content, MUST NOT be truncated:
+a template is checked against the model approved for it, which a cut would
+break.
 
 <!-- /rfc -->
 <!-- rfc: {"id": "RK-6.6-036", "kind": "behavior", "applies": "§6.6: a custom transcoding strategy an integrator provides. Enclosing capability conditions and §26 levels still apply.", "level": "should"} -->
