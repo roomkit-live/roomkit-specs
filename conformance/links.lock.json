@@ -22281,17 +22281,19 @@
       "sources/an-attached-source-is-announced-attached-then-connected-once-it-connects": "da9687ca15711689683926ce4bcd87ddb75d14f8093d8563512894c3d2585761"
     },
     "RK-8.2-015": {
-      "sources/a-detached-source-is-announced-detached-and-disconnected": "fa47d458a4197edfe388b17eba8a76067278132f55cc34b5b68c1c678cb5e664",
+      "sources/a-detached-source-is-announced-disconnected-then-detached": "fa47d458a4197edfe388b17eba8a76067278132f55cc34b5b68c1c678cb5e664",
       "sources/a-source-not-restarted-is-listed-in-error-once-its-run-failed": "fa47d458a4197edfe388b17eba8a76067278132f55cc34b5b68c1c678cb5e664",
       "sources/a-source-that-connects-between-its-failures-is-never-given-up": "fa47d458a4197edfe388b17eba8a76067278132f55cc34b5b68c1c678cb5e664",
       "sources/a-source-whose-start-returns-is-announced-disconnected-then-detached": "fa47d458a4197edfe388b17eba8a76067278132f55cc34b5b68c1c678cb5e664"
     },
     "RK-8.2-016": {
-      "sources/an-attached-source-is-announced-attached-then-connected-once-it-connects": "ee2448277b67cb60c8d4418b42be03eca52bfc70da26e002615b1b580e6e50fe"
+      "sources/a-source-attached-again-is-announced-after-the-end-before-it": "7b7c0232e28823ead6e8a093b4bc07e10599df7517698bea55449da92104c567",
+      "sources/an-attached-source-is-announced-attached-then-connected-once-it-connects": "7b7c0232e28823ead6e8a093b4bc07e10599df7517698bea55449da92104c567"
     },
     "RK-8.2-017": {
-      "sources/a-detached-source-is-announced-detached-and-disconnected": "e94ea98484d4fa30699aeeb3fe1872c5d73117d8bc56792f68fd67c03bc8ce7c",
-      "sources/a-source-whose-start-returns-is-announced-disconnected-then-detached": "e94ea98484d4fa30699aeeb3fe1872c5d73117d8bc56792f68fd67c03bc8ce7c"
+      "sources/a-detached-source-is-announced-disconnected-then-detached": "055934e8aa409deca5ff5b77a6498603b8e3b9f7ee3920231130533614288ac9",
+      "sources/a-source-attached-again-is-announced-after-the-end-before-it": "055934e8aa409deca5ff5b77a6498603b8e3b9f7ee3920231130533614288ac9",
+      "sources/a-source-whose-start-returns-is-announced-disconnected-then-detached": "055934e8aa409deca5ff5b77a6498603b8e3b9f7ee3920231130533614288ac9"
     },
     "RK-8.2-018": {
       "sources/a-source-not-restarted-is-listed-in-error-once-its-run-failed": "0940179f228e149cb4b4e04933f2c9920160b0b3fb118513f27c47923da652c5",

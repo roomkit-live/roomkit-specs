@@ -1,7 +1,7 @@
 {
   "$schema": "../../scenario.schema.json",
-  "id": "sources/a-detached-source-is-announced-detached-and-disconnected",
-  "title": "Detaching a source stops it, cuts its start, and announces source_detached, with source_disconnected for a source announced connected, each naming its channel and its source",
+  "id": "sources/a-detached-source-is-announced-disconnected-then-detached",
+  "title": "Detaching a source stops it, cuts its start, and announces source_disconnected, for a source announced connected, then source_detached, each naming its channel and its source",
   "rules": [
     "§6.5",
     "§8.2"

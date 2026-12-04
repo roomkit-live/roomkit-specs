@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "57796dbb26865bb9b67a784e86cbf0e3d190c246ede9aef147774c95cc835206",
-  "corpus_sha256": "a391ea47566da76de96ce6a7f823c6a66fd5c884f7fd3735a4c7d227e54f901b",
+  "rfc_sha256": "e5e597af256d02f2f7d27113503f9ad8f725e9a62d831221ff2f56c9ca6aaad9",
+  "corpus_sha256": "d3072dead7826e81f6312bcfdcf790e398d8a63735d8041b74b7459b95b53bc1",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
-  "scenario_count": 4745,
+  "scenario_count": 4750,
   "sections": [
     {
       "section": "0",
@@ -2556,9 +2556,9 @@
       "section": "6.5",
       "title": "Source Providers",
       "review": "normative",
-      "requirements": 4,
+      "requirements": 5,
       "mapping": {
-        "unmapped": 4
+        "unmapped": 5
       },
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
@@ -2566,9 +2566,14 @@
         "kit-close/every-source-s-task-is-cut-whatever-its-stop-does",
         "kit-close/the-kit-s-own-stop-steps-run-side-by-side-within-the-grace",
         "kit-close/work-a-source-s-health-check-starts-is-no-read-once-the-kit-closed",
-        "sources/a-detached-source-is-announced-detached-and-disconnected",
+        "sources/a-detached-source-is-announced-disconnected-then-detached",
         "sources/a-message-a-source-emits-goes-through-the-inbound-pipeline",
+        "sources/a-source-attached-again-is-announced-after-the-end-before-it",
+        "sources/a-source-not-restarted-is-listed-in-error-once-its-run-failed",
+        "sources/a-source-that-connects-between-its-failures-is-never-given-up",
+        "sources/a-source-whose-run-fails-is-listed-in-error-until-its-next-run",
         "sources/a-source-whose-runs-fail-is-given-up-after-its-last-restart",
+        "sources/a-source-whose-start-returns-is-announced-disconnected-then-detached",
         "sources/an-attached-source-is-announced-attached-then-connected-once-it-connects"
       ]
     },
@@ -3243,8 +3248,13 @@
         "rooms/timers-whose-records-the-persistence-policy-keeps-out-still-pause-and-close",
         "rooms/transitions-scope-before-due-timers",
         "rooms/transitions-with-the-owning-organization",
-        "sources/a-detached-source-is-announced-detached-and-disconnected",
+        "sources/a-detached-source-is-announced-disconnected-then-detached",
+        "sources/a-source-attached-again-is-announced-after-the-end-before-it",
+        "sources/a-source-not-restarted-is-listed-in-error-once-its-run-failed",
+        "sources/a-source-that-connects-between-its-failures-is-never-given-up",
+        "sources/a-source-whose-run-fails-is-listed-in-error-until-its-next-run",
         "sources/a-source-whose-runs-fail-is-given-up-after-its-last-restart",
+        "sources/a-source-whose-start-returns-is-announced-disconnected-then-detached",
         "sources/an-attached-source-is-announced-attached-then-connected-once-it-connects",
         "status/a-status-reaches-the-hooks-of-the-room-it-names",
         "tasks/a-delegated-turn-past-the-depth-limit-is-not-asked",
@@ -18576,6 +18586,12 @@
     },
     {
       "id": "RK-6.5-005",
+      "section": "6.5",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-6.5-006",
       "section": "6.5",
       "mapping": "unmapped",
       "links": []

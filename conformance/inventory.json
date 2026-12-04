@@ -315,7 +315,7 @@
     },
     {
       "section": "8.2",
-      "sha256": "2344326523908d9b430d614480d37fed7cd47d363d14095324edaf96aef4a2a4",
+      "sha256": "a37c83d91e924897908ef534ca3a7a96d8681c2c2ca0b836652aa33aca89ef59",
       "classification": "normative",
       "review": "Source inventory: Framework Events, split to one obligation per unit (RMK-1904). Framework events are never stored (RK-8.2-002); each row of the table is a unit, the header with the first row, its applicability naming the feature that owes it from the section's list; the voice, recording, video and conference rows are media units. The emission rule with its list of features is one unit (RK-8.2-060), and room_refused_event's data shape gives a unit per member. The session_started, identity_timeout and tool call rows keep their media part, which a row cannot split. The order the handlers of one framework event run in, one after another as registered, each ended before the next starts, is a unit of its own (RK-8.2-065, RMK-2257), and which handlers run, those registered when the event is emitted, another (RK-8.2-066, RMK-2271). Every unit carries its level, must."
     },
