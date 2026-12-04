@@ -7032,10 +7032,12 @@
     },
     "RK-13.2-005": {
       "delivery/a-declared-retryable-error-is-believed-whatever-the-binding-s-retry-policy-names": "d22135727fe885d760a6a31b18098232b3907dc8dc3c18993493b5b0249f9f0b",
+      "delivery/a-retryable-that-is-not-a-boolean-says-nothing-of-whether-the-error-may-be-retried": "d22135727fe885d760a6a31b18098232b3907dc8dc3c18993493b5b0249f9f0b",
       "delivery/an-error-that-says-whether-it-may-be-retried-is-believed-by-the-retries-and-the-breaker": "d22135727fe885d760a6a31b18098232b3907dc8dc3c18993493b5b0249f9f0b"
     },
     "RK-13.2-006": {
       "delivery/a-delivery-error-is-retried-when-the-policy-names-its-type-or-a-type-it-derives-from": "9905cf8c989c2d3373dce236ae6ee26797a7665181f84a4ff53beb101afa34aa",
+      "delivery/a-retryable-that-is-not-a-boolean-says-nothing-of-whether-the-error-may-be-retried": "9905cf8c989c2d3373dce236ae6ee26797a7665181f84a4ff53beb101afa34aa",
       "delivery/an-error-that-says-whether-it-may-be-retried-is-believed-by-the-retries-and-the-breaker": "9905cf8c989c2d3373dce236ae6ee26797a7665181f84a4ff53beb101afa34aa"
     },
     "RK-13.3-002": {
@@ -16738,6 +16740,7 @@
       "delivery/a-successful-provider-receipt-reaches-the-caller": "306ebbc15874c9aca6cebbf39785c78367adebbec7858ab44fa5c4b321d19a50"
     },
     "RK-5.13-003": {
+      "delivery/a-retryable-that-is-not-a-boolean-says-nothing-of-whether-the-error-may-be-retried": "c79abf6f4ab7b4527714d3ef03831738e82a8eb6ca9805414371698ca2c0416c",
       "inbound/an-agent-s-provider-refusal-keeps-its-retryability": "c79abf6f4ab7b4527714d3ef03831738e82a8eb6ca9805414371698ca2c0416c",
       "orchestration/an-auto-delegating-supervisor-whose-worker-raises-after-a-streamed-first-pass-fails-its-generation": "c79abf6f4ab7b4527714d3ef03831738e82a8eb6ca9805414371698ca2c0416c",
       "tasks/a-failed-task-s-exception-keeps-its-attributes": "c79abf6f4ab7b4527714d3ef03831738e82a8eb6ca9805414371698ca2c0416c"
