@@ -975,9 +975,9 @@
     },
     {
       "section": "13.1",
-      "sha256": "c8aa0fb58164d2e270baf61c318fd975f6afd2131e1b5b49fdfea5fb03be7f9c",
+      "sha256": "284d5adf824690b02812c5b651db2fb499934aeec39075f8e58ec2908e9eddcb",
       "classification": "normative",
-      "review": "Source inventory: Circuit Breaker, split to one obligation per unit (RMK-1960). A breaker per channel is should (RK-13.1-001); what a breaker does is must where an implementation keeps one: each state row (the header with the CLOSED row), each transition, the recipient-less refusal that opens none, and circuit_breaker_opened. Every unit carries its level. Amended on Python, the reference, with roomkit-rs (RMK-2232, decision D5): the breaker opens after 5 consecutive failures and lets a probe through after a 60 second cooldown, both written as defaults (RK-13.1-007, RK-13.1-009, lot S0, HITL 3990944a)."
+      "review": "Source inventory: Circuit Breaker, split to one obligation per unit (RMK-1960). A breaker per channel is should (RK-13.1-001); what a breaker does is must where an implementation keeps one: each state row (the header with the CLOSED row), each transition, the recipient-less refusal that opens none, and circuit_breaker_opened. Every unit carries its level. Amended on Python, the reference, with roomkit-rs (RMK-2232, decision D5): the breaker opens after 5 consecutive failures and lets a probe through after a 60 second cooldown, both written as defaults (RK-13.1-007, RK-13.1-009, lot S0, HITL 3990944a). A failure declared final (retryable false) opens none and resets none, as the recipient-less refusal (RK-13.1-013, RMK-2413, HITL 5040c93a); a half-open probe either refusal ends is given back, the next delivery probing (RK-13.1-013, RMK-2413 review)."
     },
     {
       "section": "13.2",

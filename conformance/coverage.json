@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "c1521589f5b85dad13c3a085348af450076cd8aa64c1afa2f464fd2e2b1799c9",
-  "corpus_sha256": "2084d6874ac69639645ffed351f9d24b69e12ba4fcdc370eb93ce00e1272dfa4",
+  "rfc_sha256": "e35f76b3be48d62c9b681e568e0fd963d9e73005429572edb3f8cf1908e2c5fa",
+  "corpus_sha256": "2f2f34347462bd70e4087ebdfa5c6a88d40aa0611815442b2c83a719bb128d1a",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
-  "scenario_count": 4720,
+  "scenario_count": 4722,
   "sections": [
     {
       "section": "0",
@@ -900,6 +900,8 @@
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "delivery/a-declared-retryable-error-is-believed-whatever-the-binding-s-retry-policy-names",
+        "delivery/a-probe-refused-as-final-leaves-the-breaker-half-open-for-the-next-delivery",
+        "delivery/a-refusal-its-provider-declares-final-neither-opens-nor-resets-its-channel-s-breaker",
         "delivery/a-retried-delivery-keeps-its-successful-provider-receipt",
         "delivery/a-set-a-keyed-delivery-s-hook-sends-records-its-failure-after-the-section",
         "delivery/a-stream-its-set-hands-the-cut-cascade-is-closed-unread-and-not-joined",
@@ -8652,9 +8654,9 @@
       "section": "13.1",
       "title": "Circuit Breaker",
       "review": "normative",
-      "requirements": 10,
+      "requirements": 11,
       "mapping": {
-        "unmapped": 10
+        "unmapped": 11
       },
       "decided_gaps": {
         "step": 1
@@ -8664,8 +8666,10 @@
         "delivery/a-channel-s-breaker-opens-once-five-of-its-deliveries-in-a-row-failed",
         "delivery/a-delivery-refused-for-want-of-a-recipient-is-no-failure-of-its-channel-s-breaker",
         "delivery/a-half-open-breaker-lets-one-delivery-through-while-its-probe-runs",
+        "delivery/a-probe-refused-as-final-leaves-the-breaker-half-open-for-the-next-delivery",
         "delivery/a-probe-that-fails-opens-the-breaker-again-for-another-cooldown",
         "delivery/a-probe-that-succeeds-closes-the-breaker-which-says-so",
+        "delivery/a-refusal-its-provider-declares-final-neither-opens-nor-resets-its-channel-s-breaker",
         "delivery/an-open-breaker-fails-a-delivery-at-once-without-sending-it",
         "delivery/an-open-breaker-lets-a-delivery-through-once-sixty-seconds-passed"
       ]
@@ -36202,6 +36206,12 @@
     },
     {
       "id": "RK-13.1-008",
+      "section": "13.1",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-13.1-013",
       "section": "13.1",
       "mapping": "unmapped",
       "links": []
