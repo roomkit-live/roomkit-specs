@@ -6970,7 +6970,8 @@
       "delivery/a-half-open-breaker-lets-one-delivery-through-while-its-probe-runs": "997f7db11d9b1c42338547e2cb4995edab0f3a8905b825db0435a846c4f7e8c9"
     },
     "RK-13.1-007": {
-      "delivery/a-channel-s-breaker-opens-once-five-of-its-deliveries-in-a-row-failed": "aaf52fcb651946f612d837644b1760ecdc0732ac05c5fcb21e37803bcac515c4"
+      "delivery/a-channel-s-breaker-opens-once-five-of-its-deliveries-in-a-row-failed": "aaf52fcb651946f612d837644b1760ecdc0732ac05c5fcb21e37803bcac515c4",
+      "delivery/a-refusal-its-provider-declares-final-neither-opens-nor-resets-its-channel-s-breaker": "aaf52fcb651946f612d837644b1760ecdc0732ac05c5fcb21e37803bcac515c4"
     },
     "RK-13.1-008": {
       "delivery/a-delivery-refused-for-want-of-a-recipient-is-no-failure-of-its-channel-s-breaker": "ce835b964c078fe617deb5a91816f5ce3732c77c25cdc0d776043c5b24f28592"
@@ -6982,6 +6983,7 @@
       "delivery/a-probe-that-succeeds-closes-the-breaker-which-says-so": "f066d09bad305f2b81844124356794ca02e13660911a2058b5f8281e97c49e71"
     },
     "RK-13.1-011": {
+      "delivery/a-probe-refused-as-final-leaves-the-breaker-half-open-for-the-next-delivery": "63841822affa7a27f6174137c466a724812f636c9d9064e958faf33349839ca2",
       "delivery/a-probe-that-fails-opens-the-breaker-again-for-another-cooldown": "63841822affa7a27f6174137c466a724812f636c9d9064e958faf33349839ca2"
     },
     "RK-13.1-012": {
