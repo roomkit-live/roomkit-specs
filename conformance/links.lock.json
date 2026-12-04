@@ -4976,6 +4976,9 @@
       "kit-close/a-set-ending-within-the-close-s-grace-moves-the-cursor-and-the-next-process-skips-nothing": "7758509bbacb256bdd31d696ed1a759652c3b757bf3cdd47c844a72b3d44f20b",
       "kit-close/a-set-the-close-cut-holds-the-cursor-until-the-next-process-skips-it": "7758509bbacb256bdd31d696ed1a759652c3b757bf3cdd47c844a72b3d44f20b"
     },
+    "RK-12.10.4-227": {
+      "locks/a-close-from-a-delivery-leaves-the-next-process-no-hole": "dbe962b00b613888bf8a7ccf606c945f7154f71e1c72766cc56c82de71bb8ace"
+    },
     "RK-12.10.5-003": {
       "conference/the-asker-can-cut-the-answer-to-their-question": "5242e89de77989850c45bffc231ba303bae655fc55edc90d5d523b4ec2464018"
     },
@@ -7289,6 +7292,9 @@
       "locks/the-side-effects-of-a-set-of-a-deleted-room-are-not-written": "e2e316ebd0c543d82c005b637e9a3b8484ca56b1b014a7c8d7765192c635d753",
       "locks/the-side-effects-of-a-set-of-a-deleted-room-stay-out-of-the-room-created-again": "e2e316ebd0c543d82c005b637e9a3b8484ca56b1b014a7c8d7765192c635d753",
       "locks/the-side-effects-of-an-injected-event-s-set-of-a-deleted-room-stay-out-of-the-room-created-again": "e2e316ebd0c543d82c005b637e9a3b8484ca56b1b014a7c8d7765192c635d753"
+    },
+    "RK-13.5-041": {
+      "locks/a-close-from-a-delivery-leaves-the-next-process-no-hole": "c3f26a906fa154b9b658e2d272ea11b760d6b7997db82b75e6017d05a780064e"
     },
     "RK-13.6-003": {
       "resilience/process-timeout-stores-nothing": "8b4e46343ac75349721de672803d0d49f367bf8254afbe4c17029b84f29c8108"

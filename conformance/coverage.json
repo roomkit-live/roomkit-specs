@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "46d3cccb49d1325b663f0de83c9a2cf3168ea5f4d6d9840833c9fdf9cae2668f",
-  "corpus_sha256": "78db14d160506e0a9e9a381d428076d68e98c6f138432566ce67f1dd2570438b",
+  "rfc_sha256": "c43729cc112f209b2477a892e9c7d9a5ccc6eca961d33d0da80b5da168169884",
+  "corpus_sha256": "dab941f6c75da939b6e4ceb751ef8a02b82d9037b7fce8bfaee0a0c05394f9a4",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
-  "scenario_count": 4725,
+  "scenario_count": 4726,
   "sections": [
     {
       "section": "0",
@@ -3167,6 +3167,7 @@
         "injection/an-injection-is-delivered",
         "kit-close/a-set-ending-within-the-close-s-grace-moves-the-cursor-and-the-next-process-skips-nothing",
         "kit-close/a-set-the-close-cut-holds-the-cursor-until-the-next-process-skips-it",
+        "locks/a-close-from-a-delivery-leaves-the-next-process-no-hole",
         "locks/a-cursor-hole-no-lane-runs-is-skipped-after-the-gap-timeout",
         "locks/an-agent-a-set-of-a-deleted-room-does-not-ask-leaves-no-record-in-the-room-created-again",
         "locks/answers-past-the-reentry-budget-of-a-set-of-a-deleted-room-leave-no-record-in-the-room-created-again",
@@ -8184,10 +8185,10 @@
       "section": "12.10.4",
       "title": "ConferenceChannel",
       "review": "normative",
-      "requirements": 211,
+      "requirements": 212,
       "mapping": {
         "mapped_partial": 3,
-        "unmapped": 208
+        "unmapped": 209
       },
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
@@ -8367,6 +8368,7 @@
         "kit-close/the-kit-s-own-stop-steps-run-side-by-side-within-the-grace",
         "kit-close/what-a-channel-s-close-starts-is-cut-at-once",
         "kit-close/work-a-source-s-health-check-starts-is-no-read-once-the-kit-closed",
+        "locks/a-close-from-a-delivery-leaves-the-next-process-no-hole",
         "locks/the-hooks-side-effects-of-a-set-of-a-deleted-room-the-close-drops-stay-out-of-the-room-created-again",
         "media/the-media-doors-called-without-an-organization-admit-to-an-organization-s-room",
         "orchestration/a-background-run-asked-for-once-the-kit-began-closing-does-not-start",
@@ -8767,10 +8769,10 @@
       "section": "13.5",
       "title": "Room-Level Locking",
       "review": "normative",
-      "requirements": 36,
+      "requirements": 37,
       "mapping": {
         "mapped_partial": 1,
-        "unmapped": 35
+        "unmapped": 36
       },
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
@@ -8817,6 +8819,7 @@
         "locks/a-call-refused-at-its-deadline-carries-its-attach-s-failed-release",
         "locks/a-call-refused-at-its-deadline-carries-its-lock-s-failed-release",
         "locks/a-challenged-message-carries-its-attach-s-failed-release",
+        "locks/a-close-from-a-delivery-leaves-the-next-process-no-hole",
         "locks/a-committed-call-carries-its-attach-s-failed-release",
         "locks/a-cursor-hole-no-lane-runs-is-skipped-after-the-gap-timeout",
         "locks/a-cursor-write-the-store-fails-leaves-the-set-as-it-ran-and-the-lane-goes-on",
@@ -34480,6 +34483,12 @@
       "links": []
     },
     {
+      "id": "RK-12.10.4-227",
+      "section": "12.10.4",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
       "id": "RK-12.10.4-078",
       "section": "12.10.4",
       "mapping": "unmapped",
@@ -36575,6 +36584,12 @@
     },
     {
       "id": "RK-13.5-030",
+      "section": "13.5",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-13.5-041",
       "section": "13.5",
       "mapping": "unmapped",
       "links": []
