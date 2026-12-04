@@ -1686,7 +1686,7 @@ and declares the descriptors in `session/new`.
 | Step | What it does |
 |---|---|
 | a call | Makes the call and waits for it; `expect` checks its outcome |
-| a call with `"background": true` and `as` | Starts the call and goes on once the call has run to its first wait: what the next step does or wakes comes after that part of the call |
+| a call with `"background": true` and `as` | Starts the call and goes on once the call has run to its first wait: what the next step does or wakes comes after that part of the call. With `after_gate`, a gate, the caller holds at it once the call returned, until a step opens it: a caller that goes on with work of its own past its call (§12.10.4), which its `await` waits for too |
 | `{"await": label}` | Waits for the background call; `expect` checks its outcome |
 | `{"cancel": label}` | Consumes the label and cancels the pending background call’s caller. Its implementation decides when the cancellation returns. Later steps can release work the call already started. |
 | `{"close_while_pending": label, "as": closing}` | Requires that the labelled background call is pending and starts the kit’s ordinary close in the background. Await `closing` for its outcome. |

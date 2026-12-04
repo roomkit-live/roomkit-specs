@@ -3710,9 +3710,19 @@
           "description": "Start the call and go on; an `await` step reads its outcome.",
           "type": "boolean"
         },
+        "after_gate": {
+          "description": "A background call's caller, once the call returned, holds at this gate until a step opens it: a caller that goes on with work of its own past its call (\u00a712.10.4). Its `await` waits for it too.",
+          "type": "string",
+          "minLength": 1
+        },
         "expect": {
           "$ref": "#/$defs/outcome"
         }
+      },
+      "dependentRequired": {
+        "after_gate": [
+          "background"
+        ]
       },
       "if": {
         "required": [
