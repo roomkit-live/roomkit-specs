@@ -22273,22 +22273,28 @@
       "transports/a-websocket-connection-the-kit-connects-and-disconnects-is-announced": "ad459a94c40b111848fd9384f280fe8a248912696f12a13fa7728ed8b1ba9362"
     },
     "RK-8.2-014": {
-      "sources/an-attached-source-is-announced-attached-then-connected-once-it-connects": "7863d4ded7cc024e7fef26c3c44ab5269a03a752848a5b023b6a4a2b6221b7c5"
+      "sources/a-source-that-connects-between-its-failures-is-never-given-up": "da9687ca15711689683926ce4bcd87ddb75d14f8093d8563512894c3d2585761",
+      "sources/an-attached-source-is-announced-attached-then-connected-once-it-connects": "da9687ca15711689683926ce4bcd87ddb75d14f8093d8563512894c3d2585761"
     },
     "RK-8.2-015": {
-      "sources/a-detached-source-is-announced-detached-and-disconnected": "723c86fe12860fa9a459e7bb0fd7f855948a947f9a798da440fd576fcbddafa2"
+      "sources/a-detached-source-is-announced-detached-and-disconnected": "fa47d458a4197edfe388b17eba8a76067278132f55cc34b5b68c1c678cb5e664",
+      "sources/a-source-that-connects-between-its-failures-is-never-given-up": "fa47d458a4197edfe388b17eba8a76067278132f55cc34b5b68c1c678cb5e664",
+      "sources/a-source-whose-start-returns-is-announced-disconnected-then-detached": "fa47d458a4197edfe388b17eba8a76067278132f55cc34b5b68c1c678cb5e664"
     },
     "RK-8.2-016": {
       "sources/an-attached-source-is-announced-attached-then-connected-once-it-connects": "ee2448277b67cb60c8d4418b42be03eca52bfc70da26e002615b1b580e6e50fe"
     },
     "RK-8.2-017": {
-      "sources/a-detached-source-is-announced-detached-and-disconnected": "c6c51026c1e46cc03685563139f1c566e088cbd5432152b2015e1abed6a2f260"
+      "sources/a-detached-source-is-announced-detached-and-disconnected": "e94ea98484d4fa30699aeeb3fe1872c5d73117d8bc56792f68fd67c03bc8ce7c",
+      "sources/a-source-whose-start-returns-is-announced-disconnected-then-detached": "e94ea98484d4fa30699aeeb3fe1872c5d73117d8bc56792f68fd67c03bc8ce7c"
     },
     "RK-8.2-018": {
-      "sources/a-source-whose-runs-fail-is-given-up-after-its-last-restart": "2a98d22a3aca93f762ef6c9d365079f08d485c367defead0c046debfb1e0918c"
+      "sources/a-source-that-connects-between-its-failures-is-never-given-up": "0940179f228e149cb4b4e04933f2c9920160b0b3fb118513f27c47923da652c5",
+      "sources/a-source-whose-runs-fail-is-given-up-after-its-last-restart": "0940179f228e149cb4b4e04933f2c9920160b0b3fb118513f27c47923da652c5"
     },
     "RK-8.2-019": {
-      "sources/a-source-whose-runs-fail-is-given-up-after-its-last-restart": "e22e5dedf3f3a7d35c5b218881fa6a98e44fa783dde68bb81c4bbe715f2335e6"
+      "sources/a-source-that-connects-between-its-failures-is-never-given-up": "5fc6a51b6e4b003e9a8e51ea8dcdce2faf4a692f3a9cd0e4038ba92d3d2ab219",
+      "sources/a-source-whose-runs-fail-is-given-up-after-its-last-restart": "5fc6a51b6e4b003e9a8e51ea8dcdce2faf4a692f3a9cd0e4038ba92d3d2ab219"
     },
     "RK-8.2-020": {
       "appendix-b/b1-customer-and-ai": "f1ce66b22c1900d0c7f0916c3bfb88ecef180b30a19afb50499502089c12a495",

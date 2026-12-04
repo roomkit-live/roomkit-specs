@@ -1670,7 +1670,7 @@
                 "minimum": 1
               },
               "max_restart_attempts": {
-                "description": "How many failed runs since its attach the source is given before the kit gives it up (source_exhausted), the first counted; no bound when absent.",
+                "description": "How many failed runs in a row the source is given before the kit gives it up (source_exhausted), the first counted, and counted from one again after a run that reported the source connected; no bound when absent.",
                 "type": "integer",
                 "minimum": 1
               },
@@ -16251,9 +16251,15 @@
       }
     },
     "source_start_reaction": {
-      "description": "A reaction of a scripted source's start (README, Setup, sources): it starts its spawn, holds at its gate, makes its actions, reports the source connected with connect, emits each message of emit in order, each awaited, then fails with fail, or reads until it is cut.",
+      "description": "A reaction of a scripted source's start (README, Setup, sources): it starts its spawn, holds at its gate, makes its actions, reports the source connected with connect, emits each message of emit in order, each awaited, then fails with fail, returns with end, or reads until it is cut.",
       "type": "object",
       "additionalProperties": false,
+      "not": {
+        "required": [
+          "fail",
+          "end"
+        ]
+      },
       "properties": {
         "when": {
           "type": "object"
@@ -16313,6 +16319,10 @@
         "fail": {
           "description": "The start then fails with this message: a failed run.",
           "type": "string"
+        },
+        "end": {
+          "description": "true: the start then returns on its own, the source's end (\u00a76.5), rather than read until it is cut.",
+          "const": true
         }
       }
     },

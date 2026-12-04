@@ -614,16 +614,18 @@ room callbacks of the setup are not compared.
   a channel of the setup, and attached to the kit for it after the rooms, with its
   `auto_restart` (default false), `restart_delay_ms` (the
   implementation's default when absent) and `max_restart_attempts`, the
-  implementation's: how many failed runs since its attach the source is
-  given before the kit gives it up, the first counted, each `source_error`
-  naming its run's `attempt` from 1 (no bound when absent); `start`, `stop` and
+  implementation's: how many failed runs in a row the source is given
+  before the kit gives it up, the first counted, each `source_error` naming
+  its run's `attempt` from 1, and from 1 again after a run that reported
+  the source connected (no bound when absent); `start`, `stop` and
   `healthcheck` hold the reactions of those methods (`gate`, `do`, `spawn`,
   `fail`): its start, once its reaction's actions ran, reports itself
   connected when the reaction has `connect: true`, as a source tells the
   kit its status, then emits each message of the reaction's `emit` in
   order (an InboundMessage, as `process_inbound`'s `message`) through the
   callback the kit handed its start, each awaited, then fails with the
-  reaction's `fail`, or reads until it is cut; each run of an
+  reaction's `fail`, returns with `end: true` (the source's end, §6.5), or
+  reads until it is cut; each run of an
   `auto_restart` source takes the next of its `start` reactions; its
   health check answers the source's health once its reaction ran. It records
   each call of its `stop` and `healthcheck`, and each of its `start` once

@@ -2327,6 +2327,9 @@ class SchemaTests(unittest.TestCase):
             ({"channel_id": "sms", "start": [{"connect": True, "emit": [
                 {"channel_id": "sms", "sender_id": "u1", "content": {"type": "text", "body": "hi"}}]}]}, True),
             ({"channel_id": "sms", "start": [{"connect": False}]}, False),
+            ({"channel_id": "sms", "start": [{"gate": "ends", "connect": True, "end": True}]}, True),
+            ({"channel_id": "sms", "start": [{"end": False}]}, False),
+            ({"channel_id": "sms", "start": [{"fail": "down", "end": True}]}, False),
             ({"channel_id": "sms", "start": [{"emit": []}]}, False),
             ({"channel_id": "sms", "start": [{"emit": [{"channel_id": "sms"}]}]}, False),
             ({"channel_id": "sms", "stop": [{"connect": True}]}, False),
