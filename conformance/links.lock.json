@@ -20789,6 +20789,10 @@
     "RK-6.5-005": {
       "sources/a-message-a-source-emits-goes-through-the-inbound-pipeline": "5fcf69b93713b0b1c3d75cb8eefc67f4ad1e3fea0377b3079497afd502d9225e"
     },
+    "RK-6.5-006": {
+      "sources/a-source-not-restarted-is-listed-in-error-once-its-run-failed": "635ace9910c304a26447c7565dc5423b925e12816efe54cf8a12c2d313b5ae83",
+      "sources/a-source-whose-run-fails-is-listed-in-error-until-its-next-run": "635ace9910c304a26447c7565dc5423b925e12816efe54cf8a12c2d313b5ae83"
+    },
     "RK-6.6-005": {
       "transcoding/a-composite-flattens-to-one-text": "cc8097d852b621c93252ac57876376a15f9719258e41bae857a3561b5fcd6c9e",
       "transcoding/a-file-a-media-channel-does-not-take-reaches-it-as-its-text": "cc8097d852b621c93252ac57876376a15f9719258e41bae857a3561b5fcd6c9e",
@@ -22278,6 +22282,7 @@
     },
     "RK-8.2-015": {
       "sources/a-detached-source-is-announced-detached-and-disconnected": "fa47d458a4197edfe388b17eba8a76067278132f55cc34b5b68c1c678cb5e664",
+      "sources/a-source-not-restarted-is-listed-in-error-once-its-run-failed": "fa47d458a4197edfe388b17eba8a76067278132f55cc34b5b68c1c678cb5e664",
       "sources/a-source-that-connects-between-its-failures-is-never-given-up": "fa47d458a4197edfe388b17eba8a76067278132f55cc34b5b68c1c678cb5e664",
       "sources/a-source-whose-start-returns-is-announced-disconnected-then-detached": "fa47d458a4197edfe388b17eba8a76067278132f55cc34b5b68c1c678cb5e664"
     },
@@ -22289,11 +22294,14 @@
       "sources/a-source-whose-start-returns-is-announced-disconnected-then-detached": "e94ea98484d4fa30699aeeb3fe1872c5d73117d8bc56792f68fd67c03bc8ce7c"
     },
     "RK-8.2-018": {
+      "sources/a-source-not-restarted-is-listed-in-error-once-its-run-failed": "0940179f228e149cb4b4e04933f2c9920160b0b3fb118513f27c47923da652c5",
       "sources/a-source-that-connects-between-its-failures-is-never-given-up": "0940179f228e149cb4b4e04933f2c9920160b0b3fb118513f27c47923da652c5",
+      "sources/a-source-whose-run-fails-is-listed-in-error-until-its-next-run": "0940179f228e149cb4b4e04933f2c9920160b0b3fb118513f27c47923da652c5",
       "sources/a-source-whose-runs-fail-is-given-up-after-its-last-restart": "0940179f228e149cb4b4e04933f2c9920160b0b3fb118513f27c47923da652c5"
     },
     "RK-8.2-019": {
       "sources/a-source-that-connects-between-its-failures-is-never-given-up": "5fc6a51b6e4b003e9a8e51ea8dcdce2faf4a692f3a9cd0e4038ba92d3d2ab219",
+      "sources/a-source-whose-run-fails-is-listed-in-error-until-its-next-run": "5fc6a51b6e4b003e9a8e51ea8dcdce2faf4a692f3a9cd0e4038ba92d3d2ab219",
       "sources/a-source-whose-runs-fail-is-given-up-after-its-last-restart": "5fc6a51b6e4b003e9a8e51ea8dcdce2faf4a692f3a9cd0e4038ba92d3d2ab219"
     },
     "RK-8.2-020": {

@@ -243,9 +243,9 @@
     },
     {
       "section": "6.5",
-      "sha256": "3c354995b2da2b58ad776db70408e2ff7c67b3e79f0d3f9ea72bf9849ef141b2",
+      "sha256": "143bf242b9137879cf9e38a89afed41aeea531f9f7c9851bb1245aa652e103fc",
       "classification": "normative",
-      "review": "Source inventory: Source Providers, split to one obligation per unit (RMK-1950): the SourceProvider interface with the paragraph that introduces it (RK-6.5-001, kept), the SourceStatus enumeration with the informative table of example sources folded in, a source's emit for each inbound message, and the framework's routing of emitted messages through the inbound pipeline. Every unit carries its level, must, where an implementation offers sources. Amended from Python by lot X2b (RMK-2233, probes of lot S0, HITL 3990944a): the SourceProvider interface names its identifier name, not id (RK-6.5-001)."
+      "review": "Source inventory: Source Providers, split to one obligation per unit (RMK-1950): the SourceProvider interface with the paragraph that introduces it (RK-6.5-001, kept), the SourceStatus enumeration with the informative table of example sources folded in, a source's emit for each inbound message, and the framework's routing of emitted messages through the inbound pipeline. Every unit carries its level, must, where an implementation offers sources. Amended from Python by lot X2b (RMK-2233, probes of lot S0, HITL 3990944a): the SourceProvider interface names its identifier name, not id (RK-6.5-001). Amended on Python, the reference (RMK-2474, HITL 8ad675c7): when start() fails for a source that reports its status, the framework sets it to ERROR, the failure's text as its error, until its next run reports its own, unless the last status the source reported during that run is ERROR (RK-6.5-006); roomkit-rs has no sources."
     },
     {
       "section": "6.6",

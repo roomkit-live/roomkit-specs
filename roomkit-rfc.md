@@ -4241,6 +4241,20 @@ each inbound message. <!-- /rfc --><!-- rfc: {"id": "RK-6.5-005", "kind": "behav
 inbound pipeline (Section 10.1).
 <!-- /rfc -->
 
+<!-- rfc: {"id": "RK-6.5-006", "kind": "behavior", "applies": "§6.5 Source providers, where an implementation offers them, for a source that reports its status to the framework: when its start() fails, the framework sets its status to ERROR, the failure's text as its error, until its next run reports its own, unless the last status the source reported during that run is ERROR. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+When `start()` fails for a source that reports its status to the
+framework, the framework MUST set the source's status to ERROR, the
+failure's text as its error, unless the last status the source reported
+during that run is ERROR, so that its status agrees with the
+`source_disconnected` and `source_error` announced (Section 8.2): through
+the wait before a restart, after a run that is not restarted, and once the
+source is given up, until its next run reports its own. A source whose
+last status reported during that run is ERROR keeps it, with its own
+error. This does not apply to a source that reports no status to the
+framework, which keeps the status it states, as it is announced neither
+connected nor disconnected (Section 8.2).
+<!-- /rfc -->
+
 ### 6.6 Content Transcoding
 
 <!-- rfc: {"id": "RK-6.6-005", "kind": "behavior", "applies": "§6.6 Content transcoding on broadcast: each target's media_types (Section 5.8) decides; a content of a category it names is delivered unchanged, one of a category it does not name is replaced by its text form per the table, and so is a file whose type or size the target does not take. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
