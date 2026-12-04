@@ -4478,7 +4478,10 @@
       "kit-close/the-kit-s-own-stop-steps-run-side-by-side-within-the-grace": "13a651a59000843e35814c2dd9f7391dd7cc9b4cfda3c369ef41e834edf639d6"
     },
     "RK-12.10.4-051": {
-      "delivery/a-call-in-its-hooks-as-the-kit-closes-is-stored-and-delivered-to-no-one": "3784b8a55aa42078203fef994e811848a1e6d2e2909cdc673a6d847b5280d2b6"
+      "delivery/a-call-in-its-hooks-as-the-kit-closes-is-stored-and-delivered-to-no-one": "3784b8a55aa42078203fef994e811848a1e6d2e2909cdc673a6d847b5280d2b6",
+      "kit-close/a-blocked-call-committed-as-the-close-starts-leaves-the-next-process-no-hole": "3784b8a55aa42078203fef994e811848a1e6d2e2909cdc673a6d847b5280d2b6",
+      "kit-close/a-blocked-call-whose-commit-runs-as-the-close-starts-leaves-the-next-process-no-hole": "3784b8a55aa42078203fef994e811848a1e6d2e2909cdc673a6d847b5280d2b6",
+      "kit-close/a-set-the-close-refused-its-lane-holds-the-cursor-until-the-next-process-skips-it": "3784b8a55aa42078203fef994e811848a1e6d2e2909cdc673a6d847b5280d2b6"
     },
     "RK-12.10.4-052": {
       "delivery/a-delivery-whose-turn-the-closing-owner-gave-up-counts-its-cleanup-done": "b233a9f0b482327a9c3887fa884280e0e45c34144213ef29cd379ad11695b861",
@@ -7250,7 +7253,9 @@
       "locks/a-lane-delivers-under-the-room-s-claim-not-its-lock": "1757fecde7717061a693f781dd1bb289062ebf72c56336ac338d5826657e2f4b"
     },
     "RK-13.5-032": {
-      "idempotency/a-record-behind-a-delivery-passes-the-lane-at-its-turn": "396eb2364a0163f940eb55a3102a5325c78c5b2c1a16ae7465bcd973d4794510"
+      "idempotency/a-record-behind-a-delivery-passes-the-lane-at-its-turn": "396eb2364a0163f940eb55a3102a5325c78c5b2c1a16ae7465bcd973d4794510",
+      "kit-close/a-blocked-call-committed-as-the-close-starts-leaves-the-next-process-no-hole": "396eb2364a0163f940eb55a3102a5325c78c5b2c1a16ae7465bcd973d4794510",
+      "kit-close/a-blocked-call-whose-commit-runs-as-the-close-starts-leaves-the-next-process-no-hole": "396eb2364a0163f940eb55a3102a5325c78c5b2c1a16ae7465bcd973d4794510"
     },
     "RK-13.5-033": {
       "locks/an-instruction-s-set-waits-for-the-index-another-process-committed-before-it": "5bd72c255310ffa1dba0a7adda49f3bd0f9af935f70038db35b6de76333b352e"
@@ -7261,6 +7266,7 @@
     "RK-13.5-035": {
       "kit-close/a-set-ending-within-the-close-s-grace-moves-the-cursor-and-the-next-process-skips-nothing": "902bcaae4941402e7e566e2334cd12f51f26e8dbb1789643645f35c084781379",
       "kit-close/a-set-the-close-cut-holds-the-cursor-until-the-next-process-skips-it": "902bcaae4941402e7e566e2334cd12f51f26e8dbb1789643645f35c084781379",
+      "kit-close/a-set-the-close-refused-its-lane-holds-the-cursor-until-the-next-process-skips-it": "902bcaae4941402e7e566e2334cd12f51f26e8dbb1789643645f35c084781379",
       "locks/a-close-from-a-delivery-leaves-the-next-process-no-hole": "902bcaae4941402e7e566e2334cd12f51f26e8dbb1789643645f35c084781379",
       "locks/a-cursor-hole-no-lane-runs-is-skipped-after-the-gap-timeout": "902bcaae4941402e7e566e2334cd12f51f26e8dbb1789643645f35c084781379"
     },
@@ -22511,6 +22517,7 @@
     "RK-8.2-026": {
       "kit-close/a-set-ending-within-the-close-s-grace-moves-the-cursor-and-the-next-process-skips-nothing": "39d34bbd4bff9f6325050f6bdcad3834ec63b6ec080946f688b4f995458dcb74",
       "kit-close/a-set-the-close-cut-holds-the-cursor-until-the-next-process-skips-it": "39d34bbd4bff9f6325050f6bdcad3834ec63b6ec080946f688b4f995458dcb74",
+      "kit-close/a-set-the-close-refused-its-lane-holds-the-cursor-until-the-next-process-skips-it": "39d34bbd4bff9f6325050f6bdcad3834ec63b6ec080946f688b4f995458dcb74",
       "locks/a-cursor-hole-no-lane-runs-is-skipped-after-the-gap-timeout": "39d34bbd4bff9f6325050f6bdcad3834ec63b6ec080946f688b4f995458dcb74"
     },
     "RK-8.2-027": {
