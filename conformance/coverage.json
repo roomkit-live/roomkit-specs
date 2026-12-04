@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "64c17b0926c006eda7b0f5d33b8d091a53b0b3837135a6e2e78f22c6ddfafe4e",
-  "corpus_sha256": "c681b11ad6672df0fa4b913fe2caf5eba1aa7a12cb9bf594b273e27ccb43144b",
+  "rfc_sha256": "ad914fbe927f381897094cd0bbc7fed1c302e0bf3b97b9a0876a538078cbd353",
+  "corpus_sha256": "2ec7a3a459b1fb5d5015e2b16a970c369c897254d62028fb80435360ae1a7ce5",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
-  "scenario_count": 4719,
+  "scenario_count": 4720,
   "sections": [
     {
       "section": "0",
@@ -800,6 +800,7 @@
         "ai-context/two-bounded-targets-use-smaller-values-and-and-flags-streaming",
         "ai-context/unlimited-targets-retain-first-target-formats-non-streaming",
         "ai-context/unlimited-targets-retain-first-target-formats-streaming",
+        "transcoding/a-caption-is-cut-to-the-smaller-of-its-limit-and-max-length",
         "transcoding/a-file-a-media-channel-does-not-take-reaches-it-as-its-text",
         "transcoding/a-media-channel-with-no-limit-takes-every-file-as-it-is",
         "transcoding/rich-text-reaches-a-text-channel-as-its-plain-text",
@@ -2560,9 +2561,9 @@
       "section": "6.6",
       "title": "Content Transcoding",
       "review": "normative",
-      "requirements": 37,
+      "requirements": 38,
       "mapping": {
-        "unmapped": 37
+        "unmapped": 38
       },
       "decided_gaps": {
         "step": 1
@@ -2581,6 +2582,7 @@
         "discussion/an-agent-named-in-a-file-name-is-not-addressed",
         "injection/a-system-content-is-stored-and-delivered-as-given",
         "memory/a-summary-reads-a-location-and-a-template-by-their-text-form",
+        "transcoding/a-caption-is-cut-to-the-smaller-of-its-limit-and-max-length",
         "transcoding/a-composite-a-channel-takes-in-part-keeps-its-parts-in-order",
         "transcoding/a-composite-flattens-to-one-text",
         "transcoding/a-file-a-media-channel-does-not-take-reaches-it-as-its-text",
@@ -18709,6 +18711,12 @@
     },
     {
       "id": "RK-6.6-041",
+      "section": "6.6",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-6.6-042",
       "section": "6.6",
       "mapping": "unmapped",
       "links": []
