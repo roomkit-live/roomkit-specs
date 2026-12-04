@@ -20334,14 +20334,14 @@
           "scenario": "acp/thinking-fresh-per-turn",
           "pointer": "/expect/thinking_events",
           "sha256": "974ff775365cca2d15bc66cd82cb8cb7b702c2a674b3e0cb6516169eec9498be",
-          "scenario_sha256": "532a5a1d6f9f8e4403816e466e8e0864376cc04ac1fc32a70a938ee144a5a1b6",
+          "scenario_sha256": "d2f54c3734b992fab3a9e2049b0fc2e858f9367755f68ce361744563521e58a5",
           "proves": "The exact lists separate each room's thought windows and close each opened window once on the tested completion path."
         },
         {
           "scenario": "acp/thinking-fresh-per-turn",
           "pointer": "/expect/hooks/response",
           "sha256": "0ac4ea8efbadea647f107e7fbd55b6a6411fdd9fd1fab5b075dadb0d4a7f95b0",
-          "scenario_sha256": "532a5a1d6f9f8e4403816e466e8e0864376cc04ac1fc32a70a938ee144a5a1b6",
+          "scenario_sha256": "d2f54c3734b992fab3a9e2049b0fc2e858f9367755f68ce361744563521e58a5",
           "proves": "The exact hook list proves which consumed prompt responses are reported, their room and asserted fields, or the absence of a completion after failure or abandonment."
         },
         {
@@ -20404,7 +20404,7 @@
           "scenario": "acp/thinking-fresh-per-turn",
           "pointer": "/expect/acp_wire",
           "sha256": "28d2f7c39816e3918a5e498259cb384919fbce6839a47b5a9b3100d730285c0c",
-          "scenario_sha256": "532a5a1d6f9f8e4403816e466e8e0864376cc04ac1fc32a70a938ee144a5a1b6",
+          "scenario_sha256": "d2f54c3734b992fab3a9e2049b0fc2e858f9367755f68ce361744563521e58a5",
           "proves": "The exact ordered RPC list proves the three prompts reuse session-1; RPC objects match the asserted fields only."
         },
         {
@@ -20444,7 +20444,7 @@
       "clause_sha256": "888039a37b0d78fb000f3da77772021ff3f0a32522de9352458a70ca01558e8e",
       "coverage": "partial",
       "tests": [],
-      "review": "Independent full review reads the Python source tests, shared scenarios, RFC and Rust port together. A baseline Rust run fails on the missing marker, report thought and ephemeral events. Review found the preview case did not enable publication; it now enables the actual option and asserts its 1000-character Unicode preview, full 1001-character marker/report and length. Python passes before Rust. Rust passes on one and four workers."
+      "review": "Independent full review reads the Python source tests, shared scenarios, RFC and Rust port together. A baseline Rust run fails on the missing marker, report thought and ephemeral events. Review found the preview case did not enable publication; it now enables the actual option and asserts its 1000-character Unicode preview, full 1001-character marker/report and length. Python passes before Rust. Rust passes on one and four workers. Re-read after acp/thinking-fresh-per-turn waited for the kit to go idle after each of its first two turns (RMK-2417), so that a turn's thought events reach the subscribers before the next turn's: the same lists."
     },
     {
       "id": "acp-thought-answer-scope",
