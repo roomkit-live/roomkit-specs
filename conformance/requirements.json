@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "rfc_sha256": "09851d68ca0644d58e629c282fb52f25f10bcb844680b6d4217e346e179e3fae",
+  "rfc_sha256": "7bd97525de2047ed56623ea22879cb083fbbb24f39c9f70573b2097505348a98",
   "sections": [
     {
       "section": "0",
@@ -330,7 +330,7 @@
       "section": "6.4",
       "title": "Intelligence Channels",
       "line": 2130,
-      "sha256": "e752d51cadf5a8d40a78d4b78b48ea139870ac08cb38a01ac658a17c77bd1bde",
+      "sha256": "92b81927bf803c926636d626c5f8530c6d5ac3f046cb61104ef8aa931c59fe28",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": []
     },
@@ -9973,12 +9973,12 @@
     {
       "id": "RK-6.4-547",
       "kind": "behavior",
-      "applies": "§6.4 ACP agent channel, item 7: a Room session whose setup that cancellation cut, opened for the turn, the first time or in a rebuild, is closed before the Room's next session: no session/new until the agent answered its session/close, a refusal included, or the connection ended, whatever cancellation reaches the turn meanwhile; an agent that does not announce session/close keeps it, and the next opening does not wait; the close has no time bound of its own. Enclosing capability conditions and §26 levels still apply.",
+      "applies": "§6.4 ACP agent channel, item 7: a Room session whose setup that cancellation cut, or the agent refused (RK-6.4-497), opened for the turn, the first time or in a rebuild, is closed before the Room's next session: no session/new until the agent answered its session/close, a refusal included, or the connection ended, whatever cancellation reaches the turn meanwhile; an agent that does not announce session/close keeps it, and the next opening does not wait; the close has no time bound of its own. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "6.4",
       "line": 4027,
-      "text": "A Room\n   session whose setup that cancellation cut, opened for the turn, the first\n   time or in a rebuild, MUST be closed before the Room's next session: the\n   channel MUST NOT ask for the next one (`session/new`) until the agent\n   answered the cut session's `session/close`, a refusal included, or the\n   agent's connection ended, whatever cancellation reaches the turn\n   meanwhile. Closing is optional in ACP: an agent that does not announce\n   `session/close` keeps the cut session until its connection ends, and the\n   next opening does not wait. The close has no time bound of its own: the\n   agent's answer ends it, and so does the end of the connection (the agent\n   exiting, the channel closing).",
-      "sha256": "410170f9b6498e5259515cd71c844badabc095fc0a1817f5aa7567086ae9c070"
+      "text": "A Room\n   session whose setup that cancellation cut, or the agent refused (ACP\n   session setup), opened for the turn, the first time or in a rebuild, MUST\n   be closed before the Room's next session: the channel MUST NOT ask for\n   the next one (`session/new`) until the agent answered that session's\n   `session/close`, a refusal included, or the agent's connection ended,\n   whatever cancellation reaches the turn meanwhile. Closing is optional in\n   ACP: an agent that does not announce `session/close` keeps that session\n   until its connection ends, and the next opening does not wait. The close\n   has no time bound of its own: the agent's answer ends it, and so does the\n   end of the connection (the agent exiting, the channel closing).",
+      "sha256": "5ee6367c46963a23ffe4198202ad565004401f5e165c2886eccecbda12d99c3c"
     },
     {
       "id": "RK-6.4-475",
