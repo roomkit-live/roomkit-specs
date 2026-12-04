@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "5ac62c9288abc7341fad0e6af88b6b3190bb5950da8f90763e1631e236f0cf52",
-  "corpus_sha256": "b2dde7a59f3c1403a0427d5e9dfe1e34ef7d8d597ba8759abd5c75ade270dca8",
+  "rfc_sha256": "218674ba4a8f89a7bb4c1150e4990cfd16754cf3d0266366c1c8241942c91132",
+  "corpus_sha256": "3ca21d814920a919e8336ba668b1f0af0a5e52026531f264c04e14a46f82eb04",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
-  "scenario_count": 4716,
+  "scenario_count": 4717,
   "sections": [
     {
       "section": "0",
@@ -4068,6 +4068,7 @@
         "mcp/a-tool-listed-with-an-output-schema-fails-a-result-that-breaks-it-or-carries-none",
         "mcp/an-is-error-result-is-a-failure-never-a-refusal-non-streaming",
         "mcp/an-is-error-result-is-a-failure-never-a-refusal-streaming",
+        "mcp/an-output-schema-cycle-of-references-fails-only-a-result-whose-check-goes-round-it",
         "mcp/an-output-schema-is-read-in-the-dialect-its-schema-names",
         "mcp/an-output-schema-reference-resolves-within-the-schema-and-the-held-meta-schemas",
         "mcp/an-output-schema-reference-to-a-document-not-held-fails-only-where-the-result-reaches-it",
@@ -11162,6 +11163,7 @@
         "mcp/an-announced-change-makes-a-fresh-listing-stale",
         "mcp/an-is-error-result-is-a-failure-never-a-refusal-non-streaming",
         "mcp/an-is-error-result-is-a-failure-never-a-refusal-streaming",
+        "mcp/an-output-schema-cycle-of-references-fails-only-a-result-whose-check-goes-round-it",
         "mcp/an-output-schema-is-read-in-the-dialect-its-schema-names",
         "mcp/an-output-schema-reference-resolves-within-the-schema-and-the-held-meta-schemas",
         "mcp/an-output-schema-reference-to-a-document-not-held-fails-only-where-the-result-reaches-it",
