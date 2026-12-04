@@ -1,16 +1,17 @@
 {
   "$schema": "../../scenario.schema.json",
   "id": "transcoding/a-long-system-notice-is-cut-with-a-marker",
-  "title": "A system notice past a target's max_length has its body cut to it as a text is, alone or as a composite's part, its code and data kept",
+  "title": "A system notice past a target's max_length has its body cut to it as a text is, counted in code points, alone or as a composite's part, its code and data kept",
   "rules": [
     "§6.6"
   ],
   "requirements": [
-    "RK-6.6-037",
+    "RK-6.6-032",
     "RK-6.6-033",
-    "RK-6.6-034"
+    "RK-6.6-034",
+    "RK-6.6-037"
   ],
-  "notes": "A system notice reaches every target unchanged (its row of the table), and a transport sends its body: the cut applies to that body as to a text's, with the marker from a limit of 4 code points and without it below. A composite holding a system notice is never flattened, since the notice is not a TextContent, so each of its parts is cut in its place. The timeline keeps what was sent, uncut.",
+  "notes": "A system notice reaches every target unchanged (its row of the table), and a transport sends its body: the cut applies to that body as to a text's, with the marker from a limit of 4 code points and without it below. A composite holding a system notice is never flattened, since the notice is not a TextContent, so each of its parts is cut in its place. The timeline keeps what was sent, uncut. The third notice opens with an emoji outside the Basic Multilingual Plane (four UTF-8 bytes, a UTF-16 surrogate pair) and holds accented letters: each counts as one code point, and no cut splits one.",
   "setup": {
     "channels": [
       {
@@ -98,6 +99,16 @@
           }
         ]
       }
+    },
+    {
+      "call": "send_event",
+      "room_id": "room-1",
+      "channel_id": "console",
+      "content": {
+        "type": "system",
+        "body": "🔧 Été: maintenance",
+        "code": "maintenance"
+      }
     }
   ],
   "expect": {
@@ -129,6 +140,13 @@
                 }
               ]
             }
+          },
+          {
+            "content": {
+              "type": "system",
+              "body": "🔧 Été...",
+              "code": "maintenance"
+            }
           }
         ],
         "tiny": [
@@ -156,6 +174,13 @@
                   "body": "Tha"
                 }
               ]
+            }
+          },
+          {
+            "content": {
+              "type": "system",
+              "body": "🔧 É",
+              "code": "maintenance"
             }
           }
         ]
@@ -187,6 +212,13 @@
                 "body": "Thanks"
               }
             ]
+          }
+        },
+        {
+          "content": {
+            "type": "system",
+            "body": "🔧 Été: maintenance",
+            "code": "maintenance"
           }
         }
       ]
