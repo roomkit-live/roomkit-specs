@@ -1531,6 +1531,10 @@ ChannelCapabilities
 ├── media_types: list<ChannelMediaType>     # What content categories are supported
 ├── max_length: int | null                  # Maximum text length, in Unicode code
 │                                           # points (null = unlimited, §6.6)
+├── caption_max_length: int | null          # Maximum caption length, in code
+│                                           # points: the smaller of it and
+│                                           # max_length applies to a caption
+│                                           # (null: max_length alone, §6.6)
 │
 │   # Text features:
 ├── supports_rich_text: bool
@@ -4326,6 +4330,19 @@ keeps its parts, or as a native edit's new content, MUST NOT be truncated:
 a template is checked against the model approved for it, which a cut would
 break.
 
+<!-- /rfc -->
+<!-- rfc: {"id": "RK-6.6-042", "kind": "behavior", "applies": "§6.6 Max length enforcement: a target that declares caption_max_length has the caption of a MediaContent delivered as such truncated to the smaller of caption_max_length and max_length, as a text is, alone, as a part of a composite that keeps its parts, or in a native edit's new content, whether or not it declares a max_length; every other text keeps max_length; a null caption_max_length leaves the caption to max_length. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+**Caption limit:** A platform may take less of a caption than of a text. A
+target that declares `caption_max_length` (Section 5.8) MUST have the
+caption of a MediaContent delivered as such truncated to the smaller of
+`caption_max_length` and `max_length`, as a text is (above), alone, as a
+part of a composite that keeps its parts, or in a native edit's new
+content, whether or not it declares a `max_length`; every other text keeps
+`max_length` alone. A null `caption_max_length` leaves the caption to
+`max_length`. With a `max_length` of 8 and a `caption_max_length` of 6, the
+caption "Thank you for calling" becomes "Tha..." and the text "Thank...";
+with a `caption_max_length` of 3 and no `max_length`, the caption becomes
+"Tha" and the text is not cut.
 <!-- /rfc -->
 <!-- rfc: {"id": "RK-6.6-036", "kind": "behavior", "applies": "§6.6: a custom transcoding strategy an integrator provides. Enclosing capability conditions and §26 levels still apply.", "level": "should"} -->
 Implementations SHOULD allow integrators to provide a custom transcoding strategy.
@@ -8339,8 +8356,8 @@ than being drained inside the trigger's lock tenure.
    │      └── Convert event content to target's supported media types
    │
    ├── b. ENFORCE MAX LENGTH
-   │      └── Truncate text if target.capabilities.max_length exceeded,
-   │          counted in Unicode code points (§6.6)
+   │      └── Truncate per §6.6 (max_length, caption_max_length), counted
+   │          in Unicode code points
    │
    ├── c. CALL on_event() (all readable channels, whatever their direction)
    │      ├── Intelligence channels: only those solicited (§19.3), and

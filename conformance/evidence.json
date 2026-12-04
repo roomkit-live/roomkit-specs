@@ -2757,7 +2757,7 @@
     {
       "id": "transport-direction-observation-and-delivery",
       "requirement": "RK-10.2-003",
-      "clause_sha256": "4397542c8db99841c98727bf9cdcce33f5564451aa80e27b88138cb861c0188e",
+      "clause_sha256": "a485596356b7a7b83efcd74f8bfde0db20580437d41ebf1180733dc353a8f95b",
       "scope": "The transport direction gate: both directions execute on_event, only an outbound-capable transport is delivered to.",
       "coverage": "partial",
       "review": "Read each scenario assertion and each named Python test against this exact clause. Lists assert cardinality and order; object fields assert only the named contract. Shared execution and specialized source evidence remain distinct.",
@@ -11291,7 +11291,7 @@
     {
       "id": "storage-delivery-targets",
       "requirement": "RK-10.2-003",
-      "clause_sha256": "4397542c8db99841c98727bf9cdcce33f5564451aa80e27b88138cb861c0188e",
+      "clause_sha256": "a485596356b7a7b83efcd74f8bfde0db20580437d41ebf1180733dc353a8f95b",
       "scope": "Recipient contracts, access, mute, visibility, side effects, target delivery, transcoding and retained outcomes at the broadcast boundary.",
       "coverage": "partial",
       "review": "Python source tests and parameterizations were reviewed first. Nine new scenarios and two strengthened scenarios passed on Python with memory, SQLite and PostgreSQL before their Rust comparison. Native tests retain provider adapters, exception classes, pure functions and ownership semantics. The SQLite runner uses an independent reader to observe durable records after the kit closes its own store. No production API or RFC behavior changed. This is a bounded core-storage and delivery proof, not certification of every provider, store or distributed runtime.",
@@ -25028,15 +25028,15 @@
         {
           "scenario": "ai-context/bounded-second-target-narrows-every-limit-and-flag-non-streaming",
           "pointer": "/expect/models/agent",
-          "sha256": "faae02673c7ec24c3a874898c0c3125c7fa8c668f4061dd9559ae1f84ddb0976",
-          "scenario_sha256": "65c2fb4e67865d1ed30c69525e5cefe26c66d87791b8b4b197dba1b5d0e0f5fc",
+          "sha256": "47a77db29325462c26c2e7e3937f19e1db82bbf82765d13968143682be5e0e49",
+          "scenario_sha256": "c1c90ba7d3c3dd9cf9ecb47a9d6717e67615bed94b6a39184e6991bcfefd5b9c",
           "proves": "Bounded second target narrows every limit and flag (non-streaming); observes room and target metadata at the provider or generation-hook boundary."
         },
         {
           "scenario": "ai-context/bounded-second-target-narrows-every-limit-and-flag-streaming",
           "pointer": "/expect/models/agent",
-          "sha256": "faae02673c7ec24c3a874898c0c3125c7fa8c668f4061dd9559ae1f84ddb0976",
-          "scenario_sha256": "c39ffcfd63882deaf4701aa7f53c81eb3cee9fbbb1a879161daaef049c028477",
+          "sha256": "47a77db29325462c26c2e7e3937f19e1db82bbf82765d13968143682be5e0e49",
+          "scenario_sha256": "ecb36eb8690846b3ebc560230d743ece70382c93c52f990c294435cfebd7702c",
           "proves": "Bounded second target narrows every limit and flag (streaming); observes room and target metadata at the provider or generation-hook boundary."
         },
         {

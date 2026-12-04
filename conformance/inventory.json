@@ -171,9 +171,9 @@
     },
     {
       "section": "5.8",
-      "sha256": "a20c9d4000dc997093ac7bd312b42d26515feda8830eb7d1abe4d8ae3aa60ac8",
+      "sha256": "3faf250f93e0f4e08bd46f8f302c9386ff09496bf3045af81f911895ec291cb6",
       "classification": "normative",
-      "review": "Source inventory: ChannelCapabilities, split to one obligation per unit (RMK-1782). The ChannelCapabilities block keeps its id. The ChannelMediaType table is one unit; what media_types decides, the two flags that take part in transcoding, the flags that do not, a channel's file limits and their defaults are split by sentence. Every unit carries its level."
+      "review": "Source inventory: ChannelCapabilities, split to one obligation per unit (RMK-1782). The ChannelCapabilities block keeps its id. The ChannelMediaType table is one unit; what media_types decides, the two flags that take part in transcoding, the flags that do not, a channel's file limits and their defaults are split by sentence. Every unit carries its level. Amended on Python, the reference, with roomkit-rs (RMK-2383, HITL d395b11d, option A): the ChannelCapabilities block gains caption_max_length, null by default, the caption limit RK-6.6-042 enforces."
     },
     {
       "section": "5.9",
@@ -249,9 +249,9 @@
     },
     {
       "section": "6.6",
-      "sha256": "0b42241384862b52ba57843b2b7ae8800c45c355272c76b737958bd624346c67",
+      "sha256": "3bd80eed7b4626462f14edcfa532a8a1a0048ec9cae57c8d776fe719f7fad4c1",
       "classification": "normative",
-      "review": "Source inventory: Content Transcoding, split to one obligation per unit (RMK-1950): the transcoding rule by the target's media types, and the text fallback; a unit per row of the default transcoding table (its header with the TextContent row), and a unit per sentence of the composite paragraph; a unit per sentence of the text form paragraph (the sentence on why every implementation writes the same text folded into the number rule), of native edits and deletes, and of readers outside a channel; a unit per sentence of max length enforcement; and the SHOULD of a custom transcoding strategy. Every unit carries its level, must, save RK-6.6-036, should. Amended by lot P6-S1a (RMK-2021): the example of RK-6.6-006 is a conference channel, which declares AUDIO alone, since a voice channel declares TEXT too. Amended on Python, the reference, with roomkit-rs (RMK-2241): a reader outside a channel reads a text, a rich text, a media's label and a composite's parts, and nothing of another content (a location, a template), a memory's summary aside, which reads every content of a message by its text form (RK-6.6-029, HITLs 6e11c213 and 84f5c1e6); RK-6.6-026 says a reader outside a channel takes the text form of the contents it reads. Amended on Python, the reference, with roomkit-rs (RMK-2375): RK-6.6-037, a SystemContent, delivered unchanged, has its body cut to max_length as a text is, alone or as a part of a composite that keeps its parts, its code and data kept, since a transport sends that body. Amended on Python, the reference, with roomkit-rs (RMK-2379, HITL 7d5452b1, option A): RK-6.6-038, a RichContent delivered as such has its body and plain_text each cut as a text is, with no regard for the body's markup, its format, buttons, cards and quick replies kept; RK-6.6-039, a MediaContent's caption is cut as a text is; RK-6.6-040, a native edit's new content is cut by the same rules; RK-6.6-041, a TemplateContent is never cut, alone, as a composite's part or as a native edit's new content."
+      "review": "Source inventory: Content Transcoding, split to one obligation per unit (RMK-1950): the transcoding rule by the target's media types, and the text fallback; a unit per row of the default transcoding table (its header with the TextContent row), and a unit per sentence of the composite paragraph; a unit per sentence of the text form paragraph (the sentence on why every implementation writes the same text folded into the number rule), of native edits and deletes, and of readers outside a channel; a unit per sentence of max length enforcement; and the SHOULD of a custom transcoding strategy. Every unit carries its level, must, save RK-6.6-036, should. Amended by lot P6-S1a (RMK-2021): the example of RK-6.6-006 is a conference channel, which declares AUDIO alone, since a voice channel declares TEXT too. Amended on Python, the reference, with roomkit-rs (RMK-2241): a reader outside a channel reads a text, a rich text, a media's label and a composite's parts, and nothing of another content (a location, a template), a memory's summary aside, which reads every content of a message by its text form (RK-6.6-029, HITLs 6e11c213 and 84f5c1e6); RK-6.6-026 says a reader outside a channel takes the text form of the contents it reads. Amended on Python, the reference, with roomkit-rs (RMK-2375): RK-6.6-037, a SystemContent, delivered unchanged, has its body cut to max_length as a text is, alone or as a part of a composite that keeps its parts, its code and data kept, since a transport sends that body. Amended on Python, the reference, with roomkit-rs (RMK-2379, HITL 7d5452b1, option A): RK-6.6-038, a RichContent delivered as such has its body and plain_text each cut as a text is, with no regard for the body's markup, its format, buttons, cards and quick replies kept; RK-6.6-039, a MediaContent's caption is cut as a text is; RK-6.6-040, a native edit's new content is cut by the same rules; RK-6.6-041, a TemplateContent is never cut, alone, as a composite's part or as a native edit's new content. Amended on Python, the reference, with roomkit-rs (RMK-2383, HITL d395b11d, option A): RK-6.6-042, a caption is cut to the smaller of caption_max_length and max_length, alone, as a composite's part or in a native edit's new content, max_length declared or not; every other text keeps max_length."
     },
     {
       "section": "6.7",
@@ -405,9 +405,9 @@
     },
     {
       "section": "10.2",
-      "sha256": "1643986d6f72e91cdf9ad4174fa6fc6b420a31bd1ad81a4378ff05849a77065a",
+      "sha256": "e1a4e623dacfd8d63c61c61fc2cb9ca29e128371558c0c5bc86f9c7db42e7b74",
       "classification": "normative",
-      "review": "Source inventory: Broadcast Pipeline, split to one obligation per unit where a sentence boundary allows (RMK-1777). Each unit keeps its conditions, exceptions and rationale. The step-by-step block and the BroadcastResult interface are fenced and stay whole (RK-10.2-003, RK-10.2-007), as does the one sentence saying what a delivery set reports (RK-10.2-005). Every unit carries its level."
+      "review": "Source inventory: Broadcast Pipeline, split to one obligation per unit where a sentence boundary allows (RMK-1777). Each unit keeps its conditions, exceptions and rationale. The step-by-step block and the BroadcastResult interface are fenced and stay whole (RK-10.2-003, RK-10.2-007), as does the one sentence saying what a delivery set reports (RK-10.2-005). Every unit carries its level. Amended with RMK-2383: RK-10.2-003 step b truncates per §6.6, max_length and caption_max_length."
     },
     {
       "section": "10.3",
