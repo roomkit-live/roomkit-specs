@@ -724,6 +724,7 @@ left, the call does what it does by default. A reaction:
 | `stop_after_rows` | In a `deliver_stream` reaction: the channel stops reading the stream once it was handed this many of its rows, a call's start or end |
 | `parsed` | In a `parse` reaction: a patch on the event the channel builds, what it reads off its own wire: its members replace the event's, those of its `source` the source's; its strings name what the run made (References) |
 | `result` | A hook's HookResult (§9.4). A modify's `event` is a patch on the payload: its members replace the payload's. Its injected events, tasks and observations are templates; event aliases in a room-event hook result resolve after its actions, before the result is returned |
+| `unchecked` | In a hook's reaction whose `result` is a modify: values set on the modify's `event` once it is built, past its model's check, as an integrator's assignment sets them, as a store call's `unchecked` does (Calls on the store) |
 | `invalid_result` | A deliberate unusable return on a SYNC `before_broadcast` hook: `{ "kind": "no_result" }` returns null; `{ "kind": "missing_payload", ... }` returns an unchecked MODIFY with no event, optionally carrying `tasks`, `observations`, and `injected_events` templates. On a SYNC `on_tool_call` hook, only `{ "kind": "missing_payload" }`, carrying nothing: an unchecked MODIFY with no tool-call event (§9.3); on a SYNC `after_tool_round` hook, the same, a MODIFY with no round (§6.4). Mutually exclusive with `result` and `fail`. A runner validates the fixture before invoking the hook; a malformed fixture is a runner failure, never a simulated hook exception |
 
 An invalid return exercises the hook chain, not the model constructor. A
@@ -2387,6 +2388,8 @@ the `created_at` of the room the store holds under its id, if any: the write
 updates that room, it creates none, and a room is its id and its `created_at`
 (§13.5). A runner runs the scenarios of `store/` and `idempotency/` on each
 store it ships that needs no server.
+
+A store call that writes an event (`store.add_event`, `store.add_event_auto_index`, `store.commit_event`, `store.update_event`, `store.write_change_target`) may also take `unchecked`: by the name of the record argument it applies to (`event`, `target`), values set on that record once it is built, past its model's check, as an integrator's assignment after construction sets them. Only `channel_data` members are named, `{"event": {"channel_data": {"thread_id": 5}}}`: a member set to a type it does not take, which no template can carry since its model refuses it when built. A Python runner assigns the attribute on the built `ChannelData`, a Rust runner inserts the key into its `extra_data`.
 
 | Call | Arguments | Result |
 |---|---|---|

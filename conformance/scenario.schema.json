@@ -3035,6 +3035,29 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "unchecked": {
+          "description": "Values set on a record once it is built, past its model's check, by the record's name (`event`, `target`): only `channel_data` members, as an integrator's assignment after construction sets them (README, \"Calls on the store\").",
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "event",
+              "target"
+            ]
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "channel_data"
+            ],
+            "properties": {
+              "channel_data": {
+                "type": "object",
+                "minProperties": 1
+              }
+            }
+          }
+        },
         "when": {
           "$ref": "#/$defs/condition"
         },
@@ -3847,6 +3870,29 @@
         "call"
       ],
       "properties": {
+        "unchecked": {
+          "description": "Values set on a record once it is built, past its model's check, by the record's name (`event`, `target`): only `channel_data` members, as an integrator's assignment after construction sets them (README, \"Calls on the store\").",
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "event",
+              "target"
+            ]
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "channel_data"
+            ],
+            "properties": {
+              "channel_data": {
+                "type": "object",
+                "minProperties": 1
+              }
+            }
+          }
+        },
         "call": {
           "enum": [
             "conference.open",
