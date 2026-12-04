@@ -147,9 +147,9 @@
     },
     {
       "section": "5.4",
-      "sha256": "8ba09a486d8d8b0e1060df1a92ce71abe18cdd53cab0398f73c2d06e321ba68d",
+      "sha256": "b11fd20849539f52f8b922bfbcdf2f79a902361806477d2c10734cf0763b2186",
       "classification": "normative",
-      "review": "Source inventory: Channel Data, split to one obligation per unit (RMK-1782): the MAY that lets a channel type define typed data, with its examples; the SHOULD to define it for each supported type; the MUST to preserve unknown data. Every unit carries its level."
+      "review": "Source inventory: Channel Data, split to one obligation per unit (RMK-1782): the MAY that lets a channel type define typed data, with its examples; the SHOULD to define it for each supported type; the MUST to preserve unknown data. Every unit carries its level. RMK-2476 adds two units: a store's refusal of an event whose typed member holds another type (RK-5.4-005), and a SYNC hook's result holding one failing as the hook's error (RK-5.4-006)."
     },
     {
       "section": "5.5",

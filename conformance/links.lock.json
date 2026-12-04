@@ -16913,6 +16913,12 @@
     "RK-5.4-004": {
       "inbound/channel-data-no-typed-structure-names-is-kept-as-a-map": "ea6d276ccbff40e2edc4b3d5affb3ffc6a7aa2df59bd28918293049ee970dddc"
     },
+    "RK-5.4-005": {
+      "store/a-member-holding-a-type-it-does-not-take-is-never-written": "cccd17996204c40a9bf04e61e7d5a7c86f1a33e80653b1c348eb9c03a46ba552"
+    },
+    "RK-5.4-006": {
+      "hooks/a-hook-result-holding-a-member-of-another-type-fails-the-hook": "2708781fca9a3430ea6e5f26c88b2d424d5dd8e596816182ae0d731f7218d6c7"
+    },
     "RK-5.5-001": {
       "members/a-participant-record-is-read-back-whole": "bdcd3015ee29a44509578a0a399a825a810c9b2621371c018cc92d1fe27566d9"
     },

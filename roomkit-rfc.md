@@ -1082,6 +1082,22 @@ AIChannelData
 Implementations SHOULD define typed ChannelData for each supported channel type.<!-- /rfc --><!-- rfc: {"id": "RK-5.4-004", "kind": "behavior", "applies": "§5.4 Channel Data: channel data no typed structure names. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 Unknown channel data MUST be preserved in a generic map structure.
 <!-- /rfc -->
+<!-- rfc: {"id": "RK-5.4-005", "kind": "behavior", "applies": "§5.4 Channel Data: a store's write of an event whose typed channel data member holds a value of another type. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+Each store write of an event (§14.1: an add, an add at the next index, a
+commit and its change's target, an update, a change's target written alone)
+MUST refuse an event one of whose typed channel data members (`provider`,
+`external_id` and `thread_id`, each a string or null; `extra`, an object)
+holds a value of another type, which only a change made past its model's
+check can put there: an invalid argument, nothing written and no index taken.
+The refusal names the member, what it takes and the JSON type of the value,
+never the value.
+<!-- /rfc -->
+<!-- rfc: {"id": "RK-5.4-006", "kind": "behavior", "applies": "§5.4 Channel Data: a SYNC hook's result whose replacement or injected event holds a typed channel data member of another type. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+A SYNC hook's result whose replacement or injected event holds such a value
+MUST fail as the hook's error (§9.3), its refusal named as a store's is:
+nothing of the result applies, and a hook that fails open lets the event go
+on as it was.
+<!-- /rfc -->
 
 ### 5.5 Participant
 

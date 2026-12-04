@@ -6,6 +6,9 @@
     "§5.4",
     "§9.3"
   ],
+  "requirements": [
+    "RK-5.4-006"
+  ],
   "notes": "Python: tests/test_hook_fail_closed.py::TestInbound::test_a_result_holding_a_mistyped_member_is_the_hook_s_failure; roomkit-rs hooks::refused_content. The modify's thread id is set past the model's check (`unchecked`), as an assignment after construction sets it: the model would have refused it when built, raising in the hook. The hook_error names the member, what it takes and the JSON type it got, never the value.",
   "setup": {
     "channels": [

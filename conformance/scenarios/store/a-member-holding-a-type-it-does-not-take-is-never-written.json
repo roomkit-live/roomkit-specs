@@ -6,6 +6,9 @@
     "§5.4",
     "§14.3"
   ],
+  "requirements": [
+    "RK-5.4-005"
+  ],
   "notes": "Python: tests/test_store_binding_contract.py::test_a_member_holding_a_type_it_does_not_take_is_never_written; roomkit-rs testing::check_conversation_store (a channel data member its model refuses is never written). Each value is set past the model's check, as an assignment after construction sets it (`unchecked`): a template cannot carry it, since the model refuses it when built. The six writes are an add, an add at the next index, a commit, an update, a change's target written alone and a commit's target; after them the room holds the first event alone, unchanged, and its next index is 1.",
   "steps": [
     {
