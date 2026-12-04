@@ -4565,7 +4565,8 @@
       "kit-close/a-turn-s-cleanup-closing-the-kit-the-close-cut-joins-that-close": "bd1b99378bfe34eae8564d164700340193b431944a2ac9ada55633b4dbb03df9"
     },
     "RK-12.10.4-077": {
-      "delivery/a-close-from-a-delivery-s-send-drops-the-delivery-queued-behind-it": "ce0392e15432055da48fbf4b5799aefcd2fdfd118ca1fd61a3894fc3f78c5103"
+      "delivery/a-close-from-a-delivery-s-send-drops-the-delivery-queued-behind-it": "ce0392e15432055da48fbf4b5799aefcd2fdfd118ca1fd61a3894fc3f78c5103",
+      "locks/a-close-from-a-delivery-leaves-the-next-process-no-hole": "ce0392e15432055da48fbf4b5799aefcd2fdfd118ca1fd61a3894fc3f78c5103"
     },
     "RK-12.10.4-078": {
       "delivery/a-delivery-the-closing-observer-placed-held-behind-another-process-s-set-is-dropped": "ad0becbedd4f73e63599b5ee1127722d07353821efb91b4714bae4947fd7bacb"
@@ -7221,7 +7222,8 @@
       "delivery/a-greeting-keeps-its-cursor-behind-its-held-delivery": "c93382862786ac001979239a76b5c2da510a0be01b20ec4462436505bf6ba895",
       "delivery/a-streamed-segment-keeps-its-cursor-behind-delivery": "c93382862786ac001979239a76b5c2da510a0be01b20ec4462436505bf6ba895",
       "delivery/an-ai-cascade-has-advanced-its-cursor-when-the-call-returns": "c93382862786ac001979239a76b5c2da510a0be01b20ec4462436505bf6ba895",
-      "kit-close/a-set-ending-within-the-close-s-grace-moves-the-cursor-and-the-next-process-skips-nothing": "c93382862786ac001979239a76b5c2da510a0be01b20ec4462436505bf6ba895"
+      "kit-close/a-set-ending-within-the-close-s-grace-moves-the-cursor-and-the-next-process-skips-nothing": "c93382862786ac001979239a76b5c2da510a0be01b20ec4462436505bf6ba895",
+      "locks/a-close-from-a-delivery-leaves-the-next-process-no-hole": "c93382862786ac001979239a76b5c2da510a0be01b20ec4462436505bf6ba895"
     },
     "RK-13.5-029": {
       "locks/a-cursor-write-the-store-fails-leaves-the-set-as-it-ran-and-the-lane-goes-on": "fefc608312fe0e6353e462ed87b4d566d153a614cbbbab00ce370d8711e61ef0"
@@ -7244,6 +7246,7 @@
     "RK-13.5-035": {
       "kit-close/a-set-ending-within-the-close-s-grace-moves-the-cursor-and-the-next-process-skips-nothing": "902bcaae4941402e7e566e2334cd12f51f26e8dbb1789643645f35c084781379",
       "kit-close/a-set-the-close-cut-holds-the-cursor-until-the-next-process-skips-it": "902bcaae4941402e7e566e2334cd12f51f26e8dbb1789643645f35c084781379",
+      "locks/a-close-from-a-delivery-leaves-the-next-process-no-hole": "902bcaae4941402e7e566e2334cd12f51f26e8dbb1789643645f35c084781379",
       "locks/a-cursor-hole-no-lane-runs-is-skipped-after-the-gap-timeout": "902bcaae4941402e7e566e2334cd12f51f26e8dbb1789643645f35c084781379"
     },
     "RK-13.5-036": {
