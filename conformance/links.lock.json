@@ -20124,6 +20124,7 @@
       "acp/thinking-cancelled-prompt-closes-window": "808851c107ce6e264532a64c19586fa70c1c75c9e874d8ab9bfbaebcb95d30c7"
     },
     "RK-6.4-474": {
+      "acp/a-cancelled-standalone-turn-waits-for-its-cut-session-s-close": "5489a4ff517c0218211951feed31dad183f342ef12df9e29af1c8495b603a1b0",
       "acp/cancel-during-a-standalone-turn-s-close-leaves-the-close-alone": "5489a4ff517c0218211951feed31dad183f342ef12df9e29af1c8495b603a1b0",
       "acp/cancel-during-configuration": "5489a4ff517c0218211951feed31dad183f342ef12df9e29af1c8495b603a1b0",
       "acp/cancel-during-configuration-ends-the-turn-before-the-close-is-answered": "5489a4ff517c0218211951feed31dad183f342ef12df9e29af1c8495b603a1b0",
