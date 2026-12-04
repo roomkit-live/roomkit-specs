@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "e15202ea15ad15e9240d7cdaed81d065dee534668ee94846597676d1cc0255d0",
-  "corpus_sha256": "c60d5c277052c454c5ff2b421c73de186078fe50a5ee960081f9d10f67b88a4b",
+  "rfc_sha256": "dd6fea5ab55a8656d21b5d23e34d22d6980be82346f4a6a470d8c47f2fe31651",
+  "corpus_sha256": "1202fe6b73f4f443d17220f3451ddc9c7d6b56204b08807bea5b5fd123e58891",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
-  "scenario_count": 4733,
+  "scenario_count": 4734,
   "sections": [
     {
       "section": "0",
@@ -7001,6 +7001,7 @@
         "voice/say-and-play-cut-the-playback-under-way-and-a-response-cuts-a-play",
         "voice/speech-heard-while-an-answer-plays-opens-a-chain-of-its-own",
         "voice/speech-the-recognizer-starts-once-nothing-plays-is-nobody-s-echo",
+        "voice/stable-segments-form-one-turn-at-the-recognizer-s-speech-end",
         "voice/voice-filters-match-a-language-prefix-a-gender-and-a-name-or-description"
       ]
     },
