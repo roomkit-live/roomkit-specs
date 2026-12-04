@@ -20117,6 +20117,8 @@
       "acp/a-room-keeps-its-session-across-turns": "d4fa26e0bf4732e418327111b1fa3e5c0d4ead0816bad2f11364325b3aff9778"
     },
     "RK-6.4-473": {
+      "acp/a-channel-close-during-a-standalone-setup-ends-the-turn-at-once": "808851c107ce6e264532a64c19586fa70c1c75c9e874d8ab9bfbaebcb95d30c7",
+      "acp/a-channel-close-ends-a-cut-standalone-turn-s-wait-for-its-close": "808851c107ce6e264532a64c19586fa70c1c75c9e874d8ab9bfbaebcb95d30c7",
       "acp/a-turn-reaching-a-closed-channel-fails-as-the-channel-is-closed": "808851c107ce6e264532a64c19586fa70c1c75c9e874d8ab9bfbaebcb95d30c7",
       "acp/cancel-running-prompt-keeps-its-outcome": "808851c107ce6e264532a64c19586fa70c1c75c9e874d8ab9bfbaebcb95d30c7",
       "acp/mcp-close-during-callback": "808851c107ce6e264532a64c19586fa70c1c75c9e874d8ab9bfbaebcb95d30c7",
@@ -20125,6 +20127,8 @@
     },
     "RK-6.4-474": {
       "acp/a-cancelled-standalone-turn-waits-for-its-cut-session-s-close": "5489a4ff517c0218211951feed31dad183f342ef12df9e29af1c8495b603a1b0",
+      "acp/a-channel-close-during-a-standalone-setup-ends-the-turn-at-once": "5489a4ff517c0218211951feed31dad183f342ef12df9e29af1c8495b603a1b0",
+      "acp/a-channel-close-ends-a-cut-standalone-turn-s-wait-for-its-close": "5489a4ff517c0218211951feed31dad183f342ef12df9e29af1c8495b603a1b0",
       "acp/cancel-during-a-standalone-turn-s-close-leaves-the-close-alone": "5489a4ff517c0218211951feed31dad183f342ef12df9e29af1c8495b603a1b0",
       "acp/cancel-during-configuration": "5489a4ff517c0218211951feed31dad183f342ef12df9e29af1c8495b603a1b0",
       "acp/cancel-during-configuration-ends-the-turn-before-the-close-is-answered": "5489a4ff517c0218211951feed31dad183f342ef12df9e29af1c8495b603a1b0",
