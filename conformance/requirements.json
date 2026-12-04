@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "rfc_sha256": "dc5b7992d47ee6d6a3ccbd0d40fa0be725961d400e399e2461c63e6906e0579e",
+  "rfc_sha256": "c1521589f5b85dad13c3a085348af450076cd8aa64c1afa2f464fd2e2b1799c9",
   "sections": [
     {
       "section": "0",
@@ -322,7 +322,7 @@
       "section": "6.3",
       "title": "Transport Channels",
       "line": 2097,
-      "sha256": "80c9d2464b519c4d54630d25865f7a83477d11f9159767984d048712ae3b1a96",
+      "sha256": "7e83735fb0ac147ab98f75be47ad266b8b01c3ccd9ded7b5797fdd739c4feab6",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": []
     },
@@ -2113,7 +2113,7 @@
       "section": "A.3",
       "title": "WhatsApp Channel",
       "line": 25815,
-      "sha256": "7af40af17a283d8c2d7870c113720b9d594fbc8319612b4da1d5a70407c71cfc",
+      "sha256": "556ffcc723ef787f460acffc506c53986ec2c58ab9bd007f72a0fb988f301393",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": []
     },
@@ -2121,7 +2121,7 @@
       "section": "A.4",
       "title": "WhatsApp Personal Channel",
       "line": 25855,
-      "sha256": "d9a1012805462d2315e94ee8ea26d29c344b1690e7f8cefa967189aa10e41123",
+      "sha256": "8fce35c7db36991d274a6aff0326907fc04cda9fddce9e4caea618d98b3bc115",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": []
     },
@@ -2129,7 +2129,7 @@
       "section": "A.5",
       "title": "Messenger Channel",
       "line": 25911,
-      "sha256": "c81ca9a2e8752e51028cd38a8ea971e28e8ae6fea76d025c03a773061d2a18b7",
+      "sha256": "acf07cb9acc51aa65430811dfe18878775bc92771b6a4be2fc4b1ad9eb462f2f",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": []
     },
@@ -2137,7 +2137,7 @@
       "section": "A.6",
       "title": "Teams Channel",
       "line": 25949,
-      "sha256": "63c058cee6c3a8a5650dd08d62c74712cf1893c7340b213b7f5c8a4142ea54ee",
+      "sha256": "e7fa2b241fece47d2236a2de68684ba74266583b045600bbec34512925b2e6dc",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": []
     },
@@ -2201,7 +2201,7 @@
       "section": "A.13",
       "title": "Telegram Channel",
       "line": 26805,
-      "sha256": "7678442c159e49d67ec712ea3fcb6d2d766927fa8247f3cc88a3720e3ffb7bd1",
+      "sha256": "807be126ab0f520fc16f7e1573daa5d11f97d3a43e71337a8a88c90d8433020e",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": []
     },
@@ -5347,8 +5347,8 @@
       "level": "must",
       "section": "6.3",
       "line": 2101,
-      "text": "Common transport channels and their\nreference capabilities:\n\n| Channel | Media Types | Key Features |\n|---|---|---|\n| SMS | TEXT, MEDIA | Read receipts |\n| Email | TEXT, RICH, MEDIA | Threading, rich HTML |\n| WhatsApp | TEXT, RICH, MEDIA, LOCATION, TEMPLATE | Reactions, templates, buttons, edit, delete |\n| WhatsApp Personal | TEXT, RICH, MEDIA, AUDIO, VIDEO, LOCATION | Typing, reactions, audio/video, edit, delete |\n| Messenger | TEXT, RICH, MEDIA, TEMPLATE | Buttons, quick replies, delete |\n| Teams | TEXT, RICH | Threading, reactions, rich text, edit, delete |\n| RCS | TEXT, RICH, MEDIA | Buttons, cards, SMS fallback |\n| WebSocket | TEXT, RICH, MEDIA, AUDIO, VIDEO, LOCATION | All features, real-time, edit, delete |\n|",
-      "sha256": "a11d5f0ef75775e7a7b30caf2dec300fae860a74c8b6f5e3fcb284b83c6d69a8"
+      "text": "Common transport channels and their\nreference capabilities:\n\n| Channel | Media Types | Key Features |\n|---|---|---|\n| SMS | TEXT, MEDIA | Read receipts |\n| Email | TEXT, RICH, MEDIA | Threading, rich HTML |\n| WhatsApp | TEXT, RICH, MEDIA, LOCATION, TEMPLATE | Reactions, templates, buttons |\n| WhatsApp Personal | TEXT, RICH, MEDIA, AUDIO, VIDEO, LOCATION | Typing, reactions, audio/video |\n| Messenger | TEXT, RICH, MEDIA, TEMPLATE | Buttons, quick replies |\n| Teams | TEXT, RICH | Threading, reactions, rich text |\n| RCS | TEXT, RICH, MEDIA | Buttons, cards, SMS fallback |\n| WebSocket | TEXT, RICH, MEDIA, AUDIO, VIDEO, LOCATION | All features, real-time, edit, delete |\n|",
+      "sha256": "3e3c35bed45d3d505cfbcb968476e102246ca766b476469a27e3dc41b7dc9147"
     },
     {
       "id": "RK-6.3-004",
@@ -5367,8 +5367,8 @@
       "level": "must",
       "section": "6.3",
       "line": 2116,
-      "text": "Telegram | TEXT, RICH, MEDIA, AUDIO, VIDEO, LOCATION | Buttons, inline keyboards, edit, delete |\n|",
-      "sha256": "352689be1ab637b45e7c786e8027e39ec4cb019ab759e47368d89fa8e461ff6f"
+      "text": "Telegram | TEXT, RICH, MEDIA, AUDIO, VIDEO, LOCATION | Buttons, inline keyboards |\n|",
+      "sha256": "388b5eb89ff353df7a4fb7c51367b98c6949d5e73c4f31677f15ba88dda3c9a7"
     },
     {
       "id": "RK-6.3-006",
@@ -56810,12 +56810,12 @@
     {
       "id": "RK-A.3-003",
       "kind": "structural",
-      "applies": "§A.3 WhatsApp Channel, where an implementation offers one (Level 2, §26.3): its default capabilities: max_length the platform's limit (stated in the implementation's documentation), reactions, templates, buttons (at most 3), quick replies, read receipts, media, edit and delete supported. Enclosing capability conditions and §26 levels still apply.",
+      "applies": "§A.3 WhatsApp Channel, where an implementation offers one (Level 2, §26.3): its default capabilities: max_length the platform's limit (stated in the implementation's documentation), reactions, templates, buttons (at most 3), quick replies, read receipts and media supported, no edit and no delete. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.3",
       "line": 25826,
-      "text": "```\n├── capabilities:\n│   ├── max_length: int (the platform's limit, in the implementation's documentation)\n│   ├── supports_reactions: true\n│   ├── supports_templates: true\n│   ├── supports_buttons: true (max 3)\n│   ├── supports_quick_replies: true\n│   ├── supports_read_receipts: true\n│   ├── supports_media: true\n│   ├── supports_edit: true\n│   └── supports_delete: true\n```",
-      "sha256": "53432ff448a07cdae7d9885ba5c26953c7c3da8fe01309a1bd0f0ab98c873ad5"
+      "text": "```\n├── capabilities:\n│   ├── max_length: int (the platform's limit, in the implementation's documentation)\n│   ├── supports_reactions: true\n│   ├── supports_templates: true\n│   ├── supports_buttons: true (max 3)\n│   ├── supports_quick_replies: true\n│   ├── supports_read_receipts: true\n│   ├── supports_media: true\n│   ├── supports_edit: false\n│   └── supports_delete: false\n```",
+      "sha256": "a0f0ae9fa232557f48d4d01ef998b5af2cfa5fb405fa81ea48cd313d5a12b04e"
     },
     {
       "id": "RK-A.3-004",
@@ -56850,12 +56850,12 @@
     {
       "id": "RK-A.4-003",
       "kind": "structural",
-      "applies": "§A.4 WhatsApp Personal Channel, where an implementation offers one (Level 2, §26.3): its default capabilities: max_length the platform's limit (stated in the implementation's documentation), reactions, typing, read receipts, audio, video, media, edit and delete supported. Enclosing capability conditions and §26 levels still apply.",
+      "applies": "§A.4 WhatsApp Personal Channel, where an implementation offers one (Level 2, §26.3): its default capabilities: max_length the platform's limit (stated in the implementation's documentation), reactions, typing, read receipts, audio, video and media supported, no edit and no delete. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.4",
       "line": 25866,
-      "text": "```\n├── capabilities:\n│   ├── max_length: int (the platform's limit, in the implementation's documentation)\n│   ├── supports_reactions: true\n│   ├── supports_typing: true\n│   ├── supports_read_receipts: true\n│   ├── supports_audio: true\n│   ├── supports_video: true\n│   ├── supports_media: true\n│   ├── supports_edit: true\n│   └── supports_delete: true\n```",
-      "sha256": "075996661b440c2907b01aa911b320bd249c7ab51230cb9b204afdfe50f4d1f9"
+      "text": "```\n├── capabilities:\n│   ├── max_length: int (the platform's limit, in the implementation's documentation)\n│   ├── supports_reactions: true\n│   ├── supports_typing: true\n│   ├── supports_read_receipts: true\n│   ├── supports_audio: true\n│   ├── supports_video: true\n│   ├── supports_media: true\n│   ├── supports_edit: false\n│   └── supports_delete: false\n```",
+      "sha256": "54852a100c5a67251c5212ec7ad3b579832bb678e3161b1752ae948a3dccfcbc"
     },
     {
       "id": "RK-A.4-004",
@@ -56910,12 +56910,12 @@
     {
       "id": "RK-A.5-003",
       "kind": "structural",
-      "applies": "§A.5 Messenger Channel, where an implementation offers one (Level 2, §26.3): its default capabilities: max_length the platform's limit (stated in the implementation's documentation), buttons (at most 3), quick replies, read receipts, media and delete supported, no edit. Enclosing capability conditions and §26 levels still apply.",
+      "applies": "§A.5 Messenger Channel, where an implementation offers one (Level 2, §26.3): its default capabilities: max_length the platform's limit (stated in the implementation's documentation), buttons (at most 3), quick replies, read receipts and media supported, no edit and no delete. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.5",
       "line": 25922,
-      "text": "```\n├── capabilities:\n│   ├── max_length: int (the platform's limit, in the implementation's documentation)\n│   ├── supports_buttons: true (max 3)\n│   ├── supports_quick_replies: true\n│   ├── supports_read_receipts: true\n│   ├── supports_media: true\n│   ├── supports_edit: false\n│   └── supports_delete: true\n```",
-      "sha256": "27f66f4eb784d1bb772f021f1bfc784725be1067e2f5e73ea3062ced2b2264e4"
+      "text": "```\n├── capabilities:\n│   ├── max_length: int (the platform's limit, in the implementation's documentation)\n│   ├── supports_buttons: true (max 3)\n│   ├── supports_quick_replies: true\n│   ├── supports_read_receipts: true\n│   ├── supports_media: true\n│   ├── supports_edit: false\n│   └── supports_delete: false\n```",
+      "sha256": "632b151bbba9273a997a2b856b52068858b3ca7a37bc57bc3ab6d32f9d575799"
     },
     {
       "id": "RK-A.5-004",
@@ -56950,12 +56950,12 @@
     {
       "id": "RK-A.6-003",
       "kind": "structural",
-      "applies": "§A.6 Teams Channel, where an implementation offers one (Level 2, §26.3): its default capabilities: max_length the platform's limit (stated in the implementation's documentation), threading, reactions, read receipts, rich text, edit and delete supported. Enclosing capability conditions and §26 levels still apply.",
+      "applies": "§A.6 Teams Channel, where an implementation offers one (Level 2, §26.3): its default capabilities: max_length the platform's limit (stated in the implementation's documentation), threading, reactions, read receipts and rich text supported, no edit and no delete. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.6",
       "line": 25960,
-      "text": "```\n├── capabilities:\n│   ├── max_length: int (the platform's limit, in the implementation's documentation)\n│   ├── supports_threading: true\n│   ├── supports_reactions: true\n│   ├── supports_read_receipts: true\n│   ├── supports_rich_text: true\n│   ├── supports_edit: true\n│   └── supports_delete: true\n```",
-      "sha256": "24998ca7931025cf464cfef45f406b0bc0a9dc516946fef164d857fcf056b30f"
+      "text": "```\n├── capabilities:\n│   ├── max_length: int (the platform's limit, in the implementation's documentation)\n│   ├── supports_threading: true\n│   ├── supports_reactions: true\n│   ├── supports_read_receipts: true\n│   ├── supports_rich_text: true\n│   ├── supports_edit: false\n│   └── supports_delete: false\n```",
+      "sha256": "3f94afb7ab1d9684e908532c14e7c2f6c4ea1876a7698c8d0363de3997b34a66"
     },
     {
       "id": "RK-A.6-004",
@@ -58340,12 +58340,12 @@
     {
       "id": "RK-A.13-003",
       "kind": "structural",
-      "applies": "§A.13 Telegram Channel, where an implementation offers one (Level 2, §26.3): its default capabilities: max_length the platform's limit (stated in the implementation's documentation), rich text (the platform's own formatting, which the provider renders), buttons (inline keyboards), edit, delete and typing supported. Enclosing capability conditions and §26 levels still apply.",
+      "applies": "§A.13 Telegram Channel, where an implementation offers one (Level 2, §26.3): its default capabilities: max_length the platform's limit (stated in the implementation's documentation), rich text (the platform's own formatting, which the provider renders), buttons (inline keyboards) and typing supported, no edit and no delete. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "A.13",
       "line": 26816,
-      "text": "```\n├── capabilities:\n│   ├── max_length: int (the platform's limit, in the implementation's documentation)\n│   ├── supports_rich_text: true (the platform's own formatting, which the provider renders)\n│   ├── supports_buttons: true (inline keyboards)\n│   ├── supports_edit: true\n│   ├── supports_delete: true\n│   └── supports_typing: true\n```",
-      "sha256": "a0ab8d2f2120fdac2812243db9657b138f5a1f5ad65d2f930cf098c62e018b69"
+      "text": "```\n├── capabilities:\n│   ├── max_length: int (the platform's limit, in the implementation's documentation)\n│   ├── supports_rich_text: true (the platform's own formatting, which the provider renders)\n│   ├── supports_buttons: true (inline keyboards)\n│   ├── supports_typing: true\n│   ├── supports_edit: false\n│   └── supports_delete: false\n```",
+      "sha256": "042bf16f81d6f00ea615ef1569c82a152ecc4b6dbf732d0523b0353f6ac1011f"
     },
     {
       "id": "RK-A.13-004",

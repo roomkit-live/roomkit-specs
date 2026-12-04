@@ -17425,14 +17425,14 @@
       "hooks/a-channel-types-filter-naming-a-type-no-table-lists-runs-for-its-events": "8d7fcb32aac3f74674bcedb164908230c9d51a83080b4caf0ac2bd58555392cb"
     },
     "RK-6.3-003": {
-      "transports/a-platform-channel-declares-its-row-of-the-reference-capabilities": "a11d5f0ef75775e7a7b30caf2dec300fae860a74c8b6f5e3fcb284b83c6d69a8",
-      "transports/an-rcs-channel-hands-its-provider-its-fallback-setting": "a11d5f0ef75775e7a7b30caf2dec300fae860a74c8b6f5e3fcb284b83c6d69a8"
+      "transports/a-platform-channel-declares-its-row-of-the-reference-capabilities": "3e3c35bed45d3d505cfbcb968476e102246ca766b476469a27e3dc41b7dc9147",
+      "transports/an-rcs-channel-hands-its-provider-its-fallback-setting": "3e3c35bed45d3d505cfbcb968476e102246ca766b476469a27e3dc41b7dc9147"
     },
     "RK-6.3-004": {
       "voice/a-voice-and-a-realtime-channel-bind-as-transports-of-audio-and-text": "4b166cb4ac8e9126eb3a4b4f045abd45d26aebbed550d24520ff2f4e895b25fb"
     },
     "RK-6.3-005": {
-      "transports/a-platform-channel-declares-its-row-of-the-reference-capabilities": "352689be1ab637b45e7c786e8027e39ec4cb019ab759e47368d89fa8e461ff6f"
+      "transports/a-platform-channel-declares-its-row-of-the-reference-capabilities": "388b5eb89ff353df7a4fb7c51367b98c6949d5e73c4f31677f15ba88dda3c9a7"
     },
     "RK-6.3-006": {
       "video/a-video-an-audio-video-and-a-conference-channel-bind-as-transports-of-their-media": "3d7ee55a88f1737c04160e32ab259d9acf582e04640ce59ba5b1496690ad5efe"
@@ -25669,7 +25669,7 @@
       "transports/the-appendix-a-13-channel-declares-its-default-capabilities": "4ce088c39b0eb066e08776ece966c65a0e0ca8d3157f47baef2c0802af31075a"
     },
     "RK-A.13-003": {
-      "transports/the-appendix-a-13-channel-declares-its-default-capabilities": "a0ab8d2f2120fdac2812243db9657b138f5a1f5ad65d2f930cf098c62e018b69"
+      "transports/the-appendix-a-13-channel-declares-its-default-capabilities": "042bf16f81d6f00ea615ef1569c82a152ecc4b6dbf732d0523b0353f6ac1011f"
     },
     "RK-A.13-004": {
       "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient": "127eda9db56ec64ee3cc2308e198a8d878bf301038f5fb3087b4b25d00441b9a",
@@ -25857,7 +25857,7 @@
       "transports/a-platform-channel-declares-its-type-category-direction-and-media-types": "7acbe24324f2ca927e43b177aac3195049b592f8518b1cae5c0475bd30c04fe4"
     },
     "RK-A.3-003": {
-      "transports/a-platform-channel-declares-its-type-s-default-capabilities": "53432ff448a07cdae7d9885ba5c26953c7c3da8fe01309a1bd0f0ab98c873ad5"
+      "transports/a-platform-channel-declares-its-type-s-default-capabilities": "a0f0ae9fa232557f48d4d01ef998b5af2cfa5fb405fa81ea48cd313d5a12b04e"
     },
     "RK-A.3-004": {
       "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient": "afbe83688d080c1bd215599946cb1183cab15fa69250b1b4e928674e4e6cc485"
@@ -25869,7 +25869,7 @@
       "transports/a-platform-channel-declares-its-type-category-direction-and-media-types": "e737fb61c55b74ad3cb19d797a6ddabde87d8658e94407bfbbef4e4400bc31ac"
     },
     "RK-A.4-003": {
-      "transports/a-platform-channel-declares-its-type-s-default-capabilities": "075996661b440c2907b01aa911b320bd249c7ab51230cb9b204afdfe50f4d1f9"
+      "transports/a-platform-channel-declares-its-type-s-default-capabilities": "54852a100c5a67251c5212ec7ad3b579832bb678e3161b1752ae948a3dccfcbc"
     },
     "RK-A.4-005": {
       "transports/the-appendix-a-4-channel-hands-its-provider-the-event-and-the-binding-s-recipient": "e18542b2ef83e0c97e72131ed4c8429790e2095b7981fa713b06ff08ce39982d"
@@ -25887,8 +25887,8 @@
       "transports/a-platform-channel-declares-its-type-category-direction-and-media-types": "5af5c6dfa5cd0d5d36028ee30171469e76b10932ceab2ba74c6c119702d3b253"
     },
     "RK-A.5-003": {
-      "transports/a-messenger-channel-declares-its-type-media-types-and-capabilities": "27f66f4eb784d1bb772f021f1bfc784725be1067e2f5e73ea3062ced2b2264e4",
-      "transports/a-platform-channel-declares-its-type-s-default-capabilities": "27f66f4eb784d1bb772f021f1bfc784725be1067e2f5e73ea3062ced2b2264e4"
+      "transports/a-messenger-channel-declares-its-type-media-types-and-capabilities": "632b151bbba9273a997a2b856b52068858b3ca7a37bc57bc3ab6d32f9d575799",
+      "transports/a-platform-channel-declares-its-type-s-default-capabilities": "632b151bbba9273a997a2b856b52068858b3ca7a37bc57bc3ab6d32f9d575799"
     },
     "RK-A.5-004": {
       "transports/a-messenger-channel-hands-its-provider-the-event-and-the-recipient": "5738d560414cf88868471534fe28014214005e3aefd6b5a457732afa3e29e27e",
@@ -25903,8 +25903,8 @@
       "transports/the-appendix-a-6-channel-declares-its-default-capabilities": "30cb5367c8dbb90399a5e1b7a83039777d3cd756054d1254451ab8f5ebcf5238"
     },
     "RK-A.6-003": {
-      "transports/a-platform-channel-declares-its-type-s-default-capabilities": "24998ca7931025cf464cfef45f406b0bc0a9dc516946fef164d857fcf056b30f",
-      "transports/the-appendix-a-6-channel-declares-its-default-capabilities": "24998ca7931025cf464cfef45f406b0bc0a9dc516946fef164d857fcf056b30f"
+      "transports/a-platform-channel-declares-its-type-s-default-capabilities": "3f94afb7ab1d9684e908532c14e7c2f6c4ea1876a7698c8d0363de3997b34a66",
+      "transports/the-appendix-a-6-channel-declares-its-default-capabilities": "3f94afb7ab1d9684e908532c14e7c2f6c4ea1876a7698c8d0363de3997b34a66"
     },
     "RK-A.6-004": {
       "transports/a-platform-channel-hands-its-provider-the-event-and-the-binding-s-recipient": "977532decafa408d2074c9f6f49ddcfc945fdba211dd119468dd23a4b171449e",

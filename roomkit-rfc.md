@@ -2105,15 +2105,15 @@ reference capabilities:
 |---|---|---|
 | SMS | TEXT, MEDIA | Read receipts |
 | Email | TEXT, RICH, MEDIA | Threading, rich HTML |
-| WhatsApp | TEXT, RICH, MEDIA, LOCATION, TEMPLATE | Reactions, templates, buttons, edit, delete |
-| WhatsApp Personal | TEXT, RICH, MEDIA, AUDIO, VIDEO, LOCATION | Typing, reactions, audio/video, edit, delete |
-| Messenger | TEXT, RICH, MEDIA, TEMPLATE | Buttons, quick replies, delete |
-| Teams | TEXT, RICH | Threading, reactions, rich text, edit, delete |
+| WhatsApp | TEXT, RICH, MEDIA, LOCATION, TEMPLATE | Reactions, templates, buttons |
+| WhatsApp Personal | TEXT, RICH, MEDIA, AUDIO, VIDEO, LOCATION | Typing, reactions, audio/video |
+| Messenger | TEXT, RICH, MEDIA, TEMPLATE | Buttons, quick replies |
+| Teams | TEXT, RICH | Threading, reactions, rich text |
 | RCS | TEXT, RICH, MEDIA | Buttons, cards, SMS fallback |
 | WebSocket | TEXT, RICH, MEDIA, AUDIO, VIDEO, LOCATION | All features, real-time, edit, delete |
 | <!-- /rfc --><!-- rfc: {"id": "RK-6.3-004", "kind": "structural", "applies": "§6.3 reference capabilities table, media rows (media features voice and realtime): Voice and Realtime Voice. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->Voice | AUDIO, TEXT | Streaming audio, STT/TTS |
 | Realtime Voice | AUDIO, TEXT | Speech-to-speech, tool calling |
-| <!-- /rfc --><!-- rfc: {"id": "RK-6.3-005", "kind": "structural", "applies": "§6.3 reference capabilities table, the Telegram row: the media types and key features an implementation's Telegram channel declares. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->Telegram | TEXT, RICH, MEDIA, AUDIO, VIDEO, LOCATION | Buttons, inline keyboards, edit, delete |
+| <!-- /rfc --><!-- rfc: {"id": "RK-6.3-005", "kind": "structural", "applies": "§6.3 reference capabilities table, the Telegram row: the media types and key features an implementation's Telegram channel declares. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->Telegram | TEXT, RICH, MEDIA, AUDIO, VIDEO, LOCATION | Buttons, inline keyboards |
 | <!-- /rfc --><!-- rfc: {"id": "RK-6.3-006", "kind": "structural", "applies": "§6.3 reference capabilities table, media rows (media features voice, realtime, video and conference): Audio/Video, Realtime Audio/Video, Video and Conference. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->Audio/Video | AUDIO, VIDEO, TEXT | Combined voice + video, STT/TTS + vision |
 | Realtime Audio/Video | AUDIO, VIDEO, TEXT | Speech-to-speech + video, tool calling |
 | Video | VIDEO | Video-only, vision provider integration |
@@ -25823,7 +25823,7 @@ WhatsAppChannel
 ├── media_types: [TEXT, RICH, MEDIA, LOCATION, TEMPLATE]
 ```
 <!-- /rfc -->
-<!-- rfc: {"id": "RK-A.3-003", "kind": "structural", "applies": "§A.3 WhatsApp Channel, where an implementation offers one (Level 2, §26.3): its default capabilities: max_length the platform's limit (stated in the implementation's documentation), reactions, templates, buttons (at most 3), quick replies, read receipts, media, edit and delete supported. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+<!-- rfc: {"id": "RK-A.3-003", "kind": "structural", "applies": "§A.3 WhatsApp Channel, where an implementation offers one (Level 2, §26.3): its default capabilities: max_length the platform's limit (stated in the implementation's documentation), reactions, templates, buttons (at most 3), quick replies, read receipts and media supported, no edit and no delete. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 ```
 ├── capabilities:
 │   ├── max_length: int (the platform's limit, in the implementation's documentation)
@@ -25833,8 +25833,8 @@ WhatsAppChannel
 │   ├── supports_quick_replies: true
 │   ├── supports_read_receipts: true
 │   ├── supports_media: true
-│   ├── supports_edit: true
-│   └── supports_delete: true
+│   ├── supports_edit: false
+│   └── supports_delete: false
 ```
 <!-- /rfc -->
 <!-- rfc: {"id": "RK-A.3-004", "kind": "structural", "applies": "§A.3 WhatsApp Channel, where an implementation offers one (Level 2, §26.3): the WhatsAppProvider interface: send(event, to), send_template(to, template_name, params?) and send_reaction(chat, sender, message_id, emoji), which returns nothing. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
@@ -25863,7 +25863,7 @@ WhatsAppPersonalChannel
 ├── media_types: [TEXT, RICH, MEDIA, AUDIO, VIDEO, LOCATION]
 ```
 <!-- /rfc -->
-<!-- rfc: {"id": "RK-A.4-003", "kind": "structural", "applies": "§A.4 WhatsApp Personal Channel, where an implementation offers one (Level 2, §26.3): its default capabilities: max_length the platform's limit (stated in the implementation's documentation), reactions, typing, read receipts, audio, video, media, edit and delete supported. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+<!-- rfc: {"id": "RK-A.4-003", "kind": "structural", "applies": "§A.4 WhatsApp Personal Channel, where an implementation offers one (Level 2, §26.3): its default capabilities: max_length the platform's limit (stated in the implementation's documentation), reactions, typing, read receipts, audio, video and media supported, no edit and no delete. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 ```
 ├── capabilities:
 │   ├── max_length: int (the platform's limit, in the implementation's documentation)
@@ -25873,8 +25873,8 @@ WhatsAppPersonalChannel
 │   ├── supports_audio: true
 │   ├── supports_video: true
 │   ├── supports_media: true
-│   ├── supports_edit: true
-│   └── supports_delete: true
+│   ├── supports_edit: false
+│   └── supports_delete: false
 ```
 <!-- /rfc -->
 <!-- rfc: {"id": "RK-A.4-004", "kind": "structural", "applies": "§A.4 WhatsApp Personal Channel, where an implementation offers one (Level 2, §26.3): its inbound source, a source provider (§6.5) holding a persistent connection to the platform's multidevice web protocol. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
@@ -25919,7 +25919,7 @@ MessengerChannel
 ├── media_types: [TEXT, RICH, MEDIA, TEMPLATE]
 ```
 <!-- /rfc -->
-<!-- rfc: {"id": "RK-A.5-003", "kind": "structural", "applies": "§A.5 Messenger Channel, where an implementation offers one (Level 2, §26.3): its default capabilities: max_length the platform's limit (stated in the implementation's documentation), buttons (at most 3), quick replies, read receipts, media and delete supported, no edit. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+<!-- rfc: {"id": "RK-A.5-003", "kind": "structural", "applies": "§A.5 Messenger Channel, where an implementation offers one (Level 2, §26.3): its default capabilities: max_length the platform's limit (stated in the implementation's documentation), buttons (at most 3), quick replies, read receipts and media supported, no edit and no delete. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 ```
 ├── capabilities:
 │   ├── max_length: int (the platform's limit, in the implementation's documentation)
@@ -25928,7 +25928,7 @@ MessengerChannel
 │   ├── supports_read_receipts: true
 │   ├── supports_media: true
 │   ├── supports_edit: false
-│   └── supports_delete: true
+│   └── supports_delete: false
 ```
 <!-- /rfc -->
 <!-- rfc: {"id": "RK-A.5-004", "kind": "structural", "applies": "§A.5 Messenger Channel, where an implementation offers one (Level 2, §26.3): the MessengerProvider interface: send(event, to); the webhook's parsing, parse_messenger_webhook(payload, channel_id) returning a list of InboundMessage, a function beside the interface, not one of its members. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
@@ -25957,7 +25957,7 @@ TeamsChannel
 ├── media_types: [TEXT, RICH]
 ```
 <!-- /rfc -->
-<!-- rfc: {"id": "RK-A.6-003", "kind": "structural", "applies": "§A.6 Teams Channel, where an implementation offers one (Level 2, §26.3): its default capabilities: max_length the platform's limit (stated in the implementation's documentation), threading, reactions, read receipts, rich text, edit and delete supported. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+<!-- rfc: {"id": "RK-A.6-003", "kind": "structural", "applies": "§A.6 Teams Channel, where an implementation offers one (Level 2, §26.3): its default capabilities: max_length the platform's limit (stated in the implementation's documentation), threading, reactions, read receipts and rich text supported, no edit and no delete. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 ```
 ├── capabilities:
 │   ├── max_length: int (the platform's limit, in the implementation's documentation)
@@ -25965,8 +25965,8 @@ TeamsChannel
 │   ├── supports_reactions: true
 │   ├── supports_read_receipts: true
 │   ├── supports_rich_text: true
-│   ├── supports_edit: true
-│   └── supports_delete: true
+│   ├── supports_edit: false
+│   └── supports_delete: false
 ```
 <!-- /rfc -->
 <!-- rfc: {"id": "RK-A.6-004", "kind": "structural", "applies": "§A.6 Teams Channel, where an implementation offers one (Level 2, §26.3): the TeamsProvider interface: send(event, to); the webhook's parsing, parse_teams_webhook(payload, channel_id) returning a list of InboundMessage, a function beside the interface, not one of its members. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
@@ -26813,15 +26813,15 @@ TelegramChannel
 ├── media_types: [TEXT, RICH, MEDIA, AUDIO, VIDEO, LOCATION]
 ```
 <!-- /rfc -->
-<!-- rfc: {"id": "RK-A.13-003", "kind": "structural", "applies": "§A.13 Telegram Channel, where an implementation offers one (Level 2, §26.3): its default capabilities: max_length the platform's limit (stated in the implementation's documentation), rich text (the platform's own formatting, which the provider renders), buttons (inline keyboards), edit, delete and typing supported. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+<!-- rfc: {"id": "RK-A.13-003", "kind": "structural", "applies": "§A.13 Telegram Channel, where an implementation offers one (Level 2, §26.3): its default capabilities: max_length the platform's limit (stated in the implementation's documentation), rich text (the platform's own formatting, which the provider renders), buttons (inline keyboards) and typing supported, no edit and no delete. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 ```
 ├── capabilities:
 │   ├── max_length: int (the platform's limit, in the implementation's documentation)
 │   ├── supports_rich_text: true (the platform's own formatting, which the provider renders)
 │   ├── supports_buttons: true (inline keyboards)
-│   ├── supports_edit: true
-│   ├── supports_delete: true
-│   └── supports_typing: true
+│   ├── supports_typing: true
+│   ├── supports_edit: false
+│   └── supports_delete: false
 ```
 <!-- /rfc -->
 <!-- rfc: {"id": "RK-A.13-004", "kind": "structural", "applies": "§A.13 Telegram Channel, where an implementation offers one (Level 2, §26.3): the TelegramBotProvider: its config, holding bot_token (a secret) and webhook_secret (a secret, or null), verify_signature(payload, signature) and send(event, to); the webhook's parsing, parse_telegram_webhook(payload, channel_id) returning a list of InboundMessage, a function beside the provider, not one of its members. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->

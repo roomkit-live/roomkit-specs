@@ -231,9 +231,9 @@
     },
     {
       "section": "6.3",
-      "sha256": "80c9d2464b519c4d54630d25865f7a83477d11f9159767984d048712ae3b1a96",
+      "sha256": "7e83735fb0ac147ab98f75be47ad266b8b01c3ccd9ded7b5797fdd739c4feab6",
       "classification": "normative",
-      "review": "Source inventory: Transport Channels, split to one obligation per unit (RMK-1950): deliver() for every transport channel (the sentence on what transport channels carry folded in); the reference capabilities table in row groups cut at its media rows (SMS to WebSocket; Voice and Realtime Voice; Telegram; Audio/Video to Conference; Webhook), the media rows their own units; and the max_length each channel declares. Every unit carries its level, must. Amended from Python by lot P6-S1a (RMK-2021): the Voice, Realtime Voice, Audio/Video and Realtime Audio/Video rows declare TEXT."
+      "review": "Source inventory: Transport Channels, split to one obligation per unit (RMK-1950): deliver() for every transport channel (the sentence on what transport channels carry folded in); the reference capabilities table in row groups cut at its media rows (SMS to WebSocket; Voice and Realtime Voice; Telegram; Audio/Video to Conference; Webhook), the media rows their own units; and the max_length each channel declares. Every unit carries its level, must. Amended from Python by lot P6-S1a (RMK-2021): the Voice, Realtime Voice, Audio/Video and Realtime Audio/Video rows declare TEXT. Amended from Python (RMK-2382, HITL f6122799): edit and delete leave the WhatsApp, WhatsApp Personal, Messenger, Teams and Telegram rows, their providers sending neither (RK-6.3-003, RK-6.3-005)."
     },
     {
       "section": "6.4",
@@ -1569,27 +1569,27 @@
     },
     {
       "section": "A.3",
-      "sha256": "7af40af17a283d8c2d7870c113720b9d594fbc8319612b4da1d5a70407c71cfc",
+      "sha256": "556ffcc723ef787f460acffc506c53986ec2c58ab9bd007f72a0fb988f301393",
       "classification": "normative",
-      "review": "Source inventory: WhatsApp Channel, split to one obligation per unit (RMK-1959) by closing and reopening the code block: the channel's type, category, direction and media types; its default capabilities; the WhatsAppProvider interface; the recipient key phone_number. All must where an implementation offers the channel. Every unit carries its level. Amended from Python by lot X2b (RMK-2233, probes of lot S0, HITL 3990944a): send_template(to, template_name, params?) and send_reaction(chat, sender, message_id, emoji), which returns nothing (RK-A.3-004)."
+      "review": "Source inventory: WhatsApp Channel, split to one obligation per unit (RMK-1959) by closing and reopening the code block: the channel's type, category, direction and media types; its default capabilities; the WhatsAppProvider interface; the recipient key phone_number. All must where an implementation offers the channel. Every unit carries its level. Amended from Python by lot X2b (RMK-2233, probes of lot S0, HITL 3990944a): send_template(to, template_name, params?) and send_reaction(chat, sender, message_id, emoji), which returns nothing (RK-A.3-004). Amended from Python (RMK-2382, HITL f6122799): no edit and no delete in its default capabilities, its provider sending neither (RK-A.3-003)."
     },
     {
       "section": "A.4",
-      "sha256": "d9a1012805462d2315e94ee8ea26d29c344b1690e7f8cefa967189aa10e41123",
+      "sha256": "8fce35c7db36991d274a6aff0326907fc04cda9fddce9e4caea618d98b3bc115",
       "classification": "normative",
-      "review": "Source inventory: WhatsApp Personal Channel, split to one obligation per unit (RMK-1959) by closing and reopening the code block: the channel's type, category, direction and media types; its default capabilities; its source provider; the WhatsAppPersonalProvider interface (audio and video sends are message content, not the media pipeline); the recipient key phone_number; the chat key group_jid. All must where an implementation offers the channel. Every unit carries its level. RK-A.4-005 amended on Python's interface (HITL 91cb4e72, RMK-2263): the provider implements the WhatsAppProvider interface of A.3, its send writing each content through its source's client by jid, its send_template refused."
+      "review": "Source inventory: WhatsApp Personal Channel, split to one obligation per unit (RMK-1959) by closing and reopening the code block: the channel's type, category, direction and media types; its default capabilities; its source provider; the WhatsAppPersonalProvider interface (audio and video sends are message content, not the media pipeline); the recipient key phone_number; the chat key group_jid. All must where an implementation offers the channel. Every unit carries its level. RK-A.4-005 amended on Python's interface (HITL 91cb4e72, RMK-2263): the provider implements the WhatsAppProvider interface of A.3, its send writing each content through its source's client by jid, its send_template refused. Amended from Python (RMK-2382, HITL f6122799): no edit and no delete in its default capabilities, its provider sending neither (RK-A.4-003)."
     },
     {
       "section": "A.5",
-      "sha256": "c81ca9a2e8752e51028cd38a8ea971e28e8ae6fea76d025c03a773061d2a18b7",
+      "sha256": "acf07cb9acc51aa65430811dfe18878775bc92771b6a4be2fc4b1ad9eb462f2f",
       "classification": "normative",
-      "review": "Source inventory: Messenger Channel, split to one obligation per unit (RMK-1959) by closing and reopening the code block: the channel's type, category, direction and media types; its default capabilities; the MessengerProvider interface; the recipient key facebook_user_id. All must where an implementation offers the channel. Every unit carries its level. Amended from Python by lot X2b (RMK-2233, probes of lot S0, HITL 3990944a): send(event, to), the webhook parsed by a function beside the interface (RK-A.5-004)."
+      "review": "Source inventory: Messenger Channel, split to one obligation per unit (RMK-1959) by closing and reopening the code block: the channel's type, category, direction and media types; its default capabilities; the MessengerProvider interface; the recipient key facebook_user_id. All must where an implementation offers the channel. Every unit carries its level. Amended from Python by lot X2b (RMK-2233, probes of lot S0, HITL 3990944a): send(event, to), the webhook parsed by a function beside the interface (RK-A.5-004). Amended from Python (RMK-2382, HITL f6122799): no delete either in its default capabilities, its provider sending none (RK-A.5-003)."
     },
     {
       "section": "A.6",
-      "sha256": "63c058cee6c3a8a5650dd08d62c74712cf1893c7340b213b7f5c8a4142ea54ee",
+      "sha256": "e7fa2b241fece47d2236a2de68684ba74266583b045600bbec34512925b2e6dc",
       "classification": "normative",
-      "review": "Source inventory: Teams Channel, split to one obligation per unit (RMK-1959) by closing and reopening the code block: the channel's type, category, direction and media types; its default capabilities; the TeamsProvider interface; the ConversationReferenceStore it requires; the recipient key teams_conversation_id; the chat key conversation_id. All must where an implementation offers the channel. Every unit carries its level. Amended from Python by lot X2b (RMK-2233, probes of lot S0, HITL 3990944a): send(event, to) and process_inbound, the webhook parsed by a function beside the interface (RK-A.6-004); the conversation references are the provider's to keep, and the channel takes no store (RK-A.6-005)."
+      "review": "Source inventory: Teams Channel, split to one obligation per unit (RMK-1959) by closing and reopening the code block: the channel's type, category, direction and media types; its default capabilities; the TeamsProvider interface; the ConversationReferenceStore it requires; the recipient key teams_conversation_id; the chat key conversation_id. All must where an implementation offers the channel. Every unit carries its level. Amended from Python by lot X2b (RMK-2233, probes of lot S0, HITL 3990944a): send(event, to) and process_inbound, the webhook parsed by a function beside the interface (RK-A.6-004); the conversation references are the provider's to keep, and the channel takes no store (RK-A.6-005). Amended from Python (RMK-2382, HITL f6122799): no edit and no delete in its default capabilities, its provider sending neither (RK-A.6-003)."
     },
     {
       "section": "A.7",
@@ -1635,9 +1635,9 @@
     },
     {
       "section": "A.13",
-      "sha256": "7678442c159e49d67ec712ea3fcb6d2d766927fa8247f3cc88a3720e3ffb7bd1",
+      "sha256": "807be126ab0f520fc16f7e1573daa5d11f97d3a43e71337a8a88c90d8433020e",
       "classification": "normative",
-      "review": "Source inventory: Telegram Channel, split to one obligation per unit (RMK-1959) by closing and reopening the code block: the channel's type, category, direction and media types; its default capabilities; the bot provider; the recipient key telegram_chat_id, written as a string; the chat key chat_id; delivery through the platform's bot API. All must where an implementation offers the channel. Every unit carries its level. Vendor cleanup (RMK-1991): delivery names the platform's bot API, not its methods. Amended from Python by lot X2b (RMK-2233, probes of lot S0, HITL 3990944a): the provider's config holds bot_token and webhook_secret, beside verify_signature(payload, signature) and send(event, to), and the webhook is parsed by a function beside the provider (RK-A.13-004). Amended from Python by lot X5 (RMK-2275, HITL ca5e5cd5): the default capabilities' rich text is the platform's own formatting, which the provider renders (RK-A.13-003)."
+      "review": "Source inventory: Telegram Channel, split to one obligation per unit (RMK-1959) by closing and reopening the code block: the channel's type, category, direction and media types; its default capabilities; the bot provider; the recipient key telegram_chat_id, written as a string; the chat key chat_id; delivery through the platform's bot API. All must where an implementation offers the channel. Every unit carries its level. Vendor cleanup (RMK-1991): delivery names the platform's bot API, not its methods. Amended from Python by lot X2b (RMK-2233, probes of lot S0, HITL 3990944a): the provider's config holds bot_token and webhook_secret, beside verify_signature(payload, signature) and send(event, to), and the webhook is parsed by a function beside the provider (RK-A.13-004). Amended from Python by lot X5 (RMK-2275, HITL ca5e5cd5): the default capabilities' rich text is the platform's own formatting, which the provider renders (RK-A.13-003). Amended from Python (RMK-2382, HITL f6122799): no edit and no delete in its default capabilities, its provider sending neither (RK-A.13-003)."
     },
     {
       "section": "A.14",
