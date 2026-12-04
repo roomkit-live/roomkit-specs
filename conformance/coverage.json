@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "5e0e982bf463d9574738ee4b25ac97474b89e276533f7ee2b0959f24b8023c25",
-  "corpus_sha256": "94211cd993cee4419b1f106dae4d1606e4e5fcccab232075aed0e72688f0c7b8",
+  "corpus_sha256": "ecd1e18637efa10e7c1b57b768ccea7ab28373e7f20b949b673bab24165000c3",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
-  "scenario_count": 4713,
+  "scenario_count": 4715,
   "sections": [
     {
       "section": "0",
@@ -6885,6 +6885,8 @@
         "streaming/stream-fails-mid-answer",
         "streaming/the-stream-goes-to-the-first-streaming-transport-bound",
         "streaming/what-a-target-s-outputs-leave-in-the-room",
+        "stt/a-batch-recognizer-hears-the-whole-stream-before-reporting-its-language",
+        "stt/an-empty-stream-yields-one-final-without-inventing-a-language",
         "tasks/a-delegated-agent-s-failed-stream-fails-its-task-once-every-stream-is-kept",
         "tasks/a-delegated-stream-failing-after-a-tool-round-is-reported-once",
         "tasks/a-delegated-turn-failing-after-a-tool-round-keeps-its-end",
