@@ -5435,6 +5435,10 @@
     "RK-12.2-058": {
       "voice/no-language-reaches-a-recognizer-that-cannot-take-one": "19403f6a9ebe73e46c5eb9972c3382c3e665ed83d7dda22ceff6c89cc77cc693"
     },
+    "RK-12.2-059": {
+      "stt/a-batch-recognizer-hears-the-whole-stream-before-reporting-its-language": "f9c32c708c771720ded5128cd483c31fc294cb901a755d65efe35abac2f90767",
+      "stt/an-empty-stream-yields-one-final-without-inventing-a-language": "f9c32c708c771720ded5128cd483c31fc294cb901a755d65efe35abac2f90767"
+    },
     "RK-12.2-060": {
       "voice/a-session-s-stt-language-applies-from-its-next-stream": "ca53af8650112cf1acf6750c992845e1bf4511779e19929de5e3b90f0f33b6c7"
     },

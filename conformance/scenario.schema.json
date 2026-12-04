@@ -54,6 +54,7 @@
           "source_provider",
           "call_recovery",
           "capture_source",
+          "stt_provider",
           "classifier_dispatch",
           "serving_arguments",
           "frontmatter_lines",
@@ -362,6 +363,15 @@
       "then": {
         "required": ["requires_features"],
         "properties": {"requires_features": {"contains": {"const": "websocket_channel"}}}
+      }
+    },
+    {
+      "if": {"properties": {"steps": {"contains": {
+        "required": ["call"], "properties": {"call": {"const": "stt.stream_to_batch"}}
+      }}}},
+      "then": {
+        "required": ["requires_features"],
+        "properties": {"requires_features": {"contains": {"const": "stt_provider"}}}
       }
     }
   ],
@@ -3865,6 +3875,7 @@
             "voice.dtmf_received",
             "voice.set_stt_language",
             "voice.flush_stt",
+            "stt.stream_to_batch",
             "voice.add_backend",
             "voice.connect",
             "voice.client_disconnected",
@@ -8175,6 +8186,31 @@
                   "type": "string"
                 },
                 "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {"properties": {"call": {"const": "stt.stream_to_batch"}}},
+          "then": {
+            "description": "Read a finite audio stream through the default streaming interface of a batch-only recognizer. Inspect the batch call and the results the stream yields.",
+            "required": ["chunks", "reply"],
+            "propertyNames": {"enum": ["call", "chunks", "reply", "language", "as", "expect"]},
+            "properties": {
+              "chunks": {"type": "array", "items": {
+                "type": "object", "required": ["pcm_hex", "sample_rate"], "additionalProperties": false,
+                "properties": {
+                  "pcm_hex": {"type": "string", "pattern": "^(?:[0-9a-f]{4})*$"},
+                  "sample_rate": {"type": "integer", "minimum": 1, "maximum": 192000}
+                }
+              }},
+              "language": {"type": ["string", "null"]},
+              "reply": {
+                "type": "object", "required": ["text"], "additionalProperties": false,
+                "properties": {
+                  "text": {"type": "string"}, "confidence": {"type": ["number", "null"]},
+                  "language": {"type": ["string", "null"]}
+                }
               }
             }
           }

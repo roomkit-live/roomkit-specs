@@ -1,0 +1,45 @@
+{
+  "$schema": "../../scenario.schema.json",
+  "id": "stt/an-empty-stream-yields-one-final-without-inventing-a-language",
+  "title": "An empty stream reaches the batch recognizer at 16 kHz and yields one final without a reported language",
+  "rules": [
+    "§12.2"
+  ],
+  "requirements": [
+    "RK-12.2-059"
+  ],
+  "requires_features": [
+    "stt_provider"
+  ],
+  "setup": {},
+  "steps": [
+    {
+      "call": "stt.stream_to_batch",
+      "language": "fr",
+      "chunks": [],
+      "reply": {
+        "text": ""
+      },
+      "expect": {
+        "result": {
+          "calls": [
+            {
+              "pcm_hex": "",
+              "sample_rate": 16000,
+              "language": "fr"
+            }
+          ],
+          "results": [
+            {
+              "text": "",
+              "is_final": true,
+              "confidence": null,
+              "language": null
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "expect": {}
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "../../scenario.schema.json",
+  "id": "stt/a-batch-recognizer-hears-the-whole-stream-before-reporting-its-language",
+  "title": "A batch recognizer hears each chunk in order and reports the language it heard",
+  "rules": [
+    "§12.2"
+  ],
+  "requirements": [
+    "RK-12.2-059"
+  ],
+  "requires_features": [
+    "stt_provider"
+  ],
+  "setup": {},
+  "steps": [
+    {
+      "call": "stt.stream_to_batch",
+      "language": "fr-CA",
+      "chunks": [
+        {
+          "pcm_hex": "0100",
+          "sample_rate": 24000
+        },
+        {
+          "pcm_hex": "02000300",
+          "sample_rate": 24000
+        }
+      ],
+      "reply": {
+        "text": "Good morning",
+        "language": "en",
+        "confidence": 0.875
+      },
+      "expect": {
+        "result": {
+          "calls": [
+            {
+              "pcm_hex": "010002000300",
+              "sample_rate": 24000,
+              "language": "fr-CA"
+            }
+          ],
+          "results": [
+            {
+              "text": "Good morning",
+              "is_final": true,
+              "confidence": 0.875,
+              "language": "en"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "expect": {}
+}
