@@ -20723,6 +20723,8 @@
       "acp/cancel-during-configuration-ends-the-turn-before-the-close-is-answered": "5ee6367c46963a23ffe4198202ad565004401f5e165c2886eccecbda12d99c3c",
       "acp/cancel-during-rebuild-configuration": "5ee6367c46963a23ffe4198202ad565004401f5e165c2886eccecbda12d99c3c",
       "acp/cancel-during-rebuild-configuration-ends-the-turn-before-the-close-is-answered": "5ee6367c46963a23ffe4198202ad565004401f5e165c2886eccecbda12d99c3c",
+      "acp/close-session-returns-while-a-cut-setup-s-close-is-held": "5ee6367c46963a23ffe4198202ad565004401f5e165c2886eccecbda12d99c3c",
+      "acp/close-session-returns-while-a-refused-setup-s-close-is-held": "5ee6367c46963a23ffe4198202ad565004401f5e165c2886eccecbda12d99c3c",
       "acp/session-reconnect-refusal-never-prompts-and-can-be-replaced": "5ee6367c46963a23ffe4198202ad565004401f5e165c2886eccecbda12d99c3c",
       "acp/steer-during-configuration": "5ee6367c46963a23ffe4198202ad565004401f5e165c2886eccecbda12d99c3c",
       "acp/steer-during-rebuild-configuration": "5ee6367c46963a23ffe4198202ad565004401f5e165c2886eccecbda12d99c3c"
