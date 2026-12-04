@@ -6,9 +6,12 @@
     "§6.4"
   ],
   "requirements": [
-    "RK-6.4-547"
+    "RK-6.4-547",
+    "RK-6.4-548",
+    "RK-6.4-549",
+    "RK-6.4-550"
   ],
-  "notes": "Python: ACPChannel.close_session takes the Room's turn and opening locks, which the release of a refused session does not hold: the release runs in a task of its own that the refused turn and the Room's next opening wait for (_releases). The agent refuses the session's setup and holds its session/close; a cancel ends the turn's wait, and close_session returns false, the Room having no session, before the close is answered; the next turn opens the next session once it is. Actual public calls and wire ordering; no runner mutation of channel state. That the channel's close ends a held release has no wire of its own: roomkit-rs tests it (RMK-2472).",
+  "notes": "Python: ACPChannel.close_session takes the Room's turn and opening locks, which the release of a refused session does not hold: the release runs in a task of its own that the refused turn and the Room's next opening wait for (_releases). The agent refuses the session's setup and holds its session/close, which the turn waits for (RK-6.4-550); a cancel ends that wait (RK-6.4-548), and close_session returns false, the Room having no session, before the close is answered (RK-6.4-549); the next turn opens the next session once it is. Actual public calls and wire ordering; no runner mutation of channel state. That the channel's close ends a held release has no wire of its own: roomkit-rs tests it (RMK-2472).",
   "setup": {
     "channels": [
       {

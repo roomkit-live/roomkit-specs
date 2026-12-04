@@ -10,9 +10,10 @@
     "RK-6.4-477",
     "RK-6.4-481",
     "RK-6.4-482",
-    "RK-6.4-547"
+    "RK-6.4-547",
+    "RK-6.4-548"
   ],
-  "notes": "Python: tests/test_channels/test_acp_session_setup.py::TestACancelReachesATurnWhileItsSessionOpens::test_the_cut_turn_ends_at_once_and_the_next_session_waits_for_its_close[first]. roomkit-rs: roomkit-acp channel::tests::cancellation::a_session_whose_setup_was_cut_is_closed_before_the_room_opens_another. The agent holds the cut session's session/close while the cancelled turn is awaited: the turn ends without waiting for the close, and the Room's next session is asked for only once the close is answered (RMK-2483). Actual public cancel and wire ordering; no runner mutation of channel state.",
+  "notes": "Python: tests/test_channels/test_acp_session_setup.py::TestACancelReachesATurnWhileItsSessionOpens::test_the_cut_turn_ends_at_once_and_the_next_session_waits_for_its_close[first]. roomkit-rs: roomkit-acp channel::tests::cancellation::a_session_whose_setup_was_cut_is_closed_before_the_room_opens_another. The agent holds the cut session's session/close while the cancelled turn is awaited: the turn ends without waiting for the close (RK-6.4-548), and the Room's next session is asked for only once the close is answered (RMK-2483). Actual public cancel and wire ordering; no runner mutation of channel state.",
   "setup": {
     "channels": [
       {

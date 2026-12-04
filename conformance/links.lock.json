@@ -20729,6 +20729,18 @@
       "acp/steer-during-configuration": "5ee6367c46963a23ffe4198202ad565004401f5e165c2886eccecbda12d99c3c",
       "acp/steer-during-rebuild-configuration": "5ee6367c46963a23ffe4198202ad565004401f5e165c2886eccecbda12d99c3c"
     },
+    "RK-6.4-548": {
+      "acp/cancel-during-configuration-ends-the-turn-before-the-close-is-answered": "e115da067c41e6e93021caf923f191a228d8a16aab94cc3813c2bc731132a798",
+      "acp/cancel-during-rebuild-configuration-ends-the-turn-before-the-close-is-answered": "e115da067c41e6e93021caf923f191a228d8a16aab94cc3813c2bc731132a798",
+      "acp/close-session-returns-while-a-refused-setup-s-close-is-held": "e115da067c41e6e93021caf923f191a228d8a16aab94cc3813c2bc731132a798"
+    },
+    "RK-6.4-549": {
+      "acp/close-session-returns-while-a-cut-setup-s-close-is-held": "b67279a0ed864e8ed050ca3ae627deb06101882bcb9bab89814d7e2963a9d4f5",
+      "acp/close-session-returns-while-a-refused-setup-s-close-is-held": "b67279a0ed864e8ed050ca3ae627deb06101882bcb9bab89814d7e2963a9d4f5"
+    },
+    "RK-6.4-550": {
+      "acp/close-session-returns-while-a-refused-setup-s-close-is-held": "eb05fb7205a8abe16c1902b4ccb167289cc8e2f64a0484c8796b85dc98fa18e6"
+    },
     "RK-6.5-005": {
       "sources/a-message-a-source-emits-goes-through-the-inbound-pipeline": "5fcf69b93713b0b1c3d75cb8eefc67f4ad1e3fea0377b3079497afd502d9225e"
     },
