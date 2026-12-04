@@ -1287,6 +1287,7 @@
       "instructions/a-standalone-instruction-s-target-and-hooks-are-handed-the-room-s-context": "8885f0c0c91182ed0028dde03fe19422a74eab3a6fdf26866104f4919c735db7"
     },
     "RK-10.1.1-034": {
+      "acp/cancel-during-a-standalone-turn-s-close-leaves-the-close-alone": "be4747e7bda4e598c53bf5959ee3c11215b72551916cace3c7f395ad911c2ae3",
       "acp/standalone-cancel-active": "be4747e7bda4e598c53bf5959ee3c11215b72551916cace3c7f395ad911c2ae3",
       "acp/standalone-cancel-during-config": "be4747e7bda4e598c53bf5959ee3c11215b72551916cace3c7f395ad911c2ae3",
       "acp/standalone-detach-closes-both-session-scopes": "be4747e7bda4e598c53bf5959ee3c11215b72551916cace3c7f395ad911c2ae3",
@@ -1302,6 +1303,7 @@
       "acp/standalone-preserves-room-cursor-and-replays-reply": "be4747e7bda4e598c53bf5959ee3c11215b72551916cace3c7f395ad911c2ae3",
       "acp/standalone-refused-close-is-forgotten": "be4747e7bda4e598c53bf5959ee3c11215b72551916cace3c7f395ad911c2ae3",
       "acp/standalone-required-configuration": "be4747e7bda4e598c53bf5959ee3c11215b72551916cace3c7f395ad911c2ae3",
+      "acp/standalone-second-cancel-during-the-cut-session-s-close": "be4747e7bda4e598c53bf5959ee3c11215b72551916cace3c7f395ad911c2ae3",
       "acp/standalone-two-host-calls-open-one-room": "be4747e7bda4e598c53bf5959ee3c11215b72551916cace3c7f395ad911c2ae3",
       "acp/standalone-updates-do-not-describe-room": "be4747e7bda4e598c53bf5959ee3c11215b72551916cace3c7f395ad911c2ae3"
     },
@@ -1312,6 +1314,7 @@
       "acp/standalone-declares-room-servers-and-directories": "280616a69a6f61fb389143cbf593d4fe48493a64a017a006311fbc1d1ce7a496"
     },
     "RK-10.1.1-037": {
+      "acp/cancel-during-a-standalone-turn-s-close-leaves-the-close-alone": "39f538d16a22b395db747c08729b4aad585e041303133cec469d74613b9c1686",
       "acp/standalone-cancel-active": "39f538d16a22b395db747c08729b4aad585e041303133cec469d74613b9c1686",
       "acp/standalone-cancel-during-config": "39f538d16a22b395db747c08729b4aad585e041303133cec469d74613b9c1686",
       "acp/standalone-detach-closes-both-session-scopes": "39f538d16a22b395db747c08729b4aad585e041303133cec469d74613b9c1686",
@@ -1321,6 +1324,7 @@
       "acp/standalone-invalidated-preserves-room": "39f538d16a22b395db747c08729b4aad585e041303133cec469d74613b9c1686",
       "acp/standalone-refused-close-is-forgotten": "39f538d16a22b395db747c08729b4aad585e041303133cec469d74613b9c1686",
       "acp/standalone-response-before-session-close": "39f538d16a22b395db747c08729b4aad585e041303133cec469d74613b9c1686",
+      "acp/standalone-second-cancel-during-the-cut-session-s-close": "39f538d16a22b395db747c08729b4aad585e041303133cec469d74613b9c1686",
       "acp/standalone-unclosable-is-never-reused": "39f538d16a22b395db747c08729b4aad585e041303133cec469d74613b9c1686"
     },
     "RK-10.1.1-038": {
@@ -20116,6 +20120,7 @@
       "acp/thinking-cancelled-prompt-closes-window": "808851c107ce6e264532a64c19586fa70c1c75c9e874d8ab9bfbaebcb95d30c7"
     },
     "RK-6.4-474": {
+      "acp/cancel-during-a-standalone-turn-s-close-leaves-the-close-alone": "5489a4ff517c0218211951feed31dad183f342ef12df9e29af1c8495b603a1b0",
       "acp/cancel-during-configuration": "5489a4ff517c0218211951feed31dad183f342ef12df9e29af1c8495b603a1b0",
       "acp/cancel-during-configuration-ends-the-turn-before-the-close-is-answered": "5489a4ff517c0218211951feed31dad183f342ef12df9e29af1c8495b603a1b0",
       "acp/cancel-during-opening": "5489a4ff517c0218211951feed31dad183f342ef12df9e29af1c8495b603a1b0",
@@ -20125,6 +20130,7 @@
       "acp/cancel-during-rebuild-open": "5489a4ff517c0218211951feed31dad183f342ef12df9e29af1c8495b603a1b0",
       "acp/mcp-cancel-during-callback": "5489a4ff517c0218211951feed31dad183f342ef12df9e29af1c8495b603a1b0",
       "acp/standalone-cancel-during-config": "5489a4ff517c0218211951feed31dad183f342ef12df9e29af1c8495b603a1b0",
+      "acp/standalone-second-cancel-during-the-cut-session-s-close": "5489a4ff517c0218211951feed31dad183f342ef12df9e29af1c8495b603a1b0",
       "acp/steer-during-configuration": "5489a4ff517c0218211951feed31dad183f342ef12df9e29af1c8495b603a1b0",
       "acp/steer-during-opening": "5489a4ff517c0218211951feed31dad183f342ef12df9e29af1c8495b603a1b0",
       "acp/steer-during-rebuild-configuration": "5489a4ff517c0218211951feed31dad183f342ef12df9e29af1c8495b603a1b0"
@@ -20394,11 +20400,13 @@
       "acp/standalone-required-configuration-refused": "0fe95613ec09661b37eb029eee501d2fe8d3fba6e6e789ab90e8c6fc947d4f04"
     },
     "RK-6.4-498": {
+      "acp/cancel-during-a-detach-s-close-leaves-the-close-alone": "bd470d3f7fab281c22ad9afc4f96cd753b9a0ef2b363a86bdbd462e738a841e4",
       "acp/detach-idle-forgets-host-values-without-waiting": "bd470d3f7fab281c22ad9afc4f96cd753b9a0ef2b363a86bdbd462e738a841e4",
       "acp/detach-targets-only-the-selected-room": "bd470d3f7fab281c22ad9afc4f96cd753b9a0ef2b363a86bdbd462e738a841e4",
       "acp/standalone-detach-closes-both-session-scopes": "bd470d3f7fab281c22ad9afc4f96cd753b9a0ef2b363a86bdbd462e738a841e4"
     },
     "RK-6.4-499": {
+      "acp/cancel-during-a-detach-s-close-leaves-the-close-alone": "01a8259298362cfa44bf8d9ad3713b7e208248a8a925a72245aca1e47ac42d95",
       "acp/detach-idle-forgets-host-values-without-waiting": "01a8259298362cfa44bf8d9ad3713b7e208248a8a925a72245aca1e47ac42d95",
       "acp/detach-running-prompt-keeps-its-outcome": "01a8259298362cfa44bf8d9ad3713b7e208248a8a925a72245aca1e47ac42d95",
       "acp/standalone-detach-closes-both-session-scopes": "01a8259298362cfa44bf8d9ad3713b7e208248a8a925a72245aca1e47ac42d95"

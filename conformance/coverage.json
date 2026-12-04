@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "96b53ef9059860aff63bc6d938f9b289c7aa06d84f5b603987c391133cc28d6a",
-  "corpus_sha256": "fe8e1595ccb6d9f0aaf7bd59040f393a29cb985dbbfaa4837bda7adb4328fe60",
+  "rfc_sha256": "e15202ea15ad15e9240d7cdaed81d065dee534668ee94846597676d1cc0255d0",
+  "corpus_sha256": "c60d5c277052c454c5ff2b421c73de186078fe50a5ee960081f9d10f67b88a4b",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
-  "scenario_count": 4726,
+  "scenario_count": 4733,
   "sections": [
     {
       "section": "0",
@@ -1078,10 +1078,10 @@
       "section": "6.4",
       "title": "Intelligence Channels",
       "review": "normative",
-      "requirements": 499,
+      "requirements": 502,
       "mapping": {
         "mapped_partial": 22,
-        "unmapped": 477
+        "unmapped": 480
       },
       "decided_gaps": {
         "step": 1
@@ -1110,15 +1110,21 @@
         "acp/an-instruction-is-prompted-under-the-runtime-s-mark",
         "acp/cancel-answers-pending-permission-cancelled",
         "acp/cancel-answers-unannounced-permission-cancelled",
+        "acp/cancel-during-a-detach-s-close-leaves-the-close-alone",
+        "acp/cancel-during-a-standalone-turn-s-close-leaves-the-close-alone",
         "acp/cancel-during-configuration",
+        "acp/cancel-during-configuration-ends-the-turn-before-the-close-is-answered",
         "acp/cancel-during-opening",
         "acp/cancel-during-rebuild-close",
         "acp/cancel-during-rebuild-configuration",
+        "acp/cancel-during-rebuild-configuration-ends-the-turn-before-the-close-is-answered",
         "acp/cancel-during-rebuild-open",
         "acp/cancel-idle-session-keeps-it",
         "acp/cancel-running-prompt-keeps-its-outcome",
         "acp/cancel-targets-only-the-selected-room",
         "acp/cancel-without-session-opens-nothing",
+        "acp/close-session-returns-while-a-cut-setup-s-close-is-held",
+        "acp/close-session-returns-while-a-refused-setup-s-close-is-held",
         "acp/config-agent-returned-value-is-kept",
         "acp/config-already-reported-is-not-set-again",
         "acp/config-booleans-keep-their-type",
@@ -1325,6 +1331,7 @@
         "acp/standalone-required-configuration",
         "acp/standalone-required-configuration-refused",
         "acp/standalone-response-before-session-close",
+        "acp/standalone-second-cancel-during-the-cut-session-s-close",
         "acp/standalone-two-host-calls-open-one-room",
         "acp/standalone-unclosable-is-never-reused",
         "acp/standalone-updates-do-not-describe-room",
@@ -5255,6 +5262,7 @@
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "acp/an-instruction-is-prompted-under-the-runtime-s-mark",
+        "acp/cancel-during-a-standalone-turn-s-close-leaves-the-close-alone",
         "acp/standalone-cancel-active",
         "acp/standalone-cancel-during-config",
         "acp/standalone-declares-room-servers-and-directories",
@@ -5278,6 +5286,7 @@
         "acp/standalone-required-configuration",
         "acp/standalone-required-configuration-refused",
         "acp/standalone-response-before-session-close",
+        "acp/standalone-second-cancel-during-the-cut-session-s-close",
         "acp/standalone-two-host-calls-open-one-room",
         "acp/standalone-unclosable-is-never-reused",
         "acp/standalone-updates-do-not-describe-room",
@@ -5915,6 +5924,7 @@
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "acp/a-mode-the-agent-switches-to-itself-is-not-set-on-the-room-s-next-session",
+        "acp/cancel-during-a-detach-s-close-leaves-the-close-alone",
         "acp/config-agent-returned-value-is-kept",
         "acp/config-already-reported-is-not-set-again",
         "acp/config-booleans-keep-their-type",
@@ -18111,6 +18121,24 @@
     },
     {
       "id": "RK-6.4-547",
+      "section": "6.4",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-6.4-550",
+      "section": "6.4",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-6.4-548",
+      "section": "6.4",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-6.4-549",
       "section": "6.4",
       "mapping": "unmapped",
       "links": []
