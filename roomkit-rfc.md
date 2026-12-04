@@ -3280,7 +3280,9 @@ default, a bound the channel's configuration MAY change or remove
 (`max_author_images`). <!-- /rfc --><!-- rfc: {"id": "RK-6.4-319", "kind": "behavior", "applies": "§6.4 Author images: only a PNG, JPEG, GIF or WebP image with data up to 5 MiB is sent, under the type it was read as. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->Only an image every vision provider takes is sent: PNG,
 JPEG, GIF or WebP (`image/jpg` read as JPEG, case and parameters aside), with
 data, up to 5 MiB of it (5,242,880 bytes, a data URI's read off its base64's
-length, a resolved image's on its bytes), and it is sent under the type it was read as, its data
+length, or, without `;base64` as its header's last parameter, as the octets
+its data percent-encodes (RFC 2397), each escape one; a resolved image's on
+its bytes), and it is sent under the type it was read as, its data
 URI's header included (a header that declares no type reads as the media's
 type, and goes as written): a provider refuses `image/jpg`. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-320", "kind": "behavior", "applies": "§6.4 Author images: a data URI otherwise sent as written, and one its provider cannot read. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A data URI is
 otherwise sent as written, its header's parameters trimmed and in lower case:
