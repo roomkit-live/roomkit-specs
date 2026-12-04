@@ -6997,10 +6997,10 @@
       "delivery/a-channel-s-breaker-opens-once-five-of-its-deliveries-in-a-row-failed": "3cd23e56c9f762f59d30a4f040ca8a24c6bf5123715da442d586ef542cc15e3f"
     },
     "RK-13.1-013": {
-      "delivery/a-delivery-refused-for-want-of-a-recipient-is-no-failure-of-its-channel-s-breaker": "8c7b838d07e167f268d2e36e2b3769be3b567b4d628391614a7e08847d4bfe73",
-      "delivery/a-probe-refused-as-final-leaves-the-breaker-half-open-for-the-next-delivery": "8c7b838d07e167f268d2e36e2b3769be3b567b4d628391614a7e08847d4bfe73",
-      "delivery/a-refusal-its-provider-declares-final-neither-opens-nor-resets-its-channel-s-breaker": "8c7b838d07e167f268d2e36e2b3769be3b567b4d628391614a7e08847d4bfe73",
-      "delivery/an-error-that-says-whether-it-may-be-retried-is-believed-by-the-retries-and-the-breaker": "8c7b838d07e167f268d2e36e2b3769be3b567b4d628391614a7e08847d4bfe73"
+      "delivery/a-delivery-refused-for-want-of-a-recipient-is-no-failure-of-its-channel-s-breaker": "952867579dfe9cb6335a4be305ee43a198eb44086094d418d1f8df51b487bda1",
+      "delivery/a-probe-refused-as-final-leaves-the-breaker-half-open-for-the-next-delivery": "952867579dfe9cb6335a4be305ee43a198eb44086094d418d1f8df51b487bda1",
+      "delivery/a-refusal-its-provider-declares-final-neither-opens-nor-resets-its-channel-s-breaker": "952867579dfe9cb6335a4be305ee43a198eb44086094d418d1f8df51b487bda1",
+      "delivery/an-error-that-says-whether-it-may-be-retried-is-believed-by-the-retries-and-the-breaker": "952867579dfe9cb6335a4be305ee43a198eb44086094d418d1f8df51b487bda1"
     },
     "RK-13.2-002": {
       "delivery/a-declared-retryable-error-is-believed-whatever-the-binding-s-retry-policy-names": "3867cca1470777e4521ac8cc7f504c624ff6996402c7cb533005c937cd7ed850"

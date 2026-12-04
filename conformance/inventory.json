@@ -975,9 +975,9 @@
     },
     {
       "section": "13.1",
-      "sha256": "284d5adf824690b02812c5b651db2fb499934aeec39075f8e58ec2908e9eddcb",
+      "sha256": "53f81e5d569c686ff2449ac68badb68db442f994573b8c6099dc24e86536bdf7",
       "classification": "normative",
-      "review": "Source inventory: Circuit Breaker, split to one obligation per unit (RMK-1960). A breaker per channel is should (RK-13.1-001); what a breaker does is must where an implementation keeps one: each state row (the header with the CLOSED row), each transition, the recipient-less refusal that opens none, and circuit_breaker_opened. Every unit carries its level. Amended on Python, the reference, with roomkit-rs (RMK-2232, decision D5): the breaker opens after 5 consecutive failures and lets a probe through after a 60 second cooldown, both written as defaults (RK-13.1-007, RK-13.1-009, lot S0, HITL 3990944a). A failure declared final (retryable false) opens none and resets none, as the recipient-less refusal (RK-13.1-013, RMK-2413, HITL 5040c93a); a half-open probe either refusal ends is given back, the next delivery probing (RK-13.1-013, RMK-2413 review)."
+      "review": "Source inventory: Circuit Breaker, split to one obligation per unit (RMK-1960). A breaker per channel is should (RK-13.1-001); what a breaker does is must where an implementation keeps one: each state row (the header with the CLOSED row), each transition, the recipient-less refusal that opens none, and circuit_breaker_opened. Every unit carries its level. Amended on Python, the reference, with roomkit-rs (RMK-2232, decision D5): the breaker opens after 5 consecutive failures and lets a probe through after a 60 second cooldown, both written as defaults (RK-13.1-007, RK-13.1-009, lot S0, HITL 3990944a). A failure declared final (retryable false) opens none and resets none, as the recipient-less refusal (RK-13.1-013, RMK-2413, HITL 5040c93a); a half-open probe either refusal ends is given back, the next delivery probing (RK-13.1-013, RMK-2413 review). Any error saying it may not be retried is spared, a provider's final refusal among them, whatever made it final, a part of the message already sent included, with its cost: the breaker opens late in an outage and never in one that fails only later parts (RK-13.1-013, RMK-2465, HITL a2152c1b)."
     },
     {
       "section": "13.2",

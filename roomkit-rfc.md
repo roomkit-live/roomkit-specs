@@ -18615,15 +18615,22 @@ failures.
 - CLOSED → OPEN: After N consecutive delivery failures, 5 by default.<!-- /rfc --> <!-- rfc: {"id": "RK-13.1-008", "kind": "behavior", "applies": "§13.1 circuit breaker, where an implementation keeps one (§13.1 makes it a SHOULD): a delivery refused before any send because its binding names no recipient (§10.2 step 3d) is not one of the failures that open it. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A
   delivery refused before any send because its binding names no recipient
   (§10.2 step 3d) is not one: it says nothing about the provider, and the
-  breaker is shared by every room on the channel.<!-- /rfc --> <!-- rfc: {"id": "RK-13.1-013", "kind": "behavior", "applies": "§13.1 circuit breaker, where an implementation keeps one (§13.1 makes it a SHOULD): a delivery that fails with an error saying it may not be retried (§13.2), a refusal its provider declares final, is not one of the failures that open it; neither it nor a refusal for want of a recipient counts as a success that starts their count again; a failure that may be retried, or that says nothing of it, counts; a half-open breaker's probe that a final refusal or a refusal for want of a recipient ends is given back, the breaker staying half-open and the next delivery being its probe. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->Nor
+  breaker is shared by every room on the channel.<!-- /rfc --> <!-- rfc: {"id": "RK-13.1-013", "kind": "behavior", "applies": "§13.1 circuit breaker, where an implementation keeps one (§13.1 makes it a SHOULD): a delivery that fails with an error saying it may not be retried (§13.2), a refusal its provider declares final among them, is not one of the failures that open it, whatever made the error final, a part of the message already sent included, the breaker then opening late in an outage by one failure for each delivery that had sent a part before it, and never in an outage that fails only the parts that follow a message's first; neither it nor a refusal for want of a recipient counts as a success that starts their count again; a failure that may be retried, or that says nothing of it, counts; a half-open breaker's probe that a final refusal or a refusal for want of a recipient ends is given back, the breaker staying half-open and the next delivery being its probe. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->Nor
   is a delivery that fails with an error saying it may not be retried
-  (§13.2), a refusal its provider declares final: it says the request was
-  wrong, not that the provider is down. Neither it nor a refusal for want
-  of a recipient counts as a success either, which would start the count
-  again. A failure that may be retried, or that says nothing of it,
-  counts. A half-open breaker's probe that a final refusal or a refusal
-  for want of a recipient ends is given back: the breaker stays half-open,
-  and the next delivery is its probe.<!-- /rfc --><!-- rfc: {"id": "RK-13.1-009", "kind": "behavior", "applies": "§13.1 circuit breaker, where an implementation keeps one (§13.1 makes it a SHOULD): OPEN to HALF_OPEN after a cooldown, 60 seconds by default. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+  (§13.2), a refusal its provider declares final among them: it says no
+  retry can succeed. That holds whatever made the error final, a part of
+  the message already sent included: a provider that sent part of a
+  message may declare the failure of the rest final, so that a retry does
+  not send that part again, even when the failure (a server error, a
+  timeout) would otherwise be retried. The breaker then opens late in an
+  outage, by one failure for each delivery that had sent a part before it,
+  and never in an outage that fails only the parts that follow a
+  message's first. Neither it nor a refusal for want of a recipient
+  counts as a success either, which would start the count again. A
+  failure that may be retried, or that says nothing of it, counts. A
+  half-open breaker's probe that a final refusal or a refusal for want of
+  a recipient ends is given back: the breaker stays half-open, and the
+  next delivery is its probe.<!-- /rfc --><!-- rfc: {"id": "RK-13.1-009", "kind": "behavior", "applies": "§13.1 circuit breaker, where an implementation keeps one (§13.1 makes it a SHOULD): OPEN to HALF_OPEN after a cooldown, 60 seconds by default. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 - OPEN → HALF_OPEN: After a cooldown period, 60 seconds by default.<!-- /rfc --><!-- rfc: {"id": "RK-13.1-010", "kind": "behavior", "applies": "§13.1 circuit breaker, where an implementation keeps one (§13.1 makes it a SHOULD): HALF_OPEN to CLOSED when the probe delivery succeeds. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 - HALF_OPEN → CLOSED: Probe delivery succeeds.<!-- /rfc --><!-- rfc: {"id": "RK-13.1-011", "kind": "behavior", "applies": "§13.1 circuit breaker, where an implementation keeps one (§13.1 makes it a SHOULD): HALF_OPEN to OPEN when the probe delivery fails. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 - HALF_OPEN → OPEN: Probe delivery fails.
