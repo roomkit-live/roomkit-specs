@@ -2853,6 +2853,14 @@ final state. Pending deliveries, observers and held tasks must remain visible
 to that wait; a run that reports success before they finish is not evidence of
 the final state. Timing races remain in the implementation tests.
 
+A thinker's call, and the late decision its thought comes back with (§6.4),
+run beside that work: the wait does not wait for them, and a scenario idles
+while one is held
+(`speaking/a-turn-is-decided-as-it-was-judged-when-another-turn-changes-the-state-meanwhile`).
+A scenario waits for a late decision at a gate of its `ON_SPEAK_DECISION`
+hook before the steps that come after it, and for a thinker's call that
+brings no late decision at a gate on its `thoughts[]` entry.
+
 ## On a distributed turn backend
 
 A runner may run the suite with every turn crossing a distributed backend's
