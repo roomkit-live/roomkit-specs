@@ -36,7 +36,7 @@ proof: a scenario can cite a unit without covering all of it.
 | [§9 Hook System](section-9.md) | 352 | 345 | 3 | 4 | 0 | 335 | 1368 | 0 | 0 | 0 | 0 | 0 |
 | [§10 Processing Pipelines](section-10.md) | 652 | 631 | 7 | 14 | 0 | 592 | 2285 | 0 | 0 | 0 | 0 | 0 |
 | [§11 Identity Resolution](section-11.md) | 110 | 108 | 2 | 0 | 0 | 102 | 394 | 0 | 0 | 0 | 0 | 0 |
-| [§12 Voice and Realtime Media](section-12.md) | 1305 | 1191 | 73 | 38 | 3 | 863 | 1168 | 0 | 0 | 0 | 0 | 0 |
+| [§12 Voice and Realtime Media](section-12.md) | 1306 | 1192 | 73 | 38 | 3 | 864 | 1174 | 0 | 0 | 0 | 0 | 0 |
 | [§13 Resilience and Error Handling](section-13.md) | 99 | 90 | 7 | 2 | 0 | 89 | 331 | 0 | 0 | 0 | 2 | 0 |
 | [§14 Storage Interface](section-14.md) | 117 | 114 | 1 | 2 | 0 | 107 | 191 | 0 | 0 | 0 | 0 | 0 |
 | [§15 Observability](section-15.md) | 71 | 58 | 11 | 1 | 1 | 54 | 80 | 0 | 0 | 0 | 1 | 2 |
@@ -47,7 +47,7 @@ proof: a scenario can cite a unit without covering all of it.
 | [§20 Memory System](section-20.md) | 63 | 62 | 0 | 1 | 0 | 60 | 246 | 0 | 0 | 0 | 0 | 0 |
 | [§21 Tool Access Control](section-21.md) | 222 | 206 | 14 | 2 | 0 | 202 | 1017 | 0 | 0 | 0 | 4 | 1 |
 | [§22 Delivery Strategies](section-22.md) | 144 | 130 | 5 | 8 | 1 | 123 | 331 | 0 | 0 | 0 | 0 | 1 |
-| [§23 Task Delegation](section-23.md) | 208 | 206 | 1 | 0 | 1 | 200 | 642 | 0 | 0 | 0 | 0 | 0 |
+| [§23 Task Delegation](section-23.md) | 208 | 206 | 1 | 0 | 1 | 200 | 645 | 0 | 0 | 0 | 0 | 0 |
 | [§24 Skills Framework](section-24.md) | 187 | 177 | 3 | 6 | 1 | 173 | 816 | 0 | 0 | 0 | 0 | 0 |
 | [§25 Image Generation](section-25.md) | 38 | 30 | 0 | 7 | 1 | 1 | 15 | 0 | 0 | 0 | 0 | 0 |
 | [§26 Conformance Levels](section-26.md) | 24 | 21 | 0 | 0 | 3 | 20 | 229 | 0 | 0 | 0 | 0 | 0 |

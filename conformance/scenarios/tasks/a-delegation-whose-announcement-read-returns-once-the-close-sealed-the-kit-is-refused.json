@@ -8,11 +8,12 @@
   ],
   "requirements": [
     "RK-12.10.4-033",
+    "RK-12.10.4-228",
     "RK-23.3-098",
     "RK-23.3-099",
     "RK-23.3-101"
   ],
-  "notes": "The delegation shares a transport, whose attach holds at a gate while the parent room's context read is armed to hold once answered; the attach returns, and the announcement's read holds at that gate, in flight, the delegation past its setup calls. The kit's close starts: the delegation is not held (RK-23.3-124), and the close waits for the read in flight until its last unwind ran out, then seals the kit and returns, the store released under the read (RK-12.10.4-031, -032). The read then returns: the delegation, resuming once the kit is sealed, is refused with the close's error, kit_closed (RK-12.10.4-033), as one that resumes before its read is: its task is never announced, so neither ON_TASK_DELEGATED nor ON_TASK_COMPLETED fires (RK-23.3-099), and the worker is never asked. The store is the integrator's, which the close leaves open: the preparation's end marks the child room failed (RK-23.3-101). Python: core/mixins/delegation.py _announce_task, refused once the close sealed the store after its _build_context returned; roomkit-rs: kit/status.rs announce_event, refused once the kit is sealed after its read under the kit's lease. The close's wait for the read is not observed: no step reads how long the close took.",
+  "notes": "The delegation shares a transport, whose attach holds at a gate while the parent room's context read is armed to hold once answered; the attach returns, and the announcement's read holds at that gate, in flight, the delegation past its setup calls. The kit's close starts: the delegation is not held (RK-23.3-124), and the close waits for the read in flight until its last unwind ran out, then seals the kit and returns, the store released under the read (RK-12.10.4-031, -032). The read then returns: the delegation, resuming once the kit is sealed, is refused with the close's error, kit_closed (RK-12.10.4-033, RK-12.10.4-228), as one that resumes before its read is: its task is never announced, so neither ON_TASK_DELEGATED nor ON_TASK_COMPLETED fires (RK-23.3-099), and the worker is never asked. The store is the integrator's, which the close leaves open: the preparation's end marks the child room failed (RK-23.3-101). Python: core/mixins/delegation.py _announce_task, refused once the close sealed the store after its _build_context returned; roomkit-rs: kit/status.rs announce_event, refused once the kit is sealed after its read under the kit's lease. The close's wait for the read is not observed: no step reads how long the close took.",
   "setup": {
     "kit": {
       "close_grace_ms": 200,

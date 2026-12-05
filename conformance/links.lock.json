@@ -4999,6 +4999,9 @@
     "RK-12.10.4-227": {
       "locks/a-close-from-a-delivery-leaves-the-next-process-no-hole": "dbe962b00b613888bf8a7ccf606c945f7154f71e1c72766cc56c82de71bb8ace"
     },
+    "RK-12.10.4-228": {
+      "tasks/a-delegation-whose-announcement-read-returns-once-the-close-sealed-the-kit-is-refused": "ec1d412356b83d916886776adf49d9bc7deaa17d95bef66da1f912c96408877e"
+    },
     "RK-12.10.5-003": {
       "conference/the-asker-can-cut-the-answer-to-their-question": "5242e89de77989850c45bffc231ba303bae655fc55edc90d5d523b4ec2464018"
     },

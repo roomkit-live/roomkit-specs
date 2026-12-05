@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "100b7919355368485aaa4c5d6eddb1e1d473788205aff4df717124b435a490a2",
-  "corpus_sha256": "a14ab6c58a351f39e25aefd44c4b972a510cd889baf085ca08ca418f97c81242",
+  "rfc_sha256": "b9cff709ca932e95560503e62d298de3636317dc959ad0a7e0ae0eaf2b313a2e",
+  "corpus_sha256": "149c91892757b33888a17b8ced8e3d7fae55f689de382ba57e1a89fdfea598fd",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
-  "scenario_count": 4758,
+  "scenario_count": 4761,
   "sections": [
     {
       "section": "0",
@@ -8220,10 +8220,10 @@
       "section": "12.10.4",
       "title": "ConferenceChannel",
       "review": "normative",
-      "requirements": 212,
+      "requirements": 213,
       "mapping": {
         "mapped_partial": 3,
-        "unmapped": 209
+        "unmapped": 210
       },
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
@@ -8394,6 +8394,7 @@
         "kit-close/a-close-after-its-shutdown-was-cut-says-the-shutdown-did-not-finish",
         "kit-close/a-close-from-a-channel-s-close-returns-at-once",
         "kit-close/a-closed-kit-s-channel-doors-refuse-a-realtime-session-and-a-conference-arrival",
+        "kit-close/a-send-whose-hook-closed-the-kit-is-refused-with-kit-closed-not-the-released-store-s-error",
         "kit-close/a-set-ending-within-the-close-s-grace-moves-the-cursor-and-the-next-process-skips-nothing",
         "kit-close/a-set-the-close-cut-holds-the-cursor-until-the-next-process-skips-it",
         "kit-close/a-set-the-close-refused-its-lane-holds-the-cursor-until-the-next-process-skips-it",
@@ -8401,6 +8402,7 @@
         "kit-close/a-store-the-kit-closed-refuses-the-kit-s-reads-with-kit-closed",
         "kit-close/a-turn-awaiting-a-close-it-started-on-a-task-of-its-own-is-cut-with-its-turn",
         "kit-close/a-turn-s-cleanup-closing-the-kit-the-close-cut-joins-that-close",
+        "kit-close/an-inbound-message-whose-hook-closed-the-kit-is-cut-not-failed-by-the-released-store",
         "kit-close/entering-a-closed-kit-s-context-again-is-refused",
         "kit-close/every-source-s-task-is-cut-whatever-its-stop-does",
         "kit-close/the-kit-s-own-stop-steps-run-side-by-side-within-the-grace",
@@ -8425,6 +8427,7 @@
         "tasks/a-delegation-the-close-holds-is-let-go-at-the-close-s-grace",
         "tasks/a-delegation-the-close-holds-is-let-go-once-delegate-returns-though-its-caller-goes-on",
         "tasks/a-delegation-the-close-holds-stays-held-though-the-other-work-the-close-waits-for-ends",
+        "tasks/a-delegation-whose-announcement-read-returns-once-the-close-sealed-the-kit-is-refused",
         "tasks/a-delegation-whose-shared-channel-s-attach-closes-the-kit-and-its-store-is-refused-with-kit-closed",
         "tasks/a-delegation-whose-shared-channel-s-attach-closes-the-kit-is-refused-with-kit-closed",
         "tasks/a-hand-back-under-way-as-the-kit-closes-is-cut-with-its-turn",
@@ -11906,6 +11909,7 @@
         "tasks/a-delegation-the-close-holds-is-let-go-at-the-close-s-grace",
         "tasks/a-delegation-the-close-holds-is-let-go-once-delegate-returns-though-its-caller-goes-on",
         "tasks/a-delegation-the-close-holds-stays-held-though-the-other-work-the-close-waits-for-ends",
+        "tasks/a-delegation-whose-announcement-read-returns-once-the-close-sealed-the-kit-is-refused",
         "tasks/a-delegation-whose-child-room-was-never-written-creates-none-to-record-its-end",
         "tasks/a-delegation-whose-shared-channel-s-attach-closes-the-kit-and-its-store-is-refused-with-kit-closed",
         "tasks/a-delegation-whose-shared-channel-s-attach-closes-the-kit-is-refused-with-kit-closed",
@@ -34288,6 +34292,12 @@
     },
     {
       "id": "RK-12.10.4-033",
+      "section": "12.10.4",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-12.10.4-228",
       "section": "12.10.4",
       "mapping": "unmapped",
       "links": []

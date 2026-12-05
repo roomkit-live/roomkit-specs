@@ -17107,6 +17107,19 @@ refused with an error naming the shutdown, never run against a resource
 being released.
 <!-- /rfc -->
 
+<!-- rfc: {"id": "RK-12.10.4-228", "kind": "behavior", "applies": "§12.10.4 Closing and shared state: the framework's close, a core rule this section holds, not the conference feature's: an operation the wait covers that answers before the seal lets its work go on, as work the close found running; one that answers once the resources are sealed, released under it, lets its work go no further, refused with the error naming the shutdown: a delegation's announcement whose read of its parent room answers then announces nothing. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+An operation that wait covers which answers before the resources are
+sealed lets its work go on, as work the close found running. One that
+answers once they are sealed, the resources released under it, lets its
+work go no further: that work MUST be refused with the error naming the
+shutdown, as work resuming then is. A delegation whose announcement's read
+of its parent room answers past the seal is refused so before its task is
+announced: no `ON_TASK_DELEGATED` fires and nothing reports a task end,
+and its child room is marked as a preparation that fails marks it, where
+the store still takes the write: one the integrator owns, which the close
+leaves open (Section 23.3).
+<!-- /rfc -->
+
 <!-- rfc: {"id": "RK-12.10.4-034", "kind": "behavior", "applies": "§12.10.4 Closing and shared state: the framework's close, a core rule this section holds, not the conference feature's: the order's lead-in and step 1, admission: the three classes of calls, whoever makes them; a read is answered during the close and after it while the store is open. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 The framework's close runs in this order, from the moment `close()` starts:
 
