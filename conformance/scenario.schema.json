@@ -3036,11 +3036,12 @@
       "additionalProperties": false,
       "properties": {
         "unchecked": {
-          "description": "Values set on the modify's `event` once it is built, past its model's check: only `channel_data` members, as an integrator's assignment after construction sets them (README, \"Calls on the store\").",
+          "description": "Values set on a record once it is built, past its model's check, by the name of the record: `event`, a hook's modify's event or the event a `parse` builds; `respond`, each response event of an `on_event` or a `deliver` reaction. Only `channel_data` members, as an integrator's assignment after construction sets them (README, \"Calls on the store\").",
           "type": "object",
           "propertyNames": {
             "enum": [
-              "event"
+              "event",
+              "respond"
             ]
           },
           "additionalProperties": {
@@ -3107,6 +3108,7 @@
           }
         },
         "respond": {
+          "description": "Event templates: an `on_event` reaction's response events; a `deliver` reaction's, which its output carries, its `responded` false, so that none re-enters (README, Reactions).",
           "type": "array",
           "items": {
             "$ref": "#/$defs/record"
