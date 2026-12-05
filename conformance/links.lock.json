@@ -7949,6 +7949,9 @@
     "RK-14.3-032": {
       "idempotency/a-hard-delete-releases-the-key-and-keeps-its-index-spent": "a8b6c94b7075e637c77d17a5693353b958213e4f07f18fc0ba4739f81427c953"
     },
+    "RK-14.3-033": {
+      "store/an-event-holding-u-0000-in-a-text-is-never-written": "b4e1f0fb426e35c5def3131d95c178104885e147755aa521525358ae1f89982d"
+    },
     "RK-15.5-001": {
       "hooks/ai-response-comes-once-the-on-ai-response-hooks-have-ended": "1d7063aa98326cc5c60cb60b4ce3be14af20e4b9e6072db311044bc95cf2d8f9",
       "hooks/event-processed-comes-once-the-after-broadcast-hooks-have-ended": "1d7063aa98326cc5c60cb60b4ce3be14af20e4b9e6072db311044bc95cf2d8f9",

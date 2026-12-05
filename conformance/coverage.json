@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "rfc_sha256": "68b8328a6276580ba728cb275aaeef5b689c2d6a00419f724d4d451874da0ab3",
+  "rfc_sha256": "ebd6aa1e7672090948ed56ac4b8f7dba9d8e0918486901e22ef63350b060a87d",
   "corpus_sha256": "34aa2f083e2184060408d092257fd297781c2b0d9f602dd56645ea4b7ebadae5",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
   "scenario_count": 4788,
@@ -9241,10 +9241,10 @@
       "section": "14.3",
       "title": "Consistency Requirements",
       "review": "normative",
-      "requirements": 31,
+      "requirements": 32,
       "mapping": {
         "mapped_partial": 2,
-        "unmapped": 29
+        "unmapped": 30
       },
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
@@ -37795,6 +37795,12 @@
     },
     {
       "id": "RK-14.3-032",
+      "section": "14.3",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-14.3-033",
       "section": "14.3",
       "mapping": "unmapped",
       "links": []
