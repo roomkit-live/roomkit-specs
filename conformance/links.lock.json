@@ -7079,6 +7079,7 @@
     "RK-13.4-002": {
       "idempotency/a-key-belongs-to-its-room-and-source-channel": "35448e1a2672c1f5a372fdc1340d5b9dee6a125487228b35cf49184a5356b992",
       "injection/a-post-replayed-with-its-key-sends-nothing-again": "35448e1a2672c1f5a372fdc1340d5b9dee6a125487228b35cf49184a5356b992",
+      "store/a-change-s-target-is-refused-before-its-key": "35448e1a2672c1f5a372fdc1340d5b9dee6a125487228b35cf49184a5356b992",
       "store/a-change-takes-the-key-its-target-gives-up-in-its-commit": "35448e1a2672c1f5a372fdc1340d5b9dee6a125487228b35cf49184a5356b992",
       "store/a-change-under-the-key-its-target-takes-is-refused-nothing-written": "35448e1a2672c1f5a372fdc1340d5b9dee6a125487228b35cf49184a5356b992",
       "store/a-key-is-looked-up-in-its-scope-by-lowest-index": "35448e1a2672c1f5a372fdc1340d5b9dee6a125487228b35cf49184a5356b992",
@@ -7819,6 +7820,7 @@
     "RK-14.3-005": {
       "edits/an-edit-whose-commit-fails-leaves-neither-the-edit-nor-its-target-s-update": "cc964153133f2dcf4d578376fb5ca096a6051983565c4afb6dc01fb8c51b4d3e",
       "edits/an-edit-whose-target-is-gone-at-its-commit-fails-whole": "cc964153133f2dcf4d578376fb5ca096a6051983565c4afb6dc01fb8c51b4d3e",
+      "store/a-change-s-target-is-refused-before-its-key": "cc964153133f2dcf4d578376fb5ca096a6051983565c4afb6dc01fb8c51b4d3e",
       "store/a-change-takes-the-key-its-target-gives-up-in-its-commit": "cc964153133f2dcf4d578376fb5ca096a6051983565c4afb6dc01fb8c51b4d3e"
     },
     "RK-14.3-006": {
@@ -22123,6 +22125,7 @@
       "store/concurrent-commits-take-each-rooms-own-sequence": "a28abdc9204febfdf3c733e1486218872645f36177dc03b97c9ff8b0626a2891"
     },
     "RK-8.1-009": {
+      "store/a-change-s-target-is-refused-before-its-key": "c3de5678cbb9cc71f6407aa7c9f37be598451e9125cf8e6d6b63fd763a2d555f",
       "store/a-rewrite-onto-an-index-another-event-holds-is-refused-nothing-written": "c3de5678cbb9cc71f6407aa7c9f37be598451e9125cf8e6d6b63fd763a2d555f",
       "store/an-event-added-at-an-index-its-room-holds-is-refused-nothing-written": "c3de5678cbb9cc71f6407aa7c9f37be598451e9125cf8e6d6b63fd763a2d555f"
     },
