@@ -3036,12 +3036,11 @@
       "additionalProperties": false,
       "properties": {
         "unchecked": {
-          "description": "Values set on a record once it is built, past its model's check, by the record's name (`event`, `target`): only `channel_data` members, as an integrator's assignment after construction sets them (README, \"Calls on the store\").",
+          "description": "Values set on the modify's `event` once it is built, past its model's check: only `channel_data` members, as an integrator's assignment after construction sets them (README, \"Calls on the store\").",
           "type": "object",
           "propertyNames": {
             "enum": [
-              "event",
-              "target"
+              "event"
             ]
           },
           "additionalProperties": {

@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "e5e597af256d02f2f7d27113503f9ad8f725e9a62d831221ff2f56c9ca6aaad9",
-  "corpus_sha256": "261b76d55d7754877e4efc872d3cd151038a616e17afeca26638064b7c50f7a0",
+  "rfc_sha256": "fb7a450ac4ec7941286b4aeaebf7e9dabcbc75afcd3a73de96a3b5edba673a72",
+  "corpus_sha256": "aad622e5ca09271d81316ffac8e8617dad7b26cd9f5f7d99565718df0f15cf85",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
-  "scenario_count": 4753,
+  "scenario_count": 4756,
   "sections": [
     {
       "section": "0",
@@ -513,14 +513,17 @@
       "section": "5.4",
       "title": "Channel Data (Typed, Per-Channel)",
       "review": "normative",
-      "requirements": 3,
+      "requirements": 5,
       "mapping": {
-        "unmapped": 3
+        "unmapped": 5
       },
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
-        "inbound/channel-data-no-typed-structure-names-is-kept-as-a-map"
+        "hooks/a-fail-closed-hook-result-holding-a-member-of-another-type-blocks",
+        "hooks/a-hook-result-holding-a-member-of-another-type-fails-the-hook",
+        "inbound/channel-data-no-typed-structure-names-is-kept-as-a-map",
+        "store/a-member-holding-a-type-it-does-not-take-is-never-written"
       ]
     },
     {
@@ -4048,6 +4051,7 @@
         "greeting/a-session-started-hook-holds-no-message",
         "greeting/a-session-started-waits-for-the-hooks-it-awaits",
         "hooks/a-block-stops-the-chain",
+        "hooks/a-fail-closed-hook-result-holding-a-member-of-another-type-blocks",
         "hooks/a-fail-closed-room-hook-blocks",
         "hooks/a-failing-fail-closed-hook-blocks",
         "hooks/a-failing-hook-lets-the-event-through",
@@ -4055,6 +4059,7 @@
         "hooks/a-hook-modifying-without-a-payload-fails-closed",
         "hooks/a-hook-modifying-without-a-payload-fails-open",
         "hooks/a-hook-past-its-timeout",
+        "hooks/a-hook-result-holding-a-member-of-another-type-fails-the-hook",
         "hooks/a-hook-returning-no-result-fails-closed",
         "hooks/a-hook-returning-no-result-fails-open",
         "hooks/a-hook-timing-out-fails-closed",
@@ -9225,6 +9230,7 @@
         "store/a-held-key-refuses-every-write-without-changing-the-target-or-sequence",
         "store/a-key-is-looked-up-in-its-scope-by-lowest-index",
         "store/a-kit-s-whole-room-write-reads-the-room-under-the-lock-it-writes-under",
+        "store/a-member-holding-a-type-it-does-not-take-is-never-written",
         "store/a-participant-id-the-room-has-is-refused-and-an-update-rewrites-a-record",
         "store/a-room-is-created-once-under-its-id-and-the-room-it-holds-is-kept",
         "store/a-room-update-writes-the-whole-record-and-keeps-the-counters-the-store-holds",
@@ -14333,6 +14339,18 @@
     },
     {
       "id": "RK-5.4-004",
+      "section": "5.4",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-5.4-005",
+      "section": "5.4",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-5.4-006",
       "section": "5.4",
       "mapping": "unmapped",
       "links": []
