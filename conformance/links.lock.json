@@ -4400,6 +4400,7 @@
       "kit-close/a-send-whose-hook-closed-the-kit-is-refused-with-kit-closed-not-the-released-store-s-error": "2ae7d142901fc1df2ac369778fc760644bcea42e5b5bea49df2abe7f78a652d9",
       "kit-close/an-inbound-message-whose-hook-closed-the-kit-is-cut-not-failed-by-the-released-store": "2ae7d142901fc1df2ac369778fc760644bcea42e5b5bea49df2abe7f78a652d9",
       "tasks/a-delegation-resuming-before-its-announcement-once-the-close-sealed-the-kit-is-refused": "2ae7d142901fc1df2ac369778fc760644bcea42e5b5bea49df2abe7f78a652d9",
+      "tasks/a-delegation-whose-announcement-read-returns-once-the-close-sealed-the-kit-is-refused": "2ae7d142901fc1df2ac369778fc760644bcea42e5b5bea49df2abe7f78a652d9",
       "tasks/a-delegation-whose-shared-channel-s-attach-closes-the-kit-and-its-store-is-refused-with-kit-closed": "2ae7d142901fc1df2ac369778fc760644bcea42e5b5bea49df2abe7f78a652d9",
       "tasks/a-delegation-whose-shared-channel-s-attach-closes-the-kit-is-refused-with-kit-closed": "2ae7d142901fc1df2ac369778fc760644bcea42e5b5bea49df2abe7f78a652d9"
     },
@@ -14449,6 +14450,7 @@
     },
     "RK-23.3-098": {
       "tasks/a-delegation-resuming-before-its-announcement-once-the-close-sealed-the-kit-is-refused": "7c4e04ea6dad607c3a6bd45b82390d083948df67610773e49e169836016d3b06",
+      "tasks/a-delegation-whose-announcement-read-returns-once-the-close-sealed-the-kit-is-refused": "7c4e04ea6dad607c3a6bd45b82390d083948df67610773e49e169836016d3b06",
       "tasks/a-delegation-whose-shared-channel-s-attach-closes-the-kit-and-its-store-is-refused-with-kit-closed": "7c4e04ea6dad607c3a6bd45b82390d083948df67610773e49e169836016d3b06",
       "tasks/a-delegation-whose-shared-channel-s-attach-closes-the-kit-is-refused-with-kit-closed": "7c4e04ea6dad607c3a6bd45b82390d083948df67610773e49e169836016d3b06",
       "tasks/a-failed-background-preparation-keeps-its-child-and-reports-no-task": "7c4e04ea6dad607c3a6bd45b82390d083948df67610773e49e169836016d3b06",
@@ -14458,6 +14460,7 @@
       "orchestration/a-team-cut-before-announcement-reports-only-what-started": "af0642256b54d9136d998b0f05eee160cbc8e02d8a78e24e6a4891f5e42755f8",
       "orchestration/a-worker-cut-before-announcement-reports-only-what-started": "af0642256b54d9136d998b0f05eee160cbc8e02d8a78e24e6a4891f5e42755f8",
       "tasks/a-delegation-resuming-before-its-announcement-once-the-close-sealed-the-kit-is-refused": "af0642256b54d9136d998b0f05eee160cbc8e02d8a78e24e6a4891f5e42755f8",
+      "tasks/a-delegation-whose-announcement-read-returns-once-the-close-sealed-the-kit-is-refused": "af0642256b54d9136d998b0f05eee160cbc8e02d8a78e24e6a4891f5e42755f8",
       "tasks/a-delegation-whose-shared-channel-s-attach-closes-the-kit-and-its-store-is-refused-with-kit-closed": "af0642256b54d9136d998b0f05eee160cbc8e02d8a78e24e6a4891f5e42755f8",
       "tasks/a-delegation-whose-shared-channel-s-attach-closes-the-kit-is-refused-with-kit-closed": "af0642256b54d9136d998b0f05eee160cbc8e02d8a78e24e6a4891f5e42755f8",
       "tasks/a-failed-background-preparation-keeps-its-child-and-reports-no-task": "af0642256b54d9136d998b0f05eee160cbc8e02d8a78e24e6a4891f5e42755f8",
@@ -14472,6 +14475,7 @@
     "RK-23.3-101": {
       "orchestration/a-team-cut-before-announcement-reports-only-what-started": "eac218124a0bf4cc606a6a85e13483b3e5d161a1779fef4bf974c797b0e8f498",
       "orchestration/a-worker-cut-before-announcement-reports-only-what-started": "eac218124a0bf4cc606a6a85e13483b3e5d161a1779fef4bf974c797b0e8f498",
+      "tasks/a-delegation-whose-announcement-read-returns-once-the-close-sealed-the-kit-is-refused": "eac218124a0bf4cc606a6a85e13483b3e5d161a1779fef4bf974c797b0e8f498",
       "tasks/a-delegation-whose-shared-channel-s-attach-closes-the-kit-is-refused-with-kit-closed": "eac218124a0bf4cc606a6a85e13483b3e5d161a1779fef4bf974c797b0e8f498",
       "tasks/a-failed-background-preparation-keeps-its-child-and-reports-no-task": "eac218124a0bf4cc606a6a85e13483b3e5d161a1779fef4bf974c797b0e8f498",
       "tasks/a-failed-inline-preparation-keeps-its-child-and-reports-no-task": "eac218124a0bf4cc606a6a85e13483b3e5d161a1779fef4bf974c797b0e8f498"
