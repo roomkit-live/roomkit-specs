@@ -11,7 +11,7 @@
     "RK-5.13-010",
     "RK-6.6-043"
   ],
-  "notes": "phone holds the send of Hello at the gate sending, so the edit commits before Hello's delivery has an id. The edit's set runs behind Hello's in the room's lane and reads Hello's record when its turn comes, not at its commit: Hello's set keeps its ids before it leaves its place.",
+  "notes": "phone holds the send of Hello at the gate sending. The edit's before_broadcast hook holds it at the gate hooks, then its commit's read of its target is held at the gate read once answered, so the commit has read Hello without ids before Hello's send returns. The edit's set runs behind Hello's in the room's lane and reads Hello's record when its turn comes, not at its commit: Hello's set keeps its ids before it leaves its place.",
   "setup": {
     "channels": [
       {
@@ -68,6 +68,23 @@
           }
         ]
       }
+    ],
+    "kit": {
+      "store_faults": true
+    },
+    "hooks": [
+      {
+        "name": "moderator",
+        "trigger": "before_broadcast",
+        "reactions": [
+          {
+            "when": {
+              "type": "edit"
+            },
+            "gate": "hooks"
+          }
+        ]
+      }
     ]
   },
   "steps": [
@@ -109,7 +126,23 @@
       }
     },
     {
+      "wait_for": "hooks"
+    },
+    {
+      "store_fault": "get_event",
+      "gate": "read"
+    },
+    {
+      "open": "hooks"
+    },
+    {
+      "wait_for": "read"
+    },
+    {
       "open": "sending"
+    },
+    {
+      "open": "read"
     },
     {
       "await": "hello",
