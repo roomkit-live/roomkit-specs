@@ -8,7 +8,8 @@
     "§13.5"
   ],
   "requirements": [
-    "RK-6.6-043"
+    "RK-6.6-043",
+    "RK-6.6-044"
   ],
   "notes": "The edit's before_broadcast hook holds it at the gate hooks; the next read of an event, the commit's read of its target, is held at the gate read, and the read after it, the edit's delivery set reading its target's record, fails. The set fails as a set whose store fails: no target is handed the edit, and the call reports the error. The error is matched by the store's words, which an implementation may follow the words of its own store failure with.",
   "setup": {

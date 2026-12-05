@@ -1790,6 +1790,8 @@ names in `metadata.sent_message_ids`, in order, when it holds a non-empty
 list of non-empty strings, else its `provider_message_id`. A provider whose
 send went out as several platform messages names each there, the first also
 as its `provider_message_id`, a send that failed part way through included.
+An outcome a store holds as anything but an object, or whose provider
+result is present and not an object, names no id.
 
 <!-- /rfc -->
 <!-- rfc: {"id": "RK-5.13-003", "kind": "behavior", "applies": "§5.13 Delivery Result, a target whose call raised an error, or whose provider refused explicitly: its DeliveryError's code and retryable. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
@@ -4387,11 +4389,19 @@ names at least one id, whatever its status, a send that failed part way
 through included. The record is read when the change's delivery set runs, not at its
 commit. The framework MUST hand such a change with those ids, in order, in
 its `target_provider_message_ids`, which the change it stores and hands any
-other target leaves null. It MUST deliver any other change to such a
+other target leaves null, whatever ids the change arrived naming: only the
+framework sets them. It MUST deliver any other change to such a
 target as its text form, as to a channel that supports neither: a change of
 a message whose delivery to it recorded no id (made before the channel kept
 them, through another channel, or never sent), an edit of a message sent as
 several, or an edit to or of a content other than a text.
+
+<!-- /rfc -->
+<!-- rfc: {"id": "RK-6.6-044", "kind": "behavior", "applies": "§6.6 Edits and deletes: a change delivered to a target whose capabilities declare changes_by_provider_message_id, whose read of its target's record the store fails. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+When the store fails the read of that record which a change's delivery set
+makes, the framework MUST deliver the change to no target, a channel that
+changes by the event's id included: the set fails as one whose store fails,
+and the call that made the change reports the store's error.
 
 <!-- /rfc -->
 <!-- rfc: {"id": "RK-6.6-029", "kind": "behavior", "applies": "§6.6 Text form outside a channel: a reader that takes a room's message as text outside a channel (a delegated task's brief, a speak classifier, a discussion's dispatch and its turns' notes, a scoring query, a memory's summary, an ACP agent's catch-up) reads its text form: a text, a rich text, a media's label, a composite's parts; all but a memory's summary read nothing of another content (a location, a template), whether it is the message or a composite's part. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->

@@ -16815,8 +16815,9 @@
       "inbound/a-set-s-record-the-store-fails-to-write-changes-nothing-the-call-reports": "599a8b727fa1e7f33cc3e51eaccf5b9298915fa05d2c762d4adcfddfcd7021c1"
     },
     "RK-5.13-009": {
-      "edits/a-channel-that-changes-by-the-platform-s-id-keeps-the-ids-of-a-clean-delivery": "cff30472fcd8a55fb660bf8ebd927654f08c7ef864830fc559cef95f8ffbc226",
-      "edits/a-delete-of-a-message-sent-as-several-deletes-each-and-its-edit-is-its-text-form": "cff30472fcd8a55fb660bf8ebd927654f08c7ef864830fc559cef95f8ffbc226"
+      "edits/a-channel-that-changes-by-the-platform-s-id-keeps-the-ids-of-a-clean-delivery": "bdea914561c0f1083fd86aa89f30ad2018557acdf8cecf12972c9cf90aa264a9",
+      "edits/a-delete-of-a-message-sent-as-several-deletes-each-and-its-edit-is-its-text-form": "bdea914561c0f1083fd86aa89f30ad2018557acdf8cecf12972c9cf90aa264a9",
+      "edits/a-recorded-outcome-that-is-not-an-object-names-no-platform-id": "bdea914561c0f1083fd86aa89f30ad2018557acdf8cecf12972c9cf90aa264a9"
     },
     "RK-5.13-010": {
       "edits/a-change-committed-while-its-target-is-sent-reads-the-ids-that-delivery-kept": "2376763cd5de72a96e4833187452cd8ebb548daa300ec42b20d4bba5e2debf1f",
@@ -21007,9 +21008,15 @@
       "transcoding/a-caption-is-cut-to-the-smaller-of-its-limit-and-max-length": "351b62dabca3d7c88571ab65e6eb69c4573d7800cc7e2209f27953330ebcc7be"
     },
     "RK-6.6-043": {
-      "edits/a-change-committed-while-its-target-is-sent-reads-the-ids-that-delivery-kept": "fdeab0fc18cf777b1279b029ebc5b3c79e26e2848107892c72430402959fc529",
-      "edits/a-change-is-native-with-the-ids-its-target-s-delivery-kept-and-its-text-form-without": "fdeab0fc18cf777b1279b029ebc5b3c79e26e2848107892c72430402959fc529",
-      "edits/a-delete-of-a-message-sent-as-several-deletes-each-and-its-edit-is-its-text-form": "fdeab0fc18cf777b1279b029ebc5b3c79e26e2848107892c72430402959fc529"
+      "edits/a-change-committed-while-its-target-is-sent-reads-the-ids-that-delivery-kept": "75a084c915b952e4904b3c9f8025913a3330e61df7098550a5240f30409faefd",
+      "edits/a-change-is-native-with-the-ids-its-target-s-delivery-kept-and-its-text-form-without": "75a084c915b952e4904b3c9f8025913a3330e61df7098550a5240f30409faefd",
+      "edits/a-change-that-arrives-naming-platform-ids-is-stored-and-handed-without-them": "75a084c915b952e4904b3c9f8025913a3330e61df7098550a5240f30409faefd",
+      "edits/a-change-whose-set-cannot-read-its-target-reaches-no-target-and-fails-with-the-store-s-error": "75a084c915b952e4904b3c9f8025913a3330e61df7098550a5240f30409faefd",
+      "edits/a-delete-of-a-message-sent-as-several-deletes-each-and-its-edit-is-its-text-form": "75a084c915b952e4904b3c9f8025913a3330e61df7098550a5240f30409faefd",
+      "edits/a-recorded-outcome-that-is-not-an-object-names-no-platform-id": "75a084c915b952e4904b3c9f8025913a3330e61df7098550a5240f30409faefd"
+    },
+    "RK-6.6-044": {
+      "edits/a-change-whose-set-cannot-read-its-target-reaches-no-target-and-fails-with-the-store-s-error": "d02a18532d348f4ac8e33365cf462012d703435fa1f1acf595bdb4dfee3739a3"
     },
     "RK-6.7-018": {
       "turn-record/a-generation-the-fallback-served-names-it-on-the-record": "0295ccfe022f300ae55acc5153c112aa401b41167cb0693e1bbd34c4839b3d6a",
