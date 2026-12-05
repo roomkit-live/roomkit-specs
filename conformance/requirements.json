@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "rfc_sha256": "80bfcb5a7bf8161e8334ffe62b195914b28c2014cede0b29ccf43761bb237447",
+  "rfc_sha256": "44a3eee65e442946b0f0233244feace8f270f7496b9702edea80c689a907f941",
   "sections": [
     {
       "section": "0",
@@ -946,7 +946,7 @@
       "section": "12.3.13",
       "title": "Interruption Strategy",
       "line": 13472,
-      "sha256": "eae89ccd91fa147032412ae129af20fb9baad12950cae000a8408e38ab26316d",
+      "sha256": "47a981e8d43c79880dcbf12678771ab69e8b25c1f020c2699b23033c46d921dc",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": []
     },
@@ -28517,8 +28517,8 @@
       "level": "must",
       "section": "12.3.13",
       "line": 13474,
-      "text": "When the user speaks while the bot is responding (barge-in), the framework needs\na configurable strategy to handle the interruption. Not all speech during bot\nplayback is a genuine interruption — backchannels (\"mmhmm\", \"ok\", \"yes\") are\nacknowledgments, not requests to stop.\n\n```\nInterruptionConfig\n├── strategy: InterruptionStrategy = CONFIRMED  # How to handle barge-in\n├── min_speech_ms: int = 300                 # Minimum user speech duration to trigger interruption\n├── allow_during_first_ms: int = 0           # Response audio (ms) played before barge-in is allowed (0 = no gate)\n├── backchannel_detector: BackchannelDetector | null  # OPTIONAL backchannel filter\n├── transcript_wait_ms: int = 1000           # SEMANTIC: how long to wait for the first words of transcribed speech\n├── echo_guard_ms: int = 6000                # Session response audio (ms) during which speech echoing the response is no interruption (0 = off)\n├── flush_partial_tts: bool = true           # Whether to discard unplayed TTS audio on interrupt\n└── keep_partial_transcript: bool = true     # Whether to store bot's partial response in timeline\n```",
-      "sha256": "1cc836b744266bfae13315b29d9c4aeae024b30dcd4e69f03c2dfb4b9e29e850"
+      "text": "When the user speaks while the bot is responding (barge-in), the framework needs\na configurable strategy to handle the interruption. Not all speech during bot\nplayback is a genuine interruption — backchannels (\"mmhmm\", \"ok\", \"yes\") are\nacknowledgments, not requests to stop.\n\n```\nInterruptionConfig\n├── strategy: InterruptionStrategy = CONFIRMED  # How to handle barge-in\n├── min_speech_ms: int = 300                 # Minimum user speech duration to trigger interruption\n├── allow_during_first_ms: int = 0           # Response audio (ms) played before barge-in is allowed (0 = no gate)\n├── backchannel_detector: BackchannelDetector | null  # OPTIONAL backchannel filter\n├── transcript_wait_ms: int = 1000           # How much sustained speech may pass without a streaming STT's first words before it is judged on its duration: SEMANTIC, and any strategy while the echo guard is open\n├── echo_guard_ms: int = 6000                # Session response audio (ms) during which speech echoing the response is no interruption (0 = off)\n├── flush_partial_tts: bool = true           # Whether to discard unplayed TTS audio on interrupt\n└── keep_partial_transcript: bool = true     # Whether to store bot's partial response in timeline\n```",
+      "sha256": "b1ac655215ada4144c2319af983782bd166100121402bd4483f17cedea0aba25"
     },
     {
       "id": "RK-12.3.13-009",

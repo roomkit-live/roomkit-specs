@@ -13483,7 +13483,7 @@ InterruptionConfig
 ├── min_speech_ms: int = 300                 # Minimum user speech duration to trigger interruption
 ├── allow_during_first_ms: int = 0           # Response audio (ms) played before barge-in is allowed (0 = no gate)
 ├── backchannel_detector: BackchannelDetector | null  # OPTIONAL backchannel filter
-├── transcript_wait_ms: int = 1000           # SEMANTIC: how long to wait for the first words of transcribed speech
+├── transcript_wait_ms: int = 1000           # How much sustained speech may pass without a streaming STT's first words before it is judged on its duration: SEMANTIC, and any strategy while the echo guard is open
 ├── echo_guard_ms: int = 6000                # Session response audio (ms) during which speech echoing the response is no interruption (0 = off)
 ├── flush_partial_tts: bool = true           # Whether to discard unplayed TTS audio on interrupt
 └── keep_partial_transcript: bool = true     # Whether to store bot's partial response in timeline
