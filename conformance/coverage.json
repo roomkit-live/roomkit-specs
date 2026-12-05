@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "rfc_sha256": "44a3eee65e442946b0f0233244feace8f270f7496b9702edea80c689a907f941",
+  "rfc_sha256": "05b8dc9e6b01aa96dc0cb4d1f383bdaea0323b6ffff6ec92ea0eed9b4e769541",
   "corpus_sha256": "ace55a9cfe3cf9844afc131505e13ffc598a8f47133bfaa1439e7d183316da9e",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
   "scenario_count": 4792,
@@ -9143,10 +9143,10 @@
       "section": "14.1",
       "title": "Conversation Store",
       "review": "normative",
-      "requirements": 79,
+      "requirements": 80,
       "mapping": {
         "mapped_partial": 2,
-        "unmapped": 77
+        "unmapped": 78
       },
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
@@ -37475,6 +37475,12 @@
     },
     {
       "id": "RK-14.1-083",
+      "section": "14.1",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-14.1-085",
       "section": "14.1",
       "mapping": "unmapped",
       "links": []

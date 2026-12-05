@@ -19733,6 +19733,15 @@ capability refuses each of the three operations as unsupported, and keyed
 voice injection on it is refused before sending (§22.1).
 <!-- /rfc -->
 
+<!-- rfc: {"id": "RK-14.1-085", "kind": "behavior", "applies": "§14.1, a read's bounds: a read that takes a limit or an offset (list_rooms, find_rooms, find_room_ids_by_channel, list_events and the timeline reads built on it) refuses a negative one before anything is read, whatever the pagination mode, an offset a cursor ignores included, naming the argument. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+**A read's bounds.** A `limit` or an `offset` is a count, 0 or more. A read
+that takes one (`list_rooms`, `find_rooms`, `find_room_ids_by_channel`,
+`list_events` and the timeline reads built on it) MUST refuse a negative one
+before anything is read, whatever the pagination mode, an `offset` a cursor
+ignores included, with an error naming the argument. An implementation whose
+types cannot hold a negative count meets this by its types.
+<!-- /rfc -->
+
 <!-- rfc: {"id": "RK-14.1-061", "kind": "behavior", "applies": "§14.1, reading a timeline (list_events): two pagination modes, offset-based (offset and limit) and cursor-based (after_index or before_index, mutually exclusive), offset ignored under a cursor. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 **Reading a timeline (`list_events`).** Two pagination modes exist:
 offset-based (`offset` + `limit`) and cursor-based (`after_index` or
