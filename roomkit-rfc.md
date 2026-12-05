@@ -176,15 +176,21 @@ define.<!-- /rfc --> <!-- rfc: {"id": "RK-1.4-004", "kind": "behavior", "applies
   other content, a composite's part or an edit's new content, is tagged the
   same way, and so is every other union this document defines: its `type`
   member names the member it holds, as the union's definition names it (a
-  frame of Section 10.6.3 carries `"type": "heartbeat"` beside its fields).<!-- /rfc --><!-- rfc: {"id": "RK-1.4-011", "kind": "behavior", "applies": "§1.4 serialized form: a bytes value as a base64 string (RFC 4648, Section 4). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
-- A `bytes` value is a string in base64
-  ([RFC 4648](https://www.rfc-editor.org/rfc/rfc4648), Section 4).<!-- /rfc --><!-- rfc: {"id": "RK-1.4-012", "kind": "behavior", "applies": "§1.4 serialized form: a datetime as an RFC 3339 string written in UTC. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+  frame of Section 10.6.3 carries `"type": "heartbeat"` beside its fields).<!-- /rfc --><!-- rfc: {"id": "RK-1.4-011", "kind": "behavior", "applies": "§1.4 serialized form: a field typed bytes as a base64 string (RFC 4648, Section 4); bytes a map holds are RK-1.4-014's. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+- A field typed `bytes` is a string in base64
+  ([RFC 4648](https://www.rfc-editor.org/rfc/rfc4648), Section 4).<!-- /rfc --><!-- rfc: {"id": "RK-1.4-012", "kind": "behavior", "applies": "§1.4 serialized form: a datetime as an RFC 3339 string written in UTC, a field's and a value a map holds alike. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 - A `datetime` is a string in the form of
-  [RFC 3339](https://www.rfc-editor.org/rfc/rfc3339), written in UTC:
-  `"2026-10-22T14:03:07.250Z"`.<!-- /rfc --> <!-- rfc: {"id": "RK-1.4-013", "kind": "behavior", "applies": "§1.4 serialized form: a datetime without an offset is never written; a reader may read one as UTC. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A value without an offset MUST NOT be
+  [RFC 3339](https://www.rfc-editor.org/rfc/rfc3339), written in UTC, a
+  field's and a value a map holds alike: `"2026-10-22T14:03:07.250Z"`.<!-- /rfc --> <!-- rfc: {"id": "RK-1.4-013", "kind": "behavior", "applies": "§1.4 serialized form: a datetime without an offset is never written; a reader may read one as UTC. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A value without an offset MUST NOT be
   written; a reader MAY read one as UTC.
 
-<!-- /rfc -->
+<!-- /rfc --><!-- rfc: {"id": "RK-1.4-014", "kind": "behavior", "applies": "§1.4 serialized form: a map<string, any> holds JSON values; an implementation whose maps take values of other kinds writes each in its JSON form at each write, bytes as their UTF-8 text, and refuses one with no such form, nothing written. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+- A `map<string, any>` holds JSON values. An implementation whose maps take
+  values of other kinds writes each, at each write, as this section writes a
+  field of its kind (a datetime in UTC), but bytes as their UTF-8 text: the
+  base64 above binds a field typed `bytes` alone. A value with no such form,
+  bytes that are not UTF-8 among them, is refused, and nothing is
+  written.<!-- /rfc -->
 ---
 
 ## 2. Introduction

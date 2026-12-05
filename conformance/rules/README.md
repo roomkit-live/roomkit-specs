@@ -25,7 +25,7 @@ proof: a scenario can cite a unit without covering all of it.
 | Section | Units | must | should | may | No level | Cited units | Citations | To reread | Gaps | Decided writable | Decided step | Decided phase6 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | [§0 Preface (Abstract and contents)](section-0.md) | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| [§1 Conventions and Terminology](section-1.md) | 15 | 11 | 0 | 1 | 3 | 7 | 11 | 0 | 0 | 0 | 0 | 0 |
+| [§1 Conventions and Terminology](section-1.md) | 16 | 12 | 0 | 1 | 3 | 7 | 11 | 0 | 0 | 0 | 0 | 0 |
 | [§2 Introduction](section-2.md) | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [§3 Architecture Overview](section-3.md) | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [§4 Core Concepts](section-4.md) | 11 | 0 | 0 | 0 | 11 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |

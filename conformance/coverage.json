@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "rfc_sha256": "fc6233430cbd93c48e1139dbf9657633377b35ded8e59aa074057a471c710fc3",
+  "rfc_sha256": "41952ee48b1675db5eb1adc4f79bd641348acc1130fb0ac876dcd6ccb37e73c4",
   "corpus_sha256": "13471349ff099bd2d528d60ac84643b700c25496529dae64afffe1d16b9162ff",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
   "scenario_count": 4781,
@@ -67,9 +67,9 @@
       "section": "1.4",
       "title": "Serialized Form",
       "review": "normative",
-      "requirements": 12,
+      "requirements": 13,
       "mapping": {
-        "unmapped": 12
+        "unmapped": 13
       },
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
@@ -13759,6 +13759,12 @@
     },
     {
       "id": "RK-1.4-013",
+      "section": "1.4",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-1.4-014",
       "section": "1.4",
       "mapping": "unmapped",
       "links": []
