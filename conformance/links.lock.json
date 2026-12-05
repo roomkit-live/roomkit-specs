@@ -16820,9 +16820,9 @@
       "edits/a-recorded-outcome-that-is-not-an-object-names-no-platform-id": "bdea914561c0f1083fd86aa89f30ad2018557acdf8cecf12972c9cf90aa264a9"
     },
     "RK-5.13-010": {
-      "edits/a-change-committed-while-its-target-is-sent-reads-the-ids-that-delivery-kept": "2376763cd5de72a96e4833187452cd8ebb548daa300ec42b20d4bba5e2debf1f",
-      "edits/a-change-is-native-with-the-ids-its-target-s-delivery-kept-and-its-text-form-without": "2376763cd5de72a96e4833187452cd8ebb548daa300ec42b20d4bba5e2debf1f",
-      "edits/a-channel-that-changes-by-the-platform-s-id-keeps-the-ids-of-a-clean-delivery": "2376763cd5de72a96e4833187452cd8ebb548daa300ec42b20d4bba5e2debf1f"
+      "edits/a-change-committed-while-its-target-is-sent-reads-the-ids-that-delivery-kept": "ba5867a1930eaf67cd21973a4abab220425959c683316e535ae3cba1c89ea373",
+      "edits/a-change-is-native-with-the-ids-its-target-s-delivery-kept-and-its-text-form-without": "ba5867a1930eaf67cd21973a4abab220425959c683316e535ae3cba1c89ea373",
+      "edits/a-channel-that-changes-by-the-platform-s-id-keeps-the-ids-of-a-clean-delivery": "ba5867a1930eaf67cd21973a4abab220425959c683316e535ae3cba1c89ea373"
     },
     "RK-5.14-006": {
       "media/an-emitted-protocol-trace-reaches-its-room-observer": "59a627cca90e295801d9534ad90dcdd5aa35a193fc4efb7f66b3eab69034b94f"

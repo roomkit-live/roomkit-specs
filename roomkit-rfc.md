@@ -1823,9 +1823,16 @@ channel, the other targets' left out. It is written once the set's targets
 answered and before the set leaves its place in the room's delivery lane,
 so that a change delivered next in the room, in any process, reads it
 (§13.5). It takes no room lock: a lane never holds its claim and the room's
-lock together, and the store's record writes the map alone (§14.1). A set
-with a failure in it then records its whole map, as above, and a record
-that cannot be written is logged, and changes nothing the call reports.
+lock together, and the store's record writes the map alone (§14.1), as the
+store says with `records_delivery_results_alone`. A store that does not say
+so, false by default, may read the event and write it back whole, which
+would write back over a change committed between its read and its write:
+its record of those outcomes is written under the room's lock instead, once
+the set has left its place in the lane, before any failure record, and a
+change right behind the message in the lane then reads none and takes its
+text form. A set with a failure in it then records its whole
+map, as above, and a record that cannot be written is logged, and changes
+nothing the call reports.
 
 <!-- /rfc -->
 
