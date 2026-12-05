@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "ab0b4687ba74b33a880691cbacac4d42dd1f7c30729ebcaa3beed32ef52d087e",
-  "corpus_sha256": "e9eb756ff56c49f53caa06d38591831e396c4d2602c3b8db34af0d0c341e2ae0",
+  "rfc_sha256": "fc6233430cbd93c48e1139dbf9657633377b35ded8e59aa074057a471c710fc3",
+  "corpus_sha256": "13471349ff099bd2d528d60ac84643b700c25496529dae64afffe1d16b9162ff",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
-  "scenario_count": 4774,
+  "scenario_count": 4781,
   "sections": [
     {
       "section": "0",
@@ -765,9 +765,9 @@
       "section": "5.8",
       "title": "ChannelCapabilities",
       "review": "normative",
-      "requirements": 7,
+      "requirements": 8,
       "mapping": {
-        "unmapped": 7
+        "unmapped": 8
       },
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
@@ -895,10 +895,10 @@
       "section": "5.13",
       "title": "Delivery Result",
       "review": "normative",
-      "requirements": 7,
+      "requirements": 9,
       "mapping": {
         "mapped_partial": 1,
-        "unmapped": 6
+        "unmapped": 8
       },
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
@@ -912,6 +912,10 @@
         "delivery/a-stream-its-set-hands-the-cut-cascade-is-closed-unread-and-not-joined",
         "delivery/a-successful-provider-receipt-reaches-the-caller",
         "delivery/a-turn-the-close-cuts-leaves-no-outcome-and-the-set-s-failure-is-recorded",
+        "edits/a-change-committed-while-its-target-is-sent-reads-the-ids-that-delivery-kept",
+        "edits/a-change-whose-set-cannot-read-its-target-reaches-no-target-and-fails-with-the-store-s-error",
+        "edits/a-channel-that-changes-by-the-platform-s-id-keeps-the-ids-of-a-clean-delivery",
+        "edits/a-delete-of-a-message-sent-as-several-deletes-each-and-its-edit-is-its-text-form",
         "inbound/a-clean-delivery-set-records-nothing",
         "inbound/a-failed-set-is-recorded-on-its-event",
         "inbound/a-greeting-s-failed-set-is-not-recorded",
@@ -2588,9 +2592,9 @@
       "section": "6.6",
       "title": "Content Transcoding",
       "review": "normative",
-      "requirements": 38,
+      "requirements": 40,
       "mapping": {
-        "unmapped": 38
+        "unmapped": 40
       },
       "decided_gaps": {
         "step": 1
@@ -2607,6 +2611,13 @@
         "author-images/a-model-that-does-not-see-reads-a-mention",
         "author-images/an-image-goes-after-its-caption",
         "discussion/an-agent-named-in-a-file-name-is-not-addressed",
+        "edits/a-change-committed-while-its-target-is-sent-reads-the-ids-that-delivery-kept",
+        "edits/a-change-is-native-with-the-ids-its-target-s-delivery-kept-and-its-text-form-without",
+        "edits/a-change-that-arrives-naming-platform-ids-is-stored-and-handed-without-them",
+        "edits/a-change-whose-set-cannot-read-its-target-reaches-no-target-and-fails-with-the-store-s-error",
+        "edits/a-channel-that-changes-by-the-platform-s-id-keeps-the-ids-of-a-clean-delivery",
+        "edits/a-delete-of-a-message-sent-as-several-deletes-each-and-its-edit-is-its-text-form",
+        "edits/a-recorded-outcome-that-is-not-an-object-names-no-platform-id",
         "injection/a-system-content-is-stored-and-delivered-as-given",
         "memory/a-summary-reads-a-location-and-a-template-by-their-text-form",
         "transcoding/a-caption-is-cut-to-the-smaller-of-its-limit-and-max-length",
@@ -8878,6 +8889,8 @@
         "discussion/a-discussion-regeneration-carries-its-selection-lock-release-error",
         "discussion/a-discussion-regeneration-carries-its-selection-lock-release-error-when-refused",
         "discussion/an-uninstall-under-the-room-lock-posts-the-waiting-result-itself",
+        "edits/a-change-committed-while-its-target-is-sent-reads-the-ids-that-delivery-kept",
+        "edits/a-change-whose-set-cannot-read-its-target-reaches-no-target-and-fails-with-the-store-s-error",
         "greeting/a-greeting-from-a-locked-hook-commits-ahead",
         "greeting/a-hook-greeting-on-every-answer-under-the-lock-stops-at-the-budget",
         "hooks/an-admission-ticket-is-released-on-every-path",
@@ -9228,6 +9241,7 @@
         "delivery/a-successful-provider-receipt-reaches-the-caller",
         "delivery/a-turn-the-close-cuts-leaves-no-outcome-and-the-set-s-failure-is-recorded",
         "discussion/a-message-the-persistence-policy-keeps-out-gives-no-turn",
+        "edits/a-channel-that-changes-by-the-platform-s-id-keeps-the-ids-of-a-clean-delivery",
         "edits/a-delete-the-persistence-policy-keeps-out-still-marks-its-target-and-edits",
         "edits/a-hard-delete-leaves-the-index-it-took",
         "edits/an-edit-the-persistence-policy-keeps-out-still-rewrites-its-target",
@@ -14889,6 +14903,12 @@
       "links": []
     },
     {
+      "id": "RK-5.8-009",
+      "section": "5.8",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
       "id": "RK-5.8-006",
       "section": "5.8",
       "mapping": "unmapped",
@@ -14973,6 +14993,12 @@
       "links": []
     },
     {
+      "id": "RK-5.13-009",
+      "section": "5.13",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
       "id": "RK-5.13-003",
       "section": "5.13",
       "mapping": "unmapped",
@@ -15014,6 +15040,12 @@
     },
     {
       "id": "RK-5.13-008",
+      "section": "5.13",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-5.13-010",
       "section": "5.13",
       "mapping": "unmapped",
       "links": []
@@ -18801,6 +18833,18 @@
     },
     {
       "id": "RK-6.6-028",
+      "section": "6.6",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-6.6-043",
+      "section": "6.6",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-6.6-044",
       "section": "6.6",
       "mapping": "unmapped",
       "links": []

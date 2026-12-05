@@ -26048,7 +26048,8 @@ WhatsAppChannel
 │   ├── supports_read_receipts: true
 │   ├── supports_media: true
 │   ├── supports_edit: false
-│   └── supports_delete: false
+│   ├── supports_delete: false
+│   └── changes_by_provider_message_id: false
 ```
 <!-- /rfc -->
 <!-- rfc: {"id": "RK-A.3-004", "kind": "structural", "applies": "§A.3 WhatsApp Channel, where an implementation offers one (Level 2, §26.3): the WhatsAppProvider interface: send(event, to), send_template(to, template_name, params?) and send_reaction(chat, sender, message_id, emoji), which returns nothing. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
@@ -26056,7 +26057,11 @@ WhatsAppChannel
 ├── provider_interface: WhatsAppProvider
 │   ├── send(event, to) → ProviderResult
 │   ├── send_template(to, template_name, params?) → ProviderResult
-│   └── send_reaction(chat, sender, message_id, emoji) → void
+│   ├── send_reaction(chat, sender, message_id, emoji) → void
+│   └── changes_by_provider_message_id → bool (false by default)
+│       # true for a provider whose send() changes a message it sent by
+│       # the ids in an edit's or a delete's target_provider_message_ids
+│       # (Section 6.6); the WhatsApp channel's providers do not
 ```
 <!-- /rfc -->
 <!-- rfc: {"id": "RK-A.3-005", "kind": "behavior", "applies": "§A.3 WhatsApp Channel, where an implementation offers one (Level 2, §26.3): its recipient, written under the binding metadata key phone_number (§5.7). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
@@ -26087,8 +26092,9 @@ WhatsAppPersonalChannel
 │   ├── supports_audio: true
 │   ├── supports_video: true
 │   ├── supports_media: true
-│   ├── supports_edit: false
-│   └── supports_delete: false
+│   ├── supports_edit: its provider's changes_by_provider_message_id
+│   ├── supports_delete: its provider's changes_by_provider_message_id
+│   └── changes_by_provider_message_id: its provider's (Section 6.6)
 ```
 <!-- /rfc -->
 <!-- rfc: {"id": "RK-A.4-004", "kind": "structural", "applies": "§A.4 WhatsApp Personal Channel, where an implementation offers one (Level 2, §26.3): its inbound source, a source provider (§6.5) holding a persistent connection to the platform's multidevice web protocol. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
@@ -26106,7 +26112,11 @@ WhatsAppPersonalChannel
 │   │   # source holds (above), addressed by jid
 │   ├── send_template(to, template_name, params?) → ProviderResult
 │   │   # refused: the channel declares no templates
-│   └── send_reaction(chat, sender, message_id, emoji) → void
+│   ├── send_reaction(chat, sender, message_id, emoji) → void
+│   └── changes_by_provider_message_id → true
+│       # an edit of the one message a text was sent as rewrites it with
+│       # its new text; a delete revokes each message for everyone, as
+│       # the account that sent it
 ```
 <!-- /rfc -->
 <!-- rfc: {"id": "RK-A.4-006", "kind": "behavior", "applies": "§A.4 WhatsApp Personal Channel, where an implementation offers one (Level 2, §26.3): its recipient, written under the binding metadata key phone_number (§5.7). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
@@ -26179,14 +26189,19 @@ TeamsChannel
 │   ├── supports_reactions: true
 │   ├── supports_read_receipts: true
 │   ├── supports_rich_text: true
-│   ├── supports_edit: false
-│   └── supports_delete: false
+│   ├── supports_edit: its provider's changes_by_provider_message_id
+│   ├── supports_delete: its provider's changes_by_provider_message_id
+│   └── changes_by_provider_message_id: its provider's (Section 6.6)
 ```
 <!-- /rfc -->
 <!-- rfc: {"id": "RK-A.6-004", "kind": "structural", "applies": "§A.6 Teams Channel, where an implementation offers one (Level 2, §26.3): the TeamsProvider interface: send(event, to); the webhook's parsing, parse_teams_webhook(payload, channel_id) returning a list of InboundMessage, a function beside the interface, not one of its members. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 ```
 ├── provider_interface: TeamsProvider
-│   └── send(event, to) → ProviderResult
+│   ├── send(event, to) → ProviderResult
+│   └── changes_by_provider_message_id → bool (false by default)
+│       # true for a provider whose send() changes an activity it sent by
+│       # the ids in an edit's or a delete's target_provider_message_ids
+│       # (Section 6.6): the platform's activity update and delete
 ├── webhook parsing: a function beside the interface, not one of its members
 │   └── parse_teams_webhook(payload, channel_id) → list<InboundMessage>
 ```
@@ -27034,8 +27049,9 @@ TelegramChannel
 │   ├── supports_rich_text: true (the platform's own formatting, which the provider renders)
 │   ├── supports_buttons: true (inline keyboards)
 │   ├── supports_typing: true
-│   ├── supports_edit: false
-│   └── supports_delete: false
+│   ├── supports_edit: its provider's changes_by_provider_message_id
+│   ├── supports_delete: its provider's changes_by_provider_message_id
+│   └── changes_by_provider_message_id: its provider's (Section 6.6)
 ```
 <!-- /rfc -->
 <!-- rfc: {"id": "RK-A.13-004", "kind": "structural", "applies": "§A.13 Telegram Channel, where an implementation offers one (Level 2, §26.3): the TelegramBotProvider: its config, holding bot_token (a secret) and webhook_secret (a secret, or null), verify_signature(payload, signature) and send(event, to); the webhook's parsing, parse_telegram_webhook(payload, channel_id) returning a list of InboundMessage, a function beside the provider, not one of its members. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
@@ -27045,7 +27061,11 @@ TelegramChannel
 │   │   ├── bot_token: string (secret)
 │   │   └── webhook_secret: string | null (secret)
 │   ├── verify_signature(payload, signature) → bool
-│   └── send(event, to) → ProviderResult
+│   ├── send(event, to) → ProviderResult
+│   └── changes_by_provider_message_id → true (false by default on the
+│       interface): an edit of the one message a text was sent as goes
+│       out as the bot API's message text edit, a delete as its message
+│       delete, several messages at once
 ├── webhook parsing: a function beside the provider, not one of its members
 │   └── parse_telegram_webhook(payload, channel_id) → list<InboundMessage>
 ```
