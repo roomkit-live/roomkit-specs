@@ -6,6 +6,9 @@
     "§5.4",
     "§10.1 step 4"
   ],
+  "requirements": [
+    "RK-10.1-141"
+  ],
   "notes": "Python: tests/test_channel_mistyped_members.py::test_a_parsed_event_holding_a_mistyped_member_is_refused_before_any_hook; roomkit-rs channel_mistyped_members::a_parsed_event_holding_a_mistyped_member_is_refused_before_any_hook. The parse's thread id is set past the model's check (`unchecked`), as an assignment after construction sets it: the model would refuse it when built. Refused later, the resolver and the hook would have read it, and the store refused it at the commit. A scenario expects only the error's name: that the refusal names the member, what it takes and the JSON type of the value, never the value, is pinned by those tests, Python's tests/test_channel_mistyped_members.py and roomkit-rs's crates/roomkit/tests/channel_mistyped_members.rs.",
   "setup": {
     "kit": {

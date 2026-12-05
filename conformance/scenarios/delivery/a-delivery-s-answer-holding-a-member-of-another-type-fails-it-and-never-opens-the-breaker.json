@@ -7,6 +7,9 @@
     "§10.2",
     "§13.1"
   ],
+  "requirements": [
+    "RK-5.4-007"
+  ],
   "notes": "Python: tests/test_channel_mistyped_members.py::test_an_answer_holding_a_mistyped_member_fails_its_channel_s_delivery and ::test_a_delivery_s_refused_answer_never_opens_its_channel_s_breaker; roomkit-rs channel_mistyped_members::a_delivery_s_refused_answer_never_opens_its_channel_s_breaker. The response's thread id is set past the model's check (`unchecked`). The breaker's threshold is the RFC's default, five failures in a row (§13.1). The refused answer stands between two runs of four failures: counted as the delivery it is, it ends the first run and the breaker stays closed through the second, so the tenth delivery is sent. Counted as nothing, the runs would make eight failures in a row; counted as a failure, or as the delivery then a failure, the second run would reach five: either opens the breaker before the tenth delivery. Unread, the answer left the delivery reported sent.",
   "setup": {
     "channels": [

@@ -6,6 +6,9 @@
     "§5.4",
     "§10.2"
   ],
+  "requirements": [
+    "RK-5.4-007"
+  ],
   "notes": "Python: tests/test_channel_mistyped_members.py::test_an_answer_holding_a_mistyped_member_fails_its_channel_s_delivery; roomkit-rs channel_mistyped_members::an_answer_holding_a_mistyped_member_fails_its_channel_s_delivery. The response's thread id is set past the model's check (`unchecked`). Refused only at its commit, the answer failed the room's post-delivery effects alone and the delivery was reported sent.",
   "setup": {
     "channels": [

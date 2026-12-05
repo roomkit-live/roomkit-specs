@@ -1164,6 +1164,9 @@
       "streaming/a-streamed-answer-a-before-broadcast-hook-blocks-is-stored-blocked": "b98129eaed2ae382a2087e83a292a537cfab40f2b1a3b148087fa0c81c49c513",
       "streaming/a-streamed-tool-call-s-rows-a-hook-blocks-are-stored-blocked-and-its-effects-stand": "b98129eaed2ae382a2087e83a292a537cfab40f2b1a3b148087fa0c81c49c513"
     },
+    "RK-10.1-141": {
+      "inbound/a-parse-holding-a-member-of-another-type-is-refused-before-any-resolver-or-hook": "d57fe68307a975d6d8bc079787d698d373a7e7858bb81e1df23d4113334583af"
+    },
     "RK-10.1.1-003": {
       "instructions/an-instruction-directs-one-turn-and-is-not-stored": "2c9bb6adcda32bf916ec6f0cb1f76e59760b6535a4a503f5feb2a10eb86785d8"
     },
@@ -16993,6 +16996,10 @@
     "RK-5.4-006": {
       "hooks/a-fail-closed-hook-result-holding-a-member-of-another-type-blocks": "2708781fca9a3430ea6e5f26c88b2d424d5dd8e596816182ae0d731f7218d6c7",
       "hooks/a-hook-result-holding-a-member-of-another-type-fails-the-hook": "2708781fca9a3430ea6e5f26c88b2d424d5dd8e596816182ae0d731f7218d6c7"
+    },
+    "RK-5.4-007": {
+      "delivery/a-delivery-s-answer-holding-a-member-of-another-type-fails-it-and-never-opens-the-breaker": "6d5fc890625f6711036e3bab94afe65fa3bb698adc580162f164dc45045c9386",
+      "delivery/an-answer-from-on-event-holding-a-member-of-another-type-fails-its-channel-s-delivery": "6d5fc890625f6711036e3bab94afe65fa3bb698adc580162f164dc45045c9386"
     },
     "RK-5.5-001": {
       "members/a-participant-record-is-read-back-whole": "bdcd3015ee29a44509578a0a399a825a810c9b2621371c018cc92d1fe27566d9"

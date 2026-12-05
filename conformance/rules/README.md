@@ -29,12 +29,12 @@ proof: a scenario can cite a unit without covering all of it.
 | [§2 Introduction](section-2.md) | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [§3 Architecture Overview](section-3.md) | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [§4 Core Concepts](section-4.md) | 11 | 0 | 0 | 0 | 11 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| [§5 Data Models](section-5.md) | 190 | 177 | 9 | 4 | 0 | 175 | 703 | 0 | 0 | 0 | 0 | 0 |
+| [§5 Data Models](section-5.md) | 191 | 178 | 9 | 4 | 0 | 176 | 705 | 0 | 0 | 0 | 0 | 0 |
 | [§6 Channel System](section-6.md) | 675 | 658 | 7 | 10 | 0 | 603 | 2946 | 0 | 0 | 0 | 2 | 0 |
 | [§7 Permission Model](section-7.md) | 85 | 84 | 0 | 1 | 0 | 83 | 351 | 0 | 0 | 0 | 0 | 0 |
 | [§8 Event System](section-8.md) | 179 | 178 | 1 | 0 | 0 | 175 | 1301 | 0 | 0 | 0 | 0 | 0 |
 | [§9 Hook System](section-9.md) | 352 | 345 | 3 | 4 | 0 | 335 | 1370 | 0 | 0 | 0 | 0 | 0 |
-| [§10 Processing Pipelines](section-10.md) | 652 | 631 | 7 | 14 | 0 | 592 | 2287 | 0 | 0 | 0 | 0 | 0 |
+| [§10 Processing Pipelines](section-10.md) | 653 | 632 | 7 | 14 | 0 | 593 | 2288 | 0 | 0 | 0 | 0 | 0 |
 | [§11 Identity Resolution](section-11.md) | 110 | 108 | 2 | 0 | 0 | 102 | 394 | 0 | 0 | 0 | 0 | 0 |
 | [§12 Voice and Realtime Media](section-12.md) | 1310 | 1196 | 73 | 38 | 3 | 867 | 1192 | 0 | 0 | 0 | 0 | 0 |
 | [§13 Resilience and Error Handling](section-13.md) | 99 | 90 | 7 | 2 | 0 | 89 | 335 | 0 | 0 | 0 | 2 | 0 |

@@ -1106,6 +1106,16 @@ MUST fail as the hook's error (§9.3), its refusal named as a store's is:
 nothing of the result applies, and a hook that fails open lets the event go
 on as it was.
 <!-- /rfc -->
+<!-- rfc: {"id": "RK-5.4-007", "kind": "behavior", "applies": "§5.4 Channel Data: a response a channel's on_event or deliver() returns whose typed channel data member holds a value of another type. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+A response a channel returns holding such a value MUST be refused where the
+channel hands it over, as the event its parse builds is (§10.1 step 4), the
+refusal naming the member, what it takes and the JSON type of the value,
+never the value: one its `on_event` returned fails its reaction, nothing of
+its output kept, and the target is reported as a failed delivery, the event
+not delivered to it (§10.2); one its `deliver()` returned fails that
+delivery once the channel delivered, nothing of its output kept, and the
+channel's circuit breaker counts the delivery, never the refusal (§13.1).
+<!-- /rfc -->
 
 ### 5.5 Participant
 
@@ -7421,6 +7431,14 @@ process_inbound(message: InboundMessage, room_id: string | null) → InboundResu
 ```
 4. CHANNEL PROCESSES INBOUND
    ├── channel.handle_inbound(message, context) → RoomEvent
+```
+<!-- /rfc -->
+<!-- rfc: {"id": "RK-10.1-141", "kind": "behavior", "applies": "§10.1 step 4: an event a parse builds whose typed channel data member holds a value of another type (§5.4). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+```
+   ├── An event holding a typed channel data member of another type than
+   │   it takes (§5.4) fails the message as an invalid argument, refused
+   │   as a store refuses it, naming the member, never the value: before
+   │   step 5 or any hook reads it, nothing stored or delivered
 ```
 <!-- /rfc -->
 <!-- rfc: {"id": "RK-10.1-028", "kind": "behavior", "applies": "§10.1 step 4: the source of the event a parse builds. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
