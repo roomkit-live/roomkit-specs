@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "100b7919355368485aaa4c5d6eddb1e1d473788205aff4df717124b435a490a2",
-  "corpus_sha256": "a3b14df4f031e549b97ecf6ebc625597d1b8bbb07fe0dbcad1c4c4639a370c69",
+  "corpus_sha256": "a14ab6c58a351f39e25aefd44c4b972a510cd889baf085ca08ca418f97c81242",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
-  "scenario_count": 4757,
+  "scenario_count": 4758,
   "sections": [
     {
       "section": "0",
@@ -3259,6 +3259,7 @@
         "sources/a-source-whose-run-fails-is-listed-in-error-until-its-next-run",
         "sources/a-source-whose-runs-fail-is-given-up-after-its-last-restart",
         "sources/a-source-whose-start-returns-is-announced-disconnected-then-detached",
+        "sources/a-source-whose-stop-never-returns-is-cut-by-the-close-and-told-detached",
         "sources/an-attached-source-is-announced-attached-then-connected-once-it-connects",
         "status/a-status-reaches-the-hooks-of-the-room-it-names",
         "tasks/a-delegated-turn-past-the-depth-limit-is-not-asked",
@@ -8414,6 +8415,7 @@
         "realtime/a-handler-that-closes-the-kit-runs-on-and-reaches-no-hook",
         "realtime/a-spared-handler-past-the-close-s-bound-is-cut-and-reported-once",
         "realtime/a-spared-handler-still-working-at-the-close-is-waited-for",
+        "sources/a-source-whose-stop-never-returns-is-cut-by-the-close-and-told-detached",
         "status/a-status-posted-after-close-starts-no-room-hook",
         "status/a-task-the-close-cuts-reaches-the-status-hooks-before-the-store-is-sealed",
         "tasks/a-closing-kit-hands-a-cut-task-back-to-no-one-and-still-fires-its-completion",
