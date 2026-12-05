@@ -14199,9 +14199,22 @@ provider holds the ids it issued in one book, freed by the result or the
 abandonment, and drops, with a log, a result submitted for an id it does not
 hold, abandoned, never issued, or issued by a connection that is gone:
 nothing goes out for it, whoever submits it (an application calling the
-provider directly included), and an abandoned call is reported once.<!-- /rfc --> <!-- rfc: {"id": "RK-12.4-035", "kind": "behavior", "applies": "§12.4 One call, one outcome, the realtime feature's provider contract, what any realtime provider must do: a session connected again under the same id abandons the calls its previous connection issued. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A
-session connected again under the same id abandons the calls its previous
-connection issued.<!-- /rfc --> <!-- rfc: {"id": "RK-12.4-036", "kind": "behavior", "applies": "§12.4 One call, one outcome, the realtime feature: a call orphaned by a reconnect its own handler caused runs on and frees its id at that step: the new connection never issued it. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A
+provider directly included), and an abandoned call is reported once.<!-- /rfc --> <!-- rfc: {"id": "RK-12.4-129", "kind": "behavior", "applies": "§12.4 A session's connection, the realtime feature's provider contract, what any realtime provider must do: a provider holds one connection to a session id, and refuses a connect of an id whose connection is connected or still connecting, raising at once, connecting nothing and leaving that connection as it is. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A
+provider holds one connection to a session id: a connect of an id whose
+connection is connected or still connecting is refused, not reconciled. It
+raises at once, connects nothing, and leaves that connection as it is.<!-- /rfc --> <!-- rfc: {"id": "RK-12.4-130", "kind": "behavior", "applies": "§12.4 A session's connection, the realtime feature's provider contract, what any realtime provider must do: a connection's teardown frees its id before its first wait, a disconnect or the provider's own teardown of a connection it lost, before the application hears of the loss, and a connect that fails or is cancelled frees it too; a session a callback connects again meanwhile is neither ended nor reported lost. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A
+connection's teardown frees its id before its first wait: a disconnect, or
+the provider's own teardown of a connection it lost, which frees it before
+the application hears of the loss. A connect that fails or is cancelled frees
+it as well. A callback told of a teardown can thus connect the session again,
+and the session, connected again, is neither ended nor reported lost.<!-- /rfc --> <!-- rfc: {"id": "RK-12.4-131", "kind": "behavior", "applies": "§12.4 A session's connection, the realtime feature's provider contract, what any realtime provider must do: a disconnect acts on the connection of the session object it is handed; once another session object holds the id, the old one's disconnect ends that old session and no connection. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A
+disconnect acts on the connection of the session object it is handed: once
+another session object holds the id, the old one's disconnect ends that old
+session, and no connection.<!-- /rfc --> <!-- rfc: {"id": "RK-12.4-035", "kind": "behavior", "applies": "§12.4 One call, one outcome, the realtime feature's provider contract, what any realtime provider must do: a session connected again under the same id, its previous connection ended, abandons the calls that connection issued and its teardown did not take. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A
+session connected again under the same id, its previous connection ended,
+abandons the calls that connection issued and its teardown did not take: a
+receive loop that a disconnect from one of its own callbacks could not stop
+may still book one.<!-- /rfc --> <!-- rfc: {"id": "RK-12.4-036", "kind": "behavior", "applies": "§12.4 One call, one outcome, the realtime feature: a call orphaned by a reconnect its own handler caused runs on and frees its id at that step: the new connection never issued it. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A
 call a reconnect its own handler caused orphans, which runs on, frees its id
 at that step as well: the new connection never issued it.<!-- /rfc --> <!-- rfc: {"id": "RK-12.4-037", "kind": "behavior", "applies": "§12.4 One call, one outcome, the realtime feature: a call that came without an id is refused and reported once, with nothing sent. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A call that came without
 an id is refused and reported once the same way, with nothing sent, since no
