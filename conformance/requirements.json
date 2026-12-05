@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "rfc_sha256": "9e73a9fb98881b9b2a0bfa0e3557de2f598d07f4272148b136d67cf94eeeef43",
+  "rfc_sha256": "80bfcb5a7bf8161e8334ffe62b195914b28c2014cede0b29ccf43761bb237447",
   "sections": [
     {
       "section": "0",
@@ -282,7 +282,7 @@
       "section": "5.13",
       "title": "Delivery Result",
       "line": 1778,
-      "sha256": "28c7704254901bd2b3f4c8a2158d3c1a603544a185e747c72a9109a2420693a2",
+      "sha256": "a2b7856db9c6aebdf53c6b04b4d586dc794c362170f634a1ebf293cbbff1124f",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": []
     },
@@ -4997,8 +4997,8 @@
       "level": "must",
       "section": "5.13",
       "line": 1832,
-      "text": "The outcome of a target whose channel changes a message by the platform's\nid (`changes_by_provider_message_id`, §5.8, §6.6) is kept on its event when\nits delivery left an id on the platform, a success included, whatever the\nset but a rerun's, which keeps its first delivery's, and a change's, which\nno change targets: the outcome in the serialized form, keyed by its\nchannel, the other targets' left out. It is written once the set's targets\nanswered and before the set leaves its place in the room's delivery lane,\nso that a change delivered next in the room, in any process, reads it\n(§13.5). It takes no room lock: a lane never holds its claim and the room's\nlock together, and the store's record writes the map alone (§14.1), as the\nstore says with `records_delivery_results_alone`. A store that does not say\nso, false by default, may read the event and write it back whole, which\nwould write back over a change committed between its read and its write:\nits record of those outcomes is written under the room's lock instead, once\nthe set has left its place in the lane, before any failure record, and a\nchange right behind the message in the lane then reads none and takes its\ntext form. A set with a failure in it then records its whole\nmap, as above, and a record that cannot be written is logged, and changes\nnothing the call reports.",
-      "sha256": "ba5867a1930eaf67cd21973a4abab220425959c683316e535ae3cba1c89ea373"
+      "text": "The outcome of a target whose channel changes a message by the platform's\nid (`changes_by_provider_message_id`, §5.8, §6.6) is kept on its event when\nits delivery left an id on the platform, a success included, whatever the\nset but a rerun's, which keeps its first delivery's, and a change's, which\nno change targets: the outcome in the serialized form, keyed by its\nchannel, the other targets' left out. It is written once the set's targets\nanswered and before the set leaves its place in the room's delivery lane,\nso that a change delivered next in the room, in any process, reads it\n(§13.5). It takes no room lock: a lane never holds its claim and the room's\nlock together, and the store's record writes the map alone (§14.1), as the\nstore says with `records_delivery_results_alone`. A store that does not say\nso, false by default, may read the event and write it back whole, which\nwould write back over a change committed between its read and its write:\nits record of those outcomes is written under the room's lock instead, once\nthe set has left its place in the lane, before any failure record, and a\nchange right behind the message in the lane may then read none and take\nits text form. A set with a failure in it then records its whole\nmap, as above, and a record that cannot be written is logged, and changes\nnothing the call reports.",
+      "sha256": "80900a654a9fcbd77b6c9a1a37d9ee18f96f31c582e136550753484422523373"
     },
     {
       "id": "RK-5.14-005",

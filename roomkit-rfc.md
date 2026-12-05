@@ -1845,8 +1845,8 @@ so, false by default, may read the event and write it back whole, which
 would write back over a change committed between its read and its write:
 its record of those outcomes is written under the room's lock instead, once
 the set has left its place in the lane, before any failure record, and a
-change right behind the message in the lane then reads none and takes its
-text form. A set with a failure in it then records its whole
+change right behind the message in the lane may then read none and take
+its text form. A set with a failure in it then records its whole
 map, as above, and a record that cannot be written is logged, and changes
 nothing the call reports.
 
