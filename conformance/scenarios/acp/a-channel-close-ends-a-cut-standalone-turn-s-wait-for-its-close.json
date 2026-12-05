@@ -7,7 +7,8 @@
   ],
   "requirements": [
     "RK-6.4-473",
-    "RK-6.4-474"
+    "RK-6.4-474",
+    "RK-6.4-551"
   ],
   "notes": "Python: ACPChannel.close stops the turns still preparing (_say_goodbye), a standalone turn waiting for the close of the session its cut setup opened among them (_close_cut_turn_session): the turn ends at once, interrupted, with no error, the session/close already on the wire; the channel then closes the room's session and its transport, never waiting for the agent to answer the held close. roomkit-rs ends that wait on the channel's close signal (release_cut). Actual public calls and ordered ACP RPCs; no runner mutation of channel state (RMK-2515).",
   "setup": {

@@ -20760,6 +20760,12 @@
     "RK-6.4-550": {
       "acp/close-session-returns-while-a-refused-setup-s-close-is-held": "eb05fb7205a8abe16c1902b4ccb167289cc8e2f64a0484c8796b85dc98fa18e6"
     },
+    "RK-6.4-551": {
+      "acp/a-cancelled-standalone-turn-waits-for-its-cut-session-s-close": "8adbe2b69153e24709811cb8c713e04ddaa3e95b6945393d3ce36e57962197be",
+      "acp/a-channel-close-ends-a-cut-standalone-turn-s-wait-for-its-close": "8adbe2b69153e24709811cb8c713e04ddaa3e95b6945393d3ce36e57962197be",
+      "acp/standalone-second-cancel-during-the-cut-session-s-close": "8adbe2b69153e24709811cb8c713e04ddaa3e95b6945393d3ce36e57962197be",
+      "acp/standalone-two-cancels-in-a-row-during-its-setup": "8adbe2b69153e24709811cb8c713e04ddaa3e95b6945393d3ce36e57962197be"
+    },
     "RK-6.5-005": {
       "sources/a-message-a-source-emits-goes-through-the-inbound-pipeline": "5fcf69b93713b0b1c3d75cb8eefc67f4ad1e3fea0377b3079497afd502d9225e"
     },

@@ -9,7 +9,8 @@
   "requirements": [
     "RK-10.1.1-034",
     "RK-10.1.1-037",
-    "RK-6.4-474"
+    "RK-6.4-474",
+    "RK-6.4-551"
   ],
   "notes": "Python: channels/_acp_turn.py::_prepared runs the standalone turn's setup in a runner a cancel stops; the cut setup's session is closed in a task of its own, which the turn waits for until it is cancelled again (_close_cut_turn_session, the second cancel read from the turn). Two cancels before that runner woke reached it as one CancelledError, and roomkit-rs's Preparation cleared the second when it rearmed for the close: the turn then waited for the held close without bound. Both cancels return true, the agent holds the cut standalone session's session/close, and the turn ends, the close on the wire; once the agent answers, the room's next turn prompts its session. Actual public calls and ordered ACP RPCs (RMK-2503).",
   "setup": {

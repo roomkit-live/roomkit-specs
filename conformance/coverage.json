@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "dd6fea5ab55a8656d21b5d23e34d22d6980be82346f4a6a470d8c47f2fe31651",
-  "corpus_sha256": "1202fe6b73f4f443d17220f3451ddc9c7d6b56204b08807bea5b5fd123e58891",
+  "rfc_sha256": "ad7aabfc3e15e991259674b4a9b7c98cc0bdb2b426e236d5c093c8d915dd6ce1",
+  "corpus_sha256": "05d6197b70e3ab71f118c5d585b372af49f4cbf2e234701e8f836d3e6d000d84",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
-  "scenario_count": 4734,
+  "scenario_count": 4739,
   "sections": [
     {
       "section": "0",
@@ -1078,17 +1078,20 @@
       "section": "6.4",
       "title": "Intelligence Channels",
       "review": "normative",
-      "requirements": 502,
+      "requirements": 503,
       "mapping": {
         "mapped_partial": 22,
-        "unmapped": 480
+        "unmapped": 481
       },
       "decided_gaps": {
         "step": 1
       },
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
+        "acp/a-cancelled-standalone-turn-waits-for-its-cut-session-s-close",
         "acp/a-catch-up-reads-each-message-by-its-text-form",
+        "acp/a-channel-close-during-a-standalone-setup-ends-the-turn-at-once",
+        "acp/a-channel-close-ends-a-cut-standalone-turn-s-wait-for-its-close",
         "acp/a-channel-given-a-command-spawns-its-agent-and-speaks-acp-over-its-stdio",
         "acp/a-close-closes-the-session-of-each-room",
         "acp/a-context-contributor-reads-the-room-whole-and-the-catch-up-the-agent-s-view",
@@ -1103,6 +1106,7 @@
         "acp/a-session-sent-a-labelled-request-labels-every-later-one-and-gives-the-note-once",
         "acp/a-stop-reason-other-than-end-turn-is-named-on-the-turn",
         "acp/a-truncated-turn-preserves-max-tokens",
+        "acp/a-turn-reaching-a-closed-channel-fails-as-the-channel-is-closed",
         "acp/an-agent-that-selects-another-protocol-version-fails-the-turn",
         "acp/an-authentication-method-is-sent-after-initialize",
         "acp/an-external-agent-s-call-carries-no-intent",
@@ -1332,6 +1336,7 @@
         "acp/standalone-required-configuration-refused",
         "acp/standalone-response-before-session-close",
         "acp/standalone-second-cancel-during-the-cut-session-s-close",
+        "acp/standalone-two-cancels-in-a-row-during-its-setup",
         "acp/standalone-two-host-calls-open-one-room",
         "acp/standalone-unclosable-is-never-reused",
         "acp/standalone-updates-do-not-describe-room",
@@ -5287,6 +5292,7 @@
         "acp/standalone-required-configuration-refused",
         "acp/standalone-response-before-session-close",
         "acp/standalone-second-cancel-during-the-cut-session-s-close",
+        "acp/standalone-two-cancels-in-a-row-during-its-setup",
         "acp/standalone-two-host-calls-open-one-room",
         "acp/standalone-unclosable-is-never-reused",
         "acp/standalone-updates-do-not-describe-room",
@@ -18140,6 +18146,12 @@
     },
     {
       "id": "RK-6.4-549",
+      "section": "6.4",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-6.4-551",
       "section": "6.4",
       "mapping": "unmapped",
       "links": []

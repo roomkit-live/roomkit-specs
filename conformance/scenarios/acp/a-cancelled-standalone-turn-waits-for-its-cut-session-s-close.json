@@ -6,7 +6,8 @@
     "§6.4"
   ],
   "requirements": [
-    "RK-6.4-474"
+    "RK-6.4-474",
+    "RK-6.4-551"
   ],
   "notes": "Python: channels/_acp_turn.py::_prepared runs the standalone turn's setup in a runner a cancel stops, and the cut setup's session is closed in a task of its own, which the turn waits for until it is cancelled again (_close_cut_turn_session). The agent holds that session/close; another room's whole turn runs meanwhile, and the cut turn is still pending after it; once the agent answers, the cut turn ends, and the room's next turn prompts its session. A second cancel ends that wait (acp/standalone-second-cancel-during-the-cut-session-s-close). Actual public calls and ordered ACP RPCs; no runner mutation of channel state (RMK-2498).",
   "setup": {

@@ -4046,7 +4046,12 @@ An ACP agent channel:
    (`close_session`, §10.6.3) MUST NOT wait for that close either, that
    session not being the Room's, unless a turn of the Room waits for it:
    the call then waits for that turn, as it waits for any turn of the
-   Room. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-475", "kind": "behavior", "applies": "§6.4 ACP agent channel, item 7: a steering Cancel for the turn (Section 10.6.8) is that cancellation. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A steering
+   Room. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-551", "kind": "behavior", "applies": "§6.4 ACP agent channel, item 7: a standalone turn whose setup that cancellation cut ends once the agent answered its session's session/close, a refusal included, or the connection ended, not before; a further cancellation, its reader stopping or the channel's close ends that wait at once and does not withdraw the close. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A
+   standalone turn whose setup that cancellation cut MUST NOT end before
+   the agent answered its session's `session/close`, a refusal included, or
+   the agent's connection ended; a further cancellation, its reader
+   stopping, or the channel's close ends that wait at once and does not
+   withdraw the close. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-475", "kind": "behavior", "applies": "§6.4 ACP agent channel, item 7: a steering Cancel for the turn (Section 10.6.8) is that cancellation. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A steering
    `Cancel` for the turn (§10.6.8) is that cancellation;<!-- /rfc --><!-- rfc: {"id": "RK-6.4-476", "kind": "behavior", "applies": "§6.4 ACP agent channel, item 8: generated text and tool activity go through the standard persistence, visibility, chain-depth and re-broadcast behaviour. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 8. MUST NOT bypass the standard RoomKit persistence, visibility, chain-depth,
    or re-broadcast behavior for generated text and tool activity; and<!-- /rfc --><!-- rfc: {"id": "RK-6.4-477", "kind": "behavior", "applies": "§6.4 ACP agent channel, item 9: ON_AI_RESPONSE on a completed Room turn, with its text, tool call count, duration and loop_end_reason (the agent's stop reason, completed for end_turn). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
