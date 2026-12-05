@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "41952ee48b1675db5eb1adc4f79bd641348acc1130fb0ac876dcd6ccb37e73c4",
-  "corpus_sha256": "13471349ff099bd2d528d60ac84643b700c25496529dae64afffe1d16b9162ff",
+  "corpus_sha256": "556ac4fd43008e74cc27c422bfa8cd19b53ce567073c71bde97169a6c2dcefb3",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
-  "scenario_count": 4781,
+  "scenario_count": 4782,
   "sections": [
     {
       "section": "0",
@@ -9291,6 +9291,7 @@
         "store/a-write-naming-an-event-or-a-room-the-store-lacks-is-refused-nothing-written",
         "store/an-added-event-keeps-its-index-and-the-room-s-next-is-past-it",
         "store/an-event-added-at-an-index-its-room-holds-is-refused-nothing-written",
+        "store/an-event-holding-u-0000-in-a-text-is-never-written",
         "store/an-update-of-a-task-the-store-lacks-is-refused",
         "store/concurrent-commits-take-each-rooms-own-sequence",
         "store/the-persistence-policy-delivers-an-event-it-keeps-out-of-the-timeline",
