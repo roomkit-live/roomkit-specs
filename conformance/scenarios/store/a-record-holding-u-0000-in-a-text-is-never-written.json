@@ -5,6 +5,9 @@
   "rules": [
     "§14.3"
   ],
+  "requirements": [
+    "RK-14.3-033"
+  ],
   "notes": "Python: tests/test_store_binding_contract.py::test_a_record_holding_a_text_no_store_keeps_is_never_written (RMK-2564), whose doors also hold a lone surrogate, which only a Python text can hold, and reach a verification, its request and a voice delivery; roomkit-rs testing::check_conversation_store. Postgres keeps no U+0000, in a text column or a JSON document; the in-memory stores and SQLite kept it.",
   "steps": [
     {

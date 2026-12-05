@@ -19886,17 +19886,23 @@ tie-breaker; subsequent writes and reads MUST follow the rules above.
   released (§13.4) is free again. An event under an id the
   store already holds is outside this rule.
 <!-- /rfc -->
-<!-- rfc: {"id": "RK-14.3-033", "kind": "behavior", "applies": "§14.3: a store refuses to write an event holding the character U+0000 or a lone surrogate in any of its texts, a key of one of its maps and a value it writes as a text included, and delivery results holding one, nothing written, with the implementation's value error naming the event's member and never the value. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
-- A store MUST refuse to write an event holding the character U+0000 or a
+<!-- rfc: {"id": "RK-14.3-033", "kind": "behavior", "applies": "§14.3: a store refuses to write a record holding the character U+0000 or a lone surrogate in any of its texts, a key of one of its maps and a value it writes as a text included: an event and a record of its delivery results; a room, a patch of its metadata and its private state; a participant; a binding; an identity and an address linked to it; a verification and its request; a task; an observation; a read marker; a voice delivery. Nothing is written, and the implementation's value error names the record and its member, never the value; a compare-and-set refuses before it compares, and a metadata patch whether the store holds the room or not. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+- A store MUST refuse to write a record holding the character U+0000 or a
   lone surrogate (a code point from U+D800 to U+DFFF that is no half of a
   pair, where an implementation's texts can hold one) in any of its texts, a
-  key of one of its maps included, and a record of its delivery results
-  holding one, with nothing written: a database's text holds no U+0000,
-  and a lone surrogate has no UTF-8 form, so no store could keep it, or
-  keep it alike. A value a store writes as a text, bytes or an enumeration
-  value, is read as that text (§1.4). The write fails with the
-  implementation's value error, naming the event's member that holds the
-  character, never the value.
+  key of one of its maps included: an event and a record of its delivery
+  results; a room, a patch of its metadata and its private state, its key
+  included; a participant; a binding; an identity and an address linked to
+  it; a verification and its request; a task; an observation; a read
+  marker; a voice delivery. Nothing is written: a database's text holds no
+  U+0000, and a lone surrogate has no UTF-8 form, so no store could keep
+  it, or keep it alike. A value a store writes as a text, bytes or an
+  enumeration value, is read as that text (§1.4). The write fails with the
+  implementation's value error, naming the record and its member that
+  holds the character, never the value. A compare-and-set of a room
+  (`update_room_if`) refuses it before it compares, and a patch of a
+  room's metadata whether the store holds the room or not; the keys a
+  patch removes, never written, are not read.
 <!-- /rfc -->
 
 ### 14.4 Returned-Object Ownership

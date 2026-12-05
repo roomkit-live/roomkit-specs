@@ -1029,9 +1029,9 @@
     },
     {
       "section": "14.3",
-      "sha256": "e8cb02b28bb6faa77ba6243d4e0be7cc31ef84e2fac51aed2a9b5f8ff737d4b0",
+      "sha256": "da80e32e000731c57617cd8e0d79492c74cab263916c39b1a67530bcc8f17e24",
       "classification": "normative",
-      "review": "Source inventory: Consistency Requirements, split to one obligation per unit (RMK-1969): a unit per sentence of each item, the sentences giving a reason folded into the unit they explain; the persistence policy's semantics are must where an implementation offers one, the sentence permitting it; the sentence that leaves an event under a held id outside the duplicate-key rule goes with the key a hard delete frees; RK-14.3-033, a text no store keeps (U+0000, a lone surrogate) refused with its reasons folded in (RMK-2543). Every unit carries its level."
+      "review": "Source inventory: Consistency Requirements, split to one obligation per unit (RMK-1969): a unit per sentence of each item, the sentences giving a reason folded into the unit they explain; the persistence policy's semantics are must where an implementation offers one, the sentence permitting it; the sentence that leaves an event under a held id outside the duplicate-key rule goes with the key a hard delete frees; RK-14.3-033, a text no store keeps (U+0000, a lone surrogate) refused in any record with its reasons and its order folded in (RMK-2543, RMK-2564). Every unit carries its level."
     },
     {
       "section": "14.4",
