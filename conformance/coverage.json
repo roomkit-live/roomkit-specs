@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "41952ee48b1675db5eb1adc4f79bd641348acc1130fb0ac876dcd6ccb37e73c4",
-  "corpus_sha256": "7e0dd9948b50a852afb7bab6980d4ecc8df127c25eb50355bd7e7aff2aeeaa36",
+  "rfc_sha256": "68b8328a6276580ba728cb275aaeef5b689c2d6a00419f724d4d451874da0ab3",
+  "corpus_sha256": "34aa2f083e2184060408d092257fd297781c2b0d9f602dd56645ea4b7ebadae5",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
-  "scenario_count": 4786,
+  "scenario_count": 4788,
   "sections": [
     {
       "section": "0",
@@ -4128,11 +4128,13 @@
         "mcp/a-tool-listed-with-an-output-schema-fails-a-result-that-breaks-it-or-carries-none",
         "mcp/an-is-error-result-is-a-failure-never-a-refusal-non-streaming",
         "mcp/an-is-error-result-is-a-failure-never-a-refusal-streaming",
+        "mcp/an-output-schema-check-past-its-cost-fails-the-call",
         "mcp/an-output-schema-cycle-of-references-fails-only-a-result-whose-check-goes-round-it",
         "mcp/an-output-schema-is-read-in-the-dialect-its-schema-names",
         "mcp/an-output-schema-reference-resolves-within-the-schema-and-the-held-meta-schemas",
         "mcp/an-output-schema-reference-to-a-document-not-held-fails-only-where-the-result-reaches-it",
         "mcp/an-output-schema-reference-whose-fragment-names-nothing-fails-the-call-reached-or-not",
+        "mcp/an-output-schema-whose-references-engines-would-resolve-apart-fails-the-call",
         "orchestration/a-supervisor-s-background-team-that-fails-hands-back-its-failure",
         "orchestration/an-audited-call-is-recorded-by-how-it-ended",
         "orchestration/the-repeat-guard-holds-on-a-team-call",
@@ -11201,10 +11203,10 @@
       "section": "21.2",
       "title": "MCP Tool Provider",
       "review": "normative",
-      "requirements": 60,
+      "requirements": 61,
       "mapping": {
         "mapped_partial": 2,
-        "unmapped": 58
+        "unmapped": 59
       },
       "decided_gaps": {
         "phase6": 1,
@@ -11294,11 +11296,13 @@
         "mcp/an-announced-change-makes-a-fresh-listing-stale",
         "mcp/an-is-error-result-is-a-failure-never-a-refusal-non-streaming",
         "mcp/an-is-error-result-is-a-failure-never-a-refusal-streaming",
+        "mcp/an-output-schema-check-past-its-cost-fails-the-call",
         "mcp/an-output-schema-cycle-of-references-fails-only-a-result-whose-check-goes-round-it",
         "mcp/an-output-schema-is-read-in-the-dialect-its-schema-names",
         "mcp/an-output-schema-reference-resolves-within-the-schema-and-the-held-meta-schemas",
         "mcp/an-output-schema-reference-to-a-document-not-held-fails-only-where-the-result-reaches-it",
         "mcp/an-output-schema-reference-whose-fragment-names-nothing-fails-the-call-reached-or-not",
+        "mcp/an-output-schema-whose-references-engines-would-resolve-apart-fails-the-call",
         "mcp/an-unlabelled-provider-serves-an-alias-whatever-server-it-names",
         "realtime/a-bare-name-runs-only-on-the-server-a-session-s-policy-admits",
         "realtime/a-pipeline-session-serves-the-channel-s-skills-human-input-and-server-instructions",
@@ -43462,6 +43466,12 @@
     },
     {
       "id": "RK-21.2-062",
+      "section": "21.2",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-21.2-063",
       "section": "21.2",
       "mapping": "unmapped",
       "links": []

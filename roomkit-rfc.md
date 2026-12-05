@@ -23396,7 +23396,7 @@ costs the whole catalogue every time, and a gateway that serves tools per
 caller never names them to the connection that calls them.
 
 <!-- /rfc -->
-<!-- rfc: {"id": "RK-21.2-062", "kind": "behavior", "applies": "Reading an output schema: its dialect by the exact URI $schema names (Draft 4 to 2020-12; none or an unknown one as 2020-12 with a warning; Draft 3 named anywhere, or its meta-schema referenced anywhere, invalid), formats unchecked, the dialect's references resolved within the schema and the held meta-schemas, nothing fetched; a fragment naming nothing invalidates the schema wherever the dialect applies a subschema, reached or not; a reference that is no URI reference invalidates it wherever written; a whole document not held fails only where reached; a cycle of references that comes back to the same place of the result fails a result whose check goes round it.", "level": "must"} -->
+<!-- rfc: {"id": "RK-21.2-062", "kind": "behavior", "applies": "Reading an output schema: its dialect by the exact URI $schema names (Draft 4 to 2020-12; none or an unknown one as 2020-12 with a warning; Draft 3 named anywhere, or its meta-schema referenced anywhere, invalid), formats unchecked, the dialect's references resolved within the schema and the held meta-schemas, nothing fetched; a fragment naming nothing invalidates the schema wherever the dialect applies a subschema, reached or not; a reference that is no URI reference invalidates it wherever written; an identifier written where the dialect writes no subschema, in a subschema a JSON pointer reaches or one it applies, or one anchor name two subschemas of one resource declare, invalidates it as a fragment naming nothing does; a whole document not held fails only where reached; a cycle of references that comes back to the same place of the result fails a result whose check goes round it.", "level": "must"} -->
 An output schema is read in the dialect its `$schema` names by one of these
 URIs exactly, with or without an empty fragment (`#`): JSON Schema Draft 4,
 6 and 7 (`http://json-schema.org/draft-0N/schema`), 2019-09 and 2020-12
@@ -23415,7 +23415,20 @@ the root and through what the references reach, a document the schema embeds
 included; not a definition no such reference reaches, a `then` or `else`
 without `if`, the siblings of a `$ref` before 2019-09, a `contentSchema`, an
 example or an annotation. A reference that is no URI reference (RFC 3986)
-invalidates the schema wherever a subschema writes it. A reference naming a
+invalidates the schema wherever a subschema writes it.
+An identifier (`$id`; `id` in Draft 4; before 2019-09, none beside a `$ref`)
+or an anchor (`$anchor` from 2019-09, `$dynamicAnchor` in 2020-12; before
+2019-09, an identifier that is a fragment alone, beside a `$ref` too)
+declares something only where the dialect writes subschemas: at the keywords
+that apply one, and at its definitions (`definitions`; from 2019-09, `$defs`
+and `contentSchema` too). An identifier written anywhere else, in a
+subschema a reference's JSON pointer reaches or in one that subschema
+applies, to the result or to its members, invalidates the schema as a
+reference with a fragment naming nothing does; so do two subschemas of one
+resource declaring one anchor name, whether a reference names it or not, a
+resource named by its identifier joined to the one around it, without
+normalizing it, and as written where none is around it.
+A reference naming a
 whole document the host does not hold fails only a result that reaches it,
 the schema then invalid for that result. References that lead back, as they
 resolve for a value, to a subschema already applied to that value, without
@@ -23436,6 +23449,81 @@ references, is reached where an engine may stop evaluating early: under
 `not`, an `if`'s condition, `anyOf`, `oneOf` or `contains`, after another
 keyword of the same subschema already fails, or as `unevaluatedProperties` and
 `unevaluatedItems` gather what was evaluated.
+<!-- /rfc -->
+<!-- rfc: {"id": "RK-21.2-063", "kind": "behavior", "applies": "An output schema's cost: as it is read, what its unevaluatedProperties and unevaluatedItems reach in place, path by path, plus what compiling it again costs where a reference's target compiles once per dynamic scope and per name, each compile weighing what its subschema holds and its locations, bounded by 10 000 plus 10 per subschema of it read, a gathering that reaches a cycle in place invalid; as a result is checked, the host's engine's own budget.", "level": "must"} -->
+Checking a result against an output schema has a cost, bounded twice: as the
+schema is read, the same way in every implementation; as a result is checked,
+by the host's engine.
+
+As the schema is read, a count. Each subschema writing
+`unevaluatedProperties`, and each writing `unevaluatedItems`, counts the
+subschemas it reaches in place, path by path: itself, then those of `allOf`,
+`anyOf` and `oneOf`, `if`, `then` and `else` (both, beside an `if`), every
+entry of `dependentSchemas`, and the target of a reference; a dynamic
+reference (`$dynamicRef` to an anchor's name, `$recursiveRef`) the costliest
+of its target and the subschemas declaring that anchor (`$dynamicAnchor`, or
+`$recursiveAnchor: true`). A boolean, or a document other than the schema,
+counts one; `not` is not followed, nor `dependencies`. The subschemas
+declaring an anchor are searched where some dialect writes subschemas, and
+under `$defs`, `definitions` and `contentSchema`; not under a keyword no
+dialect knows. The subschemas read are the object subschemas the root applies,
+that the references reach, or that a dynamic reference may land on: not a
+definition, a `contentSchema`, or a `then` or `else` without `if`; a `$ref`'s
+siblings are read in every dialect. A schema holding, below its root, an
+object with a member named `$schema`, data included, is read whole with every
+dialect's keywords.
+
+To that count adds what compiling the schema costs where a reference's target
+is compiled once for each dynamic scope that reaches it and for each way the
+schema names it: its subschema, or a JSON pointer to it, compared as written.
+A reference resolves where it is written; only a dynamic one resolves in the
+scope, as below. A target's compile compiles the subschemas it applies in the
+order the schema writes them (its members read in the order written), each
+reference as it comes, `then` and `else` with their `if`, and in Draft 4 to 7,
+unless the schema is read with every dialect's keywords, a `$ref` without its
+siblings. A reference adds the resource it is written in (the root, or a
+subschema whose `$id` starts one) to the scope when it lands in another
+resource or names another document, or when the scope is empty; a subschema
+starting another resource adds the one applying it, unless that one heads the
+scope already. The root compiles in the empty scope, as the target of a
+reference to it. A target compiles once per scope; one reached again while it
+compiles, in a scope binding no dynamic anchor name its own does not, closes a
+cycle and compiles nothing. A `$ref` or `$dynamicRef` naming the subschema
+writing it compiles nothing; a `$recursiveRef` written at its resource's root,
+naming the subschema writing it, is a target of its own. A `$dynamicRef` whose
+target declares its anchor lands on the outermost subschema declaring that
+name in its resource and the scope, and adds its resource to the scope only
+when it lands in another one and declares a name the scope does not bind; a
+`$recursiveRef` whose target declares `$recursiveAnchor: true` lands on the
+outermost resource of the scope whose root declares it, or on its target where
+none does. In a compile, `$recursiveAnchor: true` binds a dynamic anchor name
+of its own only at a resource's root.
+
+Each compile of a subschema beyond its first adds its weight: one, one for
+each boolean subschema it holds, one for each 8 other values it writes outside
+its subschemas, and what its gatherings count. Of those values, the array or
+object holding a keyword's subschemas counts one, any other value one with
+every value it holds, and a string, or a member's name, one more for each 128
+characters (Unicode code points). Each compile of a subschema, its first too,
+also adds what writing its locations weighs: 1 + the members it writes, times
+the length of its JSON pointer from its document's root (Unicode code points,
+`~` and `/` counting two), divided by 1 024, rounded down. A reference
+reaching a document the engine holds, a dialect's meta-schema, compiles it as
+any target; each of those compiles, the first too, weighs the count of the
+dialect whose meta-schema it is, whatever the subschema it names: 123 for
+2020-12 and its vocabularies, 114 for 2019-09 and its vocabularies, 71 for
+Draft 7, 68 for Draft 6 and for Draft 4; none of them is a subschema read. A schema declaring dynamic anchors also adds, for
+each scope, the anchor names it binds; for each dynamic resolution, the
+resources it searches; and for each landing in another resource, the names the
+reference's own resource declares.
+
+A schema whose count passes 10 000 plus 10 per subschema of it read, or one of
+whose gathering subschemas reaches a cycle in place, is invalid, whatever the
+result. As a result is checked, the host's engine counts its own work and
+stops past a budget linear in the values the result holds: the result fails,
+the schema invalid for it. That budget, its unit, and how one pattern's search
+counts in it, are left to the engine, so implementations agree on a check far
+from it, not near it.
 <!-- /rfc -->
 <!-- rfc: {"id": "RK-21.2-060", "kind": "behavior", "applies": "An AI channel's tool sources: read at the start of each turn, their tools declared where each source stands, each call of a name the turn declared from a source served by that source's handler; a source that fails gives the turn none.", "level": "must"} -->
 A server's tools may change while it runs. An AI channel's tools MAY include

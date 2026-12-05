@@ -12838,12 +12838,16 @@
       "mcp/an-announced-change-makes-a-fresh-listing-stale": "38d5acda3060ea4c1659fd0ff0dfe4d7ba5ea25b113db1946c2219e856d5cd88"
     },
     "RK-21.2-062": {
-      "mcp/an-output-schema-check-past-its-cost-fails-the-call": "eaa2a44f7dec44883779f7e5659cfb0daca84fe1be375887fbb8078110ed08b6",
-      "mcp/an-output-schema-cycle-of-references-fails-only-a-result-whose-check-goes-round-it": "eaa2a44f7dec44883779f7e5659cfb0daca84fe1be375887fbb8078110ed08b6",
-      "mcp/an-output-schema-is-read-in-the-dialect-its-schema-names": "eaa2a44f7dec44883779f7e5659cfb0daca84fe1be375887fbb8078110ed08b6",
-      "mcp/an-output-schema-reference-resolves-within-the-schema-and-the-held-meta-schemas": "eaa2a44f7dec44883779f7e5659cfb0daca84fe1be375887fbb8078110ed08b6",
-      "mcp/an-output-schema-reference-to-a-document-not-held-fails-only-where-the-result-reaches-it": "eaa2a44f7dec44883779f7e5659cfb0daca84fe1be375887fbb8078110ed08b6",
-      "mcp/an-output-schema-reference-whose-fragment-names-nothing-fails-the-call-reached-or-not": "eaa2a44f7dec44883779f7e5659cfb0daca84fe1be375887fbb8078110ed08b6"
+      "mcp/an-output-schema-check-past-its-cost-fails-the-call": "fb84cd47c7e5efe2972c51a64a416cc4dc59fc0bc593ec55093b91d63cb01804",
+      "mcp/an-output-schema-cycle-of-references-fails-only-a-result-whose-check-goes-round-it": "fb84cd47c7e5efe2972c51a64a416cc4dc59fc0bc593ec55093b91d63cb01804",
+      "mcp/an-output-schema-is-read-in-the-dialect-its-schema-names": "fb84cd47c7e5efe2972c51a64a416cc4dc59fc0bc593ec55093b91d63cb01804",
+      "mcp/an-output-schema-reference-resolves-within-the-schema-and-the-held-meta-schemas": "fb84cd47c7e5efe2972c51a64a416cc4dc59fc0bc593ec55093b91d63cb01804",
+      "mcp/an-output-schema-reference-to-a-document-not-held-fails-only-where-the-result-reaches-it": "fb84cd47c7e5efe2972c51a64a416cc4dc59fc0bc593ec55093b91d63cb01804",
+      "mcp/an-output-schema-reference-whose-fragment-names-nothing-fails-the-call-reached-or-not": "fb84cd47c7e5efe2972c51a64a416cc4dc59fc0bc593ec55093b91d63cb01804",
+      "mcp/an-output-schema-whose-references-engines-would-resolve-apart-fails-the-call": "fb84cd47c7e5efe2972c51a64a416cc4dc59fc0bc593ec55093b91d63cb01804"
+    },
+    "RK-21.2-063": {
+      "mcp/an-output-schema-check-past-its-cost-fails-the-call": "1c3eb4e71833e49fb00be4f00ec4bd1169b0c1995cb9fce2be6b7217bf9f446d"
     },
     "RK-21.3-004": {
       "steering/a-cancel-aborts-a-generation-its-provider-holds": "d945d22457d5d6f02dfd0ec6ba46c83f2baa8f94e24f0400ed35c9ce5833b173"
