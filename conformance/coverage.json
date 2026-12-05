@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "41952ee48b1675db5eb1adc4f79bd641348acc1130fb0ac876dcd6ccb37e73c4",
-  "corpus_sha256": "556ac4fd43008e74cc27c422bfa8cd19b53ce567073c71bde97169a6c2dcefb3",
+  "corpus_sha256": "7e0dd9948b50a852afb7bab6980d4ecc8df127c25eb50355bd7e7aff2aeeaa36",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
-  "scenario_count": 4782,
+  "scenario_count": 4786,
   "sections": [
     {
       "section": "0",
@@ -3621,6 +3621,10 @@
         "inbound/a-transport-s-failure-fires-no-on-error",
         "inbound/a-turn-refused-before-its-stream-names-its-error-type-to-on-error",
         "inbound/on-error-holds-no-room-lock",
+        "kit-close/a-barge-in-s-hook-running-as-the-close-starts-gets-the-grace",
+        "kit-close/a-voice-speech-end-the-close-finds-in-its-hooks-is-cut-at-once",
+        "kit-close/a-voice-turn-waiting-for-more-speech-is-cut-at-once",
+        "kit-close/the-recordings-the-channels-closes-stop-are-reported-in-one-wait",
         "kit-close/what-a-channel-s-close-starts-is-cut-at-once",
         "media/a-trace-for-a-room-not-yet-created-reaches-its-observer-once-the-room-exists",
         "media/a-trace-naming-only-a-session-reaches-a-room-through-a-voice-channel-alone",
@@ -6870,6 +6874,7 @@
         "delivery/an-adopted-call-s-handle-cuts-its-turn-while-a-target-reads",
         "delivery/an-adopted-call-s-key-cuts-its-turn-while-a-target-reads",
         "inbound/a-headless-turn-s-provider-error-reaches-the-caller-and-on-error",
+        "kit-close/a-voice-speech-end-the-close-finds-in-its-hooks-is-cut-at-once",
         "media/the-media-doors-called-without-an-organization-admit-to-an-organization-s-room",
         "realtime/a-paused-session-forwards-none-of-the-caller-s-audio-until-it-is-resumed",
         "realtime/a-reconfiguration-that-reconnects-the-provider-returns-the-session-to-connecting",
@@ -7276,6 +7281,7 @@
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
+        "kit-close/the-recordings-the-channels-closes-stop-are-reported-in-one-wait",
         "voice/a-recording-mode-records-one-direction-only",
         "voice/a-session-recording-announces-its-start-and-its-stop-with-its-session",
         "voice/a-session-s-recording-starts-and-stops-with-its-hooks",
@@ -7348,6 +7354,7 @@
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
+        "kit-close/a-voice-turn-waiting-for-more-speech-is-cut-at-once",
         "memory/history-omits-only-responses-marked-superseded",
         "voice/a-turn-held-for-speech-that-resumed-is-routed-once-its-wait-ends-in-silence",
         "voice/a-turn-judged-complete-while-the-user-speaks-again-is-held-and-joined-by-the-new-speech",
@@ -7370,6 +7377,7 @@
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
+        "kit-close/a-barge-in-s-hook-running-as-the-close-starts-gets-the-grace",
         "speaking/a-listening-room-resumes-no-cut-answer",
         "speaking/a-speak-policy-reads-the-agent-s-cut-answer-until-it-answers-again",
         "speaking/after-a-cut-the-classifier-policy-resumes-when-the-turn-leaves-the-agent-free-to-go-on",
@@ -8247,9 +8255,7 @@
         "mapped_partial": 3,
         "unmapped": 213
       },
-      "decided_gaps": {
-        "writable": 3
-      },
+      "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "conference/a-backend-that-fails-its-close-fails-the-channel-s-close-for-good",
@@ -8410,6 +8416,7 @@
         "delivery/the-next-event-s-turn-runs-while-the-turn-before-it-is-held",
         "discussion/a-closed-kit-refuses-regeneration-before-reading-its-store",
         "executor-close/a-turn-closing-the-kit-sees-its-close-return",
+        "kit-close/a-barge-in-s-hook-running-as-the-close-starts-gets-the-grace",
         "kit-close/a-blocked-call-committed-as-the-close-starts-leaves-the-next-process-no-hole",
         "kit-close/a-blocked-call-whose-commit-runs-as-the-close-starts-leaves-the-next-process-no-hole",
         "kit-close/a-channel-s-write-past-the-close-s-unwind-lands-in-a-store-the-integrator-owns",
@@ -8433,10 +8440,13 @@
         "kit-close/a-store-the-kit-closed-refuses-the-kit-s-reads-with-kit-closed",
         "kit-close/a-turn-awaiting-a-close-it-started-on-a-task-of-its-own-is-cut-with-its-turn",
         "kit-close/a-turn-s-cleanup-closing-the-kit-the-close-cut-joins-that-close",
+        "kit-close/a-voice-speech-end-the-close-finds-in-its-hooks-is-cut-at-once",
+        "kit-close/a-voice-turn-waiting-for-more-speech-is-cut-at-once",
         "kit-close/an-inbound-message-whose-hook-closed-the-kit-is-cut-not-failed-by-the-released-store",
         "kit-close/entering-a-closed-kit-s-context-again-is-refused",
         "kit-close/every-source-s-task-is-cut-whatever-its-stop-does",
         "kit-close/the-kit-s-own-stop-steps-run-side-by-side-within-the-grace",
+        "kit-close/the-recordings-the-channels-closes-stop-are-reported-in-one-wait",
         "kit-close/what-a-channel-s-close-starts-is-cut-at-once",
         "kit-close/work-a-source-s-health-check-starts-is-no-read-once-the-kit-closed",
         "locks/a-close-from-a-delivery-leaves-the-next-process-no-hole",
@@ -8676,6 +8686,7 @@
         "conference/a-held-finalization-lets-the-bot-leave-and-the-recorder-is-released-once-it-returns",
         "conference/a-recorder-a-call-still-runs-in-past-the-release-wait-is-left-unreleased",
         "conference/a-recorder-s-release-waits-on-a-budget-of-its-own-once-the-bot-has-left",
+        "kit-close/the-recordings-the-channels-closes-stop-are-reported-in-one-wait",
         "realtime/a-session-start-for-another-organization-s-room-tells-its-recordings-nothing",
         "recording/a-failed-creation-leaves-the-recordings-of-the-room-holding-its-id-running",
         "recording/a-gone-room-s-recordings-are-listed-and-fed-for-their-own-organization-alone",
@@ -34528,12 +34539,7 @@
       "id": "RK-12.10.4-229",
       "section": "12.10.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "writable",
-        "card": "RMK-2567",
-        "note": "Writable with a background close and a gated ON_TRANSCRIPTION hook on a voice session; that the closed framework's refusal of the message is not logged as an error is a log no step reads, covered by Python's tests/test_kit_close.py::test_a_speech_end_is_cut_at_once_and_its_refusal_is_no_error."
-      }
+      "links": []
     },
     {
       "id": "RK-12.10.4-049",
@@ -34545,12 +34551,7 @@
       "id": "RK-12.10.4-230",
       "section": "12.10.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "writable",
-        "card": "RMK-2567",
-        "note": "Writable with a background close and a gated ON_BARGE_IN hook on a voice session; Python: tests/test_kit_close.py::test_a_session_s_barge_in_hook_ending_within_the_grace_ends."
-      }
+      "links": []
     },
     {
       "id": "RK-12.10.4-050",
@@ -34586,12 +34587,7 @@
       "id": "RK-12.10.4-231",
       "section": "12.10.4",
       "mapping": "unmapped",
-      "links": [],
-      "gap": {
-        "class": "writable",
-        "card": "RMK-2567",
-        "note": "Writable with recorded voice sessions on two channels and gated ON_RECORDING_STOPPED hooks; Python: tests/test_kit_close.py::test_the_stopped_hooks_of_every_channel_share_one_wait."
-      }
+      "links": []
     },
     {
       "id": "RK-12.10.4-055",

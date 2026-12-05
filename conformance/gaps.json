@@ -80,21 +80,6 @@
       "class": "step",
       "card": "RMK-1955",
       "note": "Needs a step that installs an integrator's transcoding strategy; neither implementation exposes one (suspect RMK-1952)."
-    },
-    "RK-12.10.4-229": {
-      "class": "writable",
-      "card": "RMK-2567",
-      "note": "Writable with a background close and a gated ON_TRANSCRIPTION hook on a voice session; that the closed framework's refusal of the message is not logged as an error is a log no step reads, covered by Python's tests/test_kit_close.py::test_a_speech_end_is_cut_at_once_and_its_refusal_is_no_error."
-    },
-    "RK-12.10.4-230": {
-      "class": "writable",
-      "card": "RMK-2567",
-      "note": "Writable with a background close and a gated ON_BARGE_IN hook on a voice session; Python: tests/test_kit_close.py::test_a_session_s_barge_in_hook_ending_within_the_grace_ends."
-    },
-    "RK-12.10.4-231": {
-      "class": "writable",
-      "card": "RMK-2567",
-      "note": "Writable with recorded voice sessions on two channels and gated ON_RECORDING_STOPPED hooks; Python: tests/test_kit_close.py::test_the_stopped_hooks_of_every_channel_share_one_wait."
     }
   }
 }

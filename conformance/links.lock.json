@@ -5018,6 +5018,16 @@
     "RK-12.10.4-228": {
       "tasks/a-delegation-whose-announcement-read-returns-once-the-close-sealed-the-kit-is-refused": "ec1d412356b83d916886776adf49d9bc7deaa17d95bef66da1f912c96408877e"
     },
+    "RK-12.10.4-229": {
+      "kit-close/a-voice-speech-end-the-close-finds-in-its-hooks-is-cut-at-once": "5a6b2fa7d845ed76bb612e5d2e72bf9959c54b11aaa332e206fe545522cb4782",
+      "kit-close/a-voice-turn-waiting-for-more-speech-is-cut-at-once": "5a6b2fa7d845ed76bb612e5d2e72bf9959c54b11aaa332e206fe545522cb4782"
+    },
+    "RK-12.10.4-230": {
+      "kit-close/a-barge-in-s-hook-running-as-the-close-starts-gets-the-grace": "f16d29d2453851b4f1f520f009a8899120083b01a6278b11ce17d6aaa07ec1aa"
+    },
+    "RK-12.10.4-231": {
+      "kit-close/the-recordings-the-channels-closes-stop-are-reported-in-one-wait": "1d63a880ef148f90f2852e7e58a696bd6c18188eb260cbafba5c07e6bf806b7a"
+    },
     "RK-12.10.5-003": {
       "conference/the-asker-can-cut-the-answer-to-their-question": "5242e89de77989850c45bffc231ba303bae655fc55edc90d5d523b4ec2464018"
     },
