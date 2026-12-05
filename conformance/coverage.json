@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "05b8dc9e6b01aa96dc0cb4d1f383bdaea0323b6ffff6ec92ea0eed9b4e769541",
-  "corpus_sha256": "44ed17ad505907eda7e4cd4ed81033d7a5a1c2747e6e51be2698c62d30bab7c8",
+  "rfc_sha256": "80478d8b3444fc4beb3a12d3cca51ea307d2d333547c403209935fb631419cc6",
+  "corpus_sha256": "f046c557222f5030cee8118b397d4635bb09b1931ecea70ca5ad4c94cbaab4c4",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
-  "scenario_count": 4793,
+  "scenario_count": 4795,
   "sections": [
     {
       "section": "0",
@@ -7779,9 +7779,9 @@
       "section": "12.6",
       "title": "Barge-In and Interruption Handling",
       "review": "normative",
-      "requirements": 17,
+      "requirements": 18,
       "mapping": {
-        "unmapped": 17
+        "unmapped": 18
       },
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
@@ -7798,7 +7798,9 @@
         "voice/confirmed-speech-that-lasts-min-speech-ms-cuts-the-reply",
         "voice/disabled-speech-during-playback-waits-for-the-reply-to-end",
         "voice/given-an-interruption-config-the-legacy-threshold-holds-no-barge-in-back",
+        "voice/speech-begun-over-an-earlier-reply-is-judged-over-the-next-from-its-start",
         "voice/speech-that-cuts-the-reply-is-the-user-s-turn",
+        "voice/speech-under-way-when-a-reply-starts-is-judged-over-that-reply",
         "voice/with-no-interruption-config-a-barge-in-at-the-reply-s-start-cuts-nothing",
         "voice/with-no-interruption-config-a-legacy-threshold-of-zero-lets-a-barge-in-cut"
       ]
@@ -32307,6 +32309,12 @@
     },
     {
       "id": "RK-12.6-020",
+      "section": "12.6",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-12.6-021",
       "section": "12.6",
       "mapping": "unmapped",
       "links": []

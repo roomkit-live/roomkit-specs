@@ -6692,6 +6692,10 @@
       "voice/a-backchannel-heard-only-with-its-final-leaves-the-reply-playing": "39af85240941d507a990d6bfd5c52724538e8136e4b3c626765b9fbf7d7a2921",
       "voice/a-word-heard-only-with-its-final-that-is-no-backchannel-cuts-the-reply": "39af85240941d507a990d6bfd5c52724538e8136e4b3c626765b9fbf7d7a2921"
     },
+    "RK-12.6-021": {
+      "voice/speech-begun-over-an-earlier-reply-is-judged-over-the-next-from-its-start": "405481850a4d9fcc63a613742e7c50c45907f531286359c585a4206699da9986",
+      "voice/speech-under-way-when-a-reply-starts-is-judged-over-that-reply": "405481850a4d9fcc63a613742e7c50c45907f531286359c585a4206699da9986"
+    },
     "RK-12.7.1-002": {
       "voice/a-bridged-listener-hears-the-speaker-and-the-synthesized-reply": "5e727550ea42868b086f9998ba03097864a80aeef31136e3190cb7c8f7e7fc33",
       "voice/a-bridged-speaker-is-heard-detected-and-transcribed": "5e727550ea42868b086f9998ba03097864a80aeef31136e3190cb7c8f7e7fc33"

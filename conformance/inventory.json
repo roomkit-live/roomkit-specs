@@ -741,9 +741,9 @@
     },
     {
       "section": "12.6",
-      "sha256": "8b1154f2bc0039bb1a0c347e9074e98389cb132fca63ba51b88697f3013e303e",
+      "sha256": "7df63ae722be05154015a555b2cb62dec51c059a4d736fcb3010528976f7f5d0",
       "classification": "normative",
-      "review": "Source inventory: Barge-In and Interruption Handling, split to one obligation per unit, each with its level (RMK-2036): RK-12.6-004 to 013, the default behaviour (the strategy dispatch, with the pointer to §12.3.13 folded in; one unit per step of a confirmed interruption and of a backchannel; the allow_during_first_ms should); RK-12.6-014 to 020, VoiceBackend barge-in and VAD (the transport signal and its capability, VAD during playback, both active, a confirmed and a rejected interruption, a SEMANTIC segment ended before its first word, the VAD fallback as a may). Every unit carries its level."
+      "review": "Source inventory: Barge-In and Interruption Handling, split to one obligation per unit, each with its level (RMK-2036): RK-12.6-004 to 013, the default behaviour (the strategy dispatch, with the pointer to §12.3.13 folded in; one unit per step of a confirmed interruption and of a backchannel; the allow_during_first_ms should); RK-12.6-014 to 020, VoiceBackend barge-in and VAD (the transport signal and its capability, VAD during playback, both active, a confirmed and a rejected interruption, a SEMANTIC segment ended before its first word, the VAD fallback as a may). Every unit carries its level. RMK-2583 adds RK-12.6-021: speech under way when a reply starts is judged as speech over that reply, counted from its start, the rule HITL df02547c settled; under DISABLED the speech stays as it was when the reply started."
     },
     {
       "section": "12.7",

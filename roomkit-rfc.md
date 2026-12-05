@@ -15076,6 +15076,20 @@ When the backend does NOT support `BARGE_IN`, the pipeline MAY use VAD's
 mode, the VAD effectively replaces the transport-level detection, but with higher
 latency (audio must traverse the full inbound pipeline before VAD fires).
 <!-- /rfc -->
+<!-- rfc: {"id": "RK-12.6-021", "kind": "behavior", "applies": "§12.6 Barge-In and Interruption Handling, the voice feature: speech under way when a reply starts, begun with nothing playing or over an earlier reply, is judged as speech over that reply, its duration the speech heard over it, counted from the reply's start; under DISABLED it stays as it was when the reply started. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+**Speech under way when a reply starts.** Speech that began before a reply
+became audible, with nothing playing or over an earlier reply, and goes on over
+it MUST be judged by the interruption strategy as speech over that reply, as
+speech starting with it is. Its duration, what `min_speech_ms` and
+`transcript_wait_ms` measure, is the speech heard over the reply, counted from
+the reply's start; the speech said before does not count. Under `CONFIRMED` the
+reply is cut once `min_speech_ms` of speech has been heard over it, and speech
+that ends before leaves it playing. A VAD segment is so judged on its frames
+over the reply, a run of loud audio in continuous mode on its loud frames over
+it. Under `DISABLED` nothing is cut, and the speech stays as it was when the
+reply started: a user's turn is not queued for after the reply, and speech
+queued over an earlier reply stays queued.
+<!-- /rfc -->
 
 ### 12.7 Audio Bridging
 
