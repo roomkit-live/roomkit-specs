@@ -208,6 +208,7 @@
     },
     "RK-10.1-024": {
       "appendix-b/b1-customer-and-ai": "1c2b403d12358e1f47311cfd2247ae7f78d8b7af1cf20ca5c32315a2adc9d3ec",
+      "kit-close/a-message-opening-a-room-whose-created-hook-closes-the-kit-is-blocked-with-kit-closed": "1c2b403d12358e1f47311cfd2247ae7f78d8b7af1cf20ca5c32315a2adc9d3ec",
       "locks/a-message-refused-room-taken-carries-its-claim-s-failed-release": "1c2b403d12358e1f47311cfd2247ae7f78d8b7af1cf20ca5c32315a2adc9d3ec",
       "locks/a-room-kept-by-its-message-carries-its-attach-s-failed-release": "1c2b403d12358e1f47311cfd2247ae7f78d8b7af1cf20ca5c32315a2adc9d3ec",
       "locks/a-room-taken-from-its-message-leaves-its-failed-release-out": "1c2b403d12358e1f47311cfd2247ae7f78d8b7af1cf20ca5c32315a2adc9d3ec",
@@ -4397,6 +4398,12 @@
       "kit-close/a-channel-s-write-still-in-the-store-past-the-close-s-unwind-fails-under-it": "ccb5d72e98380566beb17315b62ee90442de768df29b6b77ac8570db7f232cd3"
     },
     "RK-12.10.4-033": {
+      "kit-close/a-detach-whose-channel-closes-the-kit-and-its-store-is-refused-with-kit-closed": "2ae7d142901fc1df2ac369778fc760644bcea42e5b5bea49df2abe7f78a652d9",
+      "kit-close/a-detach-whose-channel-closes-the-kit-is-refused-with-kit-closed": "2ae7d142901fc1df2ac369778fc760644bcea42e5b5bea49df2abe7f78a652d9",
+      "kit-close/a-detach-whose-channel-closes-the-kit-then-raises-fails-with-the-channel-s-error": "2ae7d142901fc1df2ac369778fc760644bcea42e5b5bea49df2abe7f78a652d9",
+      "kit-close/a-message-opening-a-room-whose-created-hook-closes-the-kit-is-blocked-with-kit-closed": "2ae7d142901fc1df2ac369778fc760644bcea42e5b5bea49df2abe7f78a652d9",
+      "kit-close/a-room-whose-created-hook-closes-the-kit-and-its-store-is-refused-with-kit-closed": "2ae7d142901fc1df2ac369778fc760644bcea42e5b5bea49df2abe7f78a652d9",
+      "kit-close/a-room-whose-created-hook-closes-the-kit-is-refused-with-kit-closed": "2ae7d142901fc1df2ac369778fc760644bcea42e5b5bea49df2abe7f78a652d9",
       "kit-close/a-send-whose-hook-closed-the-kit-is-refused-with-kit-closed-not-the-released-store-s-error": "2ae7d142901fc1df2ac369778fc760644bcea42e5b5bea49df2abe7f78a652d9",
       "kit-close/an-inbound-message-whose-hook-closed-the-kit-is-cut-not-failed-by-the-released-store": "2ae7d142901fc1df2ac369778fc760644bcea42e5b5bea49df2abe7f78a652d9",
       "tasks/a-delegation-resuming-before-its-announcement-once-the-close-sealed-the-kit-is-refused": "2ae7d142901fc1df2ac369778fc760644bcea42e5b5bea49df2abe7f78a652d9",
@@ -4485,6 +4492,7 @@
       "delivery/a-call-in-its-hooks-as-the-kit-closes-is-stored-and-delivered-to-no-one": "3784b8a55aa42078203fef994e811848a1e6d2e2909cdc673a6d847b5280d2b6",
       "kit-close/a-blocked-call-committed-as-the-close-starts-leaves-the-next-process-no-hole": "3784b8a55aa42078203fef994e811848a1e6d2e2909cdc673a6d847b5280d2b6",
       "kit-close/a-blocked-call-whose-commit-runs-as-the-close-starts-leaves-the-next-process-no-hole": "3784b8a55aa42078203fef994e811848a1e6d2e2909cdc673a6d847b5280d2b6",
+      "kit-close/a-close-from-a-task-a-created-hook-left-running-waits-for-the-creator-s-next-call": "3784b8a55aa42078203fef994e811848a1e6d2e2909cdc673a6d847b5280d2b6",
       "kit-close/a-set-the-close-refused-its-lane-holds-the-cursor-until-the-next-process-skips-it": "3784b8a55aa42078203fef994e811848a1e6d2e2909cdc673a6d847b5280d2b6"
     },
     "RK-12.10.4-052": {
@@ -4570,7 +4578,14 @@
     "RK-12.10.4-072": {
       "delivery/an-answer-from-after-broadcast-gets-grace-when-its-observer-closes-the-kit": "972543a916fe12b2c79cd141b5532114414af9f73f9fa862e749a4fdece2be13",
       "delivery/an-answer-from-response-gets-grace-when-its-observer-closes-the-kit": "972543a916fe12b2c79cd141b5532114414af9f73f9fa862e749a4fdece2be13",
-      "executor-close/a-turn-closing-the-kit-sees-its-close-return": "972543a916fe12b2c79cd141b5532114414af9f73f9fa862e749a4fdece2be13"
+      "executor-close/a-turn-closing-the-kit-sees-its-close-return": "972543a916fe12b2c79cd141b5532114414af9f73f9fa862e749a4fdece2be13",
+      "kit-close/a-close-from-a-task-a-created-hook-left-running-waits-for-the-creator-s-next-call": "972543a916fe12b2c79cd141b5532114414af9f73f9fa862e749a4fdece2be13",
+      "kit-close/a-detach-whose-channel-closes-the-kit-and-its-store-is-refused-with-kit-closed": "972543a916fe12b2c79cd141b5532114414af9f73f9fa862e749a4fdece2be13",
+      "kit-close/a-detach-whose-channel-closes-the-kit-is-refused-with-kit-closed": "972543a916fe12b2c79cd141b5532114414af9f73f9fa862e749a4fdece2be13",
+      "kit-close/a-detach-whose-channel-closes-the-kit-then-raises-fails-with-the-channel-s-error": "972543a916fe12b2c79cd141b5532114414af9f73f9fa862e749a4fdece2be13",
+      "kit-close/a-message-opening-a-room-whose-created-hook-closes-the-kit-is-blocked-with-kit-closed": "972543a916fe12b2c79cd141b5532114414af9f73f9fa862e749a4fdece2be13",
+      "kit-close/a-room-whose-created-hook-closes-the-kit-and-its-store-is-refused-with-kit-closed": "972543a916fe12b2c79cd141b5532114414af9f73f9fa862e749a4fdece2be13",
+      "kit-close/a-room-whose-created-hook-closes-the-kit-is-refused-with-kit-closed": "972543a916fe12b2c79cd141b5532114414af9f73f9fa862e749a4fdece2be13"
     },
     "RK-12.10.4-073": {
       "executor-close/a-turn-closing-the-kit-sees-its-close-return": "9ff7b5eacf30337f5de23713c772f23515b443ed2fd49018be2a6107b54da578"
@@ -17442,6 +17457,7 @@
     "RK-6.1-014": {
       "channel-call/a-failed-detach-still-forgets-the-room-s-state": "c051bedcb8ed051ba3742602cb5fd270e9674b4265c83d6132359c5896c8a033",
       "executors/a-failed-state-discard-is-retried-before-the-next-turn": "c051bedcb8ed051ba3742602cb5fd270e9674b4265c83d6132359c5896c8a033",
+      "kit-close/a-detach-whose-channel-closes-the-kit-then-raises-fails-with-the-channel-s-error": "c051bedcb8ed051ba3742602cb5fd270e9674b4265c83d6132359c5896c8a033",
       "rooms/a-detach-the-channel-fails-still-detaches": "c051bedcb8ed051ba3742602cb5fd270e9674b4265c83d6132359c5896c8a033"
     },
     "RK-6.1-015": {
@@ -24475,6 +24491,8 @@
     },
     "RK-9.3-036": {
       "appendix-b/b1-customer-and-ai": "91018dca98181cf94687981bf2c2691aecbfec26a802b9b41b978bbb7b385d8d",
+      "kit-close/a-room-whose-created-hook-closes-the-kit-and-its-store-is-refused-with-kit-closed": "91018dca98181cf94687981bf2c2691aecbfec26a802b9b41b978bbb7b385d8d",
+      "kit-close/a-room-whose-created-hook-closes-the-kit-is-refused-with-kit-closed": "91018dca98181cf94687981bf2c2691aecbfec26a802b9b41b978bbb7b385d8d",
       "rooms/creation-awaits-its-hooks": "91018dca98181cf94687981bf2c2691aecbfec26a802b9b41b978bbb7b385d8d"
     },
     "RK-9.3-037": {
