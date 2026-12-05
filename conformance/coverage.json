@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "rfc_sha256": "b9cff709ca932e95560503e62d298de3636317dc959ad0a7e0ae0eaf2b313a2e",
+  "rfc_sha256": "8fef4ae5b9447a8e5241e7965872d18e9205ec71d153b82442c520a11f31cff8",
   "corpus_sha256": "09cf879a89bbc33deb5d0aea891a1ebab2899038a612e83964bf1d00b365c401",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
   "scenario_count": 4768,
@@ -7457,10 +7457,10 @@
       "section": "12.4",
       "title": "Realtime Voice Channel (Speech-to-Speech)",
       "review": "normative",
-      "requirements": 105,
+      "requirements": 106,
       "mapping": {
         "mapped_partial": 1,
-        "unmapped": 104
+        "unmapped": 105
       },
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
@@ -31041,6 +31041,12 @@
     },
     {
       "id": "RK-12.4-131",
+      "section": "12.4",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-12.4-132",
       "section": "12.4",
       "mapping": "unmapped",
       "links": []
