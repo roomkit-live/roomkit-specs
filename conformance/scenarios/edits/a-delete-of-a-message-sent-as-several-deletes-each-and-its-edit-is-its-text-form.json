@@ -6,6 +6,10 @@
     "§5.13",
     "§6.6"
   ],
+  "requirements": [
+    "RK-5.13-009",
+    "RK-6.6-043"
+  ],
   "notes": "Long went out as p-1, p-2 and p-3 (sent_message_ids); Cut went out as p-4, then the platform refused the rest (a refusal naming p-4, not retryable). An edit is one platform message changed to one text: either edit reaches phone as its text form. A delete reaches it natively with every id that went out.",
   "setup": {
     "channels": [

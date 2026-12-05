@@ -7,6 +7,11 @@
     "§6.6",
     "§14.3"
   ],
+  "requirements": [
+    "RK-5.13-009",
+    "RK-5.13-010",
+    "RK-5.8-009"
+  ],
   "notes": "phone changes a message by the id the platform gave it (changes_by_provider_message_id): its successful delivery is recorded on the event, its receipt whole, so that a later change of the message finds the ids. kiosk changes a message by the event's id and records nothing of its clean delivery, as before (RK-5.13-006).",
   "setup": {
     "channels": [

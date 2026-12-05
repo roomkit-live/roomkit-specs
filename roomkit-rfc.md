@@ -988,7 +988,8 @@ TemplateContent
 EditContent
 ├── target_event_id: string                # The event being edited
 ├── new_content: EventContent              # The replacement content
-└── edit_source: string | null             # "sender" or "system" (e.g., auto-moderation)
+├── edit_source: string | null             # "sender" or "system" (e.g., auto-moderation)
+└── target_provider_message_ids: list<string> | null  # Set per target (Section 6.6)
 ```
 <!-- /rfc -->
 
@@ -999,7 +1000,8 @@ EditContent
 DeleteContent
 ├── target_event_id: string                # The event being deleted
 ├── delete_type: DeleteType = SENDER       # SENDER, SYSTEM, or ADMIN
-└── reason: string | null                  # Optional reason
+├── reason: string | null                  # Optional reason
+└── target_provider_message_ids: list<string> | null  # Set per target (Section 6.6)
 ```
 <!-- /rfc -->
 
@@ -1582,6 +1584,7 @@ ChannelCapabilities
 ├── supports_reactions: bool
 ├── supports_edit: bool
 ├── supports_delete: bool
+├── changes_by_provider_message_id: bool    # Changes a message by the platform's id
 │
 │   # Extensible:
 └── custom: map<string, any>
@@ -1609,7 +1612,10 @@ category it does not name is transcoded, and text is the fallback every
 channel takes, whatever it declares (Section 6.6). <!-- /rfc --><!-- rfc: {"id": "RK-5.8-005", "kind": "behavior", "applies": "§5.8 ChannelCapabilities, supports_edit and supports_delete: an edit or a delete delivered natively (Section 10.3). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->Of the `supports_*`
 flags, only `supports_edit` and `supports_delete` take part in transcoding:
 they decide whether an edit or a delete is delivered natively (Section
-10.3). <!-- /rfc --><!-- rfc: {"id": "RK-5.8-006", "kind": "behavior", "applies": "§5.8 ChannelCapabilities, the supports_* flags other than supports_edit and supports_delete. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->The others describe the channel and do not decide transcoding: a
+10.3). <!-- /rfc --><!-- rfc: {"id": "RK-5.8-009", "kind": "behavior", "applies": "§5.8 ChannelCapabilities, changes_by_provider_message_id: a channel that changes a platform's message by the id the platform gave it (Section 6.6). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->`changes_by_provider_message_id`
+takes part too: a channel that declares it changes a platform's message by
+the id the platform gave it, not by the event's, and receives an edit or a
+delete natively only with those ids (Section 6.6). <!-- /rfc --><!-- rfc: {"id": "RK-5.8-006", "kind": "behavior", "applies": "§5.8 ChannelCapabilities, the supports_* flags other than supports_edit and supports_delete. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->The others describe the channel and do not decide transcoding: a
 channel whose `media_types` names RICH receives a rich content unchanged
 whatever `supports_rich_text` says, and one whose `media_types` does not
 name RICH receives its text form even when `supports_rich_text` is true.<!-- /rfc --><!-- rfc: {"id": "RK-5.8-007", "kind": "behavior", "applies": "§5.8 ChannelCapabilities, a channel whose media_types names MEDIA: a file outside its supported_media_types or over its max_media_size_bytes (Section 6.6). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
@@ -1778,6 +1784,14 @@ ProviderResult                              # What a provider's send() returns
 ```
 
 <!-- /rfc -->
+<!-- rfc: {"id": "RK-5.13-009", "kind": "behavior", "applies": "§5.13 Delivery Result, the platform ids a delivery left, read off its outcome. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+The ids a delivery left on the platform are those its provider's result
+names in `metadata.sent_message_ids`, in order, when it holds a non-empty
+list of non-empty strings, else its `provider_message_id`. A provider whose
+send went out as several platform messages names each there, the first also
+as its `provider_message_id`, a send that failed part way through included.
+
+<!-- /rfc -->
 <!-- rfc: {"id": "RK-5.13-003", "kind": "behavior", "applies": "§5.13 Delivery Result, a target whose call raised an error, or whose provider refused explicitly: its DeliveryError's code and retryable. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 A target whose call raised an error reads, in its `DeliveryError`, the
 `code` the error declares (its type when it declares none) and whether it
@@ -1789,11 +1803,28 @@ its provider's message id and answer left out.<!-- /rfc --><!-- rfc: {"id": "RK-
 The delivery set of a message or of an event the host sends, with a failure in
 it (§10.1 step 18), is recorded on its event (§14.3), every target's outcome,
 successes included, under the room's lock, after its delivery framework events
-and before its `AFTER_BROADCAST` hooks. <!-- /rfc --><!-- rfc: {"id": "RK-5.13-006", "kind": "behavior", "applies": "§5.13 Delivery Result, a delivery set that all succeeded, and the sets of a response, a greeting, a hook's injected event and a rerun. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A set that all succeeded writes nothing,
-nor does a response's, a greeting's, a hook's injected event's or a rerun's. <!-- /rfc --><!-- rfc: {"id": "RK-5.13-007", "kind": "behavior", "applies": "§5.13 Delivery Result, a delivery set the kit's close cuts (§12.10.4). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A
+and before its `AFTER_BROADCAST` hooks. <!-- /rfc --><!-- rfc: {"id": "RK-5.13-006", "kind": "behavior", "applies": "§5.13 Delivery Result, a delivery set that all succeeded, and the sets of a response, a greeting, a hook's injected event and a rerun. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->Apart from the ids kept below, a set that all
+succeeded writes nothing, nor does a response's, a greeting's, a hook's
+injected event's or a rerun's. <!-- /rfc --><!-- rfc: {"id": "RK-5.13-007", "kind": "behavior", "applies": "§5.13 Delivery Result, a delivery set the kit's close cuts (§12.10.4). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A
 turn the kit's close cuts leaves no outcome, and what else failed in its set is
 recorded; past the close's grace nothing is recorded (§12.10.4). <!-- /rfc --><!-- rfc: {"id": "RK-5.13-008", "kind": "behavior", "applies": "§5.13 Delivery Result, a delivery set's record that cannot be written. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A record that
 cannot be written is logged, and changes nothing the call reports.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-5.13-010", "kind": "behavior", "applies": "§5.13 Delivery Result, the outcome of a target whose channel changes a message by the platform's id (changes_by_provider_message_id, §6.6), in any set but a rerun's or a change's. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+The outcome of a target whose channel changes a message by the platform's
+id (`changes_by_provider_message_id`, §5.8, §6.6) is kept on its event when
+its delivery left an id on the platform, a success included, whatever the
+set but a rerun's, which keeps its first delivery's, and a change's, which
+no change targets: the outcome in the serialized form, keyed by its
+channel, the other targets' left out. It is written once the set's targets
+answered and before the set leaves its place in the room's delivery lane,
+so that a change delivered next in the room, in any process, reads it
+(§13.5). It takes no room lock: a lane never holds its claim and the room's
+lock together, and the store's record writes the map alone (§14.1). A set
+with a failure in it then records its whole map, as above, and a record
+that cannot be written is logged, and changes nothing the call reports.
+
 <!-- /rfc -->
 
 ### 5.14 Protocol Trace
@@ -4338,9 +4369,29 @@ cannot carry and a composite flattened to one text (above).
 <!-- rfc: {"id": "RK-6.6-027", "kind": "behavior", "applies": "§6.6 Edits and deletes: a target whose capabilities support edits or deletes natively receives the EDIT or DELETE event without transcoding. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 When the target channel supports edits or deletes natively (i.e.,
 `capabilities.supports_edit` or `capabilities.supports_delete` is true), the
-framework MUST deliver the EDIT or DELETE event without transcoding. <!-- /rfc --><!-- rfc: {"id": "RK-6.6-028", "kind": "behavior", "applies": "§6.6 Edits and deletes: a target that does not support the operation receives its fallback representation. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->When the
+framework MUST deliver the EDIT or DELETE event without transcoding, within
+what the rule below sets for a channel that changes a message by the
+platform's id. <!-- /rfc --><!-- rfc: {"id": "RK-6.6-028", "kind": "behavior", "applies": "§6.6 Edits and deletes: a target that does not support the operation receives its fallback representation. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->When the
 target channel does NOT support the operation, the framework MUST transcode to
 the fallback representation shown above.
+
+<!-- /rfc -->
+<!-- rfc: {"id": "RK-6.6-043", "kind": "behavior", "applies": "§6.6 Edits and deletes: a target whose capabilities declare changes_by_provider_message_id. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+A target whose channel changes a message by the platform's id
+(`capabilities.changes_by_provider_message_id`, Section 5.8) is handed a
+change natively only where the platform's message can be changed so: an
+edit when its delivery of the edit's target is recorded (Section 5.13) as
+`sent` with one platform id, the target as the edit's commit read it holds
+a text, and the edit's new content is a text; a delete when that record
+names at least one id, whatever its status, a send that failed part way
+through included. The record is read when the change's delivery set runs, not at its
+commit. The framework MUST hand such a change with those ids, in order, in
+its `target_provider_message_ids`, which the change it stores and hands any
+other target leaves null. It MUST deliver any other change to such a
+target as its text form, as to a channel that supports neither: a change of
+a message whose delivery to it recorded no id (made before the channel kept
+them, through another channel, or never sent), an edit of a message sent as
+several, or an edit to or of a content other than a text.
 
 <!-- /rfc -->
 <!-- rfc: {"id": "RK-6.6-029", "kind": "behavior", "applies": "§6.6 Text form outside a channel: a reader that takes a room's message as text outside a channel (a delegated task's brief, a speak classifier, a discussion's dispatch and its turns' notes, a scoring query, a memory's summary, an ACP agent's catch-up) reads its text form: a text, a rich text, a media's label, a composite's parts; all but a memory's summary read nothing of another content (a location, a template), whether it is the message or a composite's part. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
@@ -8765,7 +8816,8 @@ During broadcast, for each target channel:
 
 1. If the target channel's `capabilities.supports_edit` is true (for EDIT events)
    or `capabilities.supports_delete` is true (for DELETE events), the framework
-   MUST deliver the event natively.<!-- /rfc --><!-- rfc: {"id": "RK-10.3-066", "kind": "behavior", "applies": "§10.3 Broadcast behavior, item 2: a target channel that does not support the change (§6.6). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+   MUST deliver the event natively, within what Section 6.6 sets for a channel
+   that changes a message by the platform's id.<!-- /rfc --><!-- rfc: {"id": "RK-10.3-066", "kind": "behavior", "applies": "§10.3 Broadcast behavior, item 2: a target channel that does not support the change (§6.6). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 2. If the target channel does NOT support the operation, the framework MUST
    apply transcoding fallback (see Section 6.6).<!-- /rfc --><!-- rfc: {"id": "RK-10.3-067", "kind": "behavior", "applies": "§10.3 Broadcast behavior, item 3: an intelligence channel handed a change. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 3. An intelligence channel is handed the change as any target, and MUST

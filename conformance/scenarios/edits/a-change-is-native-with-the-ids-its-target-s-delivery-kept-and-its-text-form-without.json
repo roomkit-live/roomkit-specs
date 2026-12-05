@@ -5,6 +5,12 @@
   "rules": [
     "§6.6"
   ],
+  "requirements": [
+    "RK-10.3-065",
+    "RK-5.13-010",
+    "RK-6.6-027",
+    "RK-6.6-043"
+  ],
   "notes": "First went out as p-1; Second went out with no id the channel could change it by (sent before the channel kept ids, or by a platform that names none). The edit and the delete of First reach phone natively with [p-1]; those of Second reach it as \"Correction: Second, fixed\" and \"[Message deleted]\". kiosk changes by the event's id: every change reaches it natively, with no platform id.",
   "setup": {
     "channels": [
