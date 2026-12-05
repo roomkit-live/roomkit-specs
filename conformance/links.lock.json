@@ -4398,6 +4398,7 @@
     },
     "RK-12.10.4-033": {
       "tasks/a-delegation-resuming-before-its-announcement-once-the-close-sealed-the-kit-is-refused": "2ae7d142901fc1df2ac369778fc760644bcea42e5b5bea49df2abe7f78a652d9",
+      "tasks/a-delegation-whose-shared-channel-s-attach-closes-the-kit-and-its-store-is-refused-with-kit-closed": "2ae7d142901fc1df2ac369778fc760644bcea42e5b5bea49df2abe7f78a652d9",
       "tasks/a-delegation-whose-shared-channel-s-attach-closes-the-kit-is-refused-with-kit-closed": "2ae7d142901fc1df2ac369778fc760644bcea42e5b5bea49df2abe7f78a652d9"
     },
     "RK-12.10.4-034": {
@@ -14435,6 +14436,7 @@
     },
     "RK-23.3-098": {
       "tasks/a-delegation-resuming-before-its-announcement-once-the-close-sealed-the-kit-is-refused": "7c4e04ea6dad607c3a6bd45b82390d083948df67610773e49e169836016d3b06",
+      "tasks/a-delegation-whose-shared-channel-s-attach-closes-the-kit-and-its-store-is-refused-with-kit-closed": "7c4e04ea6dad607c3a6bd45b82390d083948df67610773e49e169836016d3b06",
       "tasks/a-delegation-whose-shared-channel-s-attach-closes-the-kit-is-refused-with-kit-closed": "7c4e04ea6dad607c3a6bd45b82390d083948df67610773e49e169836016d3b06",
       "tasks/a-failed-background-preparation-keeps-its-child-and-reports-no-task": "7c4e04ea6dad607c3a6bd45b82390d083948df67610773e49e169836016d3b06",
       "tasks/a-failed-inline-preparation-keeps-its-child-and-reports-no-task": "7c4e04ea6dad607c3a6bd45b82390d083948df67610773e49e169836016d3b06"
@@ -14443,6 +14445,7 @@
       "orchestration/a-team-cut-before-announcement-reports-only-what-started": "af0642256b54d9136d998b0f05eee160cbc8e02d8a78e24e6a4891f5e42755f8",
       "orchestration/a-worker-cut-before-announcement-reports-only-what-started": "af0642256b54d9136d998b0f05eee160cbc8e02d8a78e24e6a4891f5e42755f8",
       "tasks/a-delegation-resuming-before-its-announcement-once-the-close-sealed-the-kit-is-refused": "af0642256b54d9136d998b0f05eee160cbc8e02d8a78e24e6a4891f5e42755f8",
+      "tasks/a-delegation-whose-shared-channel-s-attach-closes-the-kit-and-its-store-is-refused-with-kit-closed": "af0642256b54d9136d998b0f05eee160cbc8e02d8a78e24e6a4891f5e42755f8",
       "tasks/a-delegation-whose-shared-channel-s-attach-closes-the-kit-is-refused-with-kit-closed": "af0642256b54d9136d998b0f05eee160cbc8e02d8a78e24e6a4891f5e42755f8",
       "tasks/a-failed-background-preparation-keeps-its-child-and-reports-no-task": "af0642256b54d9136d998b0f05eee160cbc8e02d8a78e24e6a4891f5e42755f8",
       "tasks/a-failed-inline-preparation-keeps-its-child-and-reports-no-task": "af0642256b54d9136d998b0f05eee160cbc8e02d8a78e24e6a4891f5e42755f8"
@@ -14471,6 +14474,7 @@
       "tasks/an-unannounced-child-s-terminal-write-still-held-past-the-close-s-grace-is-cut": "260c54b6454ab6893b27df98b318c322b6fb736ba9a8bf8d5df06a5eb5a2a697"
     },
     "RK-23.3-105": {
+      "tasks/a-delegation-whose-shared-channel-s-attach-closes-the-kit-and-its-store-is-refused-with-kit-closed": "862a3cf1952a634e4297466ff709bd60fb7342c816663e74fec1d098c019728f",
       "tasks/a-preparation-s-child-that-cannot-be-marked-keeps-the-preparation-s-error": "862a3cf1952a634e4297466ff709bd60fb7342c816663e74fec1d098c019728f",
       "tasks/a-preparation-s-child-that-cannot-be-read-keeps-the-preparation-s-error": "862a3cf1952a634e4297466ff709bd60fb7342c816663e74fec1d098c019728f"
     },
