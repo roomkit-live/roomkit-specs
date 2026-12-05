@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "rfc_sha256": "8fef4ae5b9447a8e5241e7965872d18e9205ec71d153b82442c520a11f31cff8",
+  "rfc_sha256": "ab0b4687ba74b33a880691cbacac4d42dd1f7c30729ebcaa3beed32ef52d087e",
   "corpus_sha256": "e9eb756ff56c49f53caa06d38591831e396c4d2602c3b8db34af0d0c341e2ae0",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
   "scenario_count": 4774,
@@ -8231,12 +8231,14 @@
       "section": "12.10.4",
       "title": "ConferenceChannel",
       "review": "normative",
-      "requirements": 213,
+      "requirements": 216,
       "mapping": {
         "mapped_partial": 3,
-        "unmapped": 210
+        "unmapped": 213
       },
-      "decided_gaps": {},
+      "decided_gaps": {
+        "writable": 3
+      },
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "conference/a-backend-that-fails-its-close-fails-the-channel-s-close-for-good",
@@ -34472,10 +34474,32 @@
       "links": []
     },
     {
+      "id": "RK-12.10.4-229",
+      "section": "12.10.4",
+      "mapping": "unmapped",
+      "links": [],
+      "gap": {
+        "class": "writable",
+        "card": "RMK-2567",
+        "note": "Writable with a background close and a gated ON_TRANSCRIPTION hook on a voice session; that the closed framework's refusal of the message is not logged as an error is a log no step reads, covered by Python's tests/test_kit_close.py::test_a_speech_end_is_cut_at_once_and_its_refusal_is_no_error."
+      }
+    },
+    {
       "id": "RK-12.10.4-049",
       "section": "12.10.4",
       "mapping": "unmapped",
       "links": []
+    },
+    {
+      "id": "RK-12.10.4-230",
+      "section": "12.10.4",
+      "mapping": "unmapped",
+      "links": [],
+      "gap": {
+        "class": "writable",
+        "card": "RMK-2567",
+        "note": "Writable with a background close and a gated ON_BARGE_IN hook on a voice session; Python: tests/test_kit_close.py::test_a_session_s_barge_in_hook_ending_within_the_grace_ends."
+      }
     },
     {
       "id": "RK-12.10.4-050",
@@ -34506,6 +34530,17 @@
       "section": "12.10.4",
       "mapping": "unmapped",
       "links": []
+    },
+    {
+      "id": "RK-12.10.4-231",
+      "section": "12.10.4",
+      "mapping": "unmapped",
+      "links": [],
+      "gap": {
+        "class": "writable",
+        "card": "RMK-2567",
+        "note": "Writable with recorded voice sessions on two channels and gated ON_RECORDING_STOPPED hooks; Python: tests/test_kit_close.py::test_the_stopped_hooks_of_every_channel_share_one_wait."
+      }
     },
     {
       "id": "RK-12.10.4-055",

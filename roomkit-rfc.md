@@ -17178,14 +17178,21 @@ The framework's close runs in this order, from the moment `close()` starts:
    and what the turn does once the call returned is refused, as a failure
    that is the close's own, never logged as an error. <!-- /rfc --><!-- rfc: {"id": "RK-12.10.4-048", "kind": "behavior", "applies": "§12.10.4 Closing and shared state: the framework's close, a core rule this section holds, not the conference feature's: step 3: a call that awaits a close it started on a task of its own is cut with its turn, and the close runs on. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A call that awaits a
    close it started on a task of its own is cut with its turn, and the close
-   runs on.<!-- /rfc --><!-- rfc: {"id": "RK-12.10.4-049", "kind": "behavior", "applies": "§12.10.4 Closing and shared state: the framework's close, a core rule this section holds, not the conference feature's: step 4: the rest of the running work gets one grace, close_grace (5 seconds by default), from the close's start. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+   runs on.<!-- /rfc --><!-- rfc: {"id": "RK-12.10.4-229", "kind": "behavior", "applies": "§12.10.4 Closing and shared state: the framework's close, a core rule this section holds, not the conference feature's: step 3: a voice channel's speech end (its transcription, ON_TRANSCRIPTION, its message into the room) and a turn it holds for more speech are cut at once; one whose hook calls close() runs on to its message, whose refusal is never logged as an error. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A voice channel's speech end
+   (its transcription, its `ON_TRANSCRIPTION` hooks, the message it sends
+   into the room) and a turn it holds for more speech are cut the same
+   way. One whose hook calls `close()` (`ON_SPEECH_END`, `ON_TRANSCRIPTION`)
+   runs on to its message, which the closed framework refuses, as a failure
+   that is the close's own, never logged as an error.<!-- /rfc --><!-- rfc: {"id": "RK-12.10.4-049", "kind": "behavior", "applies": "§12.10.4 Closing and shared state: the framework's close, a core rule this section holds, not the conference feature's: step 4: the rest of the running work gets one grace, close_grace (5 seconds by default), from the close's start. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 4. **The rest of the running work MUST get one grace**, the framework's
    `close_grace` (5 seconds by default) from the close's start: a hook, a
    store write past a call's decision (§13.6), a
    room change, a transport send, a call still running its hooks before its
    commit, the framework's own steps that wait on integrator code (a
    source's stop, a delegation's completion callback, §23.3), and the
-   handlers a channel runs for a session's start or end. <!-- /rfc --><!-- rfc: {"id": "RK-12.10.4-050", "kind": "behavior", "applies": "§12.10.4 Closing and shared state: the framework's close, a core rule this section holds, not the conference feature's: step 4: the framework's own steps run side by side within the grace; every source's task is cut whatever its stop does, and no source is restarted once the close started. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->The framework's
+   handlers a channel runs for a session's start or end. <!-- /rfc --><!-- rfc: {"id": "RK-12.10.4-230", "kind": "behavior", "applies": "§12.10.4 Closing and shared state: the framework's close, a core rule this section holds, not the conference feature's: step 4: a barge-in's ON_BARGE_IN hooks get the grace as any hook; the cut of the playback they announce is the channel's work, which its close cuts. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A barge-in's `ON_BARGE_IN`
+   hooks get that grace as any hook, the cut of the playback they announce
+   not: that is the channel's work, which its close cuts. <!-- /rfc --><!-- rfc: {"id": "RK-12.10.4-050", "kind": "behavior", "applies": "§12.10.4 Closing and shared state: the framework's close, a core rule this section holds, not the conference feature's: step 4: the framework's own steps run side by side within the grace; every source's task is cut whatever its stop does, and no source is restarted once the close started. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->The framework's
    own steps run side by side within that grace, so a slow one holds no
    other back; every source's task is cut whatever its stop does, and no
    source is restarted once the close started. <!-- /rfc --><!-- rfc: {"id": "RK-12.10.4-051", "kind": "behavior", "applies": "§12.10.4 Closing and shared state: the framework's close, a core rule this section holds, not the conference feature's: step 4: a call that commits within the grace is stored and its delivery dropped, its delivery results empty. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A call that commits within
@@ -17202,16 +17209,23 @@ The framework's close runs in this order, from the moment `close()` starts:
    channels close, as above. <!-- /rfc --><!-- rfc: {"id": "RK-12.10.4-054", "kind": "behavior", "applies": "§12.10.4 Closing and shared state: the framework's close, a core rule this section holds, not the conference feature's: step 4: what the channels' closes start is cut at once, with the same unwind, within which the store's and the lock manager's operations are waited for. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->What their
    closes start MUST be cut at once, with the same unwind, within which the
    operations the store and the lock manager already have are waited for
-   (above). <!-- /rfc --><!-- rfc: {"id": "RK-12.10.4-055", "kind": "behavior", "applies": "§12.10.4 Closing and shared state: the framework's close, a core rule this section holds, not the conference feature's: step 4: the store, the lock manager and the status bus are then released; a connection pool the store or the lock manager opened itself is closed within a bound. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->The store, the lock manager and the status bus are then
+   (above). <!-- /rfc --><!-- rfc: {"id": "RK-12.10.4-231", "kind": "behavior", "applies": "§12.10.4 Closing and shared state: the framework's close, a core rule this section holds, not the conference feature's: step 4: once every channel has closed, the reports of the recordings their closes stopped (ON_RECORDING_STOPPED, then recording_stopped) get one wait of 5 seconds, every channel's at once; what is left of them then is cut with the rest. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->The reports of the
+   recordings those closes stop are the exception (their
+   `ON_RECORDING_STOPPED` hooks, then `recording_stopped`, RK-12.11-003):
+   once every channel has closed, they MUST get one wait of 5 seconds,
+   every channel's at once, so that a slow close spends none of it and
+   the wait does not add up per channel; what is left of them then is cut
+   with the rest. <!-- /rfc --><!-- rfc: {"id": "RK-12.10.4-055", "kind": "behavior", "applies": "§12.10.4 Closing and shared state: the framework's close, a core rule this section holds, not the conference feature's: step 4: the store, the lock manager and the status bus are then released; a connection pool the store or the lock manager opened itself is closed within a bound. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->The store, the lock manager and the status bus are then
    released; the framework's close closes a connection pool the store or
    the lock manager opened itself within a bound, its connections still in
    use then terminated (their own close, called by their owner, waits for
    them: only the framework's close bounds it, so a lock held is never
-   given to another holder by a close its owner called).<!-- /rfc --><!-- rfc: {"id": "RK-12.10.4-056", "kind": "behavior", "applies": "§12.10.4 Closing and shared state: the framework's close, a core rule this section holds, not the conference feature's: step 4: the close's whole bound: the grace, the turn backend's budget, the channels' and the other backends' closes, and at most two unwinds of 1 second. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+   given to another holder by a close its owner called).<!-- /rfc --><!-- rfc: {"id": "RK-12.10.4-056", "kind": "behavior", "applies": "§12.10.4 Closing and shared state: the framework's close, a core rule this section holds, not the conference feature's: step 4: the close's whole bound: the grace, the turn backend's budget, the channels' and the other backends' closes, the recordings' reports' one wait, and at most two unwinds of 1 second. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
    The close takes the grace, plus the turn backend's budget, plus the
    channels' and the framework's other backends' closes, each on its own
-   budget, plus at most two unwinds of 1 second, which only work that
-   ignores its cancellation spends.
+   budget, plus the recordings' reports' one wait of 5 seconds, which only
+   a report still running spends, plus at most two unwinds of 1 second,
+   which only work that ignores its cancellation spends.
 <!-- /rfc -->
 
 <!-- rfc: {"id": "RK-12.10.4-057", "kind": "behavior", "applies": "§12.10.4 Closing and shared state: the framework's close, a core rule this section holds, not the conference feature's: nothing is written or delivered after close() returns by work that honours its cut. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
