@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "80478d8b3444fc4beb3a12d3cca51ea307d2d333547c403209935fb631419cc6",
-  "corpus_sha256": "f046c557222f5030cee8118b397d4635bb09b1931ecea70ca5ad4c94cbaab4c4",
+  "corpus_sha256": "1fad4eca2a6fa85e15f8660d78b431c4f0738066070abe3fe84fb8105c8d9515",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
-  "scenario_count": 4795,
+  "scenario_count": 4796,
   "sections": [
     {
       "section": "0",
@@ -7793,6 +7793,7 @@
         "voice/a-reply-cut-after-part-of-its-audio-records-what-was-heard",
         "voice/a-stall-after-a-transport-barge-in-is-no-speech",
         "voice/a-transport-barge-in-is-the-strategy-s-to-act-on-while-the-vad-hears-the-speech",
+        "voice/a-transport-report-leaves-a-held-segment-to-its-own-look",
         "voice/a-word-heard-only-with-its-final-that-is-no-backchannel-cuts-the-reply",
         "voice/confirmed-speech-shorter-than-min-speech-ms-leaves-the-reply-playing",
         "voice/confirmed-speech-that-lasts-min-speech-ms-cuts-the-reply",
