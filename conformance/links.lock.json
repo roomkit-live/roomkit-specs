@@ -5784,6 +5784,7 @@
       "voice/immediate-with-a-vad-cuts-before-words-can-tell-an-echo": "fd9d46ba2baab8f9b4de7d53b62c4dcb2daaa6913d020895bc62beea2e7a5f34"
     },
     "RK-12.3.13-010": {
+      "voice/a-stall-after-a-transport-barge-in-is-no-speech": "c1a15a0b5e73a02947014fee5a52a82c6610968a82bbde9461b9e5138a207eb5",
       "voice/confirmed-speech-shorter-than-min-speech-ms-leaves-the-reply-playing": "c1a15a0b5e73a02947014fee5a52a82c6610968a82bbde9461b9e5138a207eb5",
       "voice/confirmed-speech-that-lasts-min-speech-ms-cuts-the-reply": "c1a15a0b5e73a02947014fee5a52a82c6610968a82bbde9461b9e5138a207eb5"
     },
@@ -6642,6 +6643,7 @@
       "voice/outbound-speech-reports-an-audio-level": "9b2b0201e0ec16eeb702f3220b5758f22ea1ec70e83025bd0773088517320ea3"
     },
     "RK-12.6-004": {
+      "voice/a-stall-after-a-transport-barge-in-is-no-speech": "bf10bbf85e97352ca5f34054793c2a7e25b3f07496efc154b25fc25bb9cacc1c",
       "voice/a-transport-barge-in-cancels-active-playback": "bf10bbf85e97352ca5f34054793c2a7e25b3f07496efc154b25fc25bb9cacc1c"
     },
     "RK-12.6-005": {

@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "05b8dc9e6b01aa96dc0cb4d1f383bdaea0323b6ffff6ec92ea0eed9b4e769541",
-  "corpus_sha256": "370e53c189edc29eab666a1cfde7aa2ad1e0ee88efeeefcb66d5cd8808f79336",
+  "corpus_sha256": "44ed17ad505907eda7e4cd4ed81033d7a5a1c2747e6e51be2698c62d30bab7c8",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
-  "scenario_count": 4792,
+  "scenario_count": 4793,
   "sections": [
     {
       "section": "0",
@@ -7414,6 +7414,7 @@
         "voice/a-reply-cut-after-part-of-its-audio-records-what-was-heard",
         "voice/a-reply-cut-before-any-of-its-audio-leaves-no-turn",
         "voice/a-session-auditor-records-a-barge-in-as-the-user-interrupting",
+        "voice/a-stall-after-a-transport-barge-in-is-no-speech",
         "voice/a-streamed-answer-cut-while-synthesized-keeps-what-was-handed-to-the-tts",
         "voice/a-transport-barge-in-is-judged-on-the-words-heard-so-far",
         "voice/a-transport-barge-in-is-the-strategy-s-to-act-on-while-the-vad-hears-the-speech",
@@ -7790,6 +7791,7 @@
         "voice/a-cut-drops-the-unplayed-audio-unless-flush-partial-tts-is-off",
         "voice/a-cut-reply-is-stored-as-interrupted-with-how-far-it-played",
         "voice/a-reply-cut-after-part-of-its-audio-records-what-was-heard",
+        "voice/a-stall-after-a-transport-barge-in-is-no-speech",
         "voice/a-transport-barge-in-is-the-strategy-s-to-act-on-while-the-vad-hears-the-speech",
         "voice/a-word-heard-only-with-its-final-that-is-no-backchannel-cuts-the-reply",
         "voice/confirmed-speech-shorter-than-min-speech-ms-leaves-the-reply-playing",
