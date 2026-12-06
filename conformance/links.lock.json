@@ -12660,12 +12660,14 @@
       "mcp/an-output-schema-dynamic-reference-naming-a-document-compiles-what-it-names": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362",
       "mcp/an-output-schema-empty-or-recursive-reference-counts-what-it-compiles": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362",
       "mcp/an-output-schema-is-read-in-the-dialect-its-schema-names": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362",
+      "mcp/an-output-schema-recursive-reference-lands-on-the-outermost-anchored-resource": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362",
       "mcp/an-output-schema-recursive-reference-reaches-its-resource-s-root-too": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362",
       "mcp/an-output-schema-ref-to-a-dynamic-anchor-resolves-where-it-is-written": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362",
       "mcp/an-output-schema-reference-reaching-no-schema-fails-the-call": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362",
       "mcp/an-output-schema-reference-resolves-within-the-schema-and-the-held-meta-schemas": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362",
       "mcp/an-output-schema-reference-to-a-document-not-held-fails-only-where-the-result-reaches-it": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362",
-      "mcp/an-output-schema-reference-whose-fragment-names-nothing-fails-the-call-reached-or-not": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362"
+      "mcp/an-output-schema-reference-whose-fragment-names-nothing-fails-the-call-reached-or-not": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362",
+      "mcp/an-output-schema-relative-root-identifier-is-resolved-once": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362"
     },
     "RK-21.2-023": {
       "mcp/a-tool-description-reaches-the-model-as-the-server-wrote-it": "d5d32619d71f3b18d6daeb392a00a4388756caf8c48fb3be06f087db9df918b6",
@@ -12860,17 +12862,19 @@
       "mcp/an-announced-change-makes-a-fresh-listing-stale": "38d5acda3060ea4c1659fd0ff0dfe4d7ba5ea25b113db1946c2219e856d5cd88"
     },
     "RK-21.2-062": {
-      "mcp/an-output-schema-check-past-its-cost-fails-the-call": "2c627e5a283e4b911825a1dc82d8b30164565ce81ae04764f5ac824291cfa452",
-      "mcp/an-output-schema-cycle-of-references-fails-only-a-result-whose-check-goes-round-it": "2c627e5a283e4b911825a1dc82d8b30164565ce81ae04764f5ac824291cfa452",
-      "mcp/an-output-schema-dynamic-landing-is-read-as-a-reference-reaches-it": "2c627e5a283e4b911825a1dc82d8b30164565ce81ae04764f5ac824291cfa452",
-      "mcp/an-output-schema-is-read-in-the-dialect-its-schema-names": "2c627e5a283e4b911825a1dc82d8b30164565ce81ae04764f5ac824291cfa452",
-      "mcp/an-output-schema-recursive-reference-reaches-its-resource-s-root-too": "2c627e5a283e4b911825a1dc82d8b30164565ce81ae04764f5ac824291cfa452",
-      "mcp/an-output-schema-ref-to-a-dynamic-anchor-resolves-where-it-is-written": "2c627e5a283e4b911825a1dc82d8b30164565ce81ae04764f5ac824291cfa452",
-      "mcp/an-output-schema-reference-reaching-no-schema-fails-the-call": "2c627e5a283e4b911825a1dc82d8b30164565ce81ae04764f5ac824291cfa452",
-      "mcp/an-output-schema-reference-resolves-within-the-schema-and-the-held-meta-schemas": "2c627e5a283e4b911825a1dc82d8b30164565ce81ae04764f5ac824291cfa452",
-      "mcp/an-output-schema-reference-to-a-document-not-held-fails-only-where-the-result-reaches-it": "2c627e5a283e4b911825a1dc82d8b30164565ce81ae04764f5ac824291cfa452",
-      "mcp/an-output-schema-reference-whose-fragment-names-nothing-fails-the-call-reached-or-not": "2c627e5a283e4b911825a1dc82d8b30164565ce81ae04764f5ac824291cfa452",
-      "mcp/an-output-schema-whose-references-engines-would-resolve-apart-fails-the-call": "2c627e5a283e4b911825a1dc82d8b30164565ce81ae04764f5ac824291cfa452"
+      "mcp/an-output-schema-check-past-its-cost-fails-the-call": "7fdf09bc632986abc08ef0b94d5e8ee24d151a98a5edb78f2d8f0bfe44ebbc0c",
+      "mcp/an-output-schema-cycle-of-references-fails-only-a-result-whose-check-goes-round-it": "7fdf09bc632986abc08ef0b94d5e8ee24d151a98a5edb78f2d8f0bfe44ebbc0c",
+      "mcp/an-output-schema-dynamic-landing-is-read-as-a-reference-reaches-it": "7fdf09bc632986abc08ef0b94d5e8ee24d151a98a5edb78f2d8f0bfe44ebbc0c",
+      "mcp/an-output-schema-is-read-in-the-dialect-its-schema-names": "7fdf09bc632986abc08ef0b94d5e8ee24d151a98a5edb78f2d8f0bfe44ebbc0c",
+      "mcp/an-output-schema-recursive-reference-lands-on-the-outermost-anchored-resource": "7fdf09bc632986abc08ef0b94d5e8ee24d151a98a5edb78f2d8f0bfe44ebbc0c",
+      "mcp/an-output-schema-recursive-reference-reaches-its-resource-s-root-too": "7fdf09bc632986abc08ef0b94d5e8ee24d151a98a5edb78f2d8f0bfe44ebbc0c",
+      "mcp/an-output-schema-ref-to-a-dynamic-anchor-resolves-where-it-is-written": "7fdf09bc632986abc08ef0b94d5e8ee24d151a98a5edb78f2d8f0bfe44ebbc0c",
+      "mcp/an-output-schema-reference-reaching-no-schema-fails-the-call": "7fdf09bc632986abc08ef0b94d5e8ee24d151a98a5edb78f2d8f0bfe44ebbc0c",
+      "mcp/an-output-schema-reference-resolves-within-the-schema-and-the-held-meta-schemas": "7fdf09bc632986abc08ef0b94d5e8ee24d151a98a5edb78f2d8f0bfe44ebbc0c",
+      "mcp/an-output-schema-reference-to-a-document-not-held-fails-only-where-the-result-reaches-it": "7fdf09bc632986abc08ef0b94d5e8ee24d151a98a5edb78f2d8f0bfe44ebbc0c",
+      "mcp/an-output-schema-reference-whose-fragment-names-nothing-fails-the-call-reached-or-not": "7fdf09bc632986abc08ef0b94d5e8ee24d151a98a5edb78f2d8f0bfe44ebbc0c",
+      "mcp/an-output-schema-relative-root-identifier-is-resolved-once": "7fdf09bc632986abc08ef0b94d5e8ee24d151a98a5edb78f2d8f0bfe44ebbc0c",
+      "mcp/an-output-schema-whose-references-engines-would-resolve-apart-fails-the-call": "7fdf09bc632986abc08ef0b94d5e8ee24d151a98a5edb78f2d8f0bfe44ebbc0c"
     },
     "RK-21.2-063": {
       "mcp/an-output-schema-check-past-its-cost-fails-the-call": "3bda309812fc79c2aa025d2eb7d71b7f79a1cd1239233d7eaeede59edf1d3b81",
