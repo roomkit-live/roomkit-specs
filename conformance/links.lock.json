@@ -19035,7 +19035,7 @@
       "tools/only-the-latest-two-tool-images-are-replayed": "f30097213cdadcbd6f6b07342bc2bb4c2001622a9930a222a2fb07067cc1e247"
     },
     "RK-6.4-280": {
-      "tools/only-an-inline-tool-image-of-a-vision-type-is-replayed": "b459f584eda5e7b900f2c1f56e38b2c7f268ff090aabaa7f18d981954b7a18c2"
+      "tools/only-an-inline-tool-image-of-a-vision-type-is-replayed": "829627980bf3ecdd9008ef5dba26b2222d1935d0c9e0454fb2a4ffa9216c101a"
     },
     "RK-6.4-281": {
       "tools/a-turn-the-provider-refuses-replays-no-tool-image-after": "f27e44e0e78ffffb4117065a829b8eb98f357da8fe583bb71e36e7c8f33c4128"
