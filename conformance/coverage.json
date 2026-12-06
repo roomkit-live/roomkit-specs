@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "44118b8d0906098eccb4319ad65e6031625208297053ac9f40e291bb8dcb6a9b",
-  "corpus_sha256": "d4a3a2a30a9359e056df23c1a75f0a89ee1bc5008b801e4c0f41dfe7a444f9f7",
+  "rfc_sha256": "85e0effd7a73bf8c3f5b521889690d337435c9f2e775a719cd41ff383e91413d",
+  "corpus_sha256": "7810b6ba333f2ff20366b4ed47f535c81571a1ce6431aae94f170f49f3babb25",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
-  "scenario_count": 4802,
+  "scenario_count": 4803,
   "sections": [
     {
       "section": "0",
@@ -4134,6 +4134,7 @@
         "mcp/an-is-error-result-is-a-failure-never-a-refusal-streaming",
         "mcp/an-output-schema-check-past-its-cost-fails-the-call",
         "mcp/an-output-schema-cycle-of-references-fails-only-a-result-whose-check-goes-round-it",
+        "mcp/an-output-schema-dynamic-landing-is-read-as-a-reference-reaches-it",
         "mcp/an-output-schema-dynamic-reference-naming-a-document-compiles-what-it-names",
         "mcp/an-output-schema-empty-or-recursive-reference-counts-what-it-compiles",
         "mcp/an-output-schema-is-read-in-the-dialect-its-schema-names",
@@ -11317,6 +11318,7 @@
         "mcp/an-is-error-result-is-a-failure-never-a-refusal-streaming",
         "mcp/an-output-schema-check-past-its-cost-fails-the-call",
         "mcp/an-output-schema-cycle-of-references-fails-only-a-result-whose-check-goes-round-it",
+        "mcp/an-output-schema-dynamic-landing-is-read-as-a-reference-reaches-it",
         "mcp/an-output-schema-dynamic-reference-naming-a-document-compiles-what-it-names",
         "mcp/an-output-schema-empty-or-recursive-reference-counts-what-it-compiles",
         "mcp/an-output-schema-is-read-in-the-dialect-its-schema-names",

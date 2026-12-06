@@ -23464,7 +23464,7 @@ costs the whole catalogue every time, and a gateway that serves tools per
 caller never names them to the connection that calls them.
 
 <!-- /rfc -->
-<!-- rfc: {"id": "RK-21.2-062", "kind": "behavior", "applies": "Reading an output schema: its dialect by the exact URI $schema names (Draft 4 to 2020-12; none or an unknown one as 2020-12 with a warning; Draft 3 named anywhere, or its meta-schema referenced anywhere, as written or resolved, invalid), formats unchecked, the dialect's references resolved within the schema and the held meta-schemas, nothing fetched, a $ref naming a $dynamicAnchor resolving to it where written, as to an $anchor; a fragment naming nothing, or a reference reaching what is no schema, invalidates the schema wherever the dialect applies a subschema, reached or not, a 2019-09 $recursiveRef written neither # nor empty reaching both what it names and its resource's root; a reference that is no URI reference, or an identifier or a reference its base cannot resolve, invalidates it wherever written; an identifier written where the dialect writes no subschema, in a subschema a JSON pointer reaches or one it applies, or one anchor name two subschemas of one resource declare, invalidates it as a fragment naming nothing does; a whole document not held fails only where reached; a cycle of references that comes back to the same place of the result fails a result whose check goes round it.", "level": "must"} -->
+<!-- rfc: {"id": "RK-21.2-062", "kind": "behavior", "applies": "Reading an output schema: its dialect by the exact URI $schema names (Draft 4 to 2020-12; none or an unknown one as 2020-12 with a warning; Draft 3 named anywhere, or its meta-schema referenced anywhere, as written or resolved, invalid), formats unchecked, the dialect's references resolved within the schema and the held meta-schemas, nothing fetched, a $ref naming a $dynamicAnchor resolving to it where written, as to an $anchor; a fragment naming nothing, or a reference reaching what is no schema, invalidates the schema wherever the dialect applies a subschema, reached or not, a 2019-09 $recursiveRef written neither # nor empty reaching both what it names and its resource's root, and where a dynamic reference whose target declares its anchor lands, in a resource of its dynamic scope declaring it, never one no scope holds; a reference that is no URI reference, or an identifier or a reference its base cannot resolve, invalidates it wherever written; an identifier written where the dialect writes no subschema, in a subschema a JSON pointer reaches or one it applies, or one anchor name two subschemas of one resource declare, invalidates it as a fragment naming nothing does; a whole document not held fails only where reached; a cycle of references that comes back to the same place of the result fails a result whose check goes round it.", "level": "must"} -->
 An output schema is read in the dialect its `$schema` names by one of these
 URIs exactly, with or without an empty fragment (`#`): JSON Schema Draft 4,
 6 and 7 (`http://json-schema.org/draft-0N/schema`), 2019-09 and 2020-12
@@ -23488,7 +23488,13 @@ without `if`, the siblings of a `$ref` before 2019-09, a `contentSchema`, an
 example or an annotation. A reference that reaches a value that is neither an
 object nor a boolean invalidates the schema in the same places. A 2019-09
 `$recursiveRef` written neither `#` nor empty reaches both what it names and
-its resource's root, which an engine applies in its place. A reference
+its resource's root, which an engine applies in its place. A fragment
+naming nothing and a reference reaching what is no schema invalidate it
+also where a dynamic reference lands as an engine resolves it (a 2019-09
+`$recursiveRef` whose resource's root declares `$recursiveAnchor: true`, a
+2020-12 `$dynamicRef` naming a `$dynamicAnchor`): in a resource of its
+dynamic scope that declares the anchor (in 2020-12, as a `$dynamicAnchor`),
+never in one no dynamic scope holds. A reference
 that is no URI reference (RFC 3986) invalidates the schema wherever a
 subschema writes it, and so does an identifier or a reference its base URI
 cannot resolve: a relative URI reference other than an empty one or a
