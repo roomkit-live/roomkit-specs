@@ -12656,6 +12656,7 @@
     "RK-21.2-022": {
       "mcp/a-tool-listed-with-an-output-schema-fails-a-result-that-breaks-it-or-carries-none": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362",
       "mcp/an-output-schema-cycle-of-references-fails-only-a-result-whose-check-goes-round-it": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362",
+      "mcp/an-output-schema-dynamic-reference-naming-a-document-compiles-what-it-names": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362",
       "mcp/an-output-schema-empty-or-recursive-reference-counts-what-it-compiles": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362",
       "mcp/an-output-schema-is-read-in-the-dialect-its-schema-names": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362",
       "mcp/an-output-schema-reference-reaching-no-schema-fails-the-call": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362",
@@ -12866,8 +12867,9 @@
       "mcp/an-output-schema-whose-references-engines-would-resolve-apart-fails-the-call": "8e5e569f2cd5ebbd67b01c9a0d3fb22f132327de6e5abde9ba41feb10389bd1e"
     },
     "RK-21.2-063": {
-      "mcp/an-output-schema-check-past-its-cost-fails-the-call": "e6b7b9dd425047a53ca7f14ff9c53b3d755cbd8e118951a1f47404dcd3b6bf6e",
-      "mcp/an-output-schema-empty-or-recursive-reference-counts-what-it-compiles": "e6b7b9dd425047a53ca7f14ff9c53b3d755cbd8e118951a1f47404dcd3b6bf6e"
+      "mcp/an-output-schema-check-past-its-cost-fails-the-call": "3bda309812fc79c2aa025d2eb7d71b7f79a1cd1239233d7eaeede59edf1d3b81",
+      "mcp/an-output-schema-dynamic-reference-naming-a-document-compiles-what-it-names": "3bda309812fc79c2aa025d2eb7d71b7f79a1cd1239233d7eaeede59edf1d3b81",
+      "mcp/an-output-schema-empty-or-recursive-reference-counts-what-it-compiles": "3bda309812fc79c2aa025d2eb7d71b7f79a1cd1239233d7eaeede59edf1d3b81"
     },
     "RK-21.3-004": {
       "steering/a-cancel-aborts-a-generation-its-provider-holds": "d945d22457d5d6f02dfd0ec6ba46c83f2baa8f94e24f0400ed35c9ce5833b173"
