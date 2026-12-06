@@ -3141,7 +3141,7 @@ If the history cannot supply the originating result, the remaining images
 follow the turn's notes under the runtime's tool-data header, newest last,
 each following its call label. A request carries each retained occurrence
 once. The fallback uses a user message, joining the input when possible;
-its notes then occupy a separate text part for hooks.<!-- /rfc --><!-- rfc: {"id": "RK-6.4-280", "kind": "behavior", "applies": "§6.4 Tool images: only an inline PNG, JPEG, GIF or WebP data URI of 2,000,000 characters at most, from a live result, is kept. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->Only an image every vision provider takes is kept:
+its notes then occupy a separate text part for hooks.<!-- /rfc --><!-- rfc: {"id": "RK-6.4-280", "kind": "behavior", "applies": "§6.4 Tool images: live memory and optional replay of stored results accept only inline PNG, JPEG, GIF or WebP data URIs of at most 2,000,000 characters. Stored pixels retain their original result and position. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->Only an image every vision provider takes is kept:
 inline (a data URI, never a link, which may expire or be out of the vendor's
 reach), PNG, JPEG, GIF or WebP, its data URI 2,000,000 characters at most, its
 scheme and type read in any case. The two-image working memory is populated
