@@ -23517,7 +23517,7 @@ keyword of the same subschema already fails, or as `unevaluatedProperties` and
 more than one reason, which one the host names is the implementation's, and
 so are the words naming how a schema breaks its dialect's meta-schema.
 <!-- /rfc -->
-<!-- rfc: {"id": "RK-21.2-063", "kind": "behavior", "applies": "An output schema's cost: as it is read, what its unevaluatedProperties and unevaluatedItems reach in place, path by path, plus what compiling it again costs where a reference's target compiles once per dynamic scope and per name, each compile weighing what its subschema holds and its locations, bounded by 10 000 plus 10 per subschema of it read, a gathering that reaches a cycle in place invalid; as a result is checked, the host's engine's own budget.", "level": "must"} -->
+<!-- rfc: {"id": "RK-21.2-063", "kind": "behavior", "applies": "An output schema's cost: as it is read, what its unevaluatedProperties and unevaluatedItems reach in place, path by path, plus what compiling it again costs where a reference's target compiles once per dynamic scope and per name (an empty reference naming its resource's root as # does, a $recursiveRef written neither # nor empty also compiling what it names as a $ref written there with the same value would), each compile weighing what its subschema holds and its locations, bounded by 10 000 plus 10 per subschema of it read, a gathering that reaches a cycle in place invalid; as a result is checked, the host's engine's own budget.", "level": "must"} -->
 Checking a result against an output schema has a cost, bounded twice: as the
 schema is read, the same way in every implementation; as a result is checked,
 by the host's engine.
@@ -23557,14 +23557,17 @@ reference to it. A target compiles once per scope; one reached again while it
 compiles, in a scope binding no dynamic anchor name its own does not, closes a
 cycle and compiles nothing. A `$ref` or `$dynamicRef` naming the subschema
 writing it compiles nothing; a `$recursiveRef` written at its resource's root,
-naming the subschema writing it, is a target of its own. A `$dynamicRef` whose
-target declares its anchor lands on the outermost subschema declaring that
-name in its resource and the scope, and adds its resource to the scope only
-when it lands in another one and declares a name the scope does not bind; a
-`$recursiveRef` whose target declares `$recursiveAnchor: true` lands on the
-outermost resource of the scope whose root declares it, or on its target where
-none does. In a compile, `$recursiveAnchor: true` binds a dynamic anchor name
-of its own only at a resource's root.
+naming the subschema writing it, is a target of its own. An empty reference
+names its resource's root, as `#` does. A `$recursiveRef` written neither `#`
+nor empty also compiles what it names as written, as a `$ref` written there
+with the same value would. A `$dynamicRef` whose target declares its anchor
+lands on the outermost subschema declaring that name in its resource and the
+scope, and adds its resource to the scope only when it lands in another one
+and declares a name the scope does not bind; a `$recursiveRef` whose target
+declares `$recursiveAnchor: true` lands on the outermost resource of the scope
+whose root declares it, or on its target where none does. In a compile,
+`$recursiveAnchor: true` binds a dynamic anchor name of its own only at a
+resource's root.
 
 Each compile of a subschema beyond its first adds its weight: one, one for
 each boolean subschema it holds, one for each 8 other values it writes outside
