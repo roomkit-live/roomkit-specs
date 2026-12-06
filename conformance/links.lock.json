@@ -18059,7 +18059,10 @@
       "tools/an-unexpected-call-is-told-and-tried-again-on-the-first-round": "2f3522422b384f574723f12adcff44116234e5068827428b841f294879bcca11"
     },
     "RK-6.4-098": {
-      "tools/a-round-out-of-room-after-a-tool-round-ends-the-turn-truncated": "68b6f312c538d54bf2c1abf9edb58682746fbb718f6d4a2a3a58395db2ff1e8b"
+      "tools/a-partial-answer-after-a-tool-round-ends-truncated": "78367175b3878dc1f89358aba27257613691387731b2a3372c99c574e80e97a8",
+      "tools/a-round-out-of-room-after-a-tool-round-ends-the-turn-truncated": "78367175b3878dc1f89358aba27257613691387731b2a3372c99c574e80e97a8",
+      "tools/continuation-excluded-length-non-streaming": "78367175b3878dc1f89358aba27257613691387731b2a3372c99c574e80e97a8",
+      "tools/continuation-excluded-length-streaming": "78367175b3878dc1f89358aba27257613691387731b2a3372c99c574e80e97a8"
     },
     "RK-6.4-100": {
       "tools/an-agent-that-asks-for-no-intent-takes-nothing-from-its-calls": "9d923a768b3083366ccb529987babc0f5090c03a972d7b46df246d8cdd354b90"

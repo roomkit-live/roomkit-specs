@@ -2442,11 +2442,11 @@ the model that its call did not run and why (its call could not be read, or
 the tool is not in the request: calling it again would end the same way),
 within the bound it gives an empty
 round, on any round and whatever text the round said, and a turn whose bound
-runs out ends cut short (`empty_response`), never `completed`. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-098", "kind": "behavior", "applies": "§6.4 Provider calls: a round that ran out of room before any answer after a tool round. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A round that ran
-out of room before any answer after a tool round ends the turn `truncated`
-and is not tried again, since the same room runs out again: the output cap
-and the context window alike, read by the same rule as a response schema's
-`truncated` (Section 6.7).
+runs out ends cut short (`empty_response`), never `completed`. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-098", "kind": "behavior", "applies": "§6.4 Provider calls: a final generation stopped at its output or context limit. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->When a final generation reports
+`length` (Section 6.7) and has no calls left for the channel to handle, the
+turn ends `truncated` and the generation is not retried. This applies on the
+first generation and after tools, including calls served by the provider in
+that generation. The room keeps any answer text already delivered.
 <!-- /rfc -->
 
 <!-- rfc: {"id": "RK-6.4-099", "kind": "behavior", "applies": "§6.4 Call intents: the option an implementation may offer to ask the model for a sentence with each call. Enclosing capability conditions and §26 levels still apply.", "level": "may"} -->
