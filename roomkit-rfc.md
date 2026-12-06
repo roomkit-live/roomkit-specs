@@ -23455,14 +23455,15 @@ costs the whole catalogue every time, and a gateway that serves tools per
 caller never names them to the connection that calls them.
 
 <!-- /rfc -->
-<!-- rfc: {"id": "RK-21.2-062", "kind": "behavior", "applies": "Reading an output schema: its dialect by the exact URI $schema names (Draft 4 to 2020-12; none or an unknown one as 2020-12 with a warning; Draft 3 named anywhere, or its meta-schema referenced anywhere, invalid), formats unchecked, the dialect's references resolved within the schema and the held meta-schemas, nothing fetched; a fragment naming nothing invalidates the schema wherever the dialect applies a subschema, reached or not; a reference that is no URI reference invalidates it wherever written; an identifier written where the dialect writes no subschema, in a subschema a JSON pointer reaches or one it applies, or one anchor name two subschemas of one resource declare, invalidates it as a fragment naming nothing does; a whole document not held fails only where reached; a cycle of references that comes back to the same place of the result fails a result whose check goes round it.", "level": "must"} -->
+<!-- rfc: {"id": "RK-21.2-062", "kind": "behavior", "applies": "Reading an output schema: its dialect by the exact URI $schema names (Draft 4 to 2020-12; none or an unknown one as 2020-12 with a warning; Draft 3 named anywhere, or its meta-schema referenced anywhere, as written or resolved, invalid), formats unchecked, the dialect's references resolved within the schema and the held meta-schemas, nothing fetched; a fragment naming nothing, or a reference reaching what is no schema, invalidates the schema wherever the dialect applies a subschema, reached or not; a reference that is no URI reference, or an identifier or a reference its base cannot resolve, invalidates it wherever written; an identifier written where the dialect writes no subschema, in a subschema a JSON pointer reaches or one it applies, or one anchor name two subschemas of one resource declare, invalidates it as a fragment naming nothing does; a whole document not held fails only where reached; a cycle of references that comes back to the same place of the result fails a result whose check goes round it.", "level": "must"} -->
 An output schema is read in the dialect its `$schema` names by one of these
 URIs exactly, with or without an empty fragment (`#`): JSON Schema Draft 4,
 6 and 7 (`http://json-schema.org/draft-0N/schema`), 2019-09 and 2020-12
 (`https://json-schema.org/draft/YYYY-MM/schema`). A schema naming none is
 read as 2020-12, and so is one naming any other URI, with a warning naming the
 tool. Draft 3 is not read: a schema naming it, at its root or in a subschema,
-or writing a reference to its meta-schema anywhere, is invalid. A `format` is
+or writing a reference to its meta-schema anywhere, as written or once
+resolved against the resource writing it, is invalid. A `format` is
 an annotation, checked neither in the result nor in the schema. The dialect's
 references (`$ref`; `$recursiveRef` in 2019-09; `$dynamicRef` in 2020-12)
 resolve within the schema and the meta-schemas of the dialects read, which
@@ -23473,8 +23474,13 @@ reaches it or not, wherever the dialect applies a subschema to a result: from
 the root and through what the references reach, a document the schema embeds
 included; not a definition no such reference reaches, a `then` or `else`
 without `if`, the siblings of a `$ref` before 2019-09, a `contentSchema`, an
-example or an annotation. A reference that is no URI reference (RFC 3986)
-invalidates the schema wherever a subschema writes it.
+example or an annotation. A reference that reaches a value that is neither an
+object nor a boolean invalidates the schema in the same places. A reference
+that is no URI reference (RFC 3986) invalidates the schema wherever a
+subschema writes it, and so does an identifier or a reference its base URI
+cannot resolve: a relative URI reference other than an empty one or a
+fragment, under a base with a scheme, no authority and a path that does not
+start with a slash (a URN, a `mailto` URI).
 An identifier (`$id`; `id` in Draft 4; before 2019-09, none beside a `$ref`)
 or an anchor (`$anchor` from 2019-09, `$dynamicAnchor` in 2020-12; before
 2019-09, an identifier that is a fragment alone, beside a `$ref` too)
@@ -23507,7 +23513,9 @@ read; and whether a reference to a whole document not held, or a cycle of
 references, is reached where an engine may stop evaluating early: under
 `not`, an `if`'s condition, `anyOf`, `oneOf` or `contains`, after another
 keyword of the same subschema already fails, or as `unevaluatedProperties` and
-`unevaluatedItems` gather what was evaluated.
+`unevaluatedItems` gather what was evaluated. When a schema is invalid for
+more than one reason, which one the host names is the implementation's, and
+so are the words naming how a schema breaks its dialect's meta-schema.
 <!-- /rfc -->
 <!-- rfc: {"id": "RK-21.2-063", "kind": "behavior", "applies": "An output schema's cost: as it is read, what its unevaluatedProperties and unevaluatedItems reach in place, path by path, plus what compiling it again costs where a reference's target compiles once per dynamic scope and per name, each compile weighing what its subschema holds and its locations, bounded by 10 000 plus 10 per subschema of it read, a gathering that reaches a cycle in place invalid; as a result is checked, the host's engine's own budget.", "level": "must"} -->
 Checking a result against an output schema has a cost, bounded twice: as the

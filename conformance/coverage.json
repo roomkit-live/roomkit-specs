@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "80478d8b3444fc4beb3a12d3cca51ea307d2d333547c403209935fb631419cc6",
-  "corpus_sha256": "1fad4eca2a6fa85e15f8660d78b431c4f0738066070abe3fe84fb8105c8d9515",
+  "rfc_sha256": "1bc717170164494bc531e54e2dcaa9066ad60e70ed4de282b6b4c1c80f172079",
+  "corpus_sha256": "0e698c28ace5ca1dea291e22af0e154fa9725892f03926b5b5d1002fb5d046b0",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
-  "scenario_count": 4796,
+  "scenario_count": 4797,
   "sections": [
     {
       "section": "0",
@@ -4134,6 +4134,7 @@
         "mcp/an-output-schema-check-past-its-cost-fails-the-call",
         "mcp/an-output-schema-cycle-of-references-fails-only-a-result-whose-check-goes-round-it",
         "mcp/an-output-schema-is-read-in-the-dialect-its-schema-names",
+        "mcp/an-output-schema-reference-reaching-no-schema-fails-the-call",
         "mcp/an-output-schema-reference-resolves-within-the-schema-and-the-held-meta-schemas",
         "mcp/an-output-schema-reference-to-a-document-not-held-fails-only-where-the-result-reaches-it",
         "mcp/an-output-schema-reference-whose-fragment-names-nothing-fails-the-call-reached-or-not",
@@ -11312,6 +11313,7 @@
         "mcp/an-output-schema-check-past-its-cost-fails-the-call",
         "mcp/an-output-schema-cycle-of-references-fails-only-a-result-whose-check-goes-round-it",
         "mcp/an-output-schema-is-read-in-the-dialect-its-schema-names",
+        "mcp/an-output-schema-reference-reaching-no-schema-fails-the-call",
         "mcp/an-output-schema-reference-resolves-within-the-schema-and-the-held-meta-schemas",
         "mcp/an-output-schema-reference-to-a-document-not-held-fails-only-where-the-result-reaches-it",
         "mcp/an-output-schema-reference-whose-fragment-names-nothing-fails-the-call-reached-or-not",

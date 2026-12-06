@@ -12657,6 +12657,7 @@
       "mcp/a-tool-listed-with-an-output-schema-fails-a-result-that-breaks-it-or-carries-none": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362",
       "mcp/an-output-schema-cycle-of-references-fails-only-a-result-whose-check-goes-round-it": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362",
       "mcp/an-output-schema-is-read-in-the-dialect-its-schema-names": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362",
+      "mcp/an-output-schema-reference-reaching-no-schema-fails-the-call": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362",
       "mcp/an-output-schema-reference-resolves-within-the-schema-and-the-held-meta-schemas": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362",
       "mcp/an-output-schema-reference-to-a-document-not-held-fails-only-where-the-result-reaches-it": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362",
       "mcp/an-output-schema-reference-whose-fragment-names-nothing-fails-the-call-reached-or-not": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362"
@@ -12704,6 +12705,7 @@
       "mcp/a-tool-listed-with-an-output-schema-fails-a-result-that-breaks-it-or-carries-none": "ed9f15d15d6af61f16752744b7e15d9d31b68d406480f8e0cf7883a473f4cc29",
       "mcp/an-output-schema-cycle-of-references-fails-only-a-result-whose-check-goes-round-it": "ed9f15d15d6af61f16752744b7e15d9d31b68d406480f8e0cf7883a473f4cc29",
       "mcp/an-output-schema-is-read-in-the-dialect-its-schema-names": "ed9f15d15d6af61f16752744b7e15d9d31b68d406480f8e0cf7883a473f4cc29",
+      "mcp/an-output-schema-reference-reaching-no-schema-fails-the-call": "ed9f15d15d6af61f16752744b7e15d9d31b68d406480f8e0cf7883a473f4cc29",
       "mcp/an-output-schema-reference-resolves-within-the-schema-and-the-held-meta-schemas": "ed9f15d15d6af61f16752744b7e15d9d31b68d406480f8e0cf7883a473f4cc29",
       "mcp/an-output-schema-reference-to-a-document-not-held-fails-only-where-the-result-reaches-it": "ed9f15d15d6af61f16752744b7e15d9d31b68d406480f8e0cf7883a473f4cc29",
       "mcp/an-output-schema-reference-whose-fragment-names-nothing-fails-the-call-reached-or-not": "ed9f15d15d6af61f16752744b7e15d9d31b68d406480f8e0cf7883a473f4cc29"
@@ -12853,13 +12855,14 @@
       "mcp/an-announced-change-makes-a-fresh-listing-stale": "38d5acda3060ea4c1659fd0ff0dfe4d7ba5ea25b113db1946c2219e856d5cd88"
     },
     "RK-21.2-062": {
-      "mcp/an-output-schema-check-past-its-cost-fails-the-call": "fb84cd47c7e5efe2972c51a64a416cc4dc59fc0bc593ec55093b91d63cb01804",
-      "mcp/an-output-schema-cycle-of-references-fails-only-a-result-whose-check-goes-round-it": "fb84cd47c7e5efe2972c51a64a416cc4dc59fc0bc593ec55093b91d63cb01804",
-      "mcp/an-output-schema-is-read-in-the-dialect-its-schema-names": "fb84cd47c7e5efe2972c51a64a416cc4dc59fc0bc593ec55093b91d63cb01804",
-      "mcp/an-output-schema-reference-resolves-within-the-schema-and-the-held-meta-schemas": "fb84cd47c7e5efe2972c51a64a416cc4dc59fc0bc593ec55093b91d63cb01804",
-      "mcp/an-output-schema-reference-to-a-document-not-held-fails-only-where-the-result-reaches-it": "fb84cd47c7e5efe2972c51a64a416cc4dc59fc0bc593ec55093b91d63cb01804",
-      "mcp/an-output-schema-reference-whose-fragment-names-nothing-fails-the-call-reached-or-not": "fb84cd47c7e5efe2972c51a64a416cc4dc59fc0bc593ec55093b91d63cb01804",
-      "mcp/an-output-schema-whose-references-engines-would-resolve-apart-fails-the-call": "fb84cd47c7e5efe2972c51a64a416cc4dc59fc0bc593ec55093b91d63cb01804"
+      "mcp/an-output-schema-check-past-its-cost-fails-the-call": "8e5e569f2cd5ebbd67b01c9a0d3fb22f132327de6e5abde9ba41feb10389bd1e",
+      "mcp/an-output-schema-cycle-of-references-fails-only-a-result-whose-check-goes-round-it": "8e5e569f2cd5ebbd67b01c9a0d3fb22f132327de6e5abde9ba41feb10389bd1e",
+      "mcp/an-output-schema-is-read-in-the-dialect-its-schema-names": "8e5e569f2cd5ebbd67b01c9a0d3fb22f132327de6e5abde9ba41feb10389bd1e",
+      "mcp/an-output-schema-reference-reaching-no-schema-fails-the-call": "8e5e569f2cd5ebbd67b01c9a0d3fb22f132327de6e5abde9ba41feb10389bd1e",
+      "mcp/an-output-schema-reference-resolves-within-the-schema-and-the-held-meta-schemas": "8e5e569f2cd5ebbd67b01c9a0d3fb22f132327de6e5abde9ba41feb10389bd1e",
+      "mcp/an-output-schema-reference-to-a-document-not-held-fails-only-where-the-result-reaches-it": "8e5e569f2cd5ebbd67b01c9a0d3fb22f132327de6e5abde9ba41feb10389bd1e",
+      "mcp/an-output-schema-reference-whose-fragment-names-nothing-fails-the-call-reached-or-not": "8e5e569f2cd5ebbd67b01c9a0d3fb22f132327de6e5abde9ba41feb10389bd1e",
+      "mcp/an-output-schema-whose-references-engines-would-resolve-apart-fails-the-call": "8e5e569f2cd5ebbd67b01c9a0d3fb22f132327de6e5abde9ba41feb10389bd1e"
     },
     "RK-21.2-063": {
       "mcp/an-output-schema-check-past-its-cost-fails-the-call": "1c3eb4e71833e49fb00be4f00ec4bd1169b0c1995cb9fce2be6b7217bf9f446d"
