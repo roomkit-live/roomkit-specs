@@ -19026,11 +19026,11 @@
       "memory/a-memory-s-notes-follow-the-turn-s-input": "5f6464e3724687eeb1c3ce9168e5fe805e6a8c363a616b32415492ccab863564"
     },
     "RK-6.4-279": {
-      "author-images/an-attached-image-comes-before-the-replayed-tool-images": "c9bf6684e1ee0d40ded7e8187d169c19547726dee0780f58a9147b95e7becab8",
-      "author-images/the-author-s-image-comes-before-the-replayed-tool-images": "c9bf6684e1ee0d40ded7e8187d169c19547726dee0780f58a9147b95e7becab8",
-      "tools/a-memory-s-text-joins-the-input-before-the-tool-images": "c9bf6684e1ee0d40ded7e8187d169c19547726dee0780f58a9147b95e7becab8",
-      "tools/a-tool-s-image-rides-the-next-turn-s-input": "c9bf6684e1ee0d40ded7e8187d169c19547726dee0780f58a9147b95e7becab8",
-      "tools/only-the-latest-two-tool-images-are-replayed": "c9bf6684e1ee0d40ded7e8187d169c19547726dee0780f58a9147b95e7becab8"
+      "author-images/an-attached-image-comes-before-the-replayed-tool-images": "f30097213cdadcbd6f6b07342bc2bb4c2001622a9930a222a2fb07067cc1e247",
+      "author-images/the-author-s-image-comes-before-the-replayed-tool-images": "f30097213cdadcbd6f6b07342bc2bb4c2001622a9930a222a2fb07067cc1e247",
+      "tools/a-memory-s-text-joins-the-input-before-the-tool-images": "f30097213cdadcbd6f6b07342bc2bb4c2001622a9930a222a2fb07067cc1e247",
+      "tools/a-tool-s-image-rides-the-next-turn-s-input": "f30097213cdadcbd6f6b07342bc2bb4c2001622a9930a222a2fb07067cc1e247",
+      "tools/only-the-latest-two-tool-images-are-replayed": "f30097213cdadcbd6f6b07342bc2bb4c2001622a9930a222a2fb07067cc1e247"
     },
     "RK-6.4-280": {
       "tools/only-an-inline-tool-image-of-a-vision-type-is-replayed": "b459f584eda5e7b900f2c1f56e38b2c7f268ff090aabaa7f18d981954b7a18c2"
@@ -19054,7 +19054,7 @@
       "author-images/an-image-the-provider-cannot-send-is-a-refusal-of-the-content": "fbc298d247920694995b64c159315bd5030a0d78d0bb788158572133c11f0156"
     },
     "RK-6.4-285": {
-      "tools/a-tool-image-s-label-quotes-no-runtime-mark": "d6376fa6aeda6f569e829e1941ad0ab95f6be37b0ac0bb96c4bd143fb4ff012c"
+      "tools/a-tool-image-s-label-quotes-no-runtime-mark": "5b6c784fc73039f93b8fd90f7000d518b58ca6cdcef86b16429b7f4bde2e99f7"
     },
     "RK-6.4-286": {
       "tools/a-model-that-does-not-see-reads-a-tool-s-parts-as-text": "0bbb672b02a12c9f885ce21f5b525e2f70f16050817711844b0db2c1d81880c9"
