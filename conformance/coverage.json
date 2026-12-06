@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "1bc717170164494bc531e54e2dcaa9066ad60e70ed4de282b6b4c1c80f172079",
-  "corpus_sha256": "0e698c28ace5ca1dea291e22af0e154fa9725892f03926b5b5d1002fb5d046b0",
+  "rfc_sha256": "53f13f01a4e51959f0ad430c9f2d18c199b6b206c45509244ea8a2d3b97595d2",
+  "corpus_sha256": "f65069873de10ccb300d59845c1a67f4b47678ad9c1d668915e709e76f8678e7",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
-  "scenario_count": 4797,
+  "scenario_count": 4798,
   "sections": [
     {
       "section": "0",
@@ -2357,6 +2357,7 @@
         "tools/a-memory-s-text-joins-the-input-before-the-tool-images",
         "tools/a-model-that-does-not-see-reads-a-tool-s-parts-as-text",
         "tools/a-model-that-ignores-the-guard-is-force-stopped",
+        "tools/a-partial-answer-after-a-tool-round-ends-truncated",
         "tools/a-quoted-primitive-runs-as-its-declared-type",
         "tools/a-refusal-classed-as-no-overflow-is-not-compacted",
         "tools/a-refused-call-s-end-row-waits-for-the-holder-still-running",

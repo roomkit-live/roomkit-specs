@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "rfc_sha256": "1bc717170164494bc531e54e2dcaa9066ad60e70ed4de282b6b4c1c80f172079",
+  "rfc_sha256": "53f13f01a4e51959f0ad430c9f2d18c199b6b206c45509244ea8a2d3b97595d2",
   "sections": [
     {
       "section": "0",
@@ -330,7 +330,7 @@
       "section": "6.4",
       "title": "Intelligence Channels",
       "line": 2204,
-      "sha256": "d71873f612b420db7b23f3ed80850c11ffc87a1ac59105a1bb90d174983b6c23",
+      "sha256": "12daf5c9816a739f8bc80f44b0b1429346d7771be19bac028dfa5d77c85b3f1d",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": []
     },
@@ -6073,12 +6073,12 @@
     {
       "id": "RK-6.4-098",
       "kind": "behavior",
-      "applies": "§6.4 Provider calls: a round that ran out of room before any answer after a tool round. Enclosing capability conditions and §26 levels still apply.",
+      "applies": "§6.4 Provider calls: a final generation stopped at its output or context limit. Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "6.4",
       "line": 2445,
-      "text": "A round that ran\nout of room before any answer after a tool round ends the turn `truncated`\nand is not tried again, since the same room runs out again: the output cap\nand the context window alike, read by the same rule as a response schema's\n`truncated` (Section 6.7).",
-      "sha256": "68b6f312c538d54bf2c1abf9edb58682746fbb718f6d4a2a3a58395db2ff1e8b"
+      "text": "When a final generation reports\n`length` (Section 6.7) and has no calls left for the channel to handle, the\nturn ends `truncated` and the generation is not retried. This applies on the\nfirst generation and after tools, including calls served by the provider in\nthat generation. The room keeps any answer text already delivered.",
+      "sha256": "78367175b3878dc1f89358aba27257613691387731b2a3372c99c574e80e97a8"
     },
     {
       "id": "RK-6.4-099",
