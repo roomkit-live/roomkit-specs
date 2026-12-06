@@ -23464,7 +23464,7 @@ costs the whole catalogue every time, and a gateway that serves tools per
 caller never names them to the connection that calls them.
 
 <!-- /rfc -->
-<!-- rfc: {"id": "RK-21.2-062", "kind": "behavior", "applies": "Reading an output schema: its dialect by the exact URI $schema names (Draft 4 to 2020-12; none or an unknown one as 2020-12 with a warning; Draft 3 named anywhere, or its meta-schema referenced anywhere, as written or resolved, invalid), formats unchecked, the dialect's references resolved within the schema and the held meta-schemas, nothing fetched; a fragment naming nothing, or a reference reaching what is no schema, invalidates the schema wherever the dialect applies a subschema, reached or not, a 2019-09 $recursiveRef written neither # nor empty reaching both what it names and its resource's root; a reference that is no URI reference, or an identifier or a reference its base cannot resolve, invalidates it wherever written; an identifier written where the dialect writes no subschema, in a subschema a JSON pointer reaches or one it applies, or one anchor name two subschemas of one resource declare, invalidates it as a fragment naming nothing does; a whole document not held fails only where reached; a cycle of references that comes back to the same place of the result fails a result whose check goes round it.", "level": "must"} -->
+<!-- rfc: {"id": "RK-21.2-062", "kind": "behavior", "applies": "Reading an output schema: its dialect by the exact URI $schema names (Draft 4 to 2020-12; none or an unknown one as 2020-12 with a warning; Draft 3 named anywhere, or its meta-schema referenced anywhere, as written or resolved, invalid), formats unchecked, the dialect's references resolved within the schema and the held meta-schemas, nothing fetched, a $ref naming a $dynamicAnchor resolving to it where written, as to an $anchor; a fragment naming nothing, or a reference reaching what is no schema, invalidates the schema wherever the dialect applies a subschema, reached or not, a 2019-09 $recursiveRef written neither # nor empty reaching both what it names and its resource's root; a reference that is no URI reference, or an identifier or a reference its base cannot resolve, invalidates it wherever written; an identifier written where the dialect writes no subschema, in a subschema a JSON pointer reaches or one it applies, or one anchor name two subschemas of one resource declare, invalidates it as a fragment naming nothing does; a whole document not held fails only where reached; a cycle of references that comes back to the same place of the result fails a result whose check goes round it.", "level": "must"} -->
 An output schema is read in the dialect its `$schema` names by one of these
 URIs exactly, with or without an empty fragment (`#`): JSON Schema Draft 4,
 6 and 7 (`http://json-schema.org/draft-0N/schema`), 2019-09 and 2020-12
@@ -23476,7 +23476,9 @@ resolved against the resource writing it, is invalid. A `format` is
 an annotation, checked neither in the result nor in the schema. The dialect's
 references (`$ref`; `$recursiveRef` in 2019-09; `$dynamicRef` in 2020-12)
 resolve within the schema and the meta-schemas of the dialects read, which
-the host holds; nothing is fetched. A reference with a fragment (a JSON
+the host holds; nothing is fetched. A `$ref` naming a `$dynamicAnchor`
+resolves to it where it is written, as to an `$anchor`: only a `$dynamicRef`
+looks the name up in the dynamic scope. A reference with a fragment (a JSON
 pointer, an anchor) that names nothing, in the schema or in a document the
 host does not hold, invalidates the schema as it is read, whether the result
 reaches it or not, wherever the dialect applies a subschema to a result: from
