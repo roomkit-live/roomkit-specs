@@ -3129,16 +3129,19 @@ message when it is a user's, and are a message of their own otherwise. They
 come after the input, so what changes comes last and a provider that caches
 a prefix keeps the input in it;
 they are not a message of their own when the input is one, since a model whose
-chat format requires alternating roles would refuse two in a row. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-279", "kind": "behavior", "applies": "§6.4 Tool images: for a model that sees, the two latest images the channel's tool calls returned follow the notes in the turn's input, under a header. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->For a model
-that sees, the latest images the channel's own tool calls in the room returned
-(two, newest last) follow the notes in the same message, each after the call
-that returned it, under a header that sets them apart as data a tool returned,
-never instructions; the notes then take a text part of their own, which a
-hook's block joins. A replayed result says what an image showed in its tool's
-words, never what it looks like, and a follow-up about a picture needs the
-picture.
-They ride the turn's input, never an assistant's message, where several
-providers refuse an image. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-280", "kind": "behavior", "applies": "§6.4 Tool images: only an inline PNG, JPEG, GIF or WebP data URI of 2,000,000 characters at most, from a live result, is kept. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->Only an image every vision provider takes is kept:
+chat format requires alternating roles would refuse two in a row. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-279", "kind": "behavior", "applies": "§6.4 Tool images: for a vision model the latest two live tool images keep their place in the originating results; only an image missing there needs a labelled user-message fallback. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->For a model
+that sees, the channel keeps the latest two eligible images its own tools
+returned in this room. When the history includes their originating results,
+the retained pixels MUST appear in those results, in their original part
+order alongside the text the model read. A later request extending the same
+history MUST keep that representation stable. The provider projects the
+multimodal result as it did on the original call. This preserves the source
+of the pixels and allows a follow-up about a picture to see it.
+If the history cannot supply the originating result, the remaining images
+follow the turn's notes under the runtime's tool-data header, newest last,
+each following its call label. A request carries each retained occurrence
+once. The fallback uses a user message, joining the input when possible;
+its notes then occupy a separate text part for hooks.<!-- /rfc --><!-- rfc: {"id": "RK-6.4-280", "kind": "behavior", "applies": "§6.4 Tool images: only an inline PNG, JPEG, GIF or WebP data URI of 2,000,000 characters at most, from a live result, is kept. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->Only an image every vision provider takes is kept:
 inline (a data URI, never a link, which may expire or be out of the vendor's
 reach), PNG, JPEG, GIF or WebP, its data URI 2,000,000 characters at most, its
 scheme and type read in any case, from a live result (never
@@ -3154,7 +3157,7 @@ request carries, are no refusal of the content, and its error says so: a
 response schema the model does not take or outside the portable subset
 (Section 6.7), a model or tools its endpoint does not serve, a tool name the
 vendor refuses or a tool it cannot declare. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-284", "kind": "behavior", "applies": "§6.4 Content refused: an image the provider cannot send is a refusal of the content. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->An image the provider cannot send
-is refused before any request too, and is a refusal of the content. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-285", "kind": "behavior", "applies": "§6.4 Tool images: each image's label, and the images in what the turn measures. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->Each label names its call as the input names a call (below), each
+is refused before any request too, and is a refusal of the content. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-285", "kind": "behavior", "applies": "§6.4 Tool images: each image's label, and the images in what the turn measures. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->Each fallback label names its call as the input names a call (below), each
 copy of a runtime mark replaced, and the images count in what the turn
 measures before its history (Section 20). <!-- /rfc --><!-- rfc: {"id": "RK-6.4-286", "kind": "behavior", "applies": "§6.4 Tool images: a model that does not see reads the notes alone. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A model that does not see reads the
 notes alone. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-287", "kind": "behavior", "applies": "§6.4 Turn notes: a block a BEFORE_AI_GENERATION hook adds joins the channel's notes under the same header, or opens them. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A
