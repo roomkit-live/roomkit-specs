@@ -3144,8 +3144,14 @@ once. The fallback uses a user message, joining the input when possible;
 its notes then occupy a separate text part for hooks.<!-- /rfc --><!-- rfc: {"id": "RK-6.4-280", "kind": "behavior", "applies": "§6.4 Tool images: only an inline PNG, JPEG, GIF or WebP data URI of 2,000,000 characters at most, from a live result, is kept. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->Only an image every vision provider takes is kept:
 inline (a data URI, never a link, which may expire or be out of the vendor's
 reach), PNG, JPEG, GIF or WebP, its data URI 2,000,000 characters at most, its
-scheme and type read in any case, from a live result (never
-history rebuilt from the store). <!-- /rfc --><!-- rfc: {"id": "RK-6.4-281", "kind": "behavior", "applies": "§6.4 Tool images: after a turn whose content the provider refused, none of the room's tool images is replayed. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A turn that replayed them and whose content
+scheme and type read in any case. The two-image working memory is populated
+only from live results. A channel MAY separately opt in to replay eligible
+inline pixels already present in the selected history of its own tool calls.
+They appear only in their original result and part position. This option
+also applies after restarting the channel. It neither resolves external URLs
+nor recovers pixels from a textual omission. Text-only and standalone turns
+do not replay these stored pixels. A content refusal suppresses previously
+replayed stored results in that room for the lifetime of the retained refusal. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-281", "kind": "behavior", "applies": "§6.4 Tool images: after a turn whose content the provider refused, none of the room's tool images is replayed. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A turn that replayed them and whose content
 the provider refused replays none of the room's images after it: one the
 provider refused would fail every later turn. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-282", "kind": "behavior", "applies": "§6.4 Content refused: the provider errors that count as a refusal of the content. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->The content is refused when the
 turn's first request fails, before anything of it streamed, on a provider
