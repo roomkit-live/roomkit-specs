@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "python_commit": "d62efc31b5295224d4d049eb41eec7718b10ec0c",
+  "python_commit": "b0d11f5c22e303aacc3238989ece65ab86811479",
   "retired": [
     "RK-1.4-001",
     "RK-10.1-002",
@@ -26757,6 +26757,133 @@
       "missing": [
         "Framework shutdown uses the separate bounded-close contract."
       ]
+    },
+    {
+      "id": "voice-output-decoded-pcm",
+      "requirement": "RK-12.3.3-004",
+      "clause_sha256": "120f1ef4dac78dbff38993f45443d8d98a1532ee95192f0b2e44774371fa9f84",
+      "scope": "Decoded output sample width, ordered conversion after effects, and transport codec metadata.",
+      "review": "The standalone fixture requests opus metadata and compares exact signed PCM. The channel fixture converts the output of its last effect.",
+      "coverage": "partial",
+      "assertions": [
+        {
+          "scenario": "voice/a-standalone-pipeline-preserves-samples-in-all-three-pcm-widths",
+          "pointer": "/steps/0/expect/result",
+          "sha256": "84736e9a2deb04f06f33fffb5894d904f8d1501e319b4d709eaa5eeb5a27d453",
+          "scenario_sha256": "e21a3b13fcbe2093731ff3ea590154f3dcede32cda9deaec107aa18252448411",
+          "proves": "Four signed samples and their timestamp survive conversion to 8-bit PCM."
+        },
+        {
+          "scenario": "voice/a-standalone-pipeline-preserves-samples-in-all-three-pcm-widths",
+          "pointer": "/steps/1/expect/result",
+          "sha256": "b6e59577f1f2ad849b6def6f2a71b1ee9a1a9395125f985dfd059a76ba93d22a",
+          "scenario_sha256": "e21a3b13fcbe2093731ff3ea590154f3dcede32cda9deaec107aa18252448411",
+          "proves": "Four signed samples and their timestamp survive conversion to 16-bit PCM."
+        },
+        {
+          "scenario": "voice/a-standalone-pipeline-preserves-samples-in-all-three-pcm-widths",
+          "pointer": "/steps/2/expect/result",
+          "sha256": "b2b4782c244fd6dd5689daa39a57ac87f4a464dafe504e634ba114f570d165ce",
+          "scenario_sha256": "e21a3b13fcbe2093731ff3ea590154f3dcede32cda9deaec107aa18252448411",
+          "proves": "Four signed samples and their timestamp survive conversion to 32-bit PCM."
+        },
+        {
+          "scenario": "voice/a-channel-keeps-the-last-pcm16-frame-without-an-output-converter",
+          "pointer": "/steps/5/expect/result/chunks/alice",
+          "sha256": "9181e5053c7edeef6890c3934918bfa96d97672f1b4c0002b3b02b0b185d07d9",
+          "scenario_sha256": "2ad55b962e8104affd241f5357f84cbdaa89be8e37370380beb9c00b7d215818",
+          "proves": "Playback receives one signed 16-bit sample after the final 32-bit effect."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "Rate conversion, channel mixing and transmission by a codec-enabled backend have separate paths."
+      ]
+    },
+    {
+      "id": "voice-pcm-width-at-construction",
+      "requirement": "RK-12.3.3-010",
+      "clause_sha256": "b295d93e2a53c266510f8aa196fe626a9e03582658acd76745db4518916eaeb4",
+      "scope": "Construction of a cascaded channel and all supported standalone output widths.",
+      "review": "The public constructor fails before a session is opened. Standalone processing returns four samples at each width. The native test checks that the error identifies the requested width and PCM16.",
+      "coverage": "complete",
+      "assertions": [
+        {
+          "scenario": "voice/a-channel-requires-pcm16-at-the-transport-output",
+          "pointer": "/steps/0/expect/error",
+          "sha256": "ad1178c68f284945f11e5c9b420e65568290954840a93094b04337e7eae548e9",
+          "scenario_sha256": "1735b4530a6e9ef7c86a66517daf4be4511aa21bad27dbab967007d247456e15",
+          "proves": "Eight-bit output is refused as an invalid argument."
+        },
+        {
+          "scenario": "voice/a-channel-requires-pcm16-at-the-transport-output",
+          "pointer": "/steps/1/expect/error",
+          "sha256": "ad1178c68f284945f11e5c9b420e65568290954840a93094b04337e7eae548e9",
+          "scenario_sha256": "1735b4530a6e9ef7c86a66517daf4be4511aa21bad27dbab967007d247456e15",
+          "proves": "Thirty-two-bit output is refused as an invalid argument."
+        },
+        {
+          "scenario": "voice/a-standalone-pipeline-preserves-samples-in-all-three-pcm-widths",
+          "pointer": "/steps/0/expect/result",
+          "sha256": "84736e9a2deb04f06f33fffb5894d904f8d1501e319b4d709eaa5eeb5a27d453",
+          "scenario_sha256": "e21a3b13fcbe2093731ff3ea590154f3dcede32cda9deaec107aa18252448411",
+          "proves": "Four signed samples and their timestamp survive conversion to 8-bit PCM."
+        },
+        {
+          "scenario": "voice/a-standalone-pipeline-preserves-samples-in-all-three-pcm-widths",
+          "pointer": "/steps/1/expect/result",
+          "sha256": "b6e59577f1f2ad849b6def6f2a71b1ee9a1a9395125f985dfd059a76ba93d22a",
+          "scenario_sha256": "e21a3b13fcbe2093731ff3ea590154f3dcede32cda9deaec107aa18252448411",
+          "proves": "Four signed samples and their timestamp survive conversion to 16-bit PCM."
+        },
+        {
+          "scenario": "voice/a-standalone-pipeline-preserves-samples-in-all-three-pcm-widths",
+          "pointer": "/steps/2/expect/result",
+          "sha256": "b2b4782c244fd6dd5689daa39a57ac87f4a464dafe504e634ba114f570d165ce",
+          "scenario_sha256": "e21a3b13fcbe2093731ff3ea590154f3dcede32cda9deaec107aa18252448411",
+          "proves": "Four signed samples and their timestamp survive conversion to 32-bit PCM."
+        }
+      ],
+      "tests": [
+        {
+          "nodeid": "tests/test_pipeline_resampler.py::test_voice_channel_rejects_non_pcm16_transport_output",
+          "sha256": "6be4d89c370ef56a66d4a5907fc1fd3cc123fff95bc529fef958c20e40b5a07f",
+          "proves": "Both invalid widths and the 16-bit requirement appear in the construction error."
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "voice-pcm16-postprocessor-fallback",
+      "requirement": "RK-12.3.3-011",
+      "clause_sha256": "dab9cf7e8b7725327f122104c62e9b4ea8710802d155ccee1a2f2f1ab5dc4acb",
+      "scope": "A cascaded reply traverses a valid effect and two incompatible output widths.",
+      "review": "The transport receives the first effect when no converter is configured, and the converted final effect when one is configured. The native test mutates the candidate in place and checks the warning at all three playback entry points.",
+      "coverage": "complete",
+      "assertions": [
+        {
+          "scenario": "voice/a-channel-keeps-the-last-pcm16-frame-without-an-output-converter",
+          "pointer": "/steps/2/expect/result/chunks/alice",
+          "sha256": "ef2fc72a799046c9e0485b97bf9de21a91a30a4e8aeba72f2adbcc5f451f8520",
+          "scenario_sha256": "2ad55b962e8104affd241f5357f84cbdaa89be8e37370380beb9c00b7d215818",
+          "proves": "Both incompatible stages leave the preceding PCM16 bytes and format intact."
+        },
+        {
+          "scenario": "voice/a-channel-keeps-the-last-pcm16-frame-without-an-output-converter",
+          "pointer": "/steps/5/expect/result/chunks/alice",
+          "sha256": "9181e5053c7edeef6890c3934918bfa96d97672f1b4c0002b3b02b0b185d07d9",
+          "scenario_sha256": "2ad55b962e8104affd241f5357f84cbdaa89be8e37370380beb9c00b7d215818",
+          "proves": "The final 32-bit sample becomes full-scale PCM16 when a converter is configured."
+        }
+      ],
+      "tests": [
+        {
+          "nodeid": "tests/test_voice_tts_format.py::test_postprocessor_width_warning_preserves_the_previous_effect",
+          "sha256": "c723cbe755ad206fcf9cee1ccd1de13c41b4df9e8a5ea2cd94e0d283e00f8c94",
+          "proves": "The log names the processor and the returned width; playback preserves the previous effect including its nested metadata."
+        }
+      ],
+      "missing": []
     }
   ],
   "executions": [
@@ -35037,6 +35164,99 @@
         "skipped": 591
       },
       "results_sha256": "7b606a23c44cb2752dc385b3c127fa11433088f7433d4abcdbc7d5c305f47dd3"
+    },
+    {
+      "id": "python-voice-format-b0d11f5-memory",
+      "implementation": "python",
+      "implementation_commit": "b0d11f5c22e303aacc3238989ece65ab86811479",
+      "rfc_commit": "9693ba4d0367fed0ae4afdf1b62cb05964a8da46",
+      "corpus_commit": "5a8436f6d0f00193decc96c827478fcff69eeb86",
+      "rfc_sha256": "8f75f8f9ead0d2c7a418a19502baedd78808a8dbd3ee8a0c75533ba50cc71e60",
+      "backend": "memory",
+      "runtime": "asyncio",
+      "command": [
+        "env",
+        "ROOMKIT_TEST_TURN_BACKEND=memory",
+        "PYTHONPATH=src",
+        "python",
+        "-m",
+        "pytest",
+        "tests/conformance/test_conformance.py",
+        "-k",
+        "(a-channel-requires-pcm16 or a-standalone-pipeline-preserves or a-channel-keeps-the-last-pcm16) and not sqlite",
+        "-n",
+        "0",
+        "--junitxml=roomkit-voice-format-python.xml"
+      ],
+      "artifact": {
+        "path": "conformance/executions/python-voice-format-b0d11f5.xml",
+        "format": "pytest_junit",
+        "sha256": "70129a332ed899fec4f53116d8ade6cda8562d695cea97ce0d5b2b3b75a81d68"
+      },
+      "counts": {
+        "passed": 3
+      },
+      "results_sha256": "d6b3ff0c253052ced84c51724f6bbfa11f7d8a12af7361eceba1183cfaf7880f"
+    },
+    {
+      "id": "rust-0cb2c56-memory-current-thread",
+      "implementation": "rust",
+      "implementation_commit": "0cb2c5646369f96b88342604fde08f3c6260e43b",
+      "rfc_commit": "9693ba4d0367fed0ae4afdf1b62cb05964a8da46",
+      "corpus_commit": "5a8436f6d0f00193decc96c827478fcff69eeb86",
+      "rfc_sha256": "8f75f8f9ead0d2c7a418a19502baedd78808a8dbd3ee8a0c75533ba50cc71e60",
+      "backend": "memory",
+      "runtime": "current_thread",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/format-conformance",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-0cb2c56-memory-current-thread.xml",
+        "format": "cargo_junit",
+        "sha256": "4fa80ec5aa3696e614607348a76bb0a501dc00e8a53b6cc51676aab33be3d26a"
+      },
+      "counts": {
+        "failed": 19,
+        "passed": 4225,
+        "skipped": 591
+      },
+      "results_sha256": "3878d3b78c8de3c992441ca34ec4abf035f27ff402796e2f258cb21b9300d60d"
+    },
+    {
+      "id": "rust-0cb2c56-memory-multi-thread-4",
+      "implementation": "rust",
+      "implementation_commit": "0cb2c5646369f96b88342604fde08f3c6260e43b",
+      "rfc_commit": "9693ba4d0367fed0ae4afdf1b62cb05964a8da46",
+      "corpus_commit": "5a8436f6d0f00193decc96c827478fcff69eeb86",
+      "rfc_sha256": "8f75f8f9ead0d2c7a418a19502baedd78808a8dbd3ee8a0c75533ba50cc71e60",
+      "backend": "memory",
+      "runtime": "multi_thread_4",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/format-conformance",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-0cb2c56-memory-multi-thread-4.xml",
+        "format": "cargo_junit",
+        "sha256": "e2437172b3c2c5a01195584a9646d14d6eb327db38beb8e0b46ad1afbf158952"
+      },
+      "counts": {
+        "failed": 20,
+        "passed": 4224,
+        "skipped": 591
+      },
+      "results_sha256": "1e1bcc0dbfbd54a2999520f35af7222719d75f1a32d44b760424d82c77f7c7ef"
     }
   ]
 }
