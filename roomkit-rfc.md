@@ -3766,14 +3766,20 @@ Tool Search hides and what a skill's gating keeps closed (Sections 21.1,
 `activate_skill` unlocking it) makes it callable by reference instead of by a
 new declaration: the declaration then does not change within the turn at all.<!-- /rfc --><!-- rfc: {"id": "RK-6.4-386", "kind": "behavior", "applies": "§6.4 Deferred loading, where a provider holds tools unseen: the tools a result references. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 A result references exactly the tools the declaration described above would
-show after the call it answers, and a result that fails references none. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-387", "kind": "behavior", "applies": "§6.4 Deferred loading, where a provider holds tools unseen: a call to a held tool no result referenced yet. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A
+show after the call it answers, whatever the call ended with. A called tool
+that failed, or whose result an ON_TOOL_CALL hook withheld, is among them, so
+the model can correct its call; a `find_tools` or an `activate_skill` that
+failed or was withheld opens nothing, and references nothing of what it would
+have opened. Once a hook withdraws a tool from the turn, no result of the
+requests that follow references it. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-387", "kind": "behavior", "applies": "§6.4 Deferred loading, where a provider holds tools unseen: a call to a held tool no result referenced yet. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A
 call to a held tool no result has referenced yet is recovered as a call to a
 tool Tool Search hides (Section 21.1), and its result references the tool
-itself. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-388", "kind": "behavior", "applies": "§6.4 Deferred loading, where a provider holds tools unseen: the tool policy still decides what is declared, and a gated tool is refused until its skill is active. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->The tool policy still decides what is declared, hidden or not: a tool
+itself once the tool answered the call, or when the call was refused solely
+because the model's arguments were invalid. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-388", "kind": "behavior", "applies": "§6.4 Deferred loading, where a provider holds tools unseen: the tool policy still decides what is declared, and a gated tool is refused until its skill is active. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->The tool policy still decides what is declared, hidden or not: a tool
 it denies is never declared; a gated tool so declared is still refused until
 its skill is active. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-389", "kind": "behavior", "applies": "§6.4 Deferred loading, where a provider holds tools unseen: a held tool in declared_tools. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A tool held unseen is reported in `declared_tools` once a
 result has made it callable, with the reason it is visible then (`revealed`
-for one `find_tools` named). <!-- /rfc --><!-- rfc: {"id": "RK-6.4-390", "kind": "behavior", "applies": "§6.4 Deferred loading: a provider without the capability, and a router's provider without it. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A provider without that capability keeps the
+for one `find_tools` named, `sticky` for one called by its name). <!-- /rfc --><!-- rfc: {"id": "RK-6.4-390", "kind": "behavior", "applies": "§6.4 Deferred loading: a provider without the capability, and a router's provider without it. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A provider without that capability keeps the
 declaration described above; a provider a router hands a generation to
 without it receives the tools the turn made callable declared plainly and the
 held ones not at all. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-391", "kind": "behavior", "applies": "§6.4 Deferred loading, where a provider holds tools unseen: a compaction that summarizes a referencing result away declares the tools it referenced. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A

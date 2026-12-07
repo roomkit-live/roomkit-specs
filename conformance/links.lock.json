@@ -18879,6 +18879,7 @@
     },
     "RK-6.4-228": {
       "tool-search/a-blocked-search-reveals-nothing-this-turn-or-the-next": "7dfbf7e722ae2b5192777ccf6c8e28e3c32087333acb39e5990178b4984b6eab",
+      "tool-search/a-search-on-tool-call-withheld-references-no-held-tool": "7dfbf7e722ae2b5192777ccf6c8e28e3c32087333acb39e5990178b4984b6eab",
       "tool-search/a-search-that-finds-nothing-keeps-the-window": "7dfbf7e722ae2b5192777ccf6c8e28e3c32087333acb39e5990178b4984b6eab",
       "tool-search/an-empty-query-is-answered-and-reveals-nothing": "7dfbf7e722ae2b5192777ccf6c8e28e3c32087333acb39e5990178b4984b6eab"
     },
@@ -19540,22 +19541,27 @@
       "tool-search/a-revealed-tool-is-referenced-without-changing-the-declaration": "9fc638eab30c120c485fd91672887050e02d4636f8e6067aeef8c86ab6114807"
     },
     "RK-6.4-386": {
-      "skill-gating/a-blocked-activation-never-references-a-held-tool-non-streaming": "284e1b8f5297a68ee7e9501b7792d5bdc3a06807043c3bf715de0f47f25ba2fe",
-      "skill-gating/a-blocked-activation-never-references-a-held-tool-streaming": "284e1b8f5297a68ee7e9501b7792d5bdc3a06807043c3bf715de0f47f25ba2fe",
-      "skill-gating/a-held-tool-stays-gated-until-the-activation-references-it-non-streaming": "284e1b8f5297a68ee7e9501b7792d5bdc3a06807043c3bf715de0f47f25ba2fe",
-      "skill-gating/a-held-tool-stays-gated-until-the-activation-references-it-streaming": "284e1b8f5297a68ee7e9501b7792d5bdc3a06807043c3bf715de0f47f25ba2fe",
-      "skill-gating/an-ordinary-success-does-not-reference-still-gated-tools-non-streaming": "284e1b8f5297a68ee7e9501b7792d5bdc3a06807043c3bf715de0f47f25ba2fe",
-      "skill-gating/an-ordinary-success-does-not-reference-still-gated-tools-streaming": "284e1b8f5297a68ee7e9501b7792d5bdc3a06807043c3bf715de0f47f25ba2fe",
-      "skill-gating/tool-search-keeps-an-activated-held-tool-unreferenced-until-found-non-streaming": "284e1b8f5297a68ee7e9501b7792d5bdc3a06807043c3bf715de0f47f25ba2fe",
-      "skill-gating/tool-search-keeps-an-activated-held-tool-unreferenced-until-found-streaming": "284e1b8f5297a68ee7e9501b7792d5bdc3a06807043c3bf715de0f47f25ba2fe",
-      "skill-prerequisites/a-failed-prerequisite-check-references-no-deferred-tool-non-streaming": "284e1b8f5297a68ee7e9501b7792d5bdc3a06807043c3bf715de0f47f25ba2fe",
-      "skill-prerequisites/a-failed-prerequisite-check-references-no-deferred-tool-streaming": "284e1b8f5297a68ee7e9501b7792d5bdc3a06807043c3bf715de0f47f25ba2fe",
-      "tool-search/a-failed-held-tool-is-not-referenced-or-reported": "284e1b8f5297a68ee7e9501b7792d5bdc3a06807043c3bf715de0f47f25ba2fe",
-      "tool-search/a-held-tool-with-invalid-arguments-references-its-schema": "284e1b8f5297a68ee7e9501b7792d5bdc3a06807043c3bf715de0f47f25ba2fe",
-      "tool-search/a-revealed-tool-is-referenced-without-changing-the-declaration": "284e1b8f5297a68ee7e9501b7792d5bdc3a06807043c3bf715de0f47f25ba2fe"
+      "skill-gating/a-blocked-activation-never-references-a-held-tool-non-streaming": "28fa4c89babfc1948a407078ccf04f171a87ddf042c87e2b939964f194120bd9",
+      "skill-gating/a-blocked-activation-never-references-a-held-tool-streaming": "28fa4c89babfc1948a407078ccf04f171a87ddf042c87e2b939964f194120bd9",
+      "skill-gating/a-held-tool-stays-gated-until-the-activation-references-it-non-streaming": "28fa4c89babfc1948a407078ccf04f171a87ddf042c87e2b939964f194120bd9",
+      "skill-gating/a-held-tool-stays-gated-until-the-activation-references-it-streaming": "28fa4c89babfc1948a407078ccf04f171a87ddf042c87e2b939964f194120bd9",
+      "skill-gating/an-ordinary-success-does-not-reference-still-gated-tools-non-streaming": "28fa4c89babfc1948a407078ccf04f171a87ddf042c87e2b939964f194120bd9",
+      "skill-gating/an-ordinary-success-does-not-reference-still-gated-tools-streaming": "28fa4c89babfc1948a407078ccf04f171a87ddf042c87e2b939964f194120bd9",
+      "skill-gating/tool-search-keeps-an-activated-held-tool-unreferenced-until-found-non-streaming": "28fa4c89babfc1948a407078ccf04f171a87ddf042c87e2b939964f194120bd9",
+      "skill-gating/tool-search-keeps-an-activated-held-tool-unreferenced-until-found-streaming": "28fa4c89babfc1948a407078ccf04f171a87ddf042c87e2b939964f194120bd9",
+      "skill-prerequisites/a-failed-prerequisite-check-references-no-deferred-tool-non-streaming": "28fa4c89babfc1948a407078ccf04f171a87ddf042c87e2b939964f194120bd9",
+      "skill-prerequisites/a-failed-prerequisite-check-references-no-deferred-tool-streaming": "28fa4c89babfc1948a407078ccf04f171a87ddf042c87e2b939964f194120bd9",
+      "tool-search/a-held-tool-a-hook-withdraws-is-referenced-no-more": "28fa4c89babfc1948a407078ccf04f171a87ddf042c87e2b939964f194120bd9",
+      "tool-search/a-held-tool-that-failed-references-itself": "28fa4c89babfc1948a407078ccf04f171a87ddf042c87e2b939964f194120bd9",
+      "tool-search/a-held-tool-whose-result-on-tool-call-withheld-references-itself": "28fa4c89babfc1948a407078ccf04f171a87ddf042c87e2b939964f194120bd9",
+      "tool-search/a-held-tool-with-invalid-arguments-references-its-schema": "28fa4c89babfc1948a407078ccf04f171a87ddf042c87e2b939964f194120bd9",
+      "tool-search/a-revealed-tool-is-referenced-without-changing-the-declaration": "28fa4c89babfc1948a407078ccf04f171a87ddf042c87e2b939964f194120bd9",
+      "tool-search/a-search-on-tool-call-withheld-references-no-held-tool": "28fa4c89babfc1948a407078ccf04f171a87ddf042c87e2b939964f194120bd9"
     },
     "RK-6.4-387": {
-      "tool-search/a-held-tool-called-without-search-references-itself": "5f04e53c6b5d4e1ddbafd965f906f148faf346caa84ad6c5ae61b7eacfcf85aa"
+      "tool-search/a-held-tool-called-without-search-references-itself": "0c3d31a9910951de00484579d2b9c29c88b6c725f3403c4b131b5f2b34a51eea",
+      "tool-search/a-held-tool-that-failed-references-itself": "0c3d31a9910951de00484579d2b9c29c88b6c725f3403c4b131b5f2b34a51eea",
+      "tool-search/a-held-tool-whose-result-on-tool-call-withheld-references-itself": "0c3d31a9910951de00484579d2b9c29c88b6c725f3403c4b131b5f2b34a51eea"
     },
     "RK-6.4-388": {
       "role-policy/deferred-definitions-omit-denied-tools-non-streaming": "bf3b0ac9755e6cba90ed67434140fe44c18bf2317c576ddfa6af0cf5b74ff543",
@@ -19565,8 +19571,10 @@
       "tool-search/a-denied-tool-is-not-held": "bf3b0ac9755e6cba90ed67434140fe44c18bf2317c576ddfa6af0cf5b74ff543"
     },
     "RK-6.4-389": {
-      "tool-search/a-cancel-after-revealing-reports-referenced-tools": "626eec9d11c1a518a35f6ff60a1eaecc3f3b664b68d88fc900c1e3e748b13a90",
-      "tool-search/a-failed-held-tool-is-not-referenced-or-reported": "626eec9d11c1a518a35f6ff60a1eaecc3f3b664b68d88fc900c1e3e748b13a90"
+      "tool-search/a-cancel-after-revealing-reports-referenced-tools": "3b45b6c244e8a0e940ea99a67ddabe550922f7787c38ab92b3d4ac6021a71a63",
+      "tool-search/a-held-tool-that-failed-references-itself": "3b45b6c244e8a0e940ea99a67ddabe550922f7787c38ab92b3d4ac6021a71a63",
+      "tool-search/a-held-tool-whose-result-on-tool-call-withheld-references-itself": "3b45b6c244e8a0e940ea99a67ddabe550922f7787c38ab92b3d4ac6021a71a63",
+      "tool-search/a-search-on-tool-call-withheld-references-no-held-tool": "3b45b6c244e8a0e940ea99a67ddabe550922f7787c38ab92b3d4ac6021a71a63"
     },
     "RK-6.4-390": {
       "tool-search/a-fallback-receives-referenced-tools-without-deferred-loading": "350cef6408edcaa7459905af7f54ba9d9c678aace3767dc84c0928078a03e951"
