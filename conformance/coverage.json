@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "91dfb594e6d6d8958866f2f3b5abceff74cd4441970bf9e8048836e23e0e680a",
-  "corpus_sha256": "2b7ca53e7d192027708b6565bb0d0cb618e7195b9c8a51b960b5ffded668487d",
+  "rfc_sha256": "19825abc08c1c9520b8e55589dd50f1e03150aa62f2829e6cd2fd51c05c024f4",
+  "corpus_sha256": "db14cc5d927920db5661b2eb5f170b55589707d3fcfe08153cae7e192e3fe8f9",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
-  "scenario_count": 4806,
+  "scenario_count": 4808,
   "sections": [
     {
       "section": "0",
@@ -2563,6 +2563,7 @@
         "voice/a-cut-mark-quotes-the-agent-s-words-fenced-its-copied-marks-replaced-and-keeps-their-end",
         "voice/a-malformed-cut-record-fails-no-turn",
         "voice/a-meeting-bridged-into-one-stream-reads-its-first-speaker-s-turn-under-their-name",
+        "voice/a-text-agent-keeps-mcp-guidance-separate-from-voice-transcripts",
         "voice/only-a-cut-record-a-voice-channel-of-the-room-wrote-counts",
         "voice/the-words-a-cut-mark-quotes-follow-the-share-played-or-eleven-letters-a-second"
       ]
@@ -7108,6 +7109,7 @@
         "voice/a-reply-cut-before-any-of-its-audio-leaves-no-turn",
         "voice/a-response-to-two-sessions-is-synthesized-for-each",
         "voice/a-session-s-context-is-released-and-dropped-when-it-leaves",
+        "voice/a-text-agent-keeps-mcp-guidance-separate-from-voice-transcripts",
         "voice/a-tts-consuming-audio-receives-what-was-said-and-played",
         "voice/a-tts-consuming-nothing-receives-no-context",
         "voice/a-tts-consuming-self-receives-its-own-played-turns-only",
@@ -11354,7 +11356,8 @@
         "server-instructions/each-server-s-sits-in-a-block-under-its-label-beneath-the-heading",
         "server-instructions/they-follow-the-turn-s-prompt-and-come-before-the-skills",
         "server-instructions/they-stay-in-every-prompt-through-tool-search-eviction-and-compaction",
-        "tools/an-exemption-covers-the-channel-s-own-reader-and-no-other-tool"
+        "tools/an-exemption-covers-the-channel-s-own-reader-and-no-other-tool",
+        "voice/a-text-agent-keeps-mcp-guidance-separate-from-voice-transcripts"
       ]
     },
     {
@@ -12474,6 +12477,7 @@
         "skills/a-turn-s-tools-are-declared-the-owner-s-before-a-person-s-and-the-skills",
         "skills/a-turn-that-gives-none-reads-the-channel-s",
         "skills/a-turn-uses-its-in-memory-skill-registry",
+        "skills/activation-identifies-only-the-mutable-capability-section",
         "skills/an-in-memory-skill-is-activated-and-its-reference-read",
         "skills/concurrent-turns-each-read-their-own-registry"
       ]
@@ -12601,6 +12605,7 @@
         "skills/a-stored-activation-under-a-held-id-reads-the-call-that-ran",
         "skills/a-turn-s-empty-registry-leaves-the-skills-out-and-active",
         "skills/a-turn-uses-its-in-memory-skill-registry",
+        "skills/activation-identifies-only-the-mutable-capability-section",
         "skills/an-activation-another-process-cannot-confirm-delivers-the-body",
         "skills/an-in-memory-skill-is-activated-and-its-reference-read",
         "tools/a-compaction-keeps-a-skill-s-instructions-and-a-page-read-back-whole",
@@ -13225,6 +13230,7 @@
         "skills/a-turn-s-tools-and-its-skills-are-both-declared",
         "skills/a-turn-s-tools-are-declared-the-owner-s-before-a-person-s-and-the-skills",
         "skills/a-turn-that-gives-none-reads-the-channel-s",
+        "skills/activation-identifies-only-the-mutable-capability-section",
         "skills/concurrent-turns-each-read-their-own-registry",
         "tool-search/a-turn-s-own-tools-are-its-catalogue",
         "tools/a-binding-s-null-cost-budget-keeps-the-agent-s",

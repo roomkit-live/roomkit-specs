@@ -1249,6 +1249,12 @@ scripted.
   request's as it was sent, `{}` for none. `expect.mcp_listings`, under
   each server's label: how many times it was asked for its tool listing
   from the start (`tools/list` without a cursor).
+- `capability_prompt` enables the §6.4 capability descriptor for a text
+  channel and supplies its host catalogue guidance. An empty string enables
+  the descriptor without adding text. Each recorded request in
+  `expect.models` can assert `capability_prompt.channel`, the UTF-8 byte
+  offsets `start` and `end`, and the SHA-256 of the full canonical system
+  prompt. The descriptor is absent on standalone turns.
 - `server_instructions`: the instructions of the MCP servers whose tools the
   agent serves, as its host hands them to its constructor (§21.2): an
   object of the host's labels, in order, each mapped to that server's text
