@@ -2435,6 +2435,10 @@
             "$ref": "#/$defs/scripted_skill"
           }
         },
+        "capability_prompt": {
+          "type": "string",
+          "description": "Host catalogue guidance; enables the capability section descriptor on room-aware turns."
+        },
         "skills_in_prompt": {
           "description": "A scripted agent's skills_in_prompt (\u00a724.3): whether its turns' system prompt lists the skills, whichever registry a turn reads; the instructions of the skills active are written either way. True when absent.",
           "type": "boolean"
