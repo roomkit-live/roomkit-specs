@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "rfc_sha256": "105e42721c63e23aff83c7139f2d828575af8d1a54a1dbe511d68b0410f935e5",
+  "rfc_sha256": "0d71eacf1859f68caba227313ff03ad86e4eb44558bec5984ea825edb9f4a4ec",
   "sections": [
     {
       "section": "0",
@@ -842,7 +842,7 @@
       "section": "12.3",
       "title": "Audio Processing Pipeline",
       "line": 12403,
-      "sha256": "4c7248ae6301f54454134197b0f7bc59d6e5dde84f54dfa14015b79af7d9bf9e",
+      "sha256": "bcda10e32a3cb4cc3fcb53c152fe7d6331813d7aa18faefdba4e7193b0a9a31d",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": []
     },
@@ -898,7 +898,7 @@
       "section": "12.3.7",
       "title": "Audio Recorder",
       "line": 12986,
-      "sha256": "d805a8f9a22ac5dfd3e46f4270c5308721fcd2f828fa8a253bdd48500493d184",
+      "sha256": "bed6838bfb655f18e0245ed52a6a7dadb57b5348faa006b7ff01bfaab079a40e",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": []
     },
@@ -27273,12 +27273,12 @@
     {
       "id": "RK-12.3-008",
       "kind": "behavior",
-      "applies": "§12.3 Audio Processing Pipeline, the voice feature: the outbound stage order, TTS or speech-to-speech provider, postprocessors, recorder tap (what the user hears), AEC reference, resampler, then transport, the pipeline feeding the AEC reference there for a network transport and skipping it when the transport feeds it (the table of symmetry with the text hooks and the note on subsection order, informative, folded in). Enclosing capability conditions and §26 levels still apply.",
+      "applies": "§12.3 Audio Processing Pipeline, the voice feature: the outbound stage order, TTS or speech-to-speech provider, postprocessors, recorder tap (final audio supplied for playback), AEC reference, resampler, then transport, the pipeline feeding the AEC reference there for a network transport and skipping it when the transport feeds it (the table of symmetry with the text hooks and the note on subsection order, informative, folded in). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "12.3",
       "line": 12443,
-      "text": "**Outbound (postprocessing):**\n\n```\nTTS / Speech-to-Speech Provider → [PostProcessors] → [Recorder ◉] → [AEC ref †] → [Resampler] → Transport\n                                   (normalize, etc.)  (capture final)  (feed AEC)   (match format)\n\n◉ Recorder taps outbound stream after postprocessors (what the user actually hears).\n\n† AEC reference feeding: for network transports, the pipeline feeds AEC.feed_reference() here.\n  For local hardware transports, the transport itself feeds reference from the speaker output\n  callback for precise time alignment (see Section 12.3.4). The pipeline skips this step when\n  the transport handles AEC reference feeding directly.\n```\n\n**Pipeline symmetry with text hooks:**\n\n| Text Pipeline | Audio Pipeline |\n|---|---|\n| BEFORE_BROADCAST (sync hooks) | Inbound audio preprocessing (resampler → AEC → AGC → denoiser → VAD) |\n| AFTER_BROADCAST (async hooks) | Outbound audio postprocessing (postprocessors → recorder → resampler) |\n| ON_TRANSCRIPTION hook | Post-STT hook (exists in Section 12.5) |\n| BEFORE_TTS hook | Pre-synthesis hook (exists in Section 12.5) |\n| — | Turn detection (post-STT, pre-room event) |\n| — | Interruption handling (barge-in → backchannel detection) |\n\n**Note on subsection ordering:** The subsections below (12.3.1–12.3.15) are\norganized by concern (configuration, then inbound stages, then outbound stages,\nthen frame format, then post-STT stages, then execution flow, then debug taps) — NOT by pipeline\nexecution order. For execution order, see the inbound/outbound diagrams above\nand the Pipeline Execution Flow (Section 12.3.14).",
-      "sha256": "08b459f4204656177bc71697057f40f48f0e7f71e8b642b0f1f7655df865a3da"
+      "text": "**Outbound (postprocessing):**\n\n```\nTTS / Speech-to-Speech Provider → [PostProcessors] → [Recorder ◉] → [AEC ref †] → [Resampler] → Transport\n                                   (normalize, etc.)  (capture final)  (feed AEC)   (match format)\n\n◉ The recorder taps the processed frames supplied for playback, before transport format conversion.\n\n† AEC reference feeding: for network transports, the pipeline feeds AEC.feed_reference() here.\n  For local hardware transports, the transport itself feeds reference from the speaker output\n  callback for precise time alignment (see Section 12.3.4). The pipeline skips this step when\n  the transport handles AEC reference feeding directly.\n```\n\n**Pipeline symmetry with text hooks:**\n\n| Text Pipeline | Audio Pipeline |\n|---|---|\n| BEFORE_BROADCAST (sync hooks) | Inbound audio preprocessing (resampler → AEC → AGC → denoiser → VAD) |\n| AFTER_BROADCAST (async hooks) | Outbound audio postprocessing (postprocessors → recorder → resampler) |\n| ON_TRANSCRIPTION hook | Post-STT hook (exists in Section 12.5) |\n| BEFORE_TTS hook | Pre-synthesis hook (exists in Section 12.5) |\n| — | Turn detection (post-STT, pre-room event) |\n| — | Interruption handling (barge-in → backchannel detection) |\n\n**Note on subsection ordering:** The subsections below (12.3.1–12.3.15) are\norganized by concern (configuration, then inbound stages, then outbound stages,\nthen frame format, then post-STT stages, then execution flow, then debug taps) — NOT by pipeline\nexecution order. For execution order, see the inbound/outbound diagrams above\nand the Pipeline Execution Flow (Section 12.3.14).",
+      "sha256": "b5d06a94f0df28800e9d1e05977fa87f7dd1a860fa9929b523fe1432f441c761"
     },
     {
       "id": "RK-12.3.1-005",
@@ -28097,8 +28097,8 @@
       "level": "must",
       "section": "12.3.7",
       "line": 13127,
-      "text": "**Recording position in the pipeline:**\n\nThe recorder captures audio at two points:\n- **Inbound:** After resampler (raw user audio, consistent format) — before any\n  processing, to preserve the original signal for compliance.\n- **Outbound:** After postprocessors (final bot audio) — what the user actually\n  heard.",
-      "sha256": "dd96c01b78b7fcb600b83d00f46e9199c97943f18f58af61201a3db4dc3c4c9a"
+      "text": "**Recording position in the pipeline:**\n\nThe recorder captures audio at two points:\n- **Inbound:** After resampler (raw user audio, consistent format) — before any\n  processing, to preserve the original signal for compliance.\n- **Outbound:** Record the processed audio supplied for playback, before outbound resampling.\n  A transport may buffer these frames. Interrupting playback preserves frames already supplied, including those the device has yet to render.",
+      "sha256": "bc0607dddb50e20a1a681a7a66b6739aa6ae908f7563a13ab10a0eaa759d31e0"
     },
     {
       "id": "RK-12.3.7-020",

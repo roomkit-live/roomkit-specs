@@ -36,12 +36,12 @@ proof: a scenario can cite a unit without covering all of it.
 | [§9 Hook System](section-9.md) | 352 | 345 | 3 | 4 | 0 | 335 | 1370 | 0 | 0 | 0 | 0 | 0 |
 | [§10 Processing Pipelines](section-10.md) | 653 | 632 | 7 | 14 | 0 | 593 | 2288 | 0 | 0 | 0 | 0 | 0 |
 | [§11 Identity Resolution](section-11.md) | 110 | 108 | 2 | 0 | 0 | 102 | 394 | 0 | 0 | 0 | 0 | 0 |
-| [§12 Voice and Realtime Media](section-12.md) | 1312 | 1198 | 73 | 38 | 3 | 870 | 1200 | 0 | 0 | 0 | 0 | 0 |
+| [§12 Voice and Realtime Media](section-12.md) | 1312 | 1198 | 73 | 38 | 3 | 870 | 1204 | 0 | 0 | 0 | 0 | 0 |
 | [§13 Resilience and Error Handling](section-13.md) | 99 | 90 | 7 | 2 | 0 | 89 | 335 | 0 | 0 | 0 | 2 | 0 |
 | [§14 Storage Interface](section-14.md) | 119 | 116 | 1 | 2 | 0 | 108 | 203 | 0 | 0 | 0 | 0 | 0 |
 | [§15 Observability](section-15.md) | 71 | 58 | 11 | 1 | 1 | 54 | 80 | 0 | 0 | 0 | 1 | 2 |
 | [§16 Integration Surfaces](section-16.md) | 12 | 4 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| [§17 Security Considerations](section-17.md) | 78 | 62 | 16 | 0 | 0 | 49 | 197 | 0 | 0 | 0 | 2 | 1 |
+| [§17 Security Considerations](section-17.md) | 78 | 62 | 16 | 0 | 0 | 49 | 198 | 0 | 0 | 0 | 2 | 1 |
 | [§18 Design Principles](section-18.md) | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [§19 Multi-Agent Orchestration](section-19.md) | 569 | 562 | 3 | 3 | 1 | 552 | 1998 | 0 | 0 | 0 | 0 | 0 |
 | [§20 Memory System](section-20.md) | 63 | 62 | 0 | 1 | 0 | 60 | 246 | 0 | 0 | 0 | 0 | 0 |

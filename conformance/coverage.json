@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "105e42721c63e23aff83c7139f2d828575af8d1a54a1dbe511d68b0410f935e5",
-  "corpus_sha256": "6d417ee958a938acc80e110f2d6b3221b3d25dfd16ecd68f4f2aaeec1fe6c6dc",
+  "rfc_sha256": "0d71eacf1859f68caba227313ff03ad86e4eb44558bec5984ea825edb9f4a4ec",
+  "corpus_sha256": "38958de4704cf2a760abea914e186f0026a4bbe62856071223bdcd309a6ab802",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
-  "scenario_count": 4829,
+  "scenario_count": 4831,
   "sections": [
     {
       "section": "0",
@@ -7190,6 +7190,7 @@
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "voice/a-reply-walks-the-outbound-stages-in-their-order",
+        "voice/a-session-records-the-reply-handed-to-the-transport-before-playback-ends",
         "voice/a-transport-feeding-its-own-canceller-gets-no-reference-from-the-pipeline",
         "voice/an-inbound-frame-walks-the-stages-in-their-order",
         "voice/the-recorder-taps-the-resampled-capture-and-the-processed-reply"
@@ -7313,6 +7314,8 @@
         "kit-close/the-recordings-the-channels-closes-stop-are-reported-in-one-wait",
         "voice/a-recording-mode-records-one-direction-only",
         "voice/a-session-recording-announces-its-start-and-its-stop-with-its-session",
+        "voice/a-session-recording-waits-for-the-start-hook-before-capturing-audio",
+        "voice/a-session-records-the-reply-handed-to-the-transport-before-playback-ends",
         "voice/a-session-s-recording-starts-and-stops-with-its-hooks",
         "voice/the-recorder-taps-the-resampled-capture-and-the-processed-reply"
       ]
@@ -7485,6 +7488,7 @@
       "candidate_scenarios": [
         "voice/a-contract-hands-every-inbound-stage-the-internal-format",
         "voice/a-reply-walks-the-outbound-stages-in-their-order",
+        "voice/a-session-records-the-reply-handed-to-the-transport-before-playback-ends",
         "voice/a-session-s-frame-stages-are-reset-at-its-start-and-at-its-end",
         "voice/a-session-s-recording-starts-and-stops-with-its-hooks",
         "voice/a-transport-feeding-its-own-canceller-gets-no-reference-from-the-pipeline",
@@ -9831,6 +9835,7 @@
         "recording/a-room-s-recorders-start-before-it-is-written-and-are-announced-once-it-exists",
         "voice/a-context-s-audio-stays-out-of-the-store-and-the-timeline",
         "voice/a-context-s-text-is-the-transcript-the-room-stored",
+        "voice/a-session-recording-waits-for-the-start-hook-before-capturing-audio",
         "voice/a-session-s-context-is-released-and-dropped-when-it-leaves",
         "voice/a-synthesized-pcm-reply-reaches-the-transport-as-synthesized",
         "voice/a-transcript-is-redacted-by-the-hook-that-redacts-a-message",
