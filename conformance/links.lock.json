@@ -5717,9 +5717,9 @@
       "voice/the-recorder-taps-the-resampled-capture-and-the-processed-reply": "f3eb9a19ba17cb6ffc7e02e821b56925a607d2215adc66c707f9626cc25517c7"
     },
     "RK-12.3-008": {
-      "voice/a-reply-walks-the-outbound-stages-in-their-order": "b5d06a94f0df28800e9d1e05977fa87f7dd1a860fa9929b523fe1432f441c761",
-      "voice/a-session-records-the-reply-handed-to-the-transport-before-playback-ends": "b5d06a94f0df28800e9d1e05977fa87f7dd1a860fa9929b523fe1432f441c761",
-      "voice/a-transport-feeding-its-own-canceller-gets-no-reference-from-the-pipeline": "b5d06a94f0df28800e9d1e05977fa87f7dd1a860fa9929b523fe1432f441c761"
+      "voice/a-reply-walks-the-outbound-stages-in-their-order": "2ac63065765a2776e5cc60e01088301151c21c29d11bef9f005127a6d49f15d3",
+      "voice/a-session-records-the-reply-handed-to-the-transport-before-playback-ends": "2ac63065765a2776e5cc60e01088301151c21c29d11bef9f005127a6d49f15d3",
+      "voice/a-transport-feeding-its-own-canceller-gets-no-reference-from-the-pipeline": "2ac63065765a2776e5cc60e01088301151c21c29d11bef9f005127a6d49f15d3"
     },
     "RK-12.3.1-008": {
       "voice/the-pipeline-hands-its-vad-config-to-the-vad": "619e563136ec995ed0e62818f44b705d53f97cd760c962392995917bc68990fb"
@@ -6025,7 +6025,7 @@
       "voice/a-transport-feeding-its-own-canceller-gets-no-reference-from-the-pipeline": "d29f09a0288dc87bea22c3ad23b8a4720d9bad5f6e33e23fcbd64ca9f79e1b84"
     },
     "RK-12.3.4-010": {
-      "voice/a-reply-walks-the-outbound-stages-in-their-order": "a185f6ba7fa699808c9d3b5e955ba9bf3ebb9df7f045025f9fd8ced11f8dacda"
+      "voice/a-reply-walks-the-outbound-stages-in-their-order": "7292fa7bf52b9111600b1fd1318d17d2803bd4c9b928b47e2c1ba05988841f44"
     },
     "RK-12.3.4-011": {
       "voice/each-played-block-feeds-the-canceller-once-as-it-plays": "e0f515456623654d3633717d25f09db8da4e335a716f661c48980c4e884f81ae"

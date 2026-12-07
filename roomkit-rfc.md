@@ -12447,20 +12447,25 @@ Transport → [Resampler] → [Recorder ◉] → [AEC] → [AGC] → [Denoiser] 
 | — | DTMF | Runs in parallel on the resampled stream — DTMF tones would be destroyed by denoiser/AGC. |
 <!-- /rfc -->
 
-<!-- rfc: {"id": "RK-12.3-008", "kind": "behavior", "applies": "§12.3 Audio Processing Pipeline, the voice feature: the outbound stage order, TTS or speech-to-speech provider, postprocessors, recorder tap (final audio supplied for playback), AEC reference, resampler, then transport, the pipeline feeding the AEC reference there for a network transport and skipping it when the transport feeds it (the table of symmetry with the text hooks and the note on subsection order, informative, folded in). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+<!-- rfc: {"id": "RK-12.3-008", "kind": "behavior", "applies": "§12.3 Audio Processing Pipeline, the voice feature: the outbound stage order, TTS or speech-to-speech provider, postprocessors, recorder tap (final audio supplied for playback), AEC reference, resampler, then transport in sample order; a channel checks that conversion can produce transport PCM before committing either tap, the pipeline feeding the AEC reference there for a network transport and skipping it when the transport feeds it (the table of symmetry with the text hooks and the note on subsection order, informative, folded in). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 **Outbound (postprocessing):**
 
 ```
 TTS / Speech-to-Speech Provider → [PostProcessors] → [Recorder ◉] → [AEC ref †] → [Resampler] → Transport
                                    (normalize, etc.)  (capture final)  (feed AEC)   (match format)
 
-◉ The recorder taps the processed frames supplied for playback, before transport format conversion.
+◉ The recorder taps the processed samples supplied for playback, in their pre-conversion format.
 
 † AEC reference feeding: for network transports, the pipeline feeds AEC.feed_reference() here.
   For local hardware transports, the transport itself feeds reference from the speaker output
   callback for precise time alignment (see Section 12.3.4). The pipeline skips this step when
   the transport handles AEC reference feeding directly.
 ```
+
+A cascaded Voice Channel validates the transport frame before committing the
+recorder tap and generated echo reference. Both receive the accepted frame's
+postprocessed samples in their original format. If conversion produces an
+unplayable frame, neither tap receives it.
 
 **Pipeline symmetry with text hooks:**
 
@@ -12821,7 +12826,7 @@ quality. Two strategies are defined:<!-- /rfc --><!-- rfc: {"id": "RK-12.3.4-008
    speaker output callback — at the exact moment audio is written to the DAC.
    This provides the best time alignment between reference and echo. <!-- /rfc --><!-- rfc: {"id": "RK-12.3.4-009", "kind": "behavior", "applies": "§12.3.4 Reference feeding, strategy 1, the voice feature: with a VoiceBackend that takes an AECProvider and feeds the reference itself, the pipeline's outbound path does not call feed_reference(). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->The
    `VoiceBackend` accepts an optional `AECProvider` and feeds reference
-   internally; the pipeline's outbound path does not call `feed_reference()`.<!-- /rfc --><!-- rfc: {"id": "RK-12.3.4-010", "kind": "behavior", "applies": "§12.3.4 Reference feeding, strategy 2, the voice feature: for a network transport, the pipeline's outbound path calls feed_reference() after the postprocessors and the recorder, before the resampler (the provider's ring buffer absorbing the playback latency, informative, folded in). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+   internally; the pipeline's outbound path does not call `feed_reference()`.<!-- /rfc --><!-- rfc: {"id": "RK-12.3.4-010", "kind": "behavior", "applies": "§12.3.4 Reference feeding, strategy 2, the voice feature: for a network transport, the pipeline's outbound path calls feed_reference() after the postprocessors and the recorder, using samples in the pre-conversion format and excluding frames the channel cannot supply for playback (the provider's ring buffer absorbing the playback latency, informative, folded in). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 
 2. **Pipeline-level feeding (for network transports).** When the transport sends
    audio over a network (WebRTC, SIP, WebSocket), the pipeline's outbound path
@@ -12830,6 +12835,11 @@ quality. Two strategies are defined:<!-- /rfc --><!-- rfc: {"id": "RK-12.3.4-008
    ```
    TTS → [postprocessors] → [recorder] → AEC.feed_reference(frame, stream) → [resampler] → Transport
    ```
+
+   For a cascaded Voice Channel, the order above describes the samples each
+   stage observes. The channel confirms that it can supply PCM16 to the
+   transport before it records the frame and feeds its generated reference.
+   A standalone pipeline feeds its reference before calling its output converter.
 
    In this scenario the remote client's playback latency is handled by the AEC
    provider's internal ring buffer (e.g., SpeexDSP's split API).
