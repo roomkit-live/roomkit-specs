@@ -2216,7 +2216,7 @@ real channel input. The optional inputs on `voice.open` script its providers:
   recognizer streams these partial words on the first audio of the segment and
   returns its final at the end of the segment.
 - `stt`, in place of `transcripts`, scripts a streaming recognizer: its
-  `supports_speech_end`, `supports_diarization`, `keeps_stream_across_turns` and
+  `supports_speech_end`, `supports_diarization`, `supports_segmented_diarization`, `keeps_stream_across_turns` and
   `supports_language_override` (all false by default), and in `streams` one
   entry per stream the channel opens, in order (a stream past them hears and
   answers nothing). A stream gives its next `results` item on each chunk with

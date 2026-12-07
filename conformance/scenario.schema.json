@@ -4383,6 +4383,9 @@
                       "supports_diarization": {
                         "type": "boolean"
                       },
+                      "supports_segmented_diarization": {
+                        "type": "boolean"
+                      },
                       "supports_speech_end": {
                         "type": "boolean"
                       },
@@ -4433,7 +4436,9 @@
                                         },
                                         "text": {
                                           "type": "string"
-                                        }
+                                        },
+                                        "start_ms": {"type": "integer", "minimum": 0},
+                                        "end_ms": {"type": "integer", "minimum": 0}
                                       },
                                       "required": [
                                         "speaker",
@@ -4482,7 +4487,9 @@
                                         },
                                         "text": {
                                           "type": "string"
-                                        }
+                                        },
+                                        "start_ms": {"type": "integer", "minimum": 0},
+                                        "end_ms": {"type": "integer", "minimum": 0}
                                       },
                                       "required": [
                                         "speaker",
@@ -6452,6 +6459,9 @@
                     "supports_diarization": {
                       "type": "boolean"
                     },
+                    "supports_segmented_diarization": {
+                      "type": "boolean"
+                    },
                     "supports_speech_end": {
                       "type": "boolean"
                     },
@@ -6502,7 +6512,9 @@
                                       },
                                       "text": {
                                         "type": "string"
-                                      }
+                                      },
+                                      "start_ms": {"type": "integer", "minimum": 0},
+                                      "end_ms": {"type": "integer", "minimum": 0}
                                     },
                                     "required": [
                                       "speaker",
@@ -6551,7 +6563,9 @@
                                       },
                                       "text": {
                                         "type": "string"
-                                      }
+                                      },
+                                      "start_ms": {"type": "integer", "minimum": 0},
+                                      "end_ms": {"type": "integer", "minimum": 0}
                                     },
                                     "required": [
                                       "speaker",

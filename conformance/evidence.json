@@ -26624,6 +26624,41 @@
       "missing": [
         "This test covers response boundaries alone. Usage reports have a separate contract."
       ]
+    },
+    {
+      "id": "voice-binding-scoped-speaker-recognition",
+      "requirement": "RK-12.2.3-053",
+      "clause_sha256": "350d498ee3b8425eb2c42fc3d92f9653128b53fcc66839fedc865adeeb8ad77d",
+      "scope": "Locally segmented speech and a reused microphone identifier.",
+      "coverage": "partial",
+      "review": "The mocked per-binding recognizer returns two overlapping segments in one passage, then recognizes a returning speaker. Rebinding the microphone restarts its script and speaker history.",
+      "assertions": [
+        {
+          "scenario": "voice/a-scoped-recognizer-keeps-speakers-across-vad-passages",
+          "pointer": "/expect/timeline/r1",
+          "sha256": "7bb11aa73426bcc2f5005f255340fa60185187cdc1a2680d783c6d9cb2fb6910",
+          "scenario_sha256": "974f91d9ff4b255dea7de266c3fd5b0ad76966d18e7295610e2178842942ff47",
+          "proves": "The room receives each speaker's own words in passage order. All messages retain the microphone participant and epoch zero."
+        },
+        {
+          "scenario": "voice/a-scoped-recognizer-keeps-speakers-across-vad-passages",
+          "pointer": "/expect/hooks/change",
+          "sha256": "48a630a4abdcd921fa30f844f519a479149b00895e69b4d901dcc3a5560024bf",
+          "scenario_sha256": "974f91d9ff4b255dea7de266c3fd5b0ad76966d18e7295610e2178842942ff47",
+          "proves": "A returning label retains its identity across passages and is new again after the microphone rejoins with the same session id."
+        },
+        {
+          "scenario": "voice/a-scoped-recognizer-keeps-speakers-across-vad-passages",
+          "pointer": "/expect/hooks/end",
+          "sha256": "643b2e7773bf75cb6d7643d654858f73f44379504a093e0398ec1189adf576ff",
+          "scenario_sha256": "974f91d9ff4b255dea7de266c3fd5b0ad76966d18e7295610e2178842942ff47",
+          "proves": "One speech-end hook is fired per VAD passage, including a passage with two speakers."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "The fixture observes sequential leave and rejoin. Simultaneous sessions and cancellation during native inference are outside its assertions."
+      ]
     }
   ],
   "executions": [
