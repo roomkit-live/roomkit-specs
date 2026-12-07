@@ -1043,10 +1043,14 @@ ToolCallContent
 │       # written without it, which a reader takes by its status
 ├── refused_but_ran: bool = false
 │       # The call ran although RoomKit refused it (Section 9.3)
-└── intent: string | null
-        # What the call does, in the sentence its model wrote for the
-        # person (Section 6.4); written only when set, null on a row
-        # written without it
+├── intent: string | null
+│       # What the call does, in the sentence its model wrote for the
+│       # person (Section 6.4); written only when set, null on a row
+│       # written without it
+└── references: list<string> = []
+        # The tools the call's result made callable, on a provider that
+        # holds tools unseen (end row, Section 6.4); written only when
+        # there are any
 ```
 <!-- /rfc -->
 
@@ -3082,8 +3086,8 @@ channel's own included; never a call cancelled before it answered, whose
 result no model read, nor a refused call under a name outside
 `[A-Za-z0-9_-]{1,128}`, which only a model's invented call carries and which
 a vendor would refuse in every later request. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-267", "kind": "behavior", "applies": "§6.4 Tools of earlier turns: the channel's own only, read from its stored rows. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->They are the channel's own only, read from its stored
-rows (`TOOL_CALL_START`'s arguments and intent, `TOOL_CALL_END`'s result and
-outcome), so they outlive the executor. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-268", "kind": "behavior", "applies": "§6.4 Tools of earlier turns: an end row pairs with its turn's start row by id, first in, first out. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->An
+rows (`TOOL_CALL_START`'s arguments and intent, `TOOL_CALL_END`'s result,
+outcome and references), so they outlive the executor. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-268", "kind": "behavior", "applies": "§6.4 Tools of earlier turns: an end row pairs with its turn's start row by id, first in, first out. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->An
 end row pairs with the start row of its turn and id, first in, first out within
 a round of that turn, so that two calls under one id each read their own result;
 a call an earlier round left without its end stays without one. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-269", "kind": "behavior", "applies": "§6.4 Tools of earlier turns: a turn with no store, or an unreadable one, goes without them. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A turn
@@ -3779,33 +3783,36 @@ because the model's arguments were invalid. <!-- /rfc --><!-- rfc: {"id": "RK-6.
 it denies is never declared; a gated tool so declared is still refused until
 its skill is active. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-389", "kind": "behavior", "applies": "§6.4 Deferred loading, where a provider holds tools unseen: a held tool in declared_tools. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A tool held unseen is reported in `declared_tools` once a
 result has made it callable, with the reason it is visible then (`revealed`
-for one `find_tools` named, `sticky` for one called by its name). <!-- /rfc --><!-- rfc: {"id": "RK-6.4-390", "kind": "behavior", "applies": "§6.4 Deferred loading: a provider without the capability, and a router's provider without it. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A provider without that capability keeps the
+for one `find_tools` named, `sticky` for one called by its name or found in an
+earlier turn). <!-- /rfc --><!-- rfc: {"id": "RK-6.4-390", "kind": "behavior", "applies": "§6.4 Deferred loading: a provider without the capability, and a router's provider without it. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A provider without that capability keeps the
 declaration described above; a provider a router hands a generation to
 without it receives the tools the turn made callable declared plainly and the
 held ones not at all. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-391", "kind": "behavior", "applies": "§6.4 Deferred loading, where a provider holds tools unseen: a compaction that summarizes a referencing result away declares the tools it referenced. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A
-compaction that summarizes a referencing result away declares the tools it
-referenced from then on, since the reference was what made them callable.<!-- /rfc --><!-- rfc: {"id": "RK-6.4-392", "kind": "behavior", "applies": "§6.4 Deferred loading, where a provider holds tools unseen: the declaration is the room's, kept from one turn to the next. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+compaction that summarizes a referencing result away declares plainly the tools
+no result references any more, from the request it makes room for on, since the
+reference was what made them callable.<!-- /rfc --><!-- rfc: {"id": "RK-6.4-392", "kind": "behavior", "applies": "§6.4 Deferred loading, where a provider holds tools unseen: a result is replayed with the tools it referenced, which stay held: the declaration is the same from one turn to the next. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 
-The declaration is the room's on such a provider, kept from one turn to the
-next: the tools shown at the first round of the room's first turn stay the
-tools shown, with the tools the channel never holds (its own, the tools
-orchestration injected, a tool a hook added; a tool the host pins is held
-while a skill's gating closes it), and every other tool the turn declares is
-held. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-393", "kind": "behavior", "applies": "§6.4 Deferred loading, where a provider holds tools unseen: a tool beyond the room's declaration stays held, reopened by an exchange before the turn's input. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A tool the turn would show beyond that declaration (one an earlier turn
-made callable, revealed, used or unlocked, or one added since) stays held, and
-the turn reopens it with an exchange placed after the history and before its
-input: a `find_tools` call where Tool Search is active, otherwise an
-`activate_skill` call for each active skill that gates such a tool, answered as
-`activate_skill` answers a skill already active, each with a result that
-references the tools it reopens. A tool neither reaches is shown instead. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-394", "kind": "behavior", "applies": "§6.4 Deferred loading, where a provider holds tools unseen: the reopening exchange is the turn's context, never an event of the room. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->The
-exchange is the turn's context, never an event of the room: it is not stored,
-not delivered, and not counted as a tool call, and a provider a router hands
-a generation to that cannot hold a tool receives the tools it reopens declared
-plainly, without the exchange. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-395", "kind": "behavior", "applies": "§6.4 Deferred loading, where a provider holds tools unseen: a standalone turn neither reads nor keeps the room's declaration. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A standalone turn (Section 10.1.1) neither reads nor keeps the
-room's declaration, and reopens nothing. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-396", "kind": "behavior", "applies": "§6.4 Deferred loading, where a provider holds tools unseen: a tool the turn no longer shows, and a room whose declaration is not known. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A tool the turn no longer shows (the
-policy denies it, its skill closed) leaves the declaration, and a room whose
-declaration is not known (a new room, a restarted process) takes the one its
-turn would show and keeps it from then on.
+The declaration is the same from one turn to the next on such a provider, and
+it reads off the history (The tools of earlier turns, above), so it outlives
+the executor. A call's end row keeps the tools its result referenced
+(`ToolCallContent.references`), and the result is replayed with them: such a
+tool stays held, as in the turn that opened it, and is callable from the
+turn's first round. The turn shows the other tools it would show, always those
+the channel never holds (its own, the tools orchestration injected, a tool a
+hook added), and holds every other tool it declares. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-393", "kind": "behavior", "applies": "§6.4 Deferred loading, where a provider holds tools unseen: a tool an earlier turn opened that no replayed result references is shown. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A tool the room
+found or used, or a skill active in it opened, that no replayed result
+references (the result has left the history, its row was written without the
+references) is shown, as on a provider without the capability. Another executor
+knows a tool found and never called by the references of its row alone. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-394", "kind": "behavior", "applies": "§6.4 Deferred loading, where a provider holds tools unseen: a turn adds no call of its own to open a tool again, and a router's provider that cannot hold a tool. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A turn adds no call the model did not make to
+open a tool again: beside the person's words, a model reads it as something
+they said, and answers it. A provider a router hands a generation to that
+cannot hold a tool receives the tools the replayed results reference declared
+plainly, and those results without their references. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-395", "kind": "behavior", "applies": "§6.4 Deferred loading, where a provider holds tools unseen: a standalone turn opens none of the tools the room's turns opened. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A standalone turn
+(Section 10.1.1), which replays none of the room's results, opens none of the
+tools they referenced. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-396", "kind": "behavior", "applies": "§6.4 Deferred loading, where a provider holds tools unseen: a replayed result references no tool the turn cannot call. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A replayed result references no tool the turn
+cannot call (the policy denies it, its skill closed, a hook withdrew it): the
+reference would show it to the model. A later turn that can call the tool
+replays the result with its reference again.
 <!-- /rfc -->
 
 <!-- rfc: {"id": "RK-6.4-397", "kind": "behavior", "applies": "§6.4 One loop: every turn runs through one tool loop, a turn without tools included. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
@@ -9720,7 +9727,7 @@ OwnerTool
 | `accepted` | The executor's id: it took the turn |
 | `heartbeat` | Nothing: the turn is still running |
 | `output` | `on_event()` returned: the `ChannelOutput` without its stream (`responded`, `response_events`, `response_metadata`, `tasks`, `observations`, `metadata_updates`, its error as an error record), and whether a stream follows |
-| `item` | One item of the stream, within what the `pull` messages granted: a text delta (or the text deltas the channel yielded together, joined, with their number), a reasoning delta, a call's start (its id, name, arguments, and its intent when it has one), a call's end (its id, the sequence number of its start's frame, name, arguments, result, status, outcome, duration, error, structured content, `refused_but_ran`, and its intent when it has one), a segment break, what a generation used (usage, model, provider), the loop's end (reason, rounds, usage, the limits it ran under, the last generation's usage, whether every generation reported its counters, model, provider), or the stream's end |
+| `item` | One item of the stream, within what the `pull` messages granted: a text delta (or the text deltas the channel yielded together, joined, with their number), a reasoning delta, a call's start (its id, name, arguments, and its intent when it has one), a call's end (its id, the sequence number of its start's frame, name, arguments, result, status, outcome, duration, error, structured content, `refused_but_ran`, its intent when it has one, and the tools its result referenced when there are any), a segment break, what a generation used (usage, model, provider), the loop's end (reason, rounds, usage, the limits it ran under, the last generation's usage, whether every generation reported its counters, model, provider), or the stream's end |
 | `tool_args` | The arguments a call runs with once its gate fixed them (a `BEFORE_TOOL_USE` rewrite, §9.3), naming the call's start frame |
 | `tool_ended` | A call's end known before the `item` carrying it was read (§10.6.4): the start's frame and the end |
 | `record` | The turn's response-metadata record as it stands (§6.7), sent before the `item` it was read with whenever it changed (§10.6.4) |

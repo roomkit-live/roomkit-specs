@@ -17064,21 +17064,21 @@
       "hooks/a-hook-delete-requires-system-authority-system": "b12144da88f828f3932e9a27c970d3168c19c12984c3d73fbc1524492a5c4524"
     },
     "RK-5.3-014": {
-      "tool-structured/a-blocked-call-publishes-no-handler-copy": "28173a326a28e050a8fd980f2630b45f1a76dc5cd6a832946691f1ead877e77e",
-      "tool-structured/a-cancelled-call-publishes-no-handler-copy": "28173a326a28e050a8fd980f2630b45f1a76dc5cd6a832946691f1ead877e77e",
-      "tool-structured/a-failed-closed-hook-withholds-the-copy": "28173a326a28e050a8fd980f2630b45f1a76dc5cd6a832946691f1ead877e77e",
-      "tool-structured/a-failed-handler-publishes-no-copy": "28173a326a28e050a8fd980f2630b45f1a76dc5cd6a832946691f1ead877e77e",
-      "tool-structured/a-handler-copy-reaches-the-hook-and-row-non-streaming": "28173a326a28e050a8fd980f2630b45f1a76dc5cd6a832946691f1ead877e77e",
-      "tool-structured/a-handler-copy-reaches-the-hook-and-row-streaming": "28173a326a28e050a8fd980f2630b45f1a76dc5cd6a832946691f1ead877e77e",
-      "tool-structured/a-hook-clears-the-handler-copy": "28173a326a28e050a8fd980f2630b45f1a76dc5cd6a832946691f1ead877e77e",
-      "tool-structured/a-hook-replaces-the-handler-copy": "28173a326a28e050a8fd980f2630b45f1a76dc5cd6a832946691f1ead877e77e",
-      "tool-structured/a-non-object-hook-copy-is-dropped": "28173a326a28e050a8fd980f2630b45f1a76dc5cd6a832946691f1ead877e77e",
-      "tool-structured/a-refused-handler-publishes-no-copy": "28173a326a28e050a8fd980f2630b45f1a76dc5cd6a832946691f1ead877e77e",
-      "tool-structured/a-text-only-rewrite-keeps-the-handler-copy": "28173a326a28e050a8fd980f2630b45f1a76dc5cd6a832946691f1ead877e77e",
-      "tool-structured/an-absent-copy-remains-null": "28173a326a28e050a8fd980f2630b45f1a76dc5cd6a832946691f1ead877e77e",
-      "tool-structured/an-empty-copy-remains-an-empty-object": "28173a326a28e050a8fd980f2630b45f1a76dc5cd6a832946691f1ead877e77e",
-      "tool-structured/an-unserved-handler-publishes-no-copy": "28173a326a28e050a8fd980f2630b45f1a76dc5cd6a832946691f1ead877e77e",
-      "tool-structured/parallel-calls-keep-their-own-structured-copies": "28173a326a28e050a8fd980f2630b45f1a76dc5cd6a832946691f1ead877e77e"
+      "tool-structured/a-blocked-call-publishes-no-handler-copy": "208900517058a96e0ff9f71f885679d7056bf7feb143d60f11147e4bd5c17b09",
+      "tool-structured/a-cancelled-call-publishes-no-handler-copy": "208900517058a96e0ff9f71f885679d7056bf7feb143d60f11147e4bd5c17b09",
+      "tool-structured/a-failed-closed-hook-withholds-the-copy": "208900517058a96e0ff9f71f885679d7056bf7feb143d60f11147e4bd5c17b09",
+      "tool-structured/a-failed-handler-publishes-no-copy": "208900517058a96e0ff9f71f885679d7056bf7feb143d60f11147e4bd5c17b09",
+      "tool-structured/a-handler-copy-reaches-the-hook-and-row-non-streaming": "208900517058a96e0ff9f71f885679d7056bf7feb143d60f11147e4bd5c17b09",
+      "tool-structured/a-handler-copy-reaches-the-hook-and-row-streaming": "208900517058a96e0ff9f71f885679d7056bf7feb143d60f11147e4bd5c17b09",
+      "tool-structured/a-hook-clears-the-handler-copy": "208900517058a96e0ff9f71f885679d7056bf7feb143d60f11147e4bd5c17b09",
+      "tool-structured/a-hook-replaces-the-handler-copy": "208900517058a96e0ff9f71f885679d7056bf7feb143d60f11147e4bd5c17b09",
+      "tool-structured/a-non-object-hook-copy-is-dropped": "208900517058a96e0ff9f71f885679d7056bf7feb143d60f11147e4bd5c17b09",
+      "tool-structured/a-refused-handler-publishes-no-copy": "208900517058a96e0ff9f71f885679d7056bf7feb143d60f11147e4bd5c17b09",
+      "tool-structured/a-text-only-rewrite-keeps-the-handler-copy": "208900517058a96e0ff9f71f885679d7056bf7feb143d60f11147e4bd5c17b09",
+      "tool-structured/an-absent-copy-remains-null": "208900517058a96e0ff9f71f885679d7056bf7feb143d60f11147e4bd5c17b09",
+      "tool-structured/an-empty-copy-remains-an-empty-object": "208900517058a96e0ff9f71f885679d7056bf7feb143d60f11147e4bd5c17b09",
+      "tool-structured/an-unserved-handler-publishes-no-copy": "208900517058a96e0ff9f71f885679d7056bf7feb143d60f11147e4bd5c17b09",
+      "tool-structured/parallel-calls-keep-their-own-structured-copies": "208900517058a96e0ff9f71f885679d7056bf7feb143d60f11147e4bd5c17b09"
     },
     "RK-5.3-015": {
       "store/every-content-type-is-read-back-as-it-was-stored": "2d4b188c789abbae3431fcc2de2bfe8da125e2ba514ed328f6a126c8450bf091"
@@ -19082,7 +19082,7 @@
       "tools/a-result-says-whether-its-call-failed": "75e4378c38c4e2e20268b222014850b601840a405deacfc7d72b4e634a038051"
     },
     "RK-6.4-267": {
-      "executors/another-executor-replays-the-tool-calls-of-the-first": "17e813c8174cdad532245dce9459e69e152ad364c4359fa9b5ed42567860c756"
+      "executors/another-executor-replays-the-tool-calls-of-the-first": "f1b4a5a70d43c42577cc2fded9466a5e1c0edd74910c1cac09283a1d6ccd33fa"
     },
     "RK-6.4-268": {
       "tools/a-later-turn-replays-the-call-that-held-the-id-with-its-own-result": "e87f0fd1a19b1305d76cff185f010d10a035451b4767d6f5de1a66961a1991e3",
@@ -19589,33 +19589,40 @@
       "tool-search/a-denied-tool-is-not-held": "bf3b0ac9755e6cba90ed67434140fe44c18bf2317c576ddfa6af0cf5b74ff543"
     },
     "RK-6.4-389": {
-      "tool-search/a-cancel-after-revealing-reports-referenced-tools": "3b45b6c244e8a0e940ea99a67ddabe550922f7787c38ab92b3d4ac6021a71a63",
-      "tool-search/a-held-tool-that-failed-references-itself": "3b45b6c244e8a0e940ea99a67ddabe550922f7787c38ab92b3d4ac6021a71a63",
-      "tool-search/a-held-tool-whose-result-on-tool-call-withheld-references-itself": "3b45b6c244e8a0e940ea99a67ddabe550922f7787c38ab92b3d4ac6021a71a63",
-      "tool-search/a-search-on-tool-call-withheld-references-no-held-tool": "3b45b6c244e8a0e940ea99a67ddabe550922f7787c38ab92b3d4ac6021a71a63"
+      "tool-search/a-cancel-after-revealing-reports-referenced-tools": "26b33337501c754cc9e6e931b1f019ec3aa87caa4ba934568cf12cbc62834403",
+      "tool-search/a-held-tool-that-failed-references-itself": "26b33337501c754cc9e6e931b1f019ec3aa87caa4ba934568cf12cbc62834403",
+      "tool-search/a-held-tool-whose-result-on-tool-call-withheld-references-itself": "26b33337501c754cc9e6e931b1f019ec3aa87caa4ba934568cf12cbc62834403",
+      "tool-search/a-search-on-tool-call-withheld-references-no-held-tool": "26b33337501c754cc9e6e931b1f019ec3aa87caa4ba934568cf12cbc62834403"
     },
     "RK-6.4-390": {
       "tool-search/a-fallback-receives-referenced-tools-without-deferred-loading": "350cef6408edcaa7459905af7f54ba9d9c678aace3767dc84c0928078a03e951"
     },
     "RK-6.4-391": {
-      "tool-search/a-compaction-that-summarizes-a-referencing-result-away-declares-its-tools": "82f4c87f67d2f614fa5dce492908de0f66d007aa7fddeac77bfc285e82819667"
+      "tool-search/a-compaction-that-summarizes-a-referencing-result-away-declares-its-tools": "a9b3e0153f0fa02a6c66ade4188b7e8d56fceb4dc1fe33ec46fe7c26b6304ee4",
+      "tool-search/a-request-replayed-after-an-overflow-declares-the-tools-whose-references-it-lost": "a9b3e0153f0fa02a6c66ade4188b7e8d56fceb4dc1fe33ec46fe7c26b6304ee4"
     },
     "RK-6.4-392": {
-      "tool-search/a-later-turn-reopens-the-room-s-held-tools": "017616a773005295e6a32aee3a4b50b463362f363c38cb0f20222bc98cbba20b"
+      "executors/another-executor-holds-the-tools-the-first-one-s-results-opened": "cf7b71304ff59f814b7985a72e71d981ddff12ccc9c40b23ba4fe016605f37f6",
+      "skill-gating/a-later-turn-replays-the-activation-with-the-tools-it-opened": "cf7b71304ff59f814b7985a72e71d981ddff12ccc9c40b23ba4fe016605f37f6",
+      "tool-search/a-held-tool-that-failed-references-itself": "cf7b71304ff59f814b7985a72e71d981ddff12ccc9c40b23ba4fe016605f37f6",
+      "tool-search/a-held-tool-whose-result-on-tool-call-withheld-references-itself": "cf7b71304ff59f814b7985a72e71d981ddff12ccc9c40b23ba4fe016605f37f6",
+      "tool-search/a-later-turn-replays-a-result-with-the-tools-it-opened": "cf7b71304ff59f814b7985a72e71d981ddff12ccc9c40b23ba4fe016605f37f6",
+      "tool-search/an-agent-attached-again-keeps-held-the-tools-the-history-opened": "cf7b71304ff59f814b7985a72e71d981ddff12ccc9c40b23ba4fe016605f37f6"
     },
     "RK-6.4-393": {
-      "tool-search/a-later-turn-reopens-the-room-s-held-tools": "6444fc81b2f3be3d8f1b2cbb5190c3bc7f835eb0537479551b480ba29dab0024"
+      "tool-search/a-tool-whose-result-left-the-history-is-shown": "640e67d2e9b9c1e22991035089d39ae9c4dddeaac833eed9ec4861da7c5f2cdb",
+      "tool-search/an-agent-attached-again-shows-a-tool-found-whose-result-left-the-history": "640e67d2e9b9c1e22991035089d39ae9c4dddeaac833eed9ec4861da7c5f2cdb"
     },
     "RK-6.4-394": {
-      "tool-search/a-provider-that-holds-no-tool-receives-the-reopened-tools-declared-plainly": "8e94d7ceeb315425e0cb0c1b3357f4a8319000e480648db1ce4cc414a4333396",
-      "tool-search/a-reopening-exchange-is-no-event-of-the-room": "8e94d7ceeb315425e0cb0c1b3357f4a8319000e480648db1ce4cc414a4333396"
+      "skill-gating/a-later-turn-replays-the-activation-with-the-tools-it-opened": "2aa097167ff63a2cff0b101b9d210737b3fc3d56b8253c80a8f7c44602daabcc",
+      "tool-search/a-later-turn-replays-a-result-with-the-tools-it-opened": "2aa097167ff63a2cff0b101b9d210737b3fc3d56b8253c80a8f7c44602daabcc",
+      "tool-search/a-provider-that-holds-no-tool-receives-the-tools-the-history-opened-declared-plainly": "2aa097167ff63a2cff0b101b9d210737b3fc3d56b8253c80a8f7c44602daabcc"
     },
     "RK-6.4-395": {
-      "tool-search/a-standalone-turn-neither-reads-nor-keeps-the-room-s-declaration": "1a216ff86780f327003e34a021a668cee021fd074b49d88edd29a17f9a0c84ea"
+      "tool-search/a-standalone-turn-opens-nothing-of-what-the-room-s-turns-opened": "1ccafd60ee16ed772dc109e39332bdf54f37c39b8865f7e945f32fe54d8ab316"
     },
     "RK-6.4-396": {
-      "tool-search/a-room-whose-declaration-is-not-known-takes-the-one-its-turn-shows": "5d56ade22e74bf8145e5f4e9725be849367f42b10725a88b735f5be9b31a805b",
-      "tool-search/a-tool-the-turn-no-longer-shows-leaves-the-room-s-declaration": "5d56ade22e74bf8145e5f4e9725be849367f42b10725a88b735f5be9b31a805b"
+      "tool-search/a-replayed-result-references-no-tool-the-turn-cannot-call": "f971df736929483370db0b296382460074acdd1e1c4a47732275c47d36080c2d"
     },
     "RK-6.4-397": {
       "ai-context/a-disabled-target-still-supplies-capabilities-non-streaming": "e6a1c9d3f49334282f61ee0ed137e3e5e974278f56a23a825323eb6ac3145842",
