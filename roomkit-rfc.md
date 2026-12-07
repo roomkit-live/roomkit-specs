@@ -23490,85 +23490,96 @@ costs the whole catalogue every time, and a gateway that serves tools per
 caller never names them to the connection that calls them.
 
 <!-- /rfc -->
-<!-- rfc: {"id": "RK-21.2-062", "kind": "behavior", "applies": "Reading an output schema: its dialect by the exact URI $schema names (Draft 4 to 2020-12; none or an unknown one as 2020-12 with a warning; Draft 3 named anywhere, or its meta-schema referenced anywhere, as written or resolved, invalid), formats unchecked, the dialect's references resolved within the schema and the held meta-schemas, nothing fetched, a $ref naming a $dynamicAnchor resolving to it where written, as to an $anchor; a fragment naming nothing, or a reference reaching what is no schema, invalidates the schema wherever the dialect applies a subschema, reached or not, a 2019-09 $recursiveRef written neither # nor empty reaching both what it names and its resource's root, and where a dynamic reference whose target declares its anchor lands, a result checked there too: in the outermost resource of its dynamic scope declaring it, past those that do not, never one no scope holds (a root without $id, and the resource around one embedded where it is applied, left unspecified); a reference that is no URI reference, or an identifier or a reference its base cannot resolve, invalidates it wherever written; an identifier written where the dialect writes no subschema, in a subschema a JSON pointer reaches or one it applies, or one anchor name two subschemas of one resource declare, invalidates it as a fragment naming nothing does; a whole document not held fails only where reached; a cycle of references that comes back to the same place of the result fails a result whose check goes round it.", "level": "must"} -->
+<!-- rfc: {"id": "RK-21.2-062", "kind": "behavior", "applies": "Reading an output schema: its dialect by the exact URI $schema names (Draft 4 to 2020-12; none or an unknown one as 2020-12 with a warning; Draft 3 named anywhere, or its meta-schema referenced anywhere, as written or resolved, invalid), formats unchecked, unevaluatedProperties and unevaluatedItems applied to what the dialect's keywords left unevaluated, the dialect's references resolved within the schema and the held meta-schemas, nothing fetched, each in the resource writing it, a subschema declaring its own identifier and what a dynamic reference lands on included, a $ref naming a $dynamicAnchor resolving to it where written, as to an $anchor; a fragment naming nothing, or a reference reaching what is no schema, invalidates the schema wherever the dialect applies a subschema, reached or not, a 2019-09 $recursiveRef written neither # nor empty reaching both what it names and its resource's root, a dynamic reference where it lands, its target declaring its anchor, a result checked there, and what it names only where its value names a document before the fragment: in the outermost resource of its dynamic scope declaring it, the resource around one embedded where it is applied included, past those that do not, never one no scope holds (a root without $id left unspecified); a reference that is no URI reference, or an identifier or a reference its base cannot resolve, invalidates it wherever written; an identifier written where the dialect writes no subschema, in a subschema a JSON pointer reaches or one it applies, or one anchor name two subschemas of one resource declare, invalidates it as a fragment naming nothing does; a whole document not held fails only where reached; a cycle of references that comes back to the same place of the result fails a result whose check goes round it.", "level": "must"} -->
 An output schema is read in the dialect its `$schema` names by one of these
-URIs exactly, with or without an empty fragment (`#`): JSON Schema Draft 4,
-6 and 7 (`http://json-schema.org/draft-0N/schema`), 2019-09 and 2020-12
-(`https://json-schema.org/draft/YYYY-MM/schema`). A schema naming none is
-read as 2020-12, and so is one naming any other URI, with a warning naming the
+URIs exactly, with or without an empty fragment (`#`): JSON Schema Draft 4, 6
+and 7 (`http://json-schema.org/draft-0N/schema`), 2019-09 and 2020-12
+(`https://json-schema.org/draft/YYYY-MM/schema`). A schema naming none is read
+as 2020-12, and so is one naming any other URI, with a warning naming the
 tool. Draft 3 is not read: a schema naming it, at its root or in a subschema,
 or writing a reference to its meta-schema anywhere, as written or once
-resolved against the resource writing it, is invalid. A `format` is
-an annotation, checked neither in the result nor in the schema. The dialect's
-references (`$ref`; `$recursiveRef` in 2019-09; `$dynamicRef` in 2020-12)
-resolve within the schema and the meta-schemas of the dialects read, which
-the host holds; nothing is fetched. A `$ref` naming a `$dynamicAnchor`
-resolves to it where it is written, as to an `$anchor`: only a `$dynamicRef`
-looks the name up in the dynamic scope. A reference with a fragment (a JSON
-pointer, an anchor) that names nothing, in the schema or in a document the
-host does not hold, invalidates the schema as it is read, whether the result
-reaches it or not, wherever the dialect applies a subschema to a result: from
-the root and through what the references reach, a document the schema embeds
-included; not a definition no such reference reaches, a `then` or `else`
-without `if`, the siblings of a `$ref` before 2019-09, a `contentSchema`, an
-example or an annotation. A reference that reaches a value that is neither an
-object nor a boolean invalidates the schema in the same places. A 2019-09
-`$recursiveRef` written neither `#` nor empty reaches both what it names and
-its resource's root, which an engine applies in its place. A dynamic
-reference whose target declares its anchor (a 2019-09 `$recursiveRef` whose
-resource's root declares `$recursiveAnchor: true`, a 2020-12 `$dynamicRef`
-naming a `$dynamicAnchor`) lands in the outermost resource of its dynamic
-scope that declares the anchor (in 2020-12, as a `$dynamicAnchor`), past
-those that do not (`$recursiveAnchor: false` declares none), never in one no
-dynamic scope holds: on that resource's root in 2019-09, on the subschema
-declaring the anchor in 2020-12. A result is checked against what it lands
-on, and a fragment naming nothing or a reference reaching what is no schema
-there invalidates the schema too. This holds for a dynamic scope made of the
-root, where an `$id` identifies it, and of the resources references lead to;
-whether a root without `$id`, or the resource around one embedded where it is
-applied, is in the scope is not specified here. A reference
-that is no URI reference (RFC 3986) invalidates the schema wherever a
-subschema writes it, and so does an identifier or a reference its base URI
-cannot resolve: a relative URI reference other than an empty one or a
+resolved against the resource writing it, is invalid. A `format` is an
+annotation, checked neither in the result nor in the schema.
+`unevaluatedProperties` and `unevaluatedItems` apply to what no other keyword
+of the dialect evaluated, beside them or in the subschemas applied in place
+that the value satisfies: an `additionalProperties`, or a nested
+`unevaluatedProperties`, evaluates every member it is applied to, whatever its
+subschema is, and an item `contains` matches is evaluated in 2020-12 only. The
+dialect's references (`$ref`; `$recursiveRef` in 2019-09; `$dynamicRef` in
+2020-12) resolve within the schema and the meta-schemas of the dialects read,
+which the host holds; nothing is fetched. A reference is resolved in the
+resource writing it, however the check came there: a subschema declaring its
+own identifier is a resource, whatever keyword applies it. A `$ref` naming a
+`$dynamicAnchor` resolves to it where it is written, as to an `$anchor`: only
+a `$dynamicRef` looks the name up in the dynamic scope. A reference with a
+fragment (a JSON pointer, an anchor) that names nothing, in the schema or in a
+document the host does not hold, invalidates the schema as it is read, whether
+the result reaches it or not, wherever the dialect applies a subschema to a
+result: from the root and through what the references reach, a document the
+schema embeds included; not a definition no such reference reaches, a `then`
+or `else` without `if`, the siblings of a `$ref` before 2019-09, a
+`contentSchema`, an example or an annotation. A reference that reaches a value
+that is neither an object nor a boolean invalidates the schema in the same
+places. A 2019-09 `$recursiveRef` written neither `#` nor empty reaches both
+what it names and its resource's root, which an engine applies in its place. A
+dynamic reference whose target declares its anchor (a 2019-09 `$recursiveRef`
+whose resource's root declares `$recursiveAnchor: true`, a 2020-12
+`$dynamicRef` naming a `$dynamicAnchor`) lands in the outermost resource of
+its dynamic scope that declares the anchor (in 2020-12, as a
+`$dynamicAnchor`), past those that do not (`$recursiveAnchor: false` declares
+none), never in one no dynamic scope holds: on that resource's root in
+2019-09, on the subschema declaring the anchor in 2020-12. A result is checked
+against what it lands on, whose own references are resolved in that resource.
+A fragment naming nothing or a reference reaching what is no schema
+invalidates the schema where a dynamic reference lands. What it names without
+landing on it (in a generic schema, the placeholder each user replaces) is
+read so too where its value names a document before the fragment (`other#n`).
+Where its value is a fragment alone (`#n`, `#`), a fragment naming nothing in
+what it names invalidates nothing; whether a reference reaching what is no
+schema does there is not specified here. The dynamic scope holds the root,
+where an `$id` identifies it, the resources references lead to, and the
+resource around a subschema declaring its own identifier, where a keyword
+applies that subschema; whether a root without `$id` is in it is not specified
+here. A reference that is no URI reference (RFC 3986) invalidates the schema
+wherever a subschema writes it, and so does an identifier or a reference its
+base URI cannot resolve: a relative URI reference other than an empty one or a
 fragment, under a base with a scheme, no authority and a path that does not
-start with a slash (a URN, a `mailto` URI).
-An identifier (`$id`; `id` in Draft 4; before 2019-09, none beside a `$ref`)
-or an anchor (`$anchor` from 2019-09, `$dynamicAnchor` in 2020-12; before
-2019-09, an identifier that is a fragment alone, beside a `$ref` too)
-declares something only where the dialect writes subschemas: at the keywords
-that apply one, and at its definitions (`definitions`; from 2019-09, `$defs`
-and `contentSchema` too). An identifier written anywhere else, in a
-subschema a reference's JSON pointer reaches or in one that subschema
-applies, to the result or to its members, invalidates the schema as a
-reference with a fragment naming nothing does; so do two subschemas of one
-resource declaring one anchor name, whether a reference names it or not, a
-resource named by its identifier joined to the one around it, without
-normalizing it, and as written where none is around it.
-A reference naming a
-whole document the host does not hold fails only a result that reaches it,
-the schema then invalid for that result. References that lead back, as they
-resolve for a value, to a subschema already applied to that value, without
-stepping into the result (into an object's member or an array's item), never
-end for it: a result whose check goes round such a cycle fails, the schema
-then invalid for that result, whatever else the result breaks. A result the
-cycle is never applied to (one without the member it applies to, or one an
-`if` it does not pass keeps out of the branch that holds the cycle) is checked
-against the rest. A recursive schema that steps into the result at each turn
-is no such cycle. An invalid schema fails each
-successful result of its tool, as a result that breaks it does. Three
-readings are left to the host's engine, and may differ between
-implementations: whether an `$id`, or a nested `$schema`, that is no URI
-invalidates the schema (a format an engine's meta-schema may check); how a
-subschema or an embedded resource naming another dialect than the root's is
-read; and whether a reference to a whole document not held, or a cycle of
-references, is reached where an engine may stop evaluating early: under
-`not`, an `if`'s condition, `anyOf`, `oneOf` or `contains`, after another
-keyword of the same subschema already fails, or as `unevaluatedProperties` and
-`unevaluatedItems` gather what was evaluated. When a schema is invalid for
-more than one reason, which one the host names is the implementation's, and
-so are the words naming how a schema breaks its dialect's meta-schema.
+start with a slash (a URN, a `mailto` URI). An identifier (`$id`; `id` in
+Draft 4; before 2019-09, none beside a `$ref`) or an anchor (`$anchor` from
+2019-09, `$dynamicAnchor` in 2020-12; before 2019-09, an identifier that is a
+fragment alone, beside a `$ref` too) declares something only where the dialect
+writes subschemas: at the keywords that apply one, and at its definitions
+(`definitions`; from 2019-09, `$defs` and `contentSchema` too). An identifier
+written anywhere else, in a subschema a reference's JSON pointer reaches or in
+one that subschema applies, to the result or to its members, invalidates the
+schema as a reference with a fragment naming nothing does; so do two
+subschemas of one resource declaring one anchor name, whether a reference
+names it or not, a resource named by its identifier joined to the one around
+it, without normalizing it, and as written where none is around it. A
+reference naming a whole document the host does not hold fails only a result
+that reaches it, the schema then invalid for that result. References that lead
+back, as they resolve for a value, to a subschema already applied to that
+value, without stepping into the result (into an object's member or an array's
+item), never end for it: a result whose check goes round such a cycle fails,
+the schema then invalid for that result, whatever else the result breaks. A
+result the cycle is never applied to (one without the member it applies to, or
+one an `if` it does not pass keeps out of the branch that holds the cycle) is
+checked against the rest. A recursive schema that steps into the result at
+each turn is no such cycle. An invalid schema fails each successful result of
+its tool, as a result that breaks it does. Three readings are left to the
+host's engine, and may differ between implementations: whether an `$id`, or a
+nested `$schema`, that is no URI invalidates the schema (a format an engine's
+meta-schema may check); how a subschema or an embedded resource naming another
+dialect than the root's is read; and whether a reference to a whole document
+not held, or a cycle of references, is reached where an engine may stop
+evaluating early: under `not`, an `if`'s condition, `anyOf`, `oneOf` or
+`contains`, after another keyword of the same subschema already fails, or as
+`unevaluatedProperties` and `unevaluatedItems` gather what was evaluated. When
+a schema is invalid for more than one reason, which one the host names is the
+implementation's, and so are the words naming how a schema breaks its
+dialect's meta-schema.
 <!-- /rfc -->
-<!-- rfc: {"id": "RK-21.2-063", "kind": "behavior", "applies": "An output schema's cost: as it is read, what its unevaluatedProperties and unevaluatedItems reach in place, path by path, plus what compiling it again costs where a reference's target compiles once per dynamic scope and per name (an empty reference naming its resource's root as # does; a $recursiveRef written neither # nor empty, or a $dynamicRef written neither empty nor starting with #, also compiling what it names as a $ref written there with the same value would, a gathering counting it once, as the reference written), each compile weighing what its subschema holds and its locations, bounded by 10 000 plus 10 per subschema of it read, a gathering that reaches a cycle in place invalid; and what each gathering applies again at one value, before it looks into a subschema of allOf, anyOf, oneOf or if that gathers in its turn, bounded by 1 000 plus as much; as a result is checked, the host's engine's own budget.", "level": "must"} -->
+<!-- rfc: {"id": "RK-21.2-063", "kind": "behavior", "applies": "An output schema's cost: as it is read, what its unevaluatedProperties and unevaluatedItems reach in place, path by path, plus what compiling it again costs where a reference's target compiles once per dynamic scope and per name (an empty reference naming its resource's root as # does; a $recursiveRef written neither # nor empty, or a $dynamicRef written neither empty nor starting with #, also compiling what it names as a $ref written there with the same value would, a gathering counting it once, as the reference written), each compile weighing what its subschema holds and its locations, bounded by 10 000 plus 10 per subschema of it read, a gathering that reaches a cycle in place invalid; and what each gathering applies again at one value, before it looks into a subschema of allOf, anyOf, oneOf or if that gathers in its turn, bounded by 1 000 plus as much; as a result is checked, the host's engine's own budget, a recursive model closed at each level by an allOf of one reference beside unevaluatedProperties: false not doubling in cost with each level the result nests, how deep a result may nest left to the engine.", "level": "must"} -->
 Checking a result against an output schema has a cost, bounded twice: as the
 schema is read, the same way in every implementation; as a result is checked,
 by the host's engine.
@@ -23646,10 +23657,11 @@ result.
 
 So is a schema one of whose gathering subschemas applies too many others
 again. Before it looks into a subschema of `allOf`, `anyOf`, `oneOf` or
-`if`, a gathering applies it to the value again, whole, with the gatherings
-written in it. Gatherings nested through one therefore multiply the cost of a
-check at each level; one that neither gathers nor reaches in place one that
-does is left out. Each subschema has two counts, taken after those of the
+`if`, an engine's gathering may apply it to the value again, whole, with the
+gatherings written in it. Gatherings nested through one then multiply the cost
+of a check at each level; one that neither gathers nor reaches in place one
+that does is left out. The count is the same whether the engine does so or
+not. Each subschema has two counts, taken after those of the
 subschemas it directly reaches in place, its own targets and not theirs:
 
 - what applying it applies: one for itself, the same count of each of those
@@ -23671,9 +23683,13 @@ properties, and are refused when there are seven.
 
 As a result is checked, the host's engine counts its own work and
 stops past a budget linear in the values the result holds: the result fails,
-the schema invalid for it. That budget, its unit, and how one pattern's search
-counts in it, are left to the engine, so implementations agree on a check far
-from it, not near it.
+the schema invalid for it. Where a recursive model is closed at each level (a
+level extends its base by an `allOf` of one reference beside
+`unevaluatedProperties: false`, and the base holds the next levels), the cost
+of a check MUST NOT double with each level the result nests. How deep a result
+may nest, the budget, its unit, and how one pattern's search counts in it, are
+otherwise left to the engine, so implementations agree on a check far from
+them, not near them.
 <!-- /rfc -->
 <!-- rfc: {"id": "RK-21.2-060", "kind": "behavior", "applies": "An AI channel's tool sources: read at the start of each turn, their tools declared where each source stands, each call of a name the turn declared from a source served by that source's handler; a source that fails gives the turn none.", "level": "must"} -->
 A server's tools may change while it runs. An AI channel's tools MAY include
