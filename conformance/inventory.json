@@ -639,9 +639,9 @@
     },
     {
       "section": "12.3.3",
-      "sha256": "7addfabcbccb00d6bf6dd6303ae0c0c234e1d7309a553a6bc8f7969696b7b300",
+      "sha256": "47be8ef9ffa5b6d06a255caedc6da78ad726c52fe00923196358fdd39c9d97f5",
       "classification": "normative",
-      "review": "Source inventory: Resampler, split to one obligation per unit, each with its level (RMK-2027): RK-12.3.3-001, ResamplerConfig with its defaults (its purpose folded in); RK-12.3.3-003 to 009, inbound and outbound conversion, the preserved timestamp, the original-format metadata, the SHOULD of high-quality resampling, stages taking the native format without a resampler and the SHOULD of a mismatch warning. Every unit carries its level. Amended on the probes of lot P6-S1b (RMK-2086), to what Python does: the opening sentence: the inbound stages operate on the internal format and the outbound audio leaves in the transport's, the outbound resampler converting the outbound audio (RK-12.3.3-004); the resampler is a ResamplerProvider (resample, flush, reset of one stream or every stream, close), the internal format the contract's."
+      "review": "Source inventory: Resampler, split to one obligation per unit, each with its level (RMK-2027): RK-12.3.3-001, ResamplerConfig with its defaults (its purpose folded in); RK-12.3.3-003 to 009, inbound and outbound conversion, the preserved timestamp, the original-format metadata, the SHOULD of high-quality resampling, stages taking the native format without a resampler and the SHOULD of a mismatch warning. Every unit carries its level. Amended on the probes of lot P6-S1b (RMK-2086), to what Python does: the opening sentence: the inbound stages operate on the internal format and the outbound audio leaves in the transport's, the outbound resampler converting the outbound audio (RK-12.3.3-004); the resampler is a ResamplerProvider (resample, flush, reset of one stream or every stream, close), the internal format the contract's. The outbound conversion targets decoded transport PCM. Units 010 and 011 cover channel output validation, standalone widths and the per-stage PCM16 fallback."
     },
     {
       "section": "12.3.4",

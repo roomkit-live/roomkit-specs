@@ -5995,16 +5995,25 @@
       "voice/a-contract-hands-every-inbound-stage-the-internal-format": "487f9ca8d30be93c78ccbfc8dd9499fe9be0c55b9eb6ee957f1c365d08397509"
     },
     "RK-12.3.3-004": {
-      "voice/a-reply-walks-the-outbound-stages-in-their-order": "bc920f061b3cc6ede8239c17eb94158bf0955edaa01bcb0ce5780d6abcd7f010"
+      "voice/a-reply-walks-the-outbound-stages-in-their-order": "120f1ef4dac78dbff38993f45443d8d98a1532ee95192f0b2e44774371fa9f84",
+      "voice/a-standalone-pipeline-preserves-samples-in-all-three-pcm-widths": "120f1ef4dac78dbff38993f45443d8d98a1532ee95192f0b2e44774371fa9f84"
     },
     "RK-12.3.3-005": {
-      "voice/a-contract-hands-every-inbound-stage-the-internal-format": "aaacec84039a68d626de1ab02937799f2a85d4cd237143a5f062476b5a29a100"
+      "voice/a-contract-hands-every-inbound-stage-the-internal-format": "aaacec84039a68d626de1ab02937799f2a85d4cd237143a5f062476b5a29a100",
+      "voice/a-standalone-pipeline-preserves-samples-in-all-three-pcm-widths": "aaacec84039a68d626de1ab02937799f2a85d4cd237143a5f062476b5a29a100"
     },
     "RK-12.3.3-006": {
       "voice/a-contract-hands-every-inbound-stage-the-internal-format": "2f2685e86873a7233da3d97bf6fffad128dcee3ad2293d0cce7a88f3e3b1bdaf"
     },
     "RK-12.3.3-008": {
       "voice/without-a-resampler-each-stage-gets-the-transport-s-frame": "5acfcceab357f853519ed90a0f53a4da022c6c6b842eb0a2819f3cd0b77cad35"
+    },
+    "RK-12.3.3-010": {
+      "voice/a-channel-requires-pcm16-at-the-transport-output": "b295d93e2a53c266510f8aa196fe626a9e03582658acd76745db4518916eaeb4",
+      "voice/a-standalone-pipeline-preserves-samples-in-all-three-pcm-widths": "b295d93e2a53c266510f8aa196fe626a9e03582658acd76745db4518916eaeb4"
+    },
+    "RK-12.3.3-011": {
+      "voice/a-channel-keeps-the-last-pcm16-frame-without-an-output-converter": "dab9cf7e8b7725327f122104c62e9b4ea8710802d155ccee1a2f2f1ab5dc4acb"
     },
     "RK-12.3.4-006": {
       "voice/an-aec-hears-a-stream-s-capture-and-reference-under-one-key": "33b0406df5292c7f97efde3537263b8f96a2660f4119b5a925174d25b611d2c4"

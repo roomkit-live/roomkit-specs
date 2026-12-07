@@ -12715,9 +12715,26 @@ The internal format is the contract's `internal_format` (Section 12.3.1), an
 **Behavior:**
 
 - **Inbound:** After receiving a raw AudioFrame from transport, the resampler
-  converts it to the internal format before passing to downstream stages.<!-- /rfc --><!-- rfc: {"id": "RK-12.3.3-004", "kind": "behavior", "applies": "§12.3.3 Resampler behavior, the voice feature: outbound, after the postprocessors, the resampler converts the outbound audio to the transport's format (sample rate, channels, codec). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+  converts it to the internal format before passing to downstream stages.<!-- /rfc --><!-- rfc: {"id": "RK-12.3.3-004", "kind": "behavior", "applies": "§12.3.3 Resampler behavior, the voice feature: outbound, after the postprocessors, the resampler converts the outbound audio to the transport's decoded PCM format (sample rate, channels and sample width). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 - **Outbound:** After postprocessors, the resampler converts the outbound audio
-  to the transport's expected format (sample rate, channels, codec).
+  to the transport's decoded PCM format (sample rate, channels and sample width).
+  The backend encodes this PCM for the wire (§12.2).
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.3.3-010", "kind": "behavior", "applies": "§12.3.3 Resampler behavior, the voice feature: a cascaded Voice Channel refuses a configured transport output sample width other than two at construction; standalone PCM processing supports one, two and four bytes per sample.", "level": "must"} -->
+A cascaded Voice Channel MUST reject a configured
+`transport_outbound_format.sample_width` other than 2 at construction with an
+error identifying the requested width and the 16-bit PCM requirement. A
+standalone audio pipeline MUST accept decoded PCM outputs of 1, 2 or 4 bytes
+per sample.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.3.3-011", "kind": "behavior", "applies": "§12.3.3 Resampler behavior, the voice feature: a cascaded channel without output conversion keeps the previous PCM16 frame and logs the postprocessor name and returned sample width when a stage emits 8- or 32-bit PCM.", "level": "must"} -->
+If a cascaded Voice Channel has no output converter and an outbound
+postprocessor returns 8- or 32-bit PCM, the channel MUST log the processor's
+name and returned sample width, then continue the chain with the PCM16 frame
+that entered that processor. With output conversion configured, a valid
+intermediate frame of either width can reach the converter.
 <!-- /rfc -->
 
 <!-- rfc: {"id": "RK-12.3.3-005", "kind": "behavior", "applies": "§12.3.3 Resampler behavior, the voice feature: the resampler preserves a frame's timestamp_ms through conversion. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
