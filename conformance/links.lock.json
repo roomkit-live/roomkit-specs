@@ -6083,6 +6083,7 @@
       "voice/a-session-s-recording-starts-and-stops-with-its-hooks": "776c290f54b5c3891ce958bb82cc1cbfa9efc89096b95b9a374788489fa690af"
     },
     "RK-12.3.7-023": {
+      "voice/a-session-ending-during-its-start-hook-reports-recording-start-before-stop": "c4dfbf8de4f99126ea45ff9428d06d78c22290f1faf4e0c89761bd005c3c47ad",
       "voice/a-session-s-recording-starts-and-stops-with-its-hooks": "c4dfbf8de4f99126ea45ff9428d06d78c22290f1faf4e0c89761bd005c3c47ad"
     },
     "RK-12.3.8-001": {
@@ -22904,11 +22905,13 @@
     "RK-8.2-047": {
       "conference/a-track-recording-announces-its-start-and-its-stop-with-its-track": "38d10a02b47636861b575a0bdb91d964ee12e93df61cda7b99c89f3ecada6acc",
       "recording/a-room-recording-announces-its-start-and-its-stop-with-their-data": "38d10a02b47636861b575a0bdb91d964ee12e93df61cda7b99c89f3ecada6acc",
+      "voice/a-session-ending-during-its-start-hook-reports-recording-start-before-stop": "38d10a02b47636861b575a0bdb91d964ee12e93df61cda7b99c89f3ecada6acc",
       "voice/a-session-recording-announces-its-start-and-its-stop-with-its-session": "38d10a02b47636861b575a0bdb91d964ee12e93df61cda7b99c89f3ecada6acc"
     },
     "RK-8.2-048": {
       "conference/a-track-recording-announces-its-start-and-its-stop-with-its-track": "e791ecb9d158546073bbdc987ecdb982c0d0504d2df7c4082ec836c4d8df29ca",
       "recording/a-room-recording-announces-its-start-and-its-stop-with-their-data": "e791ecb9d158546073bbdc987ecdb982c0d0504d2df7c4082ec836c4d8df29ca",
+      "voice/a-session-ending-during-its-start-hook-reports-recording-start-before-stop": "e791ecb9d158546073bbdc987ecdb982c0d0504d2df7c4082ec836c4d8df29ca",
       "voice/a-session-recording-announces-its-start-and-its-stop-with-its-session": "e791ecb9d158546073bbdc987ecdb982c0d0504d2df7c4082ec836c4d8df29ca"
     },
     "RK-8.2-049": {
