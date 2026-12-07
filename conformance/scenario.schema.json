@@ -43,6 +43,7 @@
         "enum": [
           "voice",
           "voice_session_recording",
+          "voice_pipeline_format",
           "realtime",
           "realtime_pipeline",
           "conference",
