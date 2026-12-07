@@ -44,6 +44,7 @@
           "voice",
           "voice_session_recording",
           "voice_pipeline_format",
+          "voice_pipeline_aec",
           "realtime",
           "realtime_pipeline",
           "conference",
