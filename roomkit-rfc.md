@@ -3282,8 +3282,21 @@ replays keep a tool's result as written; what the agent wrote between its
 calls, rebuilt from its stored row, is rewritten as any record is. Only a copy
 a hook writes into the messages itself is what the model and a reader that
 separates the input from its notes misread. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-300", "kind": "behavior", "applies": "§6.4 Skill instructions: an active skill's instructions stay in the system prompt. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->An active
-skill's instructions stay in the system prompt (Section 24.4): they change only
-when a skill is activated, and they are instructions, not notes. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-402", "kind": "behavior", "applies": "§6.4 Skill instructions: those of a skill an MCP server serves ride in the system prompt as data, in a block of their own. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->Those of a
+skill's instructions remain system instructions (Section 24.4). A text channel
+may set `capability_prompt` to its host-owned catalogue guidance (an empty
+string enables the feature without adding host text). On room-aware turns the
+channel identifies the capability section of the canonical system prompt in
+`AIContext.metadata.capability_prompt` by half-open UTF-8 byte offsets
+`start`, `end` and the lowercase SHA-256 of the complete UTF-8 prompt
+(`sha256`). The section follows the operator and turn instructions and ends
+before the identity block. It may carry the host catalogue, MCP instructions,
+skill manifest, active bodies and tool-use guidance. A provider with a
+system-role update in its model format may send the current capability
+section and current function signatures at the new turn or round boundary,
+reusing an exactly matching conversation prefix. Superseded declarations
+grant no authority. An unrecognized format, stale digest, changed operator
+instructions, standalone input or incompatible history uses the authoritative
+full request. A checkpoint carries the same validation as a live session. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-402", "kind": "behavior", "applies": "§6.4 Skill instructions: those of a skill an MCP server serves ride in the system prompt as data, in a block of their own. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->Those of a
 skill an MCP server serves ride there as data, in a block of their own
 (Section 24.7). <!-- /rfc --><!-- rfc: {"id": "RK-6.4-301", "kind": "behavior", "applies": "§6.4 Standalone turn: it carries none of the room's memories. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A standalone
 turn carries none of the room's memories (Section 10.1.1).
