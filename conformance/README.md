@@ -2342,6 +2342,7 @@ the channel's pipeline, under the AudioPipelineConfig member of its name:
   frame it received.
 - `postprocessors` lists postprocessors in order, each with its `name` and
   an optional `output`, as above.
+  A scripted output can set `sample_width` in bytes (1, 2 or 4).
 - `recorder: {}` sets a recorder, which writes nothing, with the default
   RecordingConfig; its optional `mode` sets the RecordingConfig's mode:
   `both` (the default), `inbound_only` or `outbound_only` (§12.3.7).

@@ -6755,6 +6755,9 @@
                       "type": "string",
                       "minLength": 1
                     },
+                    "sample_width": {
+                      "enum": [1, 2, 4]
+                    },
                     "output": {
                       "type": "string"
                     }
