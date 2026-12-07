@@ -5718,6 +5718,7 @@
     },
     "RK-12.3-008": {
       "voice/a-reply-walks-the-outbound-stages-in-their-order": "08b459f4204656177bc71697057f40f48f0e7f71e8b642b0f1f7655df865a3da",
+      "voice/a-session-records-the-reply-handed-to-the-transport-before-playback-ends": "08b459f4204656177bc71697057f40f48f0e7f71e8b642b0f1f7655df865a3da",
       "voice/a-transport-feeding-its-own-canceller-gets-no-reference-from-the-pipeline": "08b459f4204656177bc71697057f40f48f0e7f71e8b642b0f1f7655df865a3da"
     },
     "RK-12.3.1-008": {
@@ -5980,6 +5981,7 @@
       "voice/a-reply-walks-the-outbound-stages-in-their-order": "7451e524777888ccdccf12048a5bf34f5fa47a93278c6b6985541272dc410d30"
     },
     "RK-12.3.14-022": {
+      "voice/a-session-records-the-reply-handed-to-the-transport-before-playback-ends": "3beaacf2383283af5f48e98f05ee0cb615365feff12041f6844a510e134e88bc",
       "voice/the-recorder-taps-the-resampled-capture-and-the-processed-reply": "3beaacf2383283af5f48e98f05ee0cb615365feff12041f6844a510e134e88bc"
     },
     "RK-12.3.14-023": {
@@ -6070,9 +6072,11 @@
       "voice/a-recording-mode-records-one-direction-only": "8a5feb9d4c2f59acb330d176cba668064f05e199f512c07d50761205142bb182"
     },
     "RK-12.3.7-019": {
+      "voice/a-session-records-the-reply-handed-to-the-transport-before-playback-ends": "dd96c01b78b7fcb600b83d00f46e9199c97943f18f58af61201a3db4dc3c4c9a",
       "voice/the-recorder-taps-the-resampled-capture-and-the-processed-reply": "dd96c01b78b7fcb600b83d00f46e9199c97943f18f58af61201a3db4dc3c4c9a"
     },
     "RK-12.3.7-021": {
+      "voice/a-session-records-the-reply-handed-to-the-transport-before-playback-ends": "faf9cf8e8d8e2d688fb0fe6381c9264f67922a402770bedc6087d2c73fcdcd52",
       "voice/the-recorder-taps-the-resampled-capture-and-the-processed-reply": "faf9cf8e8d8e2d688fb0fe6381c9264f67922a402770bedc6087d2c73fcdcd52"
     },
     "RK-12.3.7-022": {
@@ -8385,7 +8389,8 @@
       "recording/a-recorder-joins-the-live-feed-after-consent": "2aded13f970c310016fedc75996906a0148140cf53a5e850a7f7de54a671de7f"
     },
     "RK-17.6-009": {
-      "recording/a-recorder-joins-the-live-feed-after-consent": "a4c3c8087f88af04caeb8d0f94b13093494855673ebc98d42f771e270f8602c7"
+      "recording/a-recorder-joins-the-live-feed-after-consent": "a4c3c8087f88af04caeb8d0f94b13093494855673ebc98d42f771e270f8602c7",
+      "voice/a-session-recording-waits-for-the-start-hook-before-capturing-audio": "a4c3c8087f88af04caeb8d0f94b13093494855673ebc98d42f771e270f8602c7"
     },
     "RK-17.6-017": {
       "voice/a-transcript-is-redacted-by-the-hook-that-redacts-a-message": "be370aea28c7cf49801cd45608dd90713428340078219229250399035b6673c4"

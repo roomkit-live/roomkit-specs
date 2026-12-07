@@ -131,7 +131,7 @@ scenario. `notes` says in prose what the scenario relies on when the RFC's text
 alone does not make it plain.
 
 A scenario can list the features it needs in `requires_features`. The defined
-names are `message_session`, `protocol_trace`, `voice`, `realtime`, `realtime_pipeline`,
+names are `message_session`, `protocol_trace`, `voice`, `voice_session_recording`, `realtime`, `realtime_pipeline`,
 `conference`, `video`, `recording`, `executor_media`, `scoring`,
 `source_provider`, `call_recovery`, `capture_source`, `classifier_dispatch`,
 `serving_arguments`, `frontmatter_lines`, `transport_provider`,
@@ -2196,7 +2196,7 @@ channel's (§12.10.4 Admitting participants), a grant set as
 
 ### Scripted voice sessions
 
-A voice scenario declares `"requires_features": ["voice"]`. The transport feeds
+A voice scenario declares `"requires_features": ["voice"]`. A scenario confined to the recording lifecycle and taps on a cascaded session can declare `voice_session_recording` on its own. The transport feeds
 real channel input. The optional inputs on `voice.open` script its providers:
 
 - `vad` supplies one decision per inbound frame. Each is null or has a `type`
@@ -2287,7 +2287,8 @@ real channel input. The optional inputs on `voice.open` script its providers:
   (`forward` or `mix`, `forward` by default); the mixer is the
   implementation's own. `playback_gate` holds the playback at the transport
   until a step opens it, so speech or a barge-in can arrive while the reply is
-  playing. `playback_gates`, in place of `playback_gate`, holds the n-th
+  playing. `cancel_audio_gate` signals when the transport receives a playback cancellation.
+  `playback_gates`, in place of `playback_gate`, holds the n-th
   playback at the n-th gate (null for none), and every later playback at
   none.
 - `tts: null` builds the channel with no TTS provider; otherwise the channel

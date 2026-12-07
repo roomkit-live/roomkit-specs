@@ -42,6 +42,7 @@
       "items": {
         "enum": [
           "voice",
+          "voice_session_recording",
           "realtime",
           "realtime_pipeline",
           "conference",
@@ -6941,6 +6942,7 @@
                 },
                 "additionalProperties": false
               },
+              "cancel_audio_gate": {"type": "string"},
               "playback_gates": {
                 "type": "array",
                 "items": {
