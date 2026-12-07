@@ -621,9 +621,9 @@
     },
     {
       "section": "12.3",
-      "sha256": "4c7248ae6301f54454134197b0f7bc59d6e5dde84f54dfa14015b79af7d9bf9e",
+      "sha256": "bcda10e32a3cb4cc3fcb53c152fe7d6331813d7aa18faefdba4e7193b0a9a31d",
       "classification": "normative",
-      "review": "Source inventory: Audio Processing Pipeline, split to one obligation per unit, each with its level (RMK-2027): RK-12.3-007, the inbound stage order, with the recorder tapping a copy and the DTMF detector beside the chain; RK-12.3-008, the outbound stage order, with the AEC reference fed by the pipeline for a network transport. The pipeline's purpose, the rationale table, the table of symmetry with the text hooks and the note on subsection order are informative and folded into them. Every unit carries its level."
+      "review": "Source inventory: Audio Processing Pipeline, split to one obligation per unit, each with its level (RMK-2027): RK-12.3-007, the inbound stage order, with the recorder tapping a copy and the DTMF detector beside the chain; RK-12.3-008, the outbound stage order, with the AEC reference fed by the pipeline for a network transport. The pipeline's purpose, the rationale table, the table of symmetry with the text hooks and the note on subsection order are informative and folded into them. Every unit carries its level. The outbound recording captures processed frames submitted for playback, including audio still buffered at interruption."
     },
     {
       "section": "12.3.1",
@@ -663,9 +663,9 @@
     },
     {
       "section": "12.3.7",
-      "sha256": "d805a8f9a22ac5dfd3e46f4270c5308721fcd2f828fa8a253bdd48500493d184",
+      "sha256": "bed6838bfb655f18e0245ed52a6a7dadb57b5348faa006b7ff01bfaab079a40e",
       "classification": "normative",
-      "review": "Source inventory: Audio Recorder, split to one obligation per unit, each with its level (RMK-2027): RK-12.3.7-006 to 023, with RK-12.3.7-003 kept. AudioRecorder (its purpose and scope folded in), RecordingHandle, RecordingConfig, RecordingEncryption and RecordingResult are structural, with the permission to extend the handle; the encryption rules (refusal without encryption or encrypted storage, encrypted or deleted files, deletion after a failed finalisation), the deployment's assertion (non_testable, the pointer to §12.11 and §12.10.8 folded in), storage identifiers and '..' are units of their own; RecordingMode, RecordingChannelMode, the two capture points, the permission to record elsewhere, the diagram's calls and the two recording hooks follow. Every unit carries its level. Amended on the probes of lot P6-S1b (RMK-2086), to what Python does: AudioRecorder's tap_inbound, tap_outbound and reset; RecordingHandle's and RecordingConfig's defaults, with RecordingConfig's trigger; storage is the directory the recorder writes to, an empty one its documented default, a URL or a path it cannot create refused at start; RecordingChannelMode's ALL; RecordingTrigger and its fallback (RK-12.3.7-024 and 025, new); RecordingResult's id, size_bytes and defaults; the capture points call tap_inbound and tap_outbound."
+      "review": "Source inventory: Audio Recorder, split to one obligation per unit, each with its level (RMK-2027): RK-12.3.7-006 to 023, with RK-12.3.7-003 kept. AudioRecorder (its purpose and scope folded in), RecordingHandle, RecordingConfig, RecordingEncryption and RecordingResult are structural, with the permission to extend the handle; the encryption rules (refusal without encryption or encrypted storage, encrypted or deleted files, deletion after a failed finalisation), the deployment's assertion (non_testable, the pointer to §12.11 and §12.10.8 folded in), storage identifiers and '..' are units of their own; RecordingMode, RecordingChannelMode, the two capture points, the permission to record elsewhere, the diagram's calls and the two recording hooks follow. Every unit carries its level. Amended on the probes of lot P6-S1b (RMK-2086), to what Python does: AudioRecorder's tap_inbound, tap_outbound and reset; RecordingHandle's and RecordingConfig's defaults, with RecordingConfig's trigger; storage is the directory the recorder writes to, an empty one its documented default, a URL or a path it cannot create refused at start; RecordingChannelMode's ALL; RecordingTrigger and its fallback (RK-12.3.7-024 and 025, new); RecordingResult's id, size_bytes and defaults; the capture points call tap_inbound and tap_outbound. The outbound recording captures processed frames submitted for playback, including audio still buffered at interruption."
     },
     {
       "section": "12.3.8",

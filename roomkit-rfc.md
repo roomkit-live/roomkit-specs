@@ -12440,14 +12440,14 @@ Transport → [Resampler] → [Recorder ◉] → [AEC] → [AGC] → [Denoiser] 
 | — | DTMF | Runs in parallel on the resampled stream — DTMF tones would be destroyed by denoiser/AGC. |
 <!-- /rfc -->
 
-<!-- rfc: {"id": "RK-12.3-008", "kind": "behavior", "applies": "§12.3 Audio Processing Pipeline, the voice feature: the outbound stage order, TTS or speech-to-speech provider, postprocessors, recorder tap (what the user hears), AEC reference, resampler, then transport, the pipeline feeding the AEC reference there for a network transport and skipping it when the transport feeds it (the table of symmetry with the text hooks and the note on subsection order, informative, folded in). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+<!-- rfc: {"id": "RK-12.3-008", "kind": "behavior", "applies": "§12.3 Audio Processing Pipeline, the voice feature: the outbound stage order, TTS or speech-to-speech provider, postprocessors, recorder tap (final audio supplied for playback), AEC reference, resampler, then transport, the pipeline feeding the AEC reference there for a network transport and skipping it when the transport feeds it (the table of symmetry with the text hooks and the note on subsection order, informative, folded in). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 **Outbound (postprocessing):**
 
 ```
 TTS / Speech-to-Speech Provider → [PostProcessors] → [Recorder ◉] → [AEC ref †] → [Resampler] → Transport
                                    (normalize, etc.)  (capture final)  (feed AEC)   (match format)
 
-◉ Recorder taps outbound stream after postprocessors (what the user actually hears).
+◉ The recorder taps the processed frames supplied for playback, before transport format conversion.
 
 † AEC reference feeding: for network transports, the pipeline feeds AEC.feed_reference() here.
   For local hardware transports, the transport itself feeds reference from the speaker output
@@ -13130,8 +13130,8 @@ RecordingResult
 The recorder captures audio at two points:
 - **Inbound:** After resampler (raw user audio, consistent format) — before any
   processing, to preserve the original signal for compliance.
-- **Outbound:** After postprocessors (final bot audio) — what the user actually
-  heard.
+- **Outbound:** Record the processed audio supplied for playback, before outbound resampling.
+  A transport may buffer these frames. Interrupting playback preserves frames already supplied, including those the device has yet to render.
 <!-- /rfc -->
 
 <!-- rfc: {"id": "RK-12.3.7-020", "kind": "behavior", "applies": "§12.3.7 Recording position, the voice feature: an implementation may offer an option to record at other pipeline positions. Enclosing capability conditions and §26 levels still apply.", "level": "may"} -->
