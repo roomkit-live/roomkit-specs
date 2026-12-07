@@ -3286,7 +3286,7 @@ skill's instructions remain system instructions (Section 24.4). A text channel
 may set `capability_prompt` to its host-owned catalogue guidance (an empty
 string enables the feature without adding host text). On room-aware turns the
 channel identifies the capability section of the canonical system prompt in
-`AIContext.metadata.capability_prompt` by half-open UTF-8 byte offsets
+`AIContext.metadata.capability_prompt` by the reading channel ID (`channel`), half-open UTF-8 byte offsets
 `start`, `end` and the lowercase SHA-256 of the complete UTF-8 prompt
 (`sha256`). The section follows the operator and turn instructions and ends
 before the identity block. It may carry the host catalogue, MCP instructions,
