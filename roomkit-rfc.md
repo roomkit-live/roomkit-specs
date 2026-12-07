@@ -13152,6 +13152,14 @@ When recording stops, the framework SHOULD fire ON_RECORDING_STOPPED hook with
 the RecordingResult.
 <!-- /rfc -->
 
+<!-- rfc: {"id": "RK-12.3.7-026", "kind": "behavior", "applies": "§12.3.7 Session recording notifications when a voice session ends during its recording-start hook. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+If a voice session ends while its recording-start hook is running, the recorder
+may finalize immediately. Once the hook returns, the framework MUST publish
+`recording_started` before `recording_stopped` for that recording, even when
+it captured zero samples. Framework shutdown retains its bounded wait and
+cancellation rules (§12.10.4).
+<!-- /rfc -->
+
 #### 12.3.8 VAD Provider
 
 <!-- rfc: {"id": "RK-12.3.8-001", "kind": "behavior", "applies": "§12.3.8 VAD Provider, the voice feature: the VAD's events are the source of the ON_SPEECH_START, ON_SPEECH_END, ON_VAD_SILENCE and ON_VAD_AUDIO_LEVEL hooks. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->

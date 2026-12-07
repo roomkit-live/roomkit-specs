@@ -6086,6 +6086,9 @@
       "voice/a-session-ending-during-its-start-hook-reports-recording-start-before-stop": "c4dfbf8de4f99126ea45ff9428d06d78c22290f1faf4e0c89761bd005c3c47ad",
       "voice/a-session-s-recording-starts-and-stops-with-its-hooks": "c4dfbf8de4f99126ea45ff9428d06d78c22290f1faf4e0c89761bd005c3c47ad"
     },
+    "RK-12.3.7-026": {
+      "voice/a-session-ending-during-its-start-hook-reports-recording-start-before-stop": "567233ed448f97ecd3e42e7bfbb79593a9a239100cad7a546322448b1dd008c2"
+    },
     "RK-12.3.8-001": {
       "voice/speech-edges-bracket-an-utterance": "9d32c972fb5debfc2c74513e9cb4f9a5ea5946900e99801817262f9990de6a47",
       "voice/vad-reports-a-silence": "9d32c972fb5debfc2c74513e9cb4f9a5ea5946900e99801817262f9990de6a47",

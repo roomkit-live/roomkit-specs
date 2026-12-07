@@ -10,7 +10,8 @@
   "requirements": [
     "RK-8.2-047",
     "RK-8.2-048",
-    "RK-12.3.7-023"
+    "RK-12.3.7-023",
+    "RK-12.3.7-026"
   ],
   "notes": "The stop hook witnesses finalization while consent is held. The two framework event handlers write the notification order into the room timeline. No audio is submitted.",
   "requires_features": [
