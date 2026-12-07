@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
+  "python_commit": "d62efc31b5295224d4d049eb41eec7718b10ec0c",
   "retired": [
     "RK-1.4-001",
     "RK-10.1-002",
@@ -6563,7 +6563,7 @@
         },
         {
           "nodeid": "tests/test_resilience.py::TestRoomTimers::test_check_all_timers_goes_on_past_a_room_id_holding_nul",
-          "sha256": "3ed5898fabf83285cff890797ec5a6cb4cc1e4a6d97fe487d3f091c79beb86d1",
+          "sha256": "7dc0f55e71e90b7d5444051099c58a282438f03c980ea968b56d49024d67bb21",
           "proves": "check all timers goes on past a room id holding nul. Specialized source evidence: shared scenario receipts do not certify execution of this test. "
         },
         {
@@ -7312,7 +7312,7 @@
         },
         {
           "nodeid": "tests/test_store_binding_contract.py::test_a_key_its_channel_holds_refuses_another_event",
-          "sha256": "9836d00995efd89a86aee3ab234e4af7b024ac34c49ed39258f10e0cd8b304be",
+          "sha256": "70bd6dd9dca5b9409e69e7f8965839751101b82ba3a22e665018dfa8c52c0a6c",
           "proves": "a key its channel holds refuses another event. Specialized source evidence; scenario execution receipts do not certify this test. "
         },
         {
@@ -8275,7 +8275,7 @@
         },
         {
           "nodeid": "tests/test_store_binding_contract.py::test_a_key_its_channel_holds_refuses_another_event",
-          "sha256": "9836d00995efd89a86aee3ab234e4af7b024ac34c49ed39258f10e0cd8b304be",
+          "sha256": "70bd6dd9dca5b9409e69e7f8965839751101b82ba3a22e665018dfa8c52c0a6c",
           "proves": "a key its channel holds refuses another event. Specialized source evidence; scenario execution receipts do not certify this test. "
         },
         {
@@ -11153,7 +11153,7 @@
         },
         {
           "nodeid": "tests/test_delivery_outcomes.py::TestTheCallerIsToldWhatHappened::test_a_failure_says_why_and_whether_to_retry",
-          "sha256": "f714d771a9bd814a2ad39bfbf218e97a182c411124de67e1c15543fd8efb044e",
+          "sha256": "3cbf27c6fcfbf5384eb6d9cdab310d99249b8fcca14991da79b0812593c92100",
           "proves": "a failure says why and whether to retry. Specialized Python source evidence, including its parameterized variants; a scenario receipt does not execute this test."
         },
         {
@@ -11999,7 +11999,7 @@
         },
         {
           "nodeid": "tests/test_transport_recipient.py::test_a_room_the_host_opened_for_a_chat_id_is_the_chat_s",
-          "sha256": "b3c4af5c614a8290c8316ced639be95fdfd2415a949de413a8acbd0b274a618a",
+          "sha256": "b1150455a1aacab1cdb440c6e3b01f1aca41b2f63de2d6caa30ae95c9c572a28",
           "proves": "a room the host opened for a chat id is the chat s. Specialized Python source evidence, including its parameterized variants; a scenario receipt does not execute this test."
         },
         {
@@ -15699,12 +15699,12 @@
       "tests": [
         {
           "nodeid": "tests/test_ai_composition_contract.py::test_interrupted_composition_closes_on_the_public_bus",
-          "sha256": "cb1a55cae192ebb8608ca74c511f617a766cc1d50bbb459a0b22294632c52ad7",
+          "sha256": "955fac7173afc0ec79161d767a91d73bc807854edde668660fedf297a70dc589",
           "proves": "Cooperative cancellation and the loop budget close composition, after reasoning, with exact privacy-preserving payload keys."
         },
         {
           "nodeid": "tests/test_ai_composition_contract.py::test_abandoned_composition_closes_on_the_public_bus",
-          "sha256": "34095812285995b449d7379306b1f84f05b77620046206e784707377dd9efca6",
+          "sha256": "9e9ed4e9ef803f3385ae26b51281c65973fa4fb918a508404564db2c7301f214",
           "proves": "Abandoning process_inbound closes an open composition without releasing the provider; late reasoning closes before the terminal frame."
         }
       ],
@@ -17778,7 +17778,7 @@
         },
         {
           "nodeid": "tests/tasks/test_delegation_preparation.py::test_preparation_cleanup_failure_keeps_the_original_error",
-          "sha256": "cef53643d2b0af460fe79ca3aeea118d23fdc39f6c3bfaef6699d5143afd0f4d",
+          "sha256": "8bd930d7ebb68f0fbc41ad8efba3f2a8590ee3517b08d3af2a79c01cd4e73c06",
           "proves": "Read/write failures are logged without replacing the original error or cancellation."
         },
         {
@@ -26659,6 +26659,104 @@
       "missing": [
         "The fixture observes sequential leave and rejoin. Simultaneous sessions and cancellation during native inference are outside its assertions."
       ]
+    },
+    {
+      "id": "voice-outbound-recording-handoff",
+      "requirement": "RK-12.3-008",
+      "clause_sha256": "b5d06a94f0df28800e9d1e05977fa87f7dd1a860fa9929b523fe1432f441c761",
+      "scope": "A processed TTS frame accepted by a transport that buffers playback.",
+      "coverage": "partial",
+      "review": "The recorder holds the postprocessed bytes while the transport holds playback open. An interruption arrives before the playback gate opens.",
+      "assertions": [
+        {
+          "scenario": "voice/a-session-records-the-reply-handed-to-the-transport-before-playback-ends",
+          "pointer": "/steps/4/expect/result/stages",
+          "sha256": "68264ccc8cca802c4912c7a34cd9342667e4ab113b4c730b384a120a8983e583",
+          "scenario_sha256": "8effbca60644d973bb9c8cae961ce1e8aee95d6535090fad2fd3ebde10e23a39",
+          "proves": "The recorder has the processed frame while the transport holds playback."
+        },
+        {
+          "scenario": "voice/a-session-records-the-reply-handed-to-the-transport-before-playback-ends",
+          "pointer": "/steps/7/expect/result/cancel_audio",
+          "sha256": "d947473c5d118860f8bbc5bc1b22ae71fa2b2e8bbef75ede66f8d6f5e99f542a",
+          "scenario_sha256": "8effbca60644d973bb9c8cae961ce1e8aee95d6535090fad2fd3ebde10e23a39",
+          "proves": "The transport receives the interruption before the gate is released."
+        },
+        {
+          "scenario": "voice/a-session-records-the-reply-handed-to-the-transport-before-playback-ends",
+          "pointer": "/steps/10/expect/result/stages",
+          "sha256": "68264ccc8cca802c4912c7a34cd9342667e4ab113b4c730b384a120a8983e583",
+          "scenario_sha256": "8effbca60644d973bb9c8cae961ce1e8aee95d6535090fad2fd3ebde10e23a39",
+          "proves": "After playback is interrupted, the recorder retains exactly that one frame."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "AEC reference feeding, resampling and speech-to-speech output are outside this fixture."
+      ]
+    },
+    {
+      "id": "voice-recording-position-at-interruption",
+      "requirement": "RK-12.3.7-019",
+      "clause_sha256": "bc0607dddb50e20a1a681a7a66b6739aa6ae908f7563a13ab10a0eaa759d31e0",
+      "scope": "A processed TTS frame accepted by a transport that buffers playback.",
+      "coverage": "partial",
+      "review": "The recorder holds the postprocessed bytes while the transport holds playback open. An interruption arrives before the playback gate opens.",
+      "assertions": [
+        {
+          "scenario": "voice/a-session-records-the-reply-handed-to-the-transport-before-playback-ends",
+          "pointer": "/steps/4/expect/result/stages",
+          "sha256": "68264ccc8cca802c4912c7a34cd9342667e4ab113b4c730b384a120a8983e583",
+          "scenario_sha256": "8effbca60644d973bb9c8cae961ce1e8aee95d6535090fad2fd3ebde10e23a39",
+          "proves": "The recorder has the processed frame while the transport holds playback."
+        },
+        {
+          "scenario": "voice/a-session-records-the-reply-handed-to-the-transport-before-playback-ends",
+          "pointer": "/steps/7/expect/result/cancel_audio",
+          "sha256": "d947473c5d118860f8bbc5bc1b22ae71fa2b2e8bbef75ede66f8d6f5e99f542a",
+          "scenario_sha256": "8effbca60644d973bb9c8cae961ce1e8aee95d6535090fad2fd3ebde10e23a39",
+          "proves": "The transport receives the interruption before the gate is released."
+        },
+        {
+          "scenario": "voice/a-session-records-the-reply-handed-to-the-transport-before-playback-ends",
+          "pointer": "/steps/10/expect/result/stages",
+          "sha256": "68264ccc8cca802c4912c7a34cd9342667e4ab113b4c730b384a120a8983e583",
+          "scenario_sha256": "8effbca60644d973bb9c8cae961ce1e8aee95d6535090fad2fd3ebde10e23a39",
+          "proves": "After playback is interrupted, the recorder retains exactly that one frame."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "The inbound position and the outbound resampler are outside this fixture."
+      ]
+    },
+    {
+      "id": "voice-recording-early-session-end",
+      "requirement": "RK-12.3.7-026",
+      "clause_sha256": "567233ed448f97ecd3e42e7bfbb79593a9a239100cad7a546322448b1dd008c2",
+      "scope": "A session ends with no audio while its recording-start hook is waiting.",
+      "coverage": "partial",
+      "review": "The stop hook witnesses recorder finalization before release of the start hook. Event handlers report both framework notifications into the room timeline.",
+      "assertions": [
+        {
+          "scenario": "voice/a-session-ending-during-its-start-hook-reports-recording-start-before-stop",
+          "pointer": "/steps/4/expect/result/stages",
+          "sha256": "8fa2c5047d716e2bbd7eda6d2d4a1ba1548690344bae5813297df8106d9bbddd",
+          "scenario_sha256": "6613e8abd17ffe3af71413509ae39221372115459424a26e5b395038bd2c6434",
+          "proves": "The recorder finalized with neither audio direction tapped."
+        },
+        {
+          "scenario": "voice/a-session-ending-during-its-start-hook-reports-recording-start-before-stop",
+          "pointer": "/expect/timeline/r1",
+          "sha256": "e9745c3a33064cfd2b0a9ae9e1a70ef1fa0a02351509e497becc9a3069212cae",
+          "scenario_sha256": "6613e8abd17ffe3af71413509ae39221372115459424a26e5b395038bd2c6434",
+          "proves": "In this single-session scenario, the witness writes start and then stop to the room timeline."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "Framework shutdown uses the separate bounded-close contract."
+      ]
     }
   ],
   "executions": [
@@ -34832,6 +34930,113 @@
         "skipped": 795
       },
       "results_sha256": "680e47c12a47c3f70ab294fb2ed960e9eef6c53cf8c01898a2e06dce10f6554f"
+    },
+    {
+      "id": "python-voice-recording-d62efc3-memory",
+      "implementation": "python",
+      "implementation_commit": "d62efc31b5295224d4d049eb41eec7718b10ec0c",
+      "rfc_commit": "8eec68ec8cd0786e0902bdf9634e6f0072f8128b",
+      "corpus_commit": "8eec68ec8cd0786e0902bdf9634e6f0072f8128b",
+      "rfc_sha256": "e8f1868df5cf87fd0dabab7bdf21a8e4569a6735b364b30f601217a4a116183a",
+      "backend": "memory",
+      "runtime": "asyncio",
+      "command": [
+        "env",
+        "ROOMKIT_TEST_TURN_BACKEND=memory",
+        "PYTHONPATH=src",
+        "python",
+        "-m",
+        "pytest",
+        "tests/conformance/test_conformance.py",
+        "-k",
+        "(a-session-records-the-reply or a-session-recording-waits or a-session-s-recording-starts-and-stops or a-recording-mode-records-one-direction or a-session-ending-during-its-start-hook) and not sqlite",
+        "-n",
+        "0",
+        "--junitxml=roomkit-audio-recording-python.xml"
+      ],
+      "artifact": {
+        "path": "conformance/executions/python-voice-recording-d62efc3.xml",
+        "format": "pytest_junit",
+        "sha256": "f77bb16a8fd997d51dcae6cdc0bddc111fc3d73dc1cca57bcdcd963452baf64d"
+      },
+      "counts": {
+        "passed": 5
+      },
+      "results_sha256": "4aebe0d9f73882659fc3eb34695c8457721e9ad8cc33e6e4545d36fbcf4a841a"
+    },
+    {
+      "id": "rust-dc9185d-memory-current-thread",
+      "implementation": "rust",
+      "implementation_commit": "dc9185dcc708a88c9e8707bcf0820fd3c8fb3c5a",
+      "rfc_commit": "8eec68ec8cd0786e0902bdf9634e6f0072f8128b",
+      "corpus_commit": "8eec68ec8cd0786e0902bdf9634e6f0072f8128b",
+      "rfc_sha256": "e8f1868df5cf87fd0dabab7bdf21a8e4569a6735b364b30f601217a4a116183a",
+      "backend": "memory",
+      "runtime": "current_thread",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/recording-conformance",
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "roomkit",
+        "--test",
+        "conformance",
+        "every_scenario_gives_",
+        "--",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-dc9185d-memory-current-thread.xml",
+        "format": "cargo_junit",
+        "sha256": "8c9b7efbaf96528d769f7d45cb86943e6392b5496bfe6de3c5eed151293795ad"
+      },
+      "counts": {
+        "failed": 19,
+        "passed": 4222,
+        "skipped": 591
+      },
+      "results_sha256": "fcc6ec70e21bfbaeb83f9601db0351e6d72b9e2b9eaeb350bf5c1fd8ba6026d9"
+    },
+    {
+      "id": "rust-dc9185d-memory-multi-thread-4",
+      "implementation": "rust",
+      "implementation_commit": "dc9185dcc708a88c9e8707bcf0820fd3c8fb3c5a",
+      "rfc_commit": "8eec68ec8cd0786e0902bdf9634e6f0072f8128b",
+      "corpus_commit": "8eec68ec8cd0786e0902bdf9634e6f0072f8128b",
+      "rfc_sha256": "e8f1868df5cf87fd0dabab7bdf21a8e4569a6735b364b30f601217a4a116183a",
+      "backend": "memory",
+      "runtime": "multi_thread_4",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/recording-conformance",
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "roomkit",
+        "--test",
+        "conformance",
+        "every_scenario_gives_",
+        "--",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-dc9185d-memory-multi-thread-4.xml",
+        "format": "cargo_junit",
+        "sha256": "2a00ed6993487cb642db38fd9aac8f449c893957b0280f7c321a8457c35b09d8"
+      },
+      "counts": {
+        "failed": 20,
+        "passed": 4221,
+        "skipped": 591
+      },
+      "results_sha256": "7b606a23c44cb2752dc385b3c127fa11433088f7433d4abcdbc7d5c305f47dd3"
     }
   ]
 }
