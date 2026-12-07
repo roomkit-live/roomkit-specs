@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "7ade6c7ec10a123905f60804cd1c790dbe3147214c8d2080a3e94b0e4aacc43e",
-  "corpus_sha256": "618fefc82898d681f3786cc1f377001e16c03d88cdb9dbcf5b5f94351ceb8761",
+  "rfc_sha256": "5bea71004396cccac4e589bef028f88914b089365b3194f1ed676b180c9046c1",
+  "corpus_sha256": "2fb812befa97b40b4372be1138189d8f1936db3452b7fa1842f3a211878eb4b1",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
-  "scenario_count": 4813,
+  "scenario_count": 4821,
   "sections": [
     {
       "section": "0",
@@ -11234,10 +11234,10 @@
       "section": "21.2",
       "title": "MCP Tool Provider",
       "review": "normative",
-      "requirements": 61,
+      "requirements": 70,
       "mapping": {
         "mapped_partial": 2,
-        "unmapped": 59
+        "unmapped": 68
       },
       "decided_gaps": {
         "phase6": 1,
@@ -11263,17 +11263,24 @@
         "mcp-construction/from-url-sse-resource-only-retained-headers",
         "mcp-construction/from-url-sse-timeout-endpoint",
         "mcp-construction/from-url-sse-timeout-listing",
+        "mcp-host/a-client-declares-that-its-host-answers-questions",
         "mcp-host/a-content-the-model-is-not-shown-reads-as-a-note-of-its-kind-and-type",
+        "mcp-host/a-form-a-server-asks-is-answered-by-the-host",
         "mcp-host/a-header-the-transport-writes-or-cannot-send-is-refused-at-construction",
         "mcp-host/a-host-declares-the-client-extensions-it-handles",
         "mcp-host/a-label-that-cannot-name-its-server-in-an-alias-is-refused-at-construction",
         "mcp-host/a-listing-that-pages-on-without-anything-new-stops",
+        "mcp-host/a-page-a-server-asks-to-open-is-the-host-s-to-open",
+        "mcp-host/a-request-a-server-gives-its-state-for-is-made-again-with-it",
         "mcp-host/a-request-on-2026-07-28-carries-the-protocol-s-own-metadata",
+        "mcp-host/a-server-asking-what-the-host-does-not-answer-fails-the-call",
         "mcp-host/a-server-of-2026-07-28-is-reached-by-discovery",
         "mcp-host/a-server-refusing-discovery-over-http-is-reached-by-the-handshake",
+        "mcp-host/a-server-that-asks-without-end-fails-the-call",
         "mcp-host/a-tool-call-on-2026-07-28-mirrors-its-annotated-arguments-into-headers",
         "mcp-host/a-tool-for-its-app-alone-is-not-offered-to-the-model",
         "mcp-host/a-url-the-transports-cannot-reach-as-given-is-refused-at-construction",
+        "mcp-host/an-answer-that-breaks-its-form-is-not-sent",
         "mcp-host/an-extension-the-client-cannot-declare-is-refused-at-construction",
         "mcp-host/disconnected-access",
         "mcp-host/extension-container-validation",
@@ -11294,6 +11301,7 @@
         "mcp-host/resource-validation",
         "mcp-host/server-errors",
         "mcp-host/server-info-icon-nulls",
+        "mcp-host/the-host-s-time-to-answer-is-not-the-server-s",
         "mcp-host/the-instructions-a-server-publishes-are-kept-from-the-negotiated-result",
         "mcp-host/tool-dictionaries-empty-catalogue",
         "mcp-host/tool-dictionaries-json",
@@ -43584,6 +43592,60 @@
     },
     {
       "id": "RK-21.2-032",
+      "section": "21.2",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-21.2-064",
+      "section": "21.2",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-21.2-065",
+      "section": "21.2",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-21.2-066",
+      "section": "21.2",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-21.2-067",
+      "section": "21.2",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-21.2-068",
+      "section": "21.2",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-21.2-069",
+      "section": "21.2",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-21.2-070",
+      "section": "21.2",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-21.2-071",
+      "section": "21.2",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-21.2-072",
       "section": "21.2",
       "mapping": "unmapped",
       "links": []

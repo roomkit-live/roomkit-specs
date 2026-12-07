@@ -23351,6 +23351,7 @@ MCPToolProvider
 ├── protocol: "auto" | "legacy" = "auto"    # How the connection agrees on the MCP revision
 ├── propagate_trace_context: bool = false   # Carry the kit's current span on each request
 ├── client_extensions: map<string, object> | null # Extensions the client declares to the server
+├── question_handler: (MCPQuestion → MCPAnswer) | null # Answers what the server asks before its result
 ├── discover: bool = true                   # List the server's tools when connecting
 ├── label: string | null                    # The host's name for the server: the <server> of an MCP alias
 ├── tools() → list<ToolDefinition>          # Discover available tools
@@ -23730,6 +23731,74 @@ for it again on that connection: its listing is read by its time.
 <!-- /rfc -->
 <!-- rfc: {"id": "RK-21.2-032", "kind": "behavior", "applies": "The local tool policy also applies to tools supplied by MCP.", "level": "must"} -->
 MCP tools are subject to the same `ToolPolicy` as local tools.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-21.2-064", "kind": "behavior", "applies": "Connections of MCP 2026-07-28: making a tool call or a resource read again, with what it carried and the requestState the server gave as it came, until its result; a state alone needs no option and asks the host nothing. On an earlier revision's connection the answer is the result.", "level": "must"} -->
+**Server questions.** On a connection that speaks MCP 2026-07-28, a server may
+answer a tool call or a resource read with a result whose `resultType` is
+`"input_required"`: it gives a state of its own (`requestState`), questions
+(`inputRequests`, each under a key), or both. The provider MUST then make the
+request again, with what it carried at first and the state of that result
+exactly as it came, none where it gave none, until the server gives its
+result. A state alone asks the host nothing: a provider makes that request
+again whatever its options. An earlier revision has no such result: what a
+server answers on its connection is the result, a `resultType` in it
+included. <!-- /rfc --><!-- rfc: {"id": "RK-21.2-065", "kind": "behavior", "applies": "The bound on making one request again: ten times, then the call fails without asking the last question.", "level": "must"} -->A request is made again 10 times at most: a server that
+still asks then fails the call, and its last questions are asked of nobody.
+
+<!-- /rfc -->
+<!-- rfc: {"id": "RK-21.2-066", "kind": "structural", "applies": "The MCPQuestion a question handler is given and the MCPAnswer it returns.", "level": "must"} -->
+A question is a form to fill in or a web page to open. The host answers it with
+the provider's `question_handler`:
+
+```
+MCPQuestion
+├── server: string                          # Who asks: the provider's label, else its URL's host or its command
+├── message: string                         # What the server says it needs
+├── tool: string | null                     # The tool called, as the server names it
+├── resource: string | null                 # Or the URI of the resource read
+├── schema: object | null                   # The form's JSON Schema, as the server wrote it
+└── url: string | null                      # Or the page to open, http or https, normalized
+
+MCPAnswer
+├── action: "accept" | "decline" | "cancel"
+└── content: map<string, value> | null      # The accepted form's values, by field
+```
+
+<!-- /rfc -->
+<!-- rfc: {"id": "RK-21.2-067", "kind": "behavior", "applies": "Connections of MCP 2026-07-28: declaring, on each request, that the client answers forms and pages, only with a question handler.", "level": "must"} -->
+A provider given a `question_handler` declares, in the capabilities each request
+of a 2026-07-28 connection carries, that its client answers both
+(`elicitation`, with `form` and `url`): a server asks only what the client
+declares. Without one, or on a connection of an earlier revision, it declares
+no such capability. <!-- /rfc --><!-- rfc: {"id": "RK-21.2-068", "kind": "behavior", "applies": "Asking the handler each question of a result, in order, and making the request again with every answer under its key; a question without a mode is a form; an answer carries a content only for an accepted form, an empty one when the host gives none.", "level": "must"} -->The handler is asked each question of a result in the
+order the server wrote them, one at a time, and the request made again carries
+every answer under its question's key (`inputResponses`). A question that names
+no `mode` is a form. An accepted form goes with its values, an empty object
+when the host gave none; an accepted page, a refusal and a cancellation go with
+no content. <!-- /rfc --><!-- rfc: {"id": "RK-21.2-069", "kind": "behavior", "applies": "Not sending an accepted answer that breaks its form or gives a content for a page, the call failing with an error naming the rule and its field, never the value, which no log shows either.", "level": "must"} -->An accepted form MUST follow its schema, read as an output schema is,
+and hold no object and no list of anything but texts, whatever its schema
+takes; a page takes no content. An answer that breaks this is not sent: the
+call fails, and the server gets no other request. The error names the rule it
+breaks and, where the rule is on one, the field, never the value, which was
+given to the server, not to whoever reads the error or the log. <!-- /rfc --><!-- rfc: {"id": "RK-21.2-070", "kind": "behavior", "applies": "Failing the call, with nobody asked, for a question without a handler, a request other than a form or a web page, a form whose schema does not read, a question without a message, and a result with neither question nor state or a state that is no text; every question of a result is read before the first is asked.", "level": "must"} -->Every question of a result is read before the first is
+asked, and the call fails, with nobody asked, when the provider has no
+`question_handler`, when one of them is neither a form nor a page (a model's
+sampling and the roots are not answered), when a page's URL is not HTTP(S),
+when a form has no schema or its schema is found invalid as it is read, as an
+output schema is, when a question has no message, or when the result gives
+neither a question nor a state, or a state that is no text. <!-- /rfc --><!-- rfc: {"id": "RK-21.2-071", "kind": "behavior", "applies": "The bound of a call or a read counts the server's time alone: the host's time to answer is left out, the request made after an answer has the whole bound, and the requests made again for a state alone share one.", "level": "must"} -->The bound of a call or a read is
+on the server's time: the time the host takes to answer does not count, and the
+request made after an answer has the whole bound again, while the requests made
+again for a state alone share one. The handler runs within the tool call it is
+asked for, so the bound a channel puts on that call (Section 21.6) covers the
+host's time too, and a call cancelled meanwhile ends the question.
+
+<!-- /rfc -->
+<!-- rfc: {"id": "RK-21.2-072", "kind": "non_testable", "applies": "What a host shows of a server's question, and when it opens a page.", "level": "must"} -->
+The words of a question are its server's. A host that asks a person MUST show
+which server asks and, for a page, its whole URL, MUST NOT open the page before
+the person agrees, and MUST NOT fetch it itself.
 <!-- /rfc -->
 
 <!-- rfc: {"id": "RK-21.2-033", "kind": "behavior", "applies": "Accepting optional server instructions published when connecting.", "level": "must"} -->

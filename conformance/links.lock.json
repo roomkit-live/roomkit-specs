@@ -12551,20 +12551,20 @@
       "mcp/a-tool-listed-twice-is-declared-once": "7b6045fe2924195a498848b0c3305e4c2de44432866d22cf3f3545522e592899"
     },
     "RK-21.2-004": {
-      "mcp-construction/direct-sse-discovery-empty-headers": "0ab31c8046b5f806489d21f934e9946e128a1452081e49ac462ada5de33be0ad",
-      "mcp-construction/from-url-sse-discovery-empty-headers": "0ab31c8046b5f806489d21f934e9946e128a1452081e49ac462ada5de33be0ad",
-      "mcp-construction/from-url-sse-requests-given-no-time-send-nothing": "0ab31c8046b5f806489d21f934e9946e128a1452081e49ac462ada5de33be0ad",
-      "mcp-construction/from-url-sse-requests-given-up-are-cancelled": "0ab31c8046b5f806489d21f934e9946e128a1452081e49ac462ada5de33be0ad",
-      "mcp-host/handshake-copies": "0ab31c8046b5f806489d21f934e9946e128a1452081e49ac462ada5de33be0ad",
-      "mcp-host/listing-metadata": "0ab31c8046b5f806489d21f934e9946e128a1452081e49ac462ada5de33be0ad",
-      "mcp-host/raw-results-json": "0ab31c8046b5f806489d21f934e9946e128a1452081e49ac462ada5de33be0ad",
-      "mcp-host/raw-results-sse": "0ab31c8046b5f806489d21f934e9946e128a1452081e49ac462ada5de33be0ad",
-      "mcp-host/requests-given-no-time-send-nothing": "0ab31c8046b5f806489d21f934e9946e128a1452081e49ac462ada5de33be0ad",
-      "mcp-host/resource-results-json": "0ab31c8046b5f806489d21f934e9946e128a1452081e49ac462ada5de33be0ad",
-      "mcp-host/resource-results-sse": "0ab31c8046b5f806489d21f934e9946e128a1452081e49ac462ada5de33be0ad",
-      "mcp-host/tool-dictionaries-json": "0ab31c8046b5f806489d21f934e9946e128a1452081e49ac462ada5de33be0ad",
-      "mcp-host/tool-dictionaries-sse": "0ab31c8046b5f806489d21f934e9946e128a1452081e49ac462ada5de33be0ad",
-      "mcp-host/tool-dictionaries-without-discovery": "0ab31c8046b5f806489d21f934e9946e128a1452081e49ac462ada5de33be0ad"
+      "mcp-construction/direct-sse-discovery-empty-headers": "16fe0a08325fdc245537fec9b1e81728752abbe7911b2f081b80b86490d23b60",
+      "mcp-construction/from-url-sse-discovery-empty-headers": "16fe0a08325fdc245537fec9b1e81728752abbe7911b2f081b80b86490d23b60",
+      "mcp-construction/from-url-sse-requests-given-no-time-send-nothing": "16fe0a08325fdc245537fec9b1e81728752abbe7911b2f081b80b86490d23b60",
+      "mcp-construction/from-url-sse-requests-given-up-are-cancelled": "16fe0a08325fdc245537fec9b1e81728752abbe7911b2f081b80b86490d23b60",
+      "mcp-host/handshake-copies": "16fe0a08325fdc245537fec9b1e81728752abbe7911b2f081b80b86490d23b60",
+      "mcp-host/listing-metadata": "16fe0a08325fdc245537fec9b1e81728752abbe7911b2f081b80b86490d23b60",
+      "mcp-host/raw-results-json": "16fe0a08325fdc245537fec9b1e81728752abbe7911b2f081b80b86490d23b60",
+      "mcp-host/raw-results-sse": "16fe0a08325fdc245537fec9b1e81728752abbe7911b2f081b80b86490d23b60",
+      "mcp-host/requests-given-no-time-send-nothing": "16fe0a08325fdc245537fec9b1e81728752abbe7911b2f081b80b86490d23b60",
+      "mcp-host/resource-results-json": "16fe0a08325fdc245537fec9b1e81728752abbe7911b2f081b80b86490d23b60",
+      "mcp-host/resource-results-sse": "16fe0a08325fdc245537fec9b1e81728752abbe7911b2f081b80b86490d23b60",
+      "mcp-host/tool-dictionaries-json": "16fe0a08325fdc245537fec9b1e81728752abbe7911b2f081b80b86490d23b60",
+      "mcp-host/tool-dictionaries-sse": "16fe0a08325fdc245537fec9b1e81728752abbe7911b2f081b80b86490d23b60",
+      "mcp-host/tool-dictionaries-without-discovery": "16fe0a08325fdc245537fec9b1e81728752abbe7911b2f081b80b86490d23b60"
     },
     "RK-21.2-005": {
       "mcp/a-command-s-server-starts-on-connect-with-its-arguments-as-a-list-and-stops-on-disconnect": "2e881815e64b2c8ace48bc004e46a51f1287e1b6bbfea148a7740578bf761b8c"
@@ -12897,6 +12897,34 @@
       "mcp/an-output-schema-empty-or-recursive-reference-counts-what-it-compiles": "82a4e6b2c6650102c4acfa86ddd200831ddeae1c62d931659fbaa6cc3ed6a82c",
       "mcp/an-output-schema-nested-gatherings-fail-the-call-past-what-they-apply-again": "82a4e6b2c6650102c4acfa86ddd200831ddeae1c62d931659fbaa6cc3ed6a82c",
       "mcp/an-output-schema-of-a-recursive-closed-model-checks-a-nested-result": "82a4e6b2c6650102c4acfa86ddd200831ddeae1c62d931659fbaa6cc3ed6a82c"
+    },
+    "RK-21.2-064": {
+      "mcp-host/a-form-a-server-asks-is-answered-by-the-host": "ca786ae427fdbb3f68b97ce1b95a64d3309e1c1fbca8dfa3c313e526e81109ea",
+      "mcp-host/a-page-a-server-asks-to-open-is-the-host-s-to-open": "ca786ae427fdbb3f68b97ce1b95a64d3309e1c1fbca8dfa3c313e526e81109ea",
+      "mcp-host/a-request-a-server-gives-its-state-for-is-made-again-with-it": "ca786ae427fdbb3f68b97ce1b95a64d3309e1c1fbca8dfa3c313e526e81109ea"
+    },
+    "RK-21.2-065": {
+      "mcp-host/a-server-that-asks-without-end-fails-the-call": "2c3a2b83243fec7e64dba626792aa841964171e3ce33204bfd2a780c9c2cda0b"
+    },
+    "RK-21.2-066": {
+      "mcp-host/a-form-a-server-asks-is-answered-by-the-host": "0112fd7ad704a90ef215f6585c749420d0cbc8d37bbe7cc3e06ec53ffd1869d3",
+      "mcp-host/a-page-a-server-asks-to-open-is-the-host-s-to-open": "0112fd7ad704a90ef215f6585c749420d0cbc8d37bbe7cc3e06ec53ffd1869d3"
+    },
+    "RK-21.2-067": {
+      "mcp-host/a-client-declares-that-its-host-answers-questions": "a6e7fabd3ead598ee813bff1633aa83f075ecfadbd5d06ac3af386b9b05e6ea6"
+    },
+    "RK-21.2-068": {
+      "mcp-host/a-form-a-server-asks-is-answered-by-the-host": "f06d0385c31fdbef6ea03d5caa460c05967c3e0d081ea61bc3676c50452674fa",
+      "mcp-host/a-page-a-server-asks-to-open-is-the-host-s-to-open": "f06d0385c31fdbef6ea03d5caa460c05967c3e0d081ea61bc3676c50452674fa"
+    },
+    "RK-21.2-069": {
+      "mcp-host/an-answer-that-breaks-its-form-is-not-sent": "300191dc119568126c5a8c5eda6a4b5f8ee58701d1701c7aa8c4f67fc20c50be"
+    },
+    "RK-21.2-070": {
+      "mcp-host/a-server-asking-what-the-host-does-not-answer-fails-the-call": "7ccdcaff794fe21e852bcd0241834f6a8f18153896c33dda1366cfd698bf3050"
+    },
+    "RK-21.2-071": {
+      "mcp-host/the-host-s-time-to-answer-is-not-the-server-s": "be89d76f22c0826c0c9713a4eaf824086a652273fd983cb0ed82f71141cc2502"
     },
     "RK-21.3-004": {
       "steering/a-cancel-aborts-a-generation-its-provider-holds": "d945d22457d5d6f02dfd0ec6ba46c83f2baa8f94e24f0400ed35c9ce5833b173"
