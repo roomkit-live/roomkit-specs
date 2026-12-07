@@ -2196,7 +2196,7 @@ channel's (§12.10.4 Admitting participants), a grant set as
 
 ### Scripted voice sessions
 
-A voice scenario declares `"requires_features": ["voice"]`. A scenario confined to the recording lifecycle and taps on a cascaded session can declare `voice_session_recording` on its own. A scenario confined to the format contract of a cascaded channel can declare `voice_pipeline_format`. The transport feeds
+A voice scenario declares `"requires_features": ["voice"]`. A scenario confined to the recording lifecycle and taps on a cascaded session can declare `voice_session_recording` on its own. A scenario confined to the format contract of a cascaded channel can declare `voice_pipeline_format`. `voice.process_outbound` sends one decoded `frame` (base64 data, optional PCM parameters and timestamp) through a standalone pipeline configured with `transport_outbound_format`. It returns the actual data, rate, channels, sample width and timestamp. A fresh pipeline is used for each call. The transport feeds
 real channel input. The optional inputs on `voice.open` script its providers:
 
 - `vad` supplies one decision per inbound frame. Each is null or has a `type`

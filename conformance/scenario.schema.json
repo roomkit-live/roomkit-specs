@@ -3950,6 +3950,7 @@
             "clock.advance",
             "voice.open",
             "voice.feed",
+            "voice.process_outbound",
             "voice.say",
             "voice.stream",
             "voice.barge_in",
@@ -7093,6 +7094,81 @@
               "repeat": {
                 "type": "integer",
                 "minimum": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "voice.process_outbound"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "frame",
+              "transport_outbound_format"
+            ],
+            "properties": {
+              "frame": {
+                "type": "object",
+                "required": [
+                  "data"
+                ],
+                "properties": {
+                  "data": {
+                    "type": "string"
+                  },
+                  "timestamp_ms": {
+                    "type": "number"
+                  },
+                  "sample_rate": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "channels": {
+                    "enum": [
+                      1,
+                      2
+                    ]
+                  },
+                  "sample_width": {
+                    "enum": [
+                      1,
+                      2,
+                      4
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              },
+              "transport_outbound_format": {
+                "type": "object",
+                "properties": {
+                  "sample_rate": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "channels": {
+                    "enum": [
+                      1,
+                      2
+                    ]
+                  },
+                  "sample_width": {
+                    "enum": [
+                      1,
+                      2,
+                      4
+                    ]
+                  },
+                  "codec": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
               }
             }
           }
