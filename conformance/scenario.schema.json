@@ -12076,6 +12076,22 @@
               "client_extensions": {
                 "description": "Passed to public construction as client_extensions, as given; a refusal there is the call's `invalid_argument`."
               },
+              "answers": {
+                "description": "Gives the provider a question handler, which answers each question the server asks with the next of these, after `after_ms`.",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["action"],
+                  "properties": {
+                    "action": {"enum": ["accept", "decline", "cancel"]},
+                    "content": {"type": "object"},
+                    "after_ms": {"type": "integer", "minimum": 0}
+                  },
+                  "additionalProperties": false,
+                  "if": {"required": ["content"]},
+                  "then": {"properties": {"action": {"const": "accept"}}}
+                }
+              },
               "discover": {
                 "type": "boolean"
               },

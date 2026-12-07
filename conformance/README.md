@@ -3148,21 +3148,36 @@ plus the server message for MCP errors),
 `extensions` of the capabilities the client declared, those of its
 `initialize` request, or, on a 2026-07-28 connection, those each later request
 carries in `_meta` (a fixture error when two differ); `{}` when it declared
-none. Resources, request and information values are the public return values
+none. `client_elicitation` is their `elicitation`, read and checked the same
+way, null when it declared none. Resources, request and information values are the public return values
 themselves: a resource read is the result as the peer sent it, explicit nulls
 and extension fields retained.
-Expected errors are `not_connected`, `mcp_error`, `timeout` and
-`validation_error`. Every other
+Expected errors are `not_connected`, `mcp_error`, `timeout`,
+`validation_error`, and the two of a server's questions below. Every other
 exception is a runner failure. Explicit close and final cleanup occur in the
 same coroutine as connect. Native stdio and concurrent-close witnesses remain
 separate; a successful HTTP session does not certify those boundaries.
+
+`answers`, a list of `{action, content?, after_ms?}`, gives the provider a
+question handler: each question the server asks (a scripted result whose
+`resultType` is `input_required`) takes the next, `accept` with its `content`
+when it has one, `decline` or `cancel`, after `after_ms` milliseconds. An empty
+list is a handler never asked; without the member the provider has none. A
+question past the last answer, and an answer left unused, are fixture errors.
+The call also returns `questions`, what the handler was given, in order
+(`server`, `message`, `tool`, `resource`, `schema`, `url`, null for the members
+a question does not have); give a `label`, since a server without one is named
+by the peer's address. A call that fails because of what the server asks is
+`input_required`, and one that fails because the answer may not be sent
+`answer_refused`.
 
 A peer may instead provide `initializations`, a nonempty list of handshake
 snapshots with optional `server_info`, `extensions` and `instructions`. Each
 new connection takes the next snapshot; exhausting or leaving one unused is
 a fixture error. This lets one provider reconnect to a changed catalogue.
 
-MCP sessions also return `results_json` and `requests_json`: canonical JSON
+MCP sessions also return `results_json`, `requests_json`,
+`client_elicitation_json` and `questions_json`: canonical JSON
 with sorted object keys, UTF-8 characters and no insignificant whitespace.
 These exact expectations prove explicit nulls and absent fields in addition
 to the general partial-object matcher. Each operation result is frozen before
