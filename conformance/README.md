@@ -3109,8 +3109,9 @@ under `_meta["io.modelcontextprotocol/serverInfo"]`; it takes no `initialize`
 (a fixture error) and sends no `Mcp-Session-Id`. Each later request must
 carry, in `_meta`, the revision `2026-07-28`, the client's information and
 its capabilities, and its HTTP request must name its method in `Mcp-Method`,
-the revision in `Mcp-Protocol-Version`, what a `tools/call`, `resources/read`
-or `prompts/get` acts on (its `name` or `uri`) in `Mcp-Name`, and, for a
+the revision in `Mcp-Protocol-Version`, what a `tools/call`, `resources/read`,
+`prompts/get`, `tasks/get`, `tasks/update` or `tasks/cancel` acts on (its
+`name`, `uri` or `taskId`) in `Mcp-Name`, and, for a
 `tools/call`, each argument the listed tool's top-level input properties
 annotate with `x-mcp-header` in `Mcp-Param-<annotation>` (a boolean as
 `true`/`false`, another scalar as its text, base64-wrapped as
@@ -3153,7 +3154,7 @@ way, null when it declared none. Resources, request and information values are t
 themselves: a resource read is the result as the peer sent it, explicit nulls
 and extension fields retained.
 Expected errors are `not_connected`, `mcp_error`, `timeout`,
-`validation_error`, and the two of a server's questions below. Every other
+`validation_error`, and those of a server's questions and tasks below. Every other
 exception is a runner failure. Explicit close and final cleanup occur in the
 same coroutine as connect. Native stdio and concurrent-close witnesses remain
 separate; a successful HTTP session does not certify those boundaries.
@@ -3171,13 +3172,19 @@ by the peer's address. A call that fails because of what the server asks is
 `input_required`, and one that fails because the answer may not be sent
 `answer_refused`.
 
+A scripted `tools/call` result whose `resultType` is `task` is a task the
+provider follows: its `tasks/get`, `tasks/update` and `tasks/cancel` are
+scripted as any request. A call whose task the server cancelled is
+`task_cancelled`, and one given a task in a shape the protocol does not have
+`task_invalid`; a task that failed is the `mcp_error` the server ended it with.
+
 A peer may instead provide `initializations`, a nonempty list of handshake
 snapshots with optional `server_info`, `extensions` and `instructions`. Each
 new connection takes the next snapshot; exhausting or leaving one unused is
 a fixture error. This lets one provider reconnect to a changed catalogue.
 
 MCP sessions also return `results_json`, `requests_json`,
-`client_elicitation_json` and `questions_json`: canonical JSON
+`client_extensions_json`, `client_elicitation_json` and `questions_json`: canonical JSON
 with sorted object keys, UTF-8 characters and no insignificant whitespace.
 These exact expectations prove explicit nulls and absent fields in addition
 to the general partial-object matcher. Each operation result is frozen before
