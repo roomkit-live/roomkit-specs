@@ -11456,6 +11456,9 @@ STTProvider (interface)
 │       # Whether transcribe/transcribe_stream honour a per-call language
 ├── supports_diarization: bool (default false)
 │       # Whether final results say who spoke (Section 12.2.3)
+├── supports_segmented_diarization: bool (default false)
+├── open_diarization_session() → recognizer with transcribe(passage, language)
+│       # A fresh label space for local VAD; required only when the capability is true.
 ├── supports_speech_end: bool (default false)
 │       # In continuous mode, stable segments form one turn at is_speech_end.
 │       # Include words on the boundary; an empty duplicate boundary creates no turn.
@@ -12159,15 +12162,15 @@ STT's label is aligned to the words it transcribed; this section defines what
 a provider reports and how a channel carries it to the room.
 
 **Status.** Implemented: the provider contract, the refusals, a Voice
-Channel carrying labels in continuous mode, and the opt-in naming from the
+Channel carrying labels in continuous mode or across local VAD passages, and the opt-in naming from the
 pipeline stage. A Voice Channel that does not
 implement *Stream lifetime*, *Into the room* and *Speaker change* MUST refuse a
 diarizing STT at construction, in every mode, with an error that says so.
 <!-- /rfc -->
 
-<!-- rfc: {"id": "RK-12.2.3-012", "kind": "behavior", "applies": "§12.2.3 Labels, the voice feature, what any STT provider must do: a speaker label is assigned by the provider, opaque, and stable within one STT stream and only there. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+<!-- rfc: {"id": "RK-12.2.3-012", "kind": "behavior", "applies": "§12.2.3 Labels, the voice feature, what any STT provider must do: a speaker label is assigned by the provider, opaque, and stable only within one STT stream or one binding-scoped recognizer. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 **Labels.** A speaker label is assigned by the provider, is opaque, and is
-stable within one STT stream and only there: two streams may give one voice
+stable within one STT stream (including one binding-scoped recognizer described below): two independent recognizers may give one voice
 different labels, and one label to different voices.<!-- /rfc --> <!-- rfc: {"id": "RK-12.2.3-013", "kind": "behavior", "applies": "§12.2.3 Labels, the voice feature, what any STT provider must do: labels reported as strings, and a speaker the provider could not attribute reported as null, whatever its vendor spells it, the framework knowing no vendor's spelling. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A provider MUST report
 labels as strings (a vendor's integer `0` becomes `"0"`) and MUST report a
 speaker it could not attribute as null, whatever its vendor spells it: the
@@ -12195,13 +12198,23 @@ return no segments.<!-- /rfc --> <!-- rfc: {"id": "RK-12.2.3-018", "kind": "beha
 Voice Channel does not apply a revision to a result it has already routed.
 <!-- /rfc -->
 
-<!-- rfc: {"id": "RK-12.2.3-019", "kind": "behavior", "applies": "§12.2.3 Channels that cannot carry labels, the voice feature: a channel that opens one stream per utterance (a Voice Channel in VAD mode) or per flush (batch mode) refuses a diarizing STT at construction. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
-**Channels that cannot carry labels.** Labels compare only within one stream,
-so a channel that opens one stream per utterance (Voice Channel in VAD mode)
-or per flush (batch mode) MUST refuse a diarizing STT at construction.<!-- /rfc --> <!-- rfc: {"id": "RK-12.2.3-020", "kind": "behavior", "applies": "§12.2.3 Channels that cannot carry labels, the conference feature: a Conference Channel refuses a diarizing STT at construction, attributing speech by participant track (several people sharing one track, out of scope, folded in). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->So MUST
+<!-- rfc: {"id": "RK-12.2.3-019", "kind": "behavior", "applies": "§12.2.3 Channels that cannot carry labels, the voice feature: batch mode refuses a diarizing STT; local VAD refuses it unless it explicitly supports binding-scoped recognition. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+**Channels that cannot carry labels.** A Voice Channel in batch mode MUST refuse
+a diarizing STT at construction. In local VAD mode it MUST refuse one unless
+the recognizer explicitly supports segmented diarization.<!-- /rfc --> <!-- rfc: {"id": "RK-12.2.3-020", "kind": "behavior", "applies": "§12.2.3 Channels that cannot carry labels, the conference feature: a Conference Channel refuses a diarizing STT at construction, attributing speech by participant track (several people sharing one track, out of scope, folded in). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->So MUST
 a Conference Channel (Section 12.10): it attributes speech by participant
 track and transcribes each utterance on its own. Several people sharing one
 track (a room microphone) is out of scope in this revision.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.2.3-053", "kind": "behavior", "applies": "§12.2.3 Binding-scoped recognition, the voice feature: a diarizing STT explicitly supports processing consecutive VAD passages under one isolated speaker label space.", "level": "must"} -->
+**Binding-scoped recognition.** When a diarizing provider opts in with
+`supports_segmented_diarization` (default false), the Voice Channel in local
+VAD mode MUST call `open_diarization_session()` once per binding, submit complete passages to it
+in capture order, and release it with the binding. Speaker labels stay in
+epoch zero across these passages. A new binding starts with fresh recognition
+state, including when a session identifier is reused. The segments of a
+passage follow *Into the room*, including segments whose speech overlaps.
 <!-- /rfc -->
 
 <!-- rfc: {"id": "RK-12.2.3-021", "kind": "behavior", "applies": "§12.2.3 Stream lifetime, the voice feature: in continuous mode, a Voice Channel with a diarizing STT keeps one stream open across turns and opens a new one only when the provider ends it, on an error, or on a language change. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
