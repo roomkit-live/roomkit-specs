@@ -12750,7 +12750,8 @@
       "server-instructions/a-label-that-is-not-an-identifier-fails-the-channel-s-construction": "847e9ed82719312463f2f2eeec1bd1abbb5e685645fd4e7b45eaadd4b05ee4a3"
     },
     "RK-21.2-038": {
-      "server-instructions/they-follow-the-turn-s-prompt-and-come-before-the-skills": "5f563724e7046b8581690e122e0e6d5592d3d8a0309e1f861277c06e16a9b0c5"
+      "server-instructions/they-follow-the-turn-s-prompt-and-come-before-the-skills": "5f563724e7046b8581690e122e0e6d5592d3d8a0309e1f861277c06e16a9b0c5",
+      "voice/a-text-agent-keeps-mcp-guidance-separate-from-voice-transcripts": "5f563724e7046b8581690e122e0e6d5592d3d8a0309e1f861277c06e16a9b0c5"
     },
     "RK-21.2-039": {
       "server-instructions/they-stay-in-every-prompt-through-tool-search-eviction-and-compaction": "a21bc49816e740ac25da8077700aa7fb38203a53cbeea98d9e7e52e287568ee3"
@@ -15484,7 +15485,8 @@
       "skills/a-standalone-activation-as-a-room-s-first-turn-rides-its-next": "f5362c56cdf5077c32335422876a682d7adaab3ec8b8751afb0607cbe11f44ec",
       "skills/a-standalone-activation-in-a-room-already-read-rides-its-next": "f5362c56cdf5077c32335422876a682d7adaab3ec8b8751afb0607cbe11f44ec",
       "skills/a-standalone-activation-of-an-active-skill-delivers-its-body": "f5362c56cdf5077c32335422876a682d7adaab3ec8b8751afb0607cbe11f44ec",
-      "skills/a-standalone-turn-reads-the-room-s-stored-rows-first": "f5362c56cdf5077c32335422876a682d7adaab3ec8b8751afb0607cbe11f44ec"
+      "skills/a-standalone-turn-reads-the-room-s-stored-rows-first": "f5362c56cdf5077c32335422876a682d7adaab3ec8b8751afb0607cbe11f44ec",
+      "skills/activation-identifies-only-the-mutable-capability-section": "f5362c56cdf5077c32335422876a682d7adaab3ec8b8751afb0607cbe11f44ec"
     },
     "RK-24.4-003": {
       "executors/a-skill-activated-on-one-executor-rides-the-next-turn-on-another": "10aa88c675217ae2a17d108c696bb7bd773aaa99c4f3291640f223229d068ccf",
@@ -15501,6 +15503,7 @@
       "skills/a-stored-activation-past-the-bound-reads-as-activated": "10aa88c675217ae2a17d108c696bb7bd773aaa99c4f3291640f223229d068ccf",
       "skills/a-stored-activation-reads-the-turn-s-registry": "10aa88c675217ae2a17d108c696bb7bd773aaa99c4f3291640f223229d068ccf",
       "skills/a-stored-activation-under-a-held-id-reads-the-call-that-ran": "10aa88c675217ae2a17d108c696bb7bd773aaa99c4f3291640f223229d068ccf",
+      "skills/activation-identifies-only-the-mutable-capability-section": "10aa88c675217ae2a17d108c696bb7bd773aaa99c4f3291640f223229d068ccf",
       "tools/a-compaction-keeps-a-skill-s-instructions-and-a-page-read-back-whole": "10aa88c675217ae2a17d108c696bb7bd773aaa99c4f3291640f223229d068ccf"
     },
     "RK-24.4-004": {
@@ -15515,7 +15518,8 @@
       "skills/a-stored-activation-a-hook-rewrote-reads-what-ran": "f5ca2092f0d4c47685bcc332d5ef1e4d20d5be410a45f247d68a2d1b6862331f",
       "skills/a-stored-activation-past-the-bound-reads-as-activated": "f5ca2092f0d4c47685bcc332d5ef1e4d20d5be410a45f247d68a2d1b6862331f",
       "skills/a-stored-activation-reads-the-turn-s-registry": "f5ca2092f0d4c47685bcc332d5ef1e4d20d5be410a45f247d68a2d1b6862331f",
-      "skills/a-stored-activation-under-a-held-id-reads-the-call-that-ran": "f5ca2092f0d4c47685bcc332d5ef1e4d20d5be410a45f247d68a2d1b6862331f"
+      "skills/a-stored-activation-under-a-held-id-reads-the-call-that-ran": "f5ca2092f0d4c47685bcc332d5ef1e4d20d5be410a45f247d68a2d1b6862331f",
+      "skills/activation-identifies-only-the-mutable-capability-section": "f5ca2092f0d4c47685bcc332d5ef1e4d20d5be410a45f247d68a2d1b6862331f"
     },
     "RK-24.4-005": {
       "executors/a-skill-activated-on-one-executor-rides-the-next-turn-on-another": "762c3f97e32b633b04b7b183874edd4c0cae1ea1831212d8e97986ade6140bf4",
@@ -15529,7 +15533,8 @@
       "skills/a-stored-activation-a-hook-rewrote-reads-what-ran": "762c3f97e32b633b04b7b183874edd4c0cae1ea1831212d8e97986ade6140bf4",
       "skills/a-stored-activation-past-the-bound-reads-as-activated": "762c3f97e32b633b04b7b183874edd4c0cae1ea1831212d8e97986ade6140bf4",
       "skills/a-stored-activation-reads-the-turn-s-registry": "762c3f97e32b633b04b7b183874edd4c0cae1ea1831212d8e97986ade6140bf4",
-      "skills/a-stored-activation-under-a-held-id-reads-the-call-that-ran": "762c3f97e32b633b04b7b183874edd4c0cae1ea1831212d8e97986ade6140bf4"
+      "skills/a-stored-activation-under-a-held-id-reads-the-call-that-ran": "762c3f97e32b633b04b7b183874edd4c0cae1ea1831212d8e97986ade6140bf4",
+      "skills/activation-identifies-only-the-mutable-capability-section": "762c3f97e32b633b04b7b183874edd4c0cae1ea1831212d8e97986ade6140bf4"
     },
     "RK-24.4-006": {
       "executors/a-skill-activated-on-one-executor-rides-the-next-turn-on-another": "ad644a77e92a9efc3942155a9929083b16b20ad4d5f98ce87687e6a6e9205736",
@@ -19128,7 +19133,9 @@
       "tools/a-mark-s-words-the-agent-wrote-between-its-calls-are-replaced-once-a-later-turn-replays-them": "d490f03afad1f5e2f30cb117f0eadc7455cc53ff8b4807b02d56cf59447be159"
     },
     "RK-6.4-300": {
-      "skills/a-host-that-lists-its-skills-itself-reads-a-turn-s-active-ones": "f1b892d16dc426a8561f1cb096b7e47bda502b37cb691110a0c1996979d4fdeb"
+      "skills/a-host-that-lists-its-skills-itself-reads-a-turn-s-active-ones": "338b4bfa1b90d22139fa79a61eefe71259658bed67de6d57ed8926c02fba066a",
+      "skills/activation-identifies-only-the-mutable-capability-section": "338b4bfa1b90d22139fa79a61eefe71259658bed67de6d57ed8926c02fba066a",
+      "voice/a-text-agent-keeps-mcp-guidance-separate-from-voice-transcripts": "338b4bfa1b90d22139fa79a61eefe71259658bed67de6d57ed8926c02fba066a"
     },
     "RK-6.4-301": {
       "instructions/a-standalone-turn-carries-none-of-the-room-s-memories": "7aeaeb15136ebe5c38c6b805a1ae48c5d17f5de18fadfcbfa5cff7b10b2379c0"
