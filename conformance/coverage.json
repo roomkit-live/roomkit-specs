@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "5bea71004396cccac4e589bef028f88914b089365b3194f1ed676b180c9046c1",
-  "corpus_sha256": "2fb812befa97b40b4372be1138189d8f1936db3452b7fa1842f3a211878eb4b1",
+  "rfc_sha256": "1f742669daeb780f49a60f295520dd52871ca1aebe60e6ba77249044949fbd0e",
+  "corpus_sha256": "c10756229c92009075d7d9e80ddfe4fe31b31d16553e7aca1fea0602caa79da1",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
-  "scenario_count": 4821,
+  "scenario_count": 4826,
   "sections": [
     {
       "section": "0",
@@ -11234,10 +11234,10 @@
       "section": "21.2",
       "title": "MCP Tool Provider",
       "review": "normative",
-      "requirements": 70,
+      "requirements": 77,
       "mapping": {
         "mapped_partial": 2,
-        "unmapped": 68
+        "unmapped": 75
       },
       "decided_gaps": {
         "phase6": 1,
@@ -11277,6 +11277,10 @@
         "mcp-host/a-server-of-2026-07-28-is-reached-by-discovery",
         "mcp-host/a-server-refusing-discovery-over-http-is-reached-by-the-handshake",
         "mcp-host/a-server-that-asks-without-end-fails-the-call",
+        "mcp-host/a-task-a-server-gives-for-a-call-is-followed-to-its-result",
+        "mcp-host/a-task-nobody-waits-for-any-more-is-cancelled",
+        "mcp-host/a-task-that-asks-without-end-fails-the-call",
+        "mcp-host/a-task-that-ends-without-a-result-fails-the-call",
         "mcp-host/a-tool-call-on-2026-07-28-mirrors-its-annotated-arguments-into-headers",
         "mcp-host/a-tool-for-its-app-alone-is-not-offered-to-the-model",
         "mcp-host/a-url-the-transports-cannot-reach-as-given-is-refused-at-construction",
@@ -11308,6 +11312,7 @@
         "mcp-host/tool-dictionaries-sse",
         "mcp-host/tool-dictionaries-without-discovery",
         "mcp-host/undeclared-extensions",
+        "mcp-host/what-a-task-asks-is-answered-by-the-host",
         "mcp-host/without-discovery",
         "mcp/a-bare-name-never-runs-on-a-server-the-policy-keeps-out",
         "mcp/a-bare-name-no-server-admits-is-served-by-nothing",
@@ -43646,6 +43651,48 @@
     },
     {
       "id": "RK-21.2-072",
+      "section": "21.2",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-21.2-073",
+      "section": "21.2",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-21.2-074",
+      "section": "21.2",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-21.2-075",
+      "section": "21.2",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-21.2-076",
+      "section": "21.2",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-21.2-077",
+      "section": "21.2",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-21.2-078",
+      "section": "21.2",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-21.2-079",
       "section": "21.2",
       "mapping": "unmapped",
       "links": []

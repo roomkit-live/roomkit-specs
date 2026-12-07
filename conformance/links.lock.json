@@ -12852,8 +12852,8 @@
       "mcp-host/a-tool-for-its-app-alone-is-not-offered-to-the-model": "2a7b42e957be5b891c3ba52548c766b9a4afb53afc66019421f5c70d408abd5b"
     },
     "RK-21.2-059": {
-      "mcp-host/a-host-declares-the-client-extensions-it-handles": "388d3fe5b72c266162d1062562f49bc097d81d03271f6629bc48eaea2c9abc3f",
-      "mcp-host/an-extension-the-client-cannot-declare-is-refused-at-construction": "388d3fe5b72c266162d1062562f49bc097d81d03271f6629bc48eaea2c9abc3f"
+      "mcp-host/a-host-declares-the-client-extensions-it-handles": "ba450f896d43b6c210d890c96c66c3a889682998ca2985f464fa3e803167afd4",
+      "mcp-host/an-extension-the-client-cannot-declare-is-refused-at-construction": "ba450f896d43b6c210d890c96c66c3a889682998ca2985f464fa3e803167afd4"
     },
     "RK-21.2-060": {
       "mcp/a-listing-a-server-gives-no-time-is-listed-again-at-each-turn": "927cac6f30cbd2a44bdbc40ba0770900a4a8aae7991c8769c82ac5ed49f466bc",
@@ -12925,6 +12925,30 @@
     },
     "RK-21.2-071": {
       "mcp-host/the-host-s-time-to-answer-is-not-the-server-s": "be89d76f22c0826c0c9713a4eaf824086a652273fd983cb0ed82f71141cc2502"
+    },
+    "RK-21.2-073": {
+      "mcp-host/a-host-declares-the-client-extensions-it-handles": "c1c935bfd1184993c539e6dadda72f0e96c548ea1a7190e7fe24b176355dee5d",
+      "mcp-host/a-task-a-server-gives-for-a-call-is-followed-to-its-result": "c1c935bfd1184993c539e6dadda72f0e96c548ea1a7190e7fe24b176355dee5d"
+    },
+    "RK-21.2-074": {
+      "mcp-host/a-task-a-server-gives-for-a-call-is-followed-to-its-result": "41a60a96475c85e7a7a759c0b97aac8ccb69a1a23021f6be0d2f9dcbacecd65a",
+      "mcp-host/a-task-nobody-waits-for-any-more-is-cancelled": "41a60a96475c85e7a7a759c0b97aac8ccb69a1a23021f6be0d2f9dcbacecd65a"
+    },
+    "RK-21.2-075": {
+      "mcp-host/a-task-that-ends-without-a-result-fails-the-call": "37099bcc9591d8f413462646d3d2504e994470594e2b038b1d96a4f364ee8acd"
+    },
+    "RK-21.2-076": {
+      "mcp-host/a-task-that-asks-without-end-fails-the-call": "e51199ecee470e7354f45406d1a13d954035fc9a3934d3ffbd42ba890a0fd5b3",
+      "mcp-host/what-a-task-asks-is-answered-by-the-host": "e51199ecee470e7354f45406d1a13d954035fc9a3934d3ffbd42ba890a0fd5b3"
+    },
+    "RK-21.2-077": {
+      "mcp-host/a-task-nobody-waits-for-any-more-is-cancelled": "1216a2d35c9ccdd73bafb30e926c416a36c5c6af5554851dbb6e82c46b37a8e0"
+    },
+    "RK-21.2-078": {
+      "mcp-host/a-task-nobody-waits-for-any-more-is-cancelled": "fd507c8ad4fe756f87e992e6d999a0ca4b4368c692683810854e4db379d8810a",
+      "mcp-host/a-task-that-asks-without-end-fails-the-call": "fd507c8ad4fe756f87e992e6d999a0ca4b4368c692683810854e4db379d8810a",
+      "mcp-host/a-task-that-ends-without-a-result-fails-the-call": "fd507c8ad4fe756f87e992e6d999a0ca4b4368c692683810854e4db379d8810a",
+      "mcp-host/what-a-task-asks-is-answered-by-the-host": "fd507c8ad4fe756f87e992e6d999a0ca4b4368c692683810854e4db379d8810a"
     },
     "RK-21.3-004": {
       "steering/a-cancel-aborts-a-generation-its-provider-holds": "d945d22457d5d6f02dfd0ec6ba46c83f2baa8f94e24f0400ed35c9ce5833b173"

@@ -23418,16 +23418,17 @@ header, or exceeds the bounds of the reference implementation (32 headers,
 <!-- /rfc -->
 <!-- rfc: {"id": "RK-21.2-059", "kind": "behavior", "applies": "Declaring the host's client extensions, as given, in the capabilities the client gives the server, and refusing at construction an extension that cannot be declared.", "level": "must"} -->
 A provider given `client_extensions` declares each, by identifier and with its
-settings, in the capabilities its client gives the server: the handshake's
-and, on a 2026-07-28 connection, those every request carries; without it the
-client declares none. A host that renders MCP Apps declares
+settings, in the capabilities its client gives the server: the handshake's and,
+on a 2026-07-28 connection, those every request carries; without it the client
+declares none of the host's. A host that renders MCP Apps declares
 `io.modelcontextprotocol/ui` with the `mimeTypes` it renders, which a server
 reads before it offers a tool with a view. The provider sends the declaration
-and does nothing else for it. A provider MUST be refused at construction when
-an identifier is not one or more labels joined by `.` (each a letter, then
-letters, digits or `-`, ending with a letter or digit), a `/` and a name
-(letters, digits, `.`, `_` or `-`, starting and ending with a letter or
-digit), the grammar of SEP-2133, or when its settings are not a JSON object.
+and does nothing else for it, the Tasks extension aside (**Tasks**, below). A
+provider MUST be refused at construction when an identifier is not one or more
+labels joined by `.` (each a letter, then letters, digits or `-`, ending with a
+letter or digit), a `/` and a name (letters, digits, `.`, `_` or `-`, starting
+and ending with a letter or digit), the grammar of SEP-2133, or when its
+settings are not a JSON object.
 
 <!-- /rfc -->
 <!-- rfc: {"id": "RK-21.2-012", "kind": "behavior", "applies": "Validating a host-assigned server label and keeping the provider's identity independent of handshake metadata.", "level": "must"} -->
@@ -23799,6 +23800,60 @@ host's time too, and a call cancelled meanwhile ends the question.
 The words of a question are its server's. A host that asks a person MUST show
 which server asks and, for a page, its whole URL, MUST NOT open the page before
 the person agrees, and MUST NOT fetch it itself.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-21.2-073", "kind": "behavior", "applies": "Connections of MCP 2026-07-28: declaring the Tasks extension on each request, whatever the provider's options, the host's own settings for it kept; not on an earlier revision's connection unless the host declares it.", "level": "must"} -->
+**Tasks.** On a connection that speaks MCP 2026-07-28, a provider declares the
+Tasks extension (`io.modelcontextprotocol/tasks`) beside its host's
+`client_extensions`, whatever its options, with the settings its host gives it
+or else none. On an earlier revision's connection it declares the host's
+extensions alone. <!-- /rfc --><!-- rfc: {"id": "RK-21.2-074", "kind": "behavior", "applies": "Connections of MCP 2026-07-28: following the task a server gives for a tool call to the call's result, the tool called once; when the server is asked, by the status given and the latest interval. On an earlier revision's connection the answer is the result.", "level": "must"} -->A server may then answer a tool call with a task in the place
+of its result: a result whose `resultType` is `"task"`, with a `taskId`. The
+provider MUST NOT call the tool again for it: it asks the server where the task
+stands (`tasks/get`) until the task is over. It asks at once when the task is
+given with any status but `working`; otherwise, and between two `tasks/get`, it
+waits the interval the server gave last (`pollIntervalMs`), one second until it
+gives one, and never less than 50 milliseconds. The result a `completed` task
+holds is the call's, read as a server's own answer is, its `isError` and its
+tool's output schema included. An earlier revision has no such answer: a
+`resultType` in it is one more member of the result.
+
+<!-- /rfc -->
+<!-- rfc: {"id": "RK-21.2-075", "kind": "behavior", "applies": "A task that ends with no result: the call fails with the error of a failed task, or of a request about it; it fails too for a task the server cancelled, and for one in a shape the protocol does not have.", "level": "must"} -->
+The call fails with the server's error when the task is `failed`, as when the
+server answers a call with that error, or when the server answers a request
+about the task (`tasks/get`, `tasks/update`) with one. It fails too when the
+server `cancelled` the task, and when the task has no `taskId`, a status that
+is none of the extension's, no tool's result once `completed`, or no error once
+`failed`. <!-- /rfc --><!-- rfc: {"id": "RK-21.2-076", "kind": "behavior", "applies": "What a task asks (input_required): the question handler answers as for a call, the answers go by tasks/update under their keys, a question answered already is not asked again, ten rounds at most.", "level": "must"} -->A task that is `input_required` holds questions (`inputRequests`),
+which are read and answered as those of a call are, and fail the call as they
+do. The provider sends the answers to the server with `tasks/update`, each
+under its question's key (`inputResponses`), and goes on following the task. A
+question whose key was answered already is not asked again: the server repeats
+it until it has read the answer. The handler is given the questions of 10 such
+requests at most for one task: the call fails at the next, and its questions
+are asked of nobody.
+
+<!-- /rfc -->
+<!-- rfc: {"id": "RK-21.2-077", "kind": "behavior", "applies": "The bound of a call covers the task the server gives for it: the requests about it and the waits between them, not the host's time to answer, the whole bound given again after an answer.", "level": "must"} -->
+The bound of a call covers the task given for it, the requests about it and the
+waits between them, as it covers the requests made again for a state: the
+host's time to answer does not count, and the server has the whole bound again
+after it. <!-- /rfc --><!-- rfc: {"id": "RK-21.2-078", "kind": "behavior", "applies": "Telling the server to cancel a task whose call ends before it: the bound over, the caller cancelled, a failure on the way, the provider disconnecting; once, without holding the call; not for a task that is over.", "level": "must"} -->A call that ends before its task is over, because its bound is over,
+its caller is cancelled, a question is not answered, a request about the task
+fails or the provider disconnects, MUST have the server told once, with
+`tasks/cancel`. The call does not wait for the server to acknowledge it, and a
+provider that disconnects waits for it 2 seconds at most. A task that is over
+is not cancelled.
+
+<!-- /rfc -->
+<!-- rfc: {"id": "RK-21.2-079", "kind": "behavior", "applies": "A model's call of an MCP tool is bounded by its channel alone; the provider's own default is for the calls a host makes.", "level": "must"} -->
+A model's call of an MCP tool, answered with a task or not, has the bound its
+channel puts on it (Section 21.6), shorter or longer, and the provider MUST NOT
+add one of its own: a default bound of the provider's is for the calls its host
+makes. Nor does its transport bound how long a server takes to answer, the
+deprecated HTTP+SSE one aside, which ends a connection on which the server has
+sent nothing for 300 seconds.
 <!-- /rfc -->
 
 <!-- rfc: {"id": "RK-21.2-033", "kind": "behavior", "applies": "Accepting optional server instructions published when connecting.", "level": "must"} -->
