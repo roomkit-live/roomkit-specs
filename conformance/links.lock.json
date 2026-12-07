@@ -12660,6 +12660,7 @@
       "mcp/an-output-schema-dynamic-reference-naming-a-document-compiles-what-it-names": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362",
       "mcp/an-output-schema-empty-or-recursive-reference-counts-what-it-compiles": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362",
       "mcp/an-output-schema-is-read-in-the-dialect-its-schema-names": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362",
+      "mcp/an-output-schema-nested-gatherings-fail-the-call-past-what-they-apply-again": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362",
       "mcp/an-output-schema-recursive-reference-lands-on-the-outermost-anchored-resource": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362",
       "mcp/an-output-schema-recursive-reference-reaches-its-resource-s-root-too": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362",
       "mcp/an-output-schema-ref-to-a-dynamic-anchor-resolves-where-it-is-written": "c575d3309de6083be376540ae9eb6e2ba5a2c56409f9c1a884bc135134039362",
@@ -12877,9 +12878,10 @@
       "mcp/an-output-schema-whose-references-engines-would-resolve-apart-fails-the-call": "7fdf09bc632986abc08ef0b94d5e8ee24d151a98a5edb78f2d8f0bfe44ebbc0c"
     },
     "RK-21.2-063": {
-      "mcp/an-output-schema-check-past-its-cost-fails-the-call": "3bda309812fc79c2aa025d2eb7d71b7f79a1cd1239233d7eaeede59edf1d3b81",
-      "mcp/an-output-schema-dynamic-reference-naming-a-document-compiles-what-it-names": "3bda309812fc79c2aa025d2eb7d71b7f79a1cd1239233d7eaeede59edf1d3b81",
-      "mcp/an-output-schema-empty-or-recursive-reference-counts-what-it-compiles": "3bda309812fc79c2aa025d2eb7d71b7f79a1cd1239233d7eaeede59edf1d3b81"
+      "mcp/an-output-schema-check-past-its-cost-fails-the-call": "7bf19327c103b85329573231bc94a427ca1fbf6486df32361a6bb2e88062c61b",
+      "mcp/an-output-schema-dynamic-reference-naming-a-document-compiles-what-it-names": "7bf19327c103b85329573231bc94a427ca1fbf6486df32361a6bb2e88062c61b",
+      "mcp/an-output-schema-empty-or-recursive-reference-counts-what-it-compiles": "7bf19327c103b85329573231bc94a427ca1fbf6486df32361a6bb2e88062c61b",
+      "mcp/an-output-schema-nested-gatherings-fail-the-call-past-what-they-apply-again": "7bf19327c103b85329573231bc94a427ca1fbf6486df32361a6bb2e88062c61b"
     },
     "RK-21.3-004": {
       "steering/a-cancel-aborts-a-generation-its-provider-holds": "d945d22457d5d6f02dfd0ec6ba46c83f2baa8f94e24f0400ed35c9ce5833b173"

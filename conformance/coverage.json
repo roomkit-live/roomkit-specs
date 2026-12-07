@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "b722f0ff60686d86a72538f95be85bf09465ccbd2d34a2d46c14f7cd88b22ec1",
-  "corpus_sha256": "d23a064bd87480f54e5863d08ca39ea341dafaa4f6e6639ea2873cf5073c12b3",
+  "rfc_sha256": "91dfb594e6d6d8958866f2f3b5abceff74cd4441970bf9e8048836e23e0e680a",
+  "corpus_sha256": "2b7ca53e7d192027708b6565bb0d0cb618e7195b9c8a51b960b5ffded668487d",
   "python_commit": "b7320503d21bedc98087be866586e60b02aa5ebc",
-  "scenario_count": 4805,
+  "scenario_count": 4806,
   "sections": [
     {
       "section": "0",
@@ -4138,6 +4138,7 @@
         "mcp/an-output-schema-dynamic-reference-naming-a-document-compiles-what-it-names",
         "mcp/an-output-schema-empty-or-recursive-reference-counts-what-it-compiles",
         "mcp/an-output-schema-is-read-in-the-dialect-its-schema-names",
+        "mcp/an-output-schema-nested-gatherings-fail-the-call-past-what-they-apply-again",
         "mcp/an-output-schema-recursive-reference-lands-on-the-outermost-anchored-resource",
         "mcp/an-output-schema-recursive-reference-reaches-its-resource-s-root-too",
         "mcp/an-output-schema-ref-to-a-dynamic-anchor-resolves-where-it-is-written",
@@ -11324,6 +11325,7 @@
         "mcp/an-output-schema-dynamic-reference-naming-a-document-compiles-what-it-names",
         "mcp/an-output-schema-empty-or-recursive-reference-counts-what-it-compiles",
         "mcp/an-output-schema-is-read-in-the-dialect-its-schema-names",
+        "mcp/an-output-schema-nested-gatherings-fail-the-call-past-what-they-apply-again",
         "mcp/an-output-schema-recursive-reference-lands-on-the-outermost-anchored-resource",
         "mcp/an-output-schema-recursive-reference-reaches-its-resource-s-root-too",
         "mcp/an-output-schema-ref-to-a-dynamic-anchor-resolves-where-it-is-written",

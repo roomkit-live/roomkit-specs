@@ -23542,7 +23542,7 @@ keyword of the same subschema already fails, or as `unevaluatedProperties` and
 more than one reason, which one the host names is the implementation's, and
 so are the words naming how a schema breaks its dialect's meta-schema.
 <!-- /rfc -->
-<!-- rfc: {"id": "RK-21.2-063", "kind": "behavior", "applies": "An output schema's cost: as it is read, what its unevaluatedProperties and unevaluatedItems reach in place, path by path, plus what compiling it again costs where a reference's target compiles once per dynamic scope and per name (an empty reference naming its resource's root as # does; a $recursiveRef written neither # nor empty, or a $dynamicRef written neither empty nor starting with #, also compiling what it names as a $ref written there with the same value would, a gathering counting it once, as the reference written), each compile weighing what its subschema holds and its locations, bounded by 10 000 plus 10 per subschema of it read, a gathering that reaches a cycle in place invalid; as a result is checked, the host's engine's own budget.", "level": "must"} -->
+<!-- rfc: {"id": "RK-21.2-063", "kind": "behavior", "applies": "An output schema's cost: as it is read, what its unevaluatedProperties and unevaluatedItems reach in place, path by path, plus what compiling it again costs where a reference's target compiles once per dynamic scope and per name (an empty reference naming its resource's root as # does; a $recursiveRef written neither # nor empty, or a $dynamicRef written neither empty nor starting with #, also compiling what it names as a $ref written there with the same value would, a gathering counting it once, as the reference written), each compile weighing what its subschema holds and its locations, bounded by 10 000 plus 10 per subschema of it read, a gathering that reaches a cycle in place invalid; and what each gathering applies again at one value, before it looks into a subschema of allOf, anyOf, oneOf or if that gathers in its turn, bounded by 1 000 plus as much; as a result is checked, the host's engine's own budget.", "level": "must"} -->
 Checking a result against an output schema has a cost, bounded twice: as the
 schema is read, the same way in every implementation; as a result is checked,
 by the host's engine.
@@ -23616,7 +23616,34 @@ reference's own resource declares.
 
 A schema whose count passes 10 000 plus 10 per subschema of it read, or one of
 whose gathering subschemas reaches a cycle in place, is invalid, whatever the
-result. As a result is checked, the host's engine counts its own work and
+result.
+
+So is a schema one of whose gathering subschemas applies too many others
+again. Before it looks into a subschema of `allOf`, `anyOf`, `oneOf` or
+`if`, a gathering applies it to the value again, whole, with the gatherings
+written in it. Gatherings nested through one therefore multiply the cost of a
+check at each level; one that neither gathers nor reaches in place one that
+does is left out. Each subschema has two counts, taken after those of the
+subschemas it directly reaches in place, its own targets and not theirs:
+
+- what applying it applies: one for itself, the same count of each of those
+  targets and, where it gathers (once, whichever of the two keywords it
+  writes: a value is an object or an array), the subschemas its gathering
+  reaches, path by path, itself included, and the next count;
+- what a gathering looking into it applies again: the first count of each
+  subschema of its `allOf`, `anyOf`, `oneOf` and `if` that gathers, or
+  reaches in place one that does, and this count of each of those targets.
+
+A boolean, or a document other than the schema, applies one and nothing
+again; a dynamic reference reaches its target and every subschema declaring
+its anchor, and takes, for each count, the costliest of them. The second count of a subschema that
+gathers, each held to the bound on its own, MUST NOT pass 1 000 plus 10 per
+subschema of the schema read, or the schema is invalid, whatever the result.
+Levels each writing `unevaluatedProperties: false` beside an `allOf` of one
+reference to the next pass when there are six above an object of two
+properties, and are refused when there are seven.
+
+As a result is checked, the host's engine counts its own work and
 stops past a budget linear in the values the result holds: the result fails,
 the schema invalid for it. That budget, its unit, and how one pattern's search
 counts in it, are left to the engine, so implementations agree on a check far
