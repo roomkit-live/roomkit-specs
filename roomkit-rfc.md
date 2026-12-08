@@ -12776,6 +12776,15 @@ coefficients, VAD speech buffers, AGC gain history, diarization accumulators)
 from a previous stream with the same id.
 <!-- /rfc -->
 
+<!-- rfc: {"id": "RK-12.3.1-031", "kind": "behavior", "applies": "Explicit reset of a standalone audio pipeline with live streams or between uses.", "level": "must"} -->
+An application MAY reuse its standalone audio pipeline by calling `reset()`.
+The pipeline MUST release each live stream's frame-stage state and reset each
+configured resampler for all streams, once per instance even when the two
+directions share it. With no live streams, there is no per-stream state to
+release. Subsequent capture MUST start with fresh state on the same providers
+and continue to notify the pipeline's registered listeners.
+<!-- /rfc -->
+
 <!-- rfc: {"id": "RK-12.3.1-025", "kind": "behavior", "applies": "§12.3.1 Session lifecycle contract, the voice feature: a stage's close() releases every stream's state. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 `close()` remains global and MUST release every stream's state.
 <!-- /rfc -->
@@ -13358,6 +13367,14 @@ give its stop observers the original session and the recorder's final result.
 If the recording ends during its start announcement, finalization may proceed
 immediately. The stop callbacks MUST follow completion of the start announcement,
 including for a recording that captured no samples.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.3.7-028", "kind": "behavior", "applies": "Explicit reset of a standalone voice pipeline with an open recording.", "level": "must"} -->
+An explicit pipeline reset MUST finalize each open recording once and notify
+its stop observers with the original session and the recorder's result. When
+the start announcement is still pending, the ordering and capture conditions
+of RK-12.3.7-027 apply. A subsequent reset, session end or close MUST NOT
+report the same recording again.
 <!-- /rfc -->
 
 #### 12.3.8 VAD Provider
