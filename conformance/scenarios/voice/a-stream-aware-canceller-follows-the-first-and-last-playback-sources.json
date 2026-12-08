@@ -52,19 +52,23 @@
           "observed": [
             {
               "stream": "A",
-              "active": true
+              "active": true,
+              "action": 1
             },
             {
               "stream": "B",
-              "active": true
+              "active": true,
+              "action": 4
             },
             {
               "stream": "A",
-              "active": false
+              "active": false,
+              "action": 6
             },
             {
               "stream": "B",
-              "active": false
+              "active": false,
+              "action": 7
             }
           ]
         }

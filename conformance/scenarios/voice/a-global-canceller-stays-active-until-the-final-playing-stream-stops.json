@@ -52,11 +52,13 @@
           "observed": [
             {
               "stream": null,
-              "active": true
+              "active": true,
+              "action": 1
             },
             {
               "stream": null,
-              "active": false
+              "active": false,
+              "action": 7
             }
           ]
         }
