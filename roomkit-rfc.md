@@ -12641,11 +12641,13 @@ sessions continues.
 <!-- rfc: {"id": "RK-12.3.1-030", "kind": "behavior", "applies": "Standalone session capture with a voice activity detector and speech listeners.", "level": "must"} -->
 The pipeline MUST deliver each detector event to `on_vad_event` with the
 session that supplied the frame. It MUST deliver processed audio frames to
-`on_speech_frame` while that session is speaking, including the onset frame
-and excluding the end frame. For a speech-end event that carries audio,
-`on_speech_end` MUST receive the supplied bytes, even when empty. An end
-event without audio triggers only the event listener among the speech
-listeners. Within a frame, event listeners precede speech-frame or speech-end
+`on_speech_frame` while that session is speaking. For inline capture, the
+pipeline checks the speech state after event and speech-end listeners return,
+including any boundary they submitted reentrantly. During sequential capture
+this includes the onset frame and excludes the end frame. For a speech-end
+event carrying audio, `on_speech_end` MUST receive the supplied bytes, even
+when empty. An end event without attached audio MUST NOT notify
+`on_speech_end`. Within a frame, event listeners precede speech-frame or speech-end
 listeners, which precede processed-frame listeners. A stream-keyed call
 without a session returns its observation without invoking session listeners.
 <!-- /rfc -->
