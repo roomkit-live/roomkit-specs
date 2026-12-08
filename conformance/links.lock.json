@@ -5747,6 +5747,9 @@
     "RK-12.3.1-027": {
       "voice/a-session-observes-each-processed-frame-and-a-lane-receives-its-own": "162a973a95f756f9c4363ab9cf573bf37f102d93ae1e0c7e9191437689fe0c94"
     },
+    "RK-12.3.1-028": {
+      "voice/a-worker-delivers-processed-frames-on-the-session-runtime-in-stream-order": "5315474e3ed9cf01aabc5d831449d402f2ccf4a748fb12ace549067c39da54f9"
+    },
     "RK-12.3.10-003": {
       "voice/a-reply-walks-the-outbound-stages-in-their-order": "3a2f7f06af71a0b9332f05c9e3b57997a64d794e5027e6d0db8a392abf564afb"
     },

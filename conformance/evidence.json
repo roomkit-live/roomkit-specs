@@ -27095,6 +27095,25 @@
       ],
       "tests": [],
       "missing": []
+    },
+    {
+      "id": "voice-worker-capture-runtime",
+      "requirement": "RK-12.3.1-028",
+      "clause_sha256": "5315474e3ed9cf01aabc5d831449d402f2ccf4a748fb12ace549067c39da54f9",
+      "scope": "Processed frames submitted by a capture worker with a session runtime.",
+      "coverage": "complete",
+      "review": "Three frames arrive in order on the home runtime, away from the capture thread. The first observer permits the submitting worker to finish while it waits.",
+      "assertions": [
+        {
+          "scenario": "voice/a-worker-delivers-processed-frames-on-the-session-runtime-in-stream-order",
+          "pointer": "/steps/0/expect/result/callbacks",
+          "sha256": "125922e2544ee1623b6ca050decae8aeb443307c5b91be49394475fba2aa079e",
+          "scenario_sha256": "5b1a2e78e9aeb7c02bd86ef9db90b7d8e9a829af9e3406fa39a4127e53c5be27",
+          "proves": "The worker returns while the first callback waits and all three frames arrive on the home runtime in stream order."
+        }
+      ],
+      "tests": [],
+      "missing": []
     }
   ],
   "executions": [
