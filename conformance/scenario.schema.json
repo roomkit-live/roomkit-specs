@@ -7117,6 +7117,9 @@
               "inputs"
             ],
             "properties": {
+              "worker": {
+                "type": "boolean"
+              },
               "inputs": {
                 "type": "array",
                 "items": {
