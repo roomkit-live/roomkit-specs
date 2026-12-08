@@ -27114,6 +27114,67 @@
       ],
       "tests": [],
       "missing": []
+    },
+    {
+      "id": "voice-echo-activity-across-sources",
+      "requirement": "RK-12.3.4-020",
+      "clause_sha256": "5a97ff49617d2c70af499c9cfbe7d0b8eb1f5876ca2a9a7c0a1c588a8fd34ab8",
+      "scope": "Implicit and explicit source selection, release, native bypass and first reference across two streams.",
+      "coverage": "complete",
+      "review": "Implicit and explicit source selection, release, native bypass and first reference across two streams.",
+      "assertions": [
+        {
+          "scenario": "voice/a-stream-aware-canceller-follows-the-first-and-last-playback-sources",
+          "pointer": "/steps/0/expect/result/observed",
+          "sha256": "324185c27eb5a913636a0e255e2c3f859986ad2a0f247d725a363bb5927867a0",
+          "scenario_sha256": "867fe01ae027f909da1414d935dffbca9474f7e4e44e54ee4490fe2f11dc1a1a",
+          "proves": "Two independent streams receive their first and last activity transitions, including a departing stream with a bridge source."
+        },
+        {
+          "scenario": "voice/a-global-canceller-stays-active-until-the-final-playing-stream-stops",
+          "pointer": "/steps/0/expect/result/observed",
+          "sha256": "f97fe6b7ba40994bb951d6ef6faf604a24bb9ad170f9cc85aaa69438e218a9e7",
+          "scenario_sha256": "9ea56a281becdc0f217967dd11e733b603a455f9bd264a38b8a66fc0650dfe6a",
+          "proves": "The shared canceller switches on only at the first source, and stays active through duplicate starts and release until the remaining stream stops."
+        },
+        {
+          "scenario": "voice/a-native-canceller-owns-the-playback-activity",
+          "pointer": "/steps/0/expect/result/observed",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "scenario_sha256": "5320806032bbea863bdd5d7118a18eeab11c70cfd11e67a2d7678afa75d0272e",
+          "proves": "A native transport produces no pipeline canceller transitions."
+        },
+        {
+          "scenario": "voice/implicit-streams-reset-the-canceller-before-the-first-reference-or-capture",
+          "pointer": "/steps/0/expect/result/observed",
+          "sha256": "c07d5b4fa304f922d94c644546989aeba398bffed7b4451dc951c11d85ed9d9a",
+          "scenario_sha256": "d3e22599857628e1e91f4b2d2121236f4fd71d7ac24aa0527b5155b9d36624eb",
+          "proves": "A fresh reference or capture on a key follows its reset. A released and reused key is reset again before capture."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "voice-implicit-echo-admission",
+      "requirement": "RK-12.3.1-024",
+      "clause_sha256": "771dee5e0695adb85c07fe6eb3c568afb97c5c55194b98d5bf82d2370b8f480c",
+      "scope": "Initialization and reuse of the echo filter through reference and capture on independent keys.",
+      "coverage": "partial",
+      "review": "Initialization and reuse of the echo filter through reference and capture on independent keys.",
+      "assertions": [
+        {
+          "scenario": "voice/implicit-streams-reset-the-canceller-before-the-first-reference-or-capture",
+          "pointer": "/steps/0/expect/result/observed",
+          "sha256": "c07d5b4fa304f922d94c644546989aeba398bffed7b4451dc951c11d85ed9d9a",
+          "scenario_sha256": "d3e22599857628e1e91f4b2d2121236f4fd71d7ac24aa0527b5155b9d36624eb",
+          "proves": "A fresh reference or capture on a key follows its reset. A released and reused key is reset again before capture."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "This scenario instruments the echo stage only."
+      ]
     }
   ],
   "executions": [

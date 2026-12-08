@@ -5739,7 +5739,8 @@
     },
     "RK-12.3.1-024": {
       "voice/a-reused-session-key-starts-its-stages-afresh": "771dee5e0695adb85c07fe6eb3c568afb97c5c55194b98d5bf82d2370b8f480c",
-      "voice/a-session-s-frame-stages-are-reset-at-its-start-and-at-its-end": "771dee5e0695adb85c07fe6eb3c568afb97c5c55194b98d5bf82d2370b8f480c"
+      "voice/a-session-s-frame-stages-are-reset-at-its-start-and-at-its-end": "771dee5e0695adb85c07fe6eb3c568afb97c5c55194b98d5bf82d2370b8f480c",
+      "voice/implicit-streams-reset-the-canceller-before-the-first-reference-or-capture": "771dee5e0695adb85c07fe6eb3c568afb97c5c55194b98d5bf82d2370b8f480c"
     },
     "RK-12.3.1-026": {
       "voice/a-session-s-frame-stages-are-reset-at-its-start-and-at-its-end": "64b7b4e5bbd043d5855194f59fb9b9609e4e282f519f3c063b875bb70587bba9"
@@ -6021,8 +6022,13 @@
     "RK-12.3.3-011": {
       "voice/a-channel-keeps-the-last-pcm16-frame-without-an-output-converter": "dab9cf7e8b7725327f122104c62e9b4ea8710802d155ccee1a2f2f1ab5dc4acb"
     },
+    "RK-12.3.4-001": {
+      "voice/a-global-canceller-stays-active-until-the-final-playing-stream-stops": "fa9d5297bee8eb9a6509ff9128a20ed9711466b151612f094993eb1064d38d89",
+      "voice/a-stream-aware-canceller-follows-the-first-and-last-playback-sources": "fa9d5297bee8eb9a6509ff9128a20ed9711466b151612f094993eb1064d38d89"
+    },
     "RK-12.3.4-006": {
-      "voice/an-aec-hears-a-stream-s-capture-and-reference-under-one-key": "33b0406df5292c7f97efde3537263b8f96a2660f4119b5a925174d25b611d2c4"
+      "voice/an-aec-hears-a-stream-s-capture-and-reference-under-one-key": "33b0406df5292c7f97efde3537263b8f96a2660f4119b5a925174d25b611d2c4",
+      "voice/implicit-streams-reset-the-canceller-before-the-first-reference-or-capture": "33b0406df5292c7f97efde3537263b8f96a2660f4119b5a925174d25b611d2c4"
     },
     "RK-12.3.4-007": {
       "voice/an-aec-hears-a-stream-s-capture-and-reference-under-one-key": "d79f6f2010b37c3f2d4617cdcfe66c1ae470812c25fe58a3a96ca1a400fea000"
@@ -6046,10 +6052,17 @@
       "voice/the-canceller-s-reference-arrives-in-its-capture-s-format": "58d676ea7c016dba2fa3d6dd5c5c0a5878762e6590e0ebb50f612e9163b7451b"
     },
     "RK-12.3.4-017": {
+      "voice/a-native-canceller-owns-the-playback-activity": "b2f52426343e4a68871248944dadc8a120211ff434454b870c3be7e6652397c6",
       "voice/a-transport-s-own-canceller-and-gain-replace-the-pipeline-s": "b2f52426343e4a68871248944dadc8a120211ff434454b870c3be7e6652397c6"
     },
     "RK-12.3.4-018": {
       "voice/an-inbound-frame-walks-the-stages-in-their-order": "b355669c5e3b790243592a6a61469c2457ebe3d67c47b150577d7ff8a1dfda16"
+    },
+    "RK-12.3.4-020": {
+      "voice/a-global-canceller-stays-active-until-the-final-playing-stream-stops": "5a97ff49617d2c70af499c9cfbe7d0b8eb1f5876ca2a9a7c0a1c588a8fd34ab8",
+      "voice/a-native-canceller-owns-the-playback-activity": "5a97ff49617d2c70af499c9cfbe7d0b8eb1f5876ca2a9a7c0a1c588a8fd34ab8",
+      "voice/a-stream-aware-canceller-follows-the-first-and-last-playback-sources": "5a97ff49617d2c70af499c9cfbe7d0b8eb1f5876ca2a9a7c0a1c588a8fd34ab8",
+      "voice/implicit-streams-reset-the-canceller-before-the-first-reference-or-capture": "5a97ff49617d2c70af499c9cfbe7d0b8eb1f5876ca2a9a7c0a1c588a8fd34ab8"
     },
     "RK-12.3.5-005": {
       "voice/an-inbound-frame-walks-the-stages-in-their-order": "78477c98189d64bcc15a9aa0711ada10e859ca5bcd1b3bf0ec8675999575cd06"
