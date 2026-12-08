@@ -13456,6 +13456,20 @@ still reaches the frame, where a channel naming speakers from the stage counts
 it (Section 12.2.3, *From the pipeline stage*).
 <!-- /rfc -->
 
+<!-- rfc: {"id": "RK-12.3.9-010", "kind": "behavior", "applies": "§12.3.9 standalone session capture with diarization: the per-stream speaker-change listener and its delivery between speech and processed-frame listeners. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+A standalone pipeline session MUST notify its speaker-change listeners the
+first time the stage names a speaker and whenever the provider label changes
+on that stream. A repeated label, a blank or absent label, or a buffered frame
+with no result leaves the last named speaker in place. The comparison uses the
+provider's label independently of confidence and `is_new_speaker`.
+The listener receives the owning session and the complete diarization result
+after any speech-frame notification and before the processed-frame notification.
+A worker delivers these notifications in order on the session's home runtime
+when one is available. Stream-keyed input updates the same attribution history
+and returns the frame with its stage metadata without firing session callbacks.
+A reopened session starts with an empty speaker history.
+<!-- /rfc -->
+
 <!-- rfc: {"id": "RK-12.3.9-008", "kind": "behavior", "applies": "§12.3.9 Speaker-to-Participant mapping, the voice feature: a DiarizationResult's speaker_id is the provider's label, which the implementation reports as such, never a Participant.id. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 **Speaker-to-Participant mapping:** `DiarizationResult.speaker_id` is a
 provider-assigned label (e.g., "speaker_0", "speaker_1"), not a RoomKit
