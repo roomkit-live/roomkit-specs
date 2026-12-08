@@ -5744,6 +5744,9 @@
     "RK-12.3.1-026": {
       "voice/a-session-s-frame-stages-are-reset-at-its-start-and-at-its-end": "64b7b4e5bbd043d5855194f59fb9b9609e4e282f519f3c063b875bb70587bba9"
     },
+    "RK-12.3.1-027": {
+      "voice/a-session-observes-each-processed-frame-and-a-lane-receives-its-own": "162a973a95f756f9c4363ab9cf573bf37f102d93ae1e0c7e9191437689fe0c94"
+    },
     "RK-12.3.10-003": {
       "voice/a-reply-walks-the-outbound-stages-in-their-order": "3a2f7f06af71a0b9332f05c9e3b57997a64d794e5027e6d0db8a392abf564afb"
     },

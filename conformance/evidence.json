@@ -27010,8 +27010,8 @@
       "requirement": "RK-12.3.6-007",
       "clause_sha256": "90601bc24dc892de523a350c4937eff1fca4e90e236ee0fa9a6428518b9b38b1",
       "scope": "In-band tones observed in a bound session, with the original digit for IVR and a masked display form in downstream metadata and the hook.",
-      "coverage": "partial",
-      "review": "In-band tones observed in a bound session, with the original digit for IVR and a masked display form in downstream metadata and the hook.",
+      "coverage": "complete",
+      "review": "The masked hook and frame carry the display digit. The unmasked hook asserts both fields, and the reference test checks the unmasked frame.",
       "assertions": [
         {
           "scenario": "voice/a-redacted-tone-keeps-the-digit-in-the-hook-and-masks-the-frame",
@@ -27030,9 +27030,9 @@
         {
           "scenario": "voice/a-detected-tone-reaches-the-dtmf-hook",
           "pointer": "/expect/hooks/observer/0/voice",
-          "sha256": "39076ae77ecd87b28304065516dc5738e88076e8dbf0ad20064baf6377db581b",
-          "scenario_sha256": "3d62e51f4136b5b642fd6cab8dc00eaa281db18514f3a3a0452cc2f5ddc5a64d",
-          "proves": "An async hook receives the detected digit and duration for the bound participant without a masking policy."
+          "sha256": "c99f661abf9753c098b1d19d38c0cef2936a1d21afca58388a9bcf1eb5b3fec5",
+          "scenario_sha256": "837a1e64fbf0ddb46033dc84871fc0a568f7083e82609599d7e1f56bb4e57b40",
+          "proves": "Without a masking policy, the original and display digits in the hook are identical."
         }
       ],
       "tests": [
@@ -27042,9 +27042,7 @@
           "proves": "Without a masking policy, the frame retains the digit and marks it unredacted."
         }
       ],
-      "missing": [
-        "The unconfigured hook scenario checks the original digit and duration. It does not separately assert its display field."
-      ]
+      "missing": []
     },
     {
       "id": "voice-dtmf-async-hook",
@@ -27057,8 +27055,8 @@
         {
           "scenario": "voice/a-detected-tone-reaches-the-dtmf-hook",
           "pointer": "/expect/hooks/observer/0/voice",
-          "sha256": "39076ae77ecd87b28304065516dc5738e88076e8dbf0ad20064baf6377db581b",
-          "scenario_sha256": "3d62e51f4136b5b642fd6cab8dc00eaa281db18514f3a3a0452cc2f5ddc5a64d",
+          "sha256": "c99f661abf9753c098b1d19d38c0cef2936a1d21afca58388a9bcf1eb5b3fec5",
+          "scenario_sha256": "837a1e64fbf0ddb46033dc84871fc0a568f7083e82609599d7e1f56bb4e57b40",
           "proves": "An async hook receives the detected digit and duration for the bound participant without a masking policy."
         },
         {
@@ -27067,6 +27065,32 @@
           "sha256": "19273b61688b6bfa0c99cb4177c9f147630c0337fc15f35c3e23626e0d0abb52",
           "scenario_sha256": "6530a454c6f007106cc8c0a8ac4efb3dc30dbf333bd1b84864f78121cd556eb9",
           "proves": "The bound participant produces an ON_DTMF observation with the original digit, a masked display digit, the duration, and confidence."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "voice-standalone-processed-frame",
+      "requirement": "RK-12.3.1-027",
+      "clause_sha256": "162a973a95f756f9c4363ab9cf573bf37f102d93ae1e0c7e9191437689fe0c94",
+      "scope": "Processed capture on a standalone pipeline, with session listeners and a stream-keyed lane.",
+      "coverage": "complete",
+      "review": "The same session receives multiple frames after denoising. Lane frames are returned without notifying those listeners, and unmodified silence reaches a session listener.",
+      "assertions": [
+        {
+          "scenario": "voice/a-session-observes-each-processed-frame-and-a-lane-receives-its-own",
+          "pointer": "/steps/0/expect/result",
+          "sha256": "76f7a6db5c248686d3483b538d79c7b42d3c72a64506df3c07556fd27ee8f1c9",
+          "scenario_sha256": "f64e233a275124ad51f93bb6e19f069276ace9097d3ff43da8e1a3b47cc0cf49",
+          "proves": "The denoised output is observed for two sessions, repeatedly for one session, and returned independently for a lane."
+        },
+        {
+          "scenario": "voice/a-session-observes-each-processed-frame-and-a-lane-receives-its-own",
+          "pointer": "/steps/1/expect/result/callbacks",
+          "sha256": "283a81c534abb9967f91eb06ceebac380606c1537a96d4dc8bd6c2825386f44b",
+          "scenario_sha256": "f64e233a275124ad51f93bb6e19f069276ace9097d3ff43da8e1a3b47cc0cf49",
+          "proves": "A completely silent output reaches the listener."
         }
       ],
       "tests": [],
