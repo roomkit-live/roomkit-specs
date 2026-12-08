@@ -3952,6 +3952,7 @@
             "clock.advance",
             "voice.open",
             "voice.feed",
+            "voice.process_inbound",
             "voice.process_outbound",
             "voice.say",
             "voice.stream",
@@ -7098,6 +7099,70 @@
               "repeat": {
                 "type": "integer",
                 "minimum": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "voice.process_inbound"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "inputs"
+            ],
+            "properties": {
+              "inputs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "oneOf": [
+                    {
+                      "required": [
+                        "session"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "stream"
+                      ]
+                    }
+                  ],
+                  "properties": {
+                    "session": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "stream": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "data": {
+                      "type": "string"
+                    },
+                    "timestamp_ms": {
+                      "type": "number"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              },
+              "denoiser": {
+                "type": "object",
+                "properties": {
+                  "output": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
               }
             }
           }
