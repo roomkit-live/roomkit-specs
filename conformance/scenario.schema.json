@@ -7175,6 +7175,15 @@
             "required": [
               "inputs"
             ],
+            "dependentSchemas": {
+              "reopen_on_first_callback": {
+                "properties": {
+                  "worker": {
+                    "const": false
+                  }
+                }
+              }
+            },
             "properties": {
               "reopen_on_first_callback": {
                 "type": "string",
