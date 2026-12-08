@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "python_commit": "c27978993dca15c5e3753fbe67e6aa14f7801600",
+  "python_commit": "052a74970e21f3395652fb8b15ba217144b63a04",
   "retired": [
     "RK-1.4-001",
     "RK-10.1-002",
@@ -36158,6 +36158,124 @@
         "skipped": 583
       },
       "results_sha256": "3d8b751d30db7b16526be5fc259e089100ffe92912dc2dd1fd47c53880f32489"
+    },
+    {
+      "id": "python-voice-speech-listeners-052a749-memory",
+      "implementation": "python",
+      "implementation_commit": "052a74970e21f3395652fb8b15ba217144b63a04",
+      "rfc_commit": "66adc85f139738168b76e85d67bf1b3e9903e22c",
+      "corpus_commit": "ae9b0488b1216218e88676afabf71fff3e293e71",
+      "rfc_sha256": "8c6485d43fcab07956946cc0f699a023a8c6918f1118aea08c6049788d57ad7b",
+      "backend": "memory",
+      "runtime": "asyncio",
+      "command": [
+        "uv",
+        "run",
+        "pytest",
+        "-q",
+        "tests/conformance",
+        "-k",
+        "observes-vad-and-its-speech-frames or delivers-the-speech-listeners",
+        "--junitxml=rk-vad-python.xml"
+      ],
+      "artifact": {
+        "path": "conformance/executions/python-voice-speech-listeners-052a749.xml",
+        "format": "pytest_junit",
+        "sha256": "25ab5d5076c87d8e198a1888a77b07167b9092062504cecab0ef0fecda7c1671"
+      },
+      "counts": {
+        "passed": 2
+      },
+      "results_sha256": "673edd781d853c6e034060337df797ac50985121fa4fdde0bcece761d20f011b"
+    },
+    {
+      "id": "python-voice-speech-listeners-052a749-sqlite",
+      "implementation": "python",
+      "implementation_commit": "052a74970e21f3395652fb8b15ba217144b63a04",
+      "rfc_commit": "66adc85f139738168b76e85d67bf1b3e9903e22c",
+      "corpus_commit": "ae9b0488b1216218e88676afabf71fff3e293e71",
+      "rfc_sha256": "8c6485d43fcab07956946cc0f699a023a8c6918f1118aea08c6049788d57ad7b",
+      "backend": "sqlite",
+      "runtime": "asyncio",
+      "command": [
+        "uv",
+        "run",
+        "pytest",
+        "-q",
+        "tests/conformance",
+        "-k",
+        "observes-vad-and-its-speech-frames or delivers-the-speech-listeners",
+        "--junitxml=rk-vad-python.xml"
+      ],
+      "artifact": {
+        "path": "conformance/executions/python-voice-speech-listeners-052a749.xml",
+        "format": "pytest_junit",
+        "sha256": "25ab5d5076c87d8e198a1888a77b07167b9092062504cecab0ef0fecda7c1671"
+      },
+      "counts": {
+        "passed": 2
+      },
+      "results_sha256": "673edd781d853c6e034060337df797ac50985121fa4fdde0bcece761d20f011b"
+    },
+    {
+      "id": "rust-d61fd47-memory-current-thread",
+      "implementation": "rust",
+      "implementation_commit": "d61fd47daac2166c69c6792efe3d2676798a1bee",
+      "rfc_commit": "66adc85f139738168b76e85d67bf1b3e9903e22c",
+      "corpus_commit": "ae9b0488b1216218e88676afabf71fff3e293e71",
+      "rfc_sha256": "8c6485d43fcab07956946cc0f699a023a8c6918f1118aea08c6049788d57ad7b",
+      "backend": "memory",
+      "runtime": "current_thread",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/vad-receipts",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-d61fd47-memory-current-thread.xml",
+        "format": "cargo_junit",
+        "sha256": "5ff70d65d3c44e5ce8abca81bde1e77c21086d369e8788c7211bfaf49ab42e9f"
+      },
+      "counts": {
+        "failed": 19,
+        "passed": 4247,
+        "skipped": 583
+      },
+      "results_sha256": "6e1c2eeba77d0153642d2cbc88ccba3207fb81219aac5ab48bc48817865832a2"
+    },
+    {
+      "id": "rust-d61fd47-memory-multi-thread-4",
+      "implementation": "rust",
+      "implementation_commit": "d61fd47daac2166c69c6792efe3d2676798a1bee",
+      "rfc_commit": "66adc85f139738168b76e85d67bf1b3e9903e22c",
+      "corpus_commit": "ae9b0488b1216218e88676afabf71fff3e293e71",
+      "rfc_sha256": "8c6485d43fcab07956946cc0f699a023a8c6918f1118aea08c6049788d57ad7b",
+      "backend": "memory",
+      "runtime": "multi_thread_4",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/vad-receipts",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-d61fd47-memory-multi-thread-4.xml",
+        "format": "cargo_junit",
+        "sha256": "f0c65c9d30883720e17672f000ede29c527dfa89d9b4d126936ba4b7542977a6"
+      },
+      "counts": {
+        "failed": 20,
+        "passed": 4246,
+        "skipped": 583
+      },
+      "results_sha256": "a40928f112f78dc74087f59374955dc95434aed0064ba04b76855bd32d246740"
     }
   ]
 }
