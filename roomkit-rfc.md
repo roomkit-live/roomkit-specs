@@ -12614,6 +12614,14 @@ accumulators are all per stream. Sharing them makes one speaker's silence close
 another speaker's utterance.
 <!-- /rfc -->
 
+<!-- rfc: {"id": "RK-12.3.1-027", "kind": "behavior", "applies": "Standalone voice pipeline capture with a session or a stream key.", "level": "must"} -->
+When a standalone pipeline processes a session frame, it MUST notify its registered
+processed-frame listeners with the session and the output of the last inbound stage.
+This applies to every successfully processed frame, including silence. For a lane
+identified only by a stream key, the pipeline MUST return the processed frame to
+the caller and MUST NOT notify session listeners.
+<!-- /rfc -->
+
 <!-- rfc: {"id": "RK-12.3.1-018", "kind": "structural", "applies": "§12.3.1 Stream identity contract, the voice feature: a frame stage's stream parameter is required, with no default value, the resampler's reset excepted (RK-12.3.1-020). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 `stream` MUST be a required parameter with **no default value**. A default
 would let an implementation accept the argument, ignore it, satisfy the
