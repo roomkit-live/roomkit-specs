@@ -13349,6 +13349,17 @@ it captured zero samples. Framework shutdown retains its bounded wait and
 cancellation rules (§12.10.4).
 <!-- /rfc -->
 
+<!-- rfc: {"id": "RK-12.3.7-027", "kind": "behavior", "applies": "§12.3.7 Recording lifecycle observers on a standalone audio pipeline with a configured session recorder.", "level": "must"} -->
+A standalone audio pipeline MUST give its recording-start observers the
+session and the recorder's handle. It MUST withhold inbound and outbound
+audio from that recorder until the start callbacks complete successfully.
+On session end or pipeline close, it MUST finalize the recording once and
+give its stop observers the original session and the recorder's final result.
+If the recording ends during its start announcement, finalization may proceed
+immediately. The stop callbacks MUST follow completion of the start announcement,
+including for a recording that captured no samples.
+<!-- /rfc -->
+
 #### 12.3.8 VAD Provider
 
 <!-- rfc: {"id": "RK-12.3.8-001", "kind": "behavior", "applies": "§12.3.8 VAD Provider, the voice feature: the VAD's events are the source of the ON_SPEECH_START, ON_SPEECH_END, ON_VAD_SILENCE and ON_VAD_AUDIO_LEVEL hooks. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
