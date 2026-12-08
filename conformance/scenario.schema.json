@@ -3953,6 +3953,7 @@
             "clock.advance",
             "voice.open",
             "voice.feed",
+            "voice.aec_lifecycle",
             "voice.process_inbound",
             "voice.process_outbound",
             "voice.say",
@@ -7100,6 +7101,64 @@
               "repeat": {
                 "type": "integer",
                 "minimum": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "voice.aec_lifecycle"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "provider",
+              "actions"
+            ],
+            "properties": {
+              "provider": {
+                "enum": [
+                  "global",
+                  "per_stream",
+                  "native"
+                ]
+              },
+              "actions": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "stream",
+                    "event"
+                  ],
+                  "properties": {
+                    "stream": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "event": {
+                      "enum": [
+                        "start",
+                        "stop",
+                        "release",
+                        "reference",
+                        "input"
+                      ]
+                    },
+                    "source": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "include_frames": {
+                "type": "boolean"
               }
             }
           }
