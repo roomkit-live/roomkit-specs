@@ -217,7 +217,8 @@
               "stream": "lane",
               "frame": {
                 "data": "CwA="
-              }
+              },
+              "vad_event": null
             },
             {
               "stream": "lane",
@@ -226,6 +227,11 @@
                 "metadata": {
                   "vad_is_speech": true
                 }
+              },
+              "vad_event": {
+                "type": "speech_start",
+                "confidence": 0.9,
+                "audio_bytes": "AAE="
               }
             }
           ]

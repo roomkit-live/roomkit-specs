@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "python_commit": "17053729f7b6873705e9be642fa877408aa6706c",
+  "python_commit": "c27978993dca15c5e3753fbe67e6aa14f7801600",
   "retired": [
     "RK-1.4-001",
     "RK-10.1-002",
@@ -27211,7 +27211,7 @@
     {
       "id": "voice-standalone-speech-listeners",
       "requirement": "RK-12.3.1-030",
-      "clause_sha256": "09a1eaab29d816780a928e499fef7742f30ba5d7f993c2a7d2150b1ee45a6b9e",
+      "clause_sha256": "95921d6f26adca2a0191d9cc720a96bc062b83249a1f23db89c7ae53d9cffa7e",
       "scope": "Standalone session speech notifications and lane-only capture with the same detector.",
       "coverage": "complete",
       "review": "The callback trace distinguishes onset, unmarked interior frames, level and silence events, and speech ends with populated, empty or absent audio. A separate run records each callback on a worker submission.",
@@ -27220,15 +27220,15 @@
           "scenario": "voice/a-session-observes-vad-and-its-speech-frames-in-capture-order",
           "pointer": "/steps/0/expect/result/speech",
           "sha256": "31f4997d2071d5416ba9a1ee1582339495c6c423d0b8f3436c8700793138e17a",
-          "scenario_sha256": "f8d26d953d61af55b5d75a904fac7b0e9940efa33135c839639933530c9733ed",
+          "scenario_sha256": "f5d69c92564fc11f2f00103572a3836b8219fbc40ecbb8957388857c7cf745e5",
           "proves": "The two sessions receive their own ordered event, frame and end payloads. Missing and empty end audio are distinct."
         },
         {
           "scenario": "voice/a-session-observes-vad-and-its-speech-frames-in-capture-order",
           "pointer": "/steps/0/expect/result/returned",
-          "sha256": "76e7c488c8eecfc11e948925775ea5e459f2cd2652e268f4b83599c2f3899205",
-          "scenario_sha256": "f8d26d953d61af55b5d75a904fac7b0e9940efa33135c839639933530c9733ed",
-          "proves": "The two lane frames are returned, including the marked onset, without notifying any session listeners."
+          "sha256": "3dd6aead0e40a582d8f5a6bc8d3eb03f266878dfbeb25ff9f21e308e5d5fde6c",
+          "scenario_sha256": "f5d69c92564fc11f2f00103572a3836b8219fbc40ecbb8957388857c7cf745e5",
+          "proves": "The stream-keyed call returns the frame and the detector event, including its confidence and preroll, without notifying session listeners."
         },
         {
           "scenario": "voice/a-worker-delivers-the-speech-listeners-in-capture-order",
@@ -27238,7 +27238,18 @@
           "proves": "The worker observes events, denoised onset audio and end audio in order on the session runtime."
         }
       ],
-      "tests": [],
+      "tests": [
+        {
+          "nodeid": "tests/voice/pipeline/test_vad_reentry.py::test_inline_speech_frames_follow_the_latest_boundary",
+          "sha256": "5dc9d6d0311475ffa71f0a96e7dcef38dfc10c9710df58689c31f1c2d5f53e20",
+          "proves": "An inline listener submits an opposite boundary; the outer frame follows the latest speech state."
+        },
+        {
+          "nodeid": "tests/voice/pipeline/test_vad_reentry.py::test_worker_event_registers_listeners_for_the_same_frame",
+          "sha256": "c4c656b71856b9cd5618fe28e905e72daab620ece7b659929ab6dffa1e35a8fc",
+          "proves": "A worker event listener can register the first speech and processed listeners before those notifications run."
+        }
+      ],
       "missing": []
     }
   ],

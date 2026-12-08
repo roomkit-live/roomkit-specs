@@ -5758,8 +5758,8 @@
       "voice/a-reopened-session-drops-the-outstanding-listeners-for-its-old-frame": "aae2e597150497ab338c6dd620038ade0dd404b84f827ae551ad93d1ef7d49cb"
     },
     "RK-12.3.1-030": {
-      "voice/a-session-observes-vad-and-its-speech-frames-in-capture-order": "09a1eaab29d816780a928e499fef7742f30ba5d7f993c2a7d2150b1ee45a6b9e",
-      "voice/a-worker-delivers-the-speech-listeners-in-capture-order": "09a1eaab29d816780a928e499fef7742f30ba5d7f993c2a7d2150b1ee45a6b9e"
+      "voice/a-session-observes-vad-and-its-speech-frames-in-capture-order": "95921d6f26adca2a0191d9cc720a96bc062b83249a1f23db89c7ae53d9cffa7e",
+      "voice/a-worker-delivers-the-speech-listeners-in-capture-order": "95921d6f26adca2a0191d9cc720a96bc062b83249a1f23db89c7ae53d9cffa7e"
     },
     "RK-12.3.10-003": {
       "voice/a-reply-walks-the-outbound-stages-in-their-order": "3a2f7f06af71a0b9332f05c9e3b57997a64d794e5027e6d0db8a392abf564afb"
