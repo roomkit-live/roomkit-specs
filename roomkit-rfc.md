@@ -12638,6 +12638,18 @@ the same session ID MUST NOT revive those notifications. Capture for other
 sessions continues.
 <!-- /rfc -->
 
+<!-- rfc: {"id": "RK-12.3.1-030", "kind": "behavior", "applies": "Standalone session capture with a voice activity detector and speech listeners.", "level": "must"} -->
+The pipeline MUST deliver each detector event to `on_vad_event` with the
+session that supplied the frame. It MUST deliver processed audio frames to
+`on_speech_frame` while that session is speaking, including the onset frame
+and excluding the end frame. For a speech-end event that carries audio,
+`on_speech_end` MUST receive the supplied bytes, even when empty. An end
+event without audio triggers only the event listener among the speech
+listeners. Within a frame, event listeners precede speech-frame or speech-end
+listeners, which precede processed-frame listeners. A stream-keyed call
+without a session returns its observation without invoking session listeners.
+<!-- /rfc -->
+
 <!-- rfc: {"id": "RK-12.3.1-018", "kind": "structural", "applies": "§12.3.1 Stream identity contract, the voice feature: a frame stage's stream parameter is required, with no default value, the resampler's reset excepted (RK-12.3.1-020). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 `stream` MUST be a required parameter with **no default value**. A default
 would let an implementation accept the argument, ignore it, satisfy the
