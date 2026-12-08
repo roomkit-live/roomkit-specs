@@ -5772,10 +5772,14 @@
     "RK-12.3.1-016": {
       "voice/each-participant-s-stream-walks-its-own-detector": "2f074cffd35465429c855b92c0692aa5a7243fdb879bcec5c66b7a3b3c27fda5"
     },
+    "RK-12.3.1-020": {
+      "voice/a-pipeline-reset-releases-all-streams-and-reuses-the-same-stages": "4b9d796aa02c2de21b029816fc68d302a38ba49df288d805a87003739023d342"
+    },
     "RK-12.3.1-023": {
       "voice/a-session-s-frame-stages-are-reset-at-its-start-and-at-its-end": "945ca1ebe75369d80c96843fde317cc0547e0baf98da66e740435a432f442b96"
     },
     "RK-12.3.1-024": {
+      "voice/a-pipeline-reset-releases-all-streams-and-reuses-the-same-stages": "771dee5e0695adb85c07fe6eb3c568afb97c5c55194b98d5bf82d2370b8f480c",
       "voice/a-reused-session-key-starts-its-stages-afresh": "771dee5e0695adb85c07fe6eb3c568afb97c5c55194b98d5bf82d2370b8f480c",
       "voice/a-session-s-frame-stages-are-reset-at-its-start-and-at-its-end": "771dee5e0695adb85c07fe6eb3c568afb97c5c55194b98d5bf82d2370b8f480c",
       "voice/implicit-streams-reset-the-canceller-before-the-first-reference-or-capture": "771dee5e0695adb85c07fe6eb3c568afb97c5c55194b98d5bf82d2370b8f480c"
@@ -5803,6 +5807,9 @@
     "RK-12.3.1-030": {
       "voice/a-session-observes-vad-and-its-speech-frames-in-capture-order": "95921d6f26adca2a0191d9cc720a96bc062b83249a1f23db89c7ae53d9cffa7e",
       "voice/a-worker-delivers-the-speech-listeners-in-capture-order": "95921d6f26adca2a0191d9cc720a96bc062b83249a1f23db89c7ae53d9cffa7e"
+    },
+    "RK-12.3.1-031": {
+      "voice/a-pipeline-reset-releases-all-streams-and-reuses-the-same-stages": "b387b99721e6d3d4072107e78893a8baf5f56d5564b08711b414070977cb18d9"
     },
     "RK-12.3.10-003": {
       "voice/a-reply-walks-the-outbound-stages-in-their-order": "3a2f7f06af71a0b9332f05c9e3b57997a64d794e5027e6d0db8a392abf564afb"
@@ -6174,9 +6181,15 @@
       "voice/a-session-ending-during-its-start-hook-reports-recording-start-before-stop": "567233ed448f97ecd3e42e7bfbb79593a9a239100cad7a546322448b1dd008c2"
     },
     "RK-12.3.7-027": {
+      "voice/a-pipeline-reset-keeps-start-before-stop": "d81363552f46765fb0bbf9b81f8e21f1e01e712438710b1998efe8df1af9173e",
+      "voice/a-pipeline-reset-reports-its-recording-once": "d81363552f46765fb0bbf9b81f8e21f1e01e712438710b1998efe8df1af9173e",
       "voice/a-standalone-pipeline-reports-a-recording-at-session-end": "d81363552f46765fb0bbf9b81f8e21f1e01e712438710b1998efe8df1af9173e",
       "voice/an-empty-standalone-recording-finishes-its-start-announcement-before-its-stop": "d81363552f46765fb0bbf9b81f8e21f1e01e712438710b1998efe8df1af9173e",
       "voice/closing-a-standalone-pipeline-reports-its-open-recording": "d81363552f46765fb0bbf9b81f8e21f1e01e712438710b1998efe8df1af9173e"
+    },
+    "RK-12.3.7-028": {
+      "voice/a-pipeline-reset-keeps-start-before-stop": "96e7170776597a032ffc07b9f177b94a9d37ea9c0419b94f3fa914bb7c2f38e1",
+      "voice/a-pipeline-reset-reports-its-recording-once": "96e7170776597a032ffc07b9f177b94a9d37ea9c0419b94f3fa914bb7c2f38e1"
     },
     "RK-12.3.8-001": {
       "voice/speech-edges-bracket-an-utterance": "9d32c972fb5debfc2c74513e9cb4f9a5ea5946900e99801817262f9990de6a47",

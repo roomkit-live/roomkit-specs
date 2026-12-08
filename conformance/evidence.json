@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "python_commit": "2d5a3516ef0c1a56cebb116df08272304451c802",
+  "python_commit": "1a434d5fc758d7b6d6ee705166fe4e2c4677b945",
   "retired": [
     "RK-1.4-001",
     "RK-10.1-002",
@@ -27414,7 +27414,7 @@
         },
         {
           "nodeid": "tests/voice/pipeline/test_recording_callbacks.py::test_an_empty_recording_reports_start_before_stop",
-          "sha256": "60c420b35c34db4f8eeb467ef911858d290414d32e1812bd11724209bdc2b4ff",
+          "sha256": "32a475dffb9759ade0152c947fb5055cadb7fd422d57f353bdaa8712055aa9d4",
           "proves": "Explicit end and pipeline close both finalize without samples and preserve notification order across an asynchronous start."
         },
         {
@@ -27426,6 +27426,155 @@
           "nodeid": "tests/test_recording_consent.py::TestVoicePipelineWaitsForItsAnnouncement::test_no_frame_is_tapped_before_the_announcement_returns",
           "sha256": "b733a1a5a7f8078609033fd05f67ba1f1a61e8c58d016d6cff747493e8386fdc",
           "proves": "Incoming audio during announcement is excluded and the next frame after consent is admitted."
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "voice-standalone-pipeline-reset",
+      "requirement": "RK-12.3.1-031",
+      "clause_sha256": "b387b99721e6d3d4072107e78893a8baf5f56d5564b08711b414070977cb18d9",
+      "scope": "Reset across two distinct active streams, an idle reset and reuse of the same converter and processed-frame listener.",
+      "coverage": "complete",
+      "review": "Reset across two distinct active streams, an idle reset and reuse of the same converter and processed-frame listener.",
+      "assertions": [
+        {
+          "scenario": "voice/a-pipeline-reset-releases-all-streams-and-reuses-the-same-stages",
+          "pointer": "/steps/0/expect/result/whole_resets",
+          "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+          "scenario_sha256": "caa9af222e5abfe6c5a531c586e9c4cea152fa6409d5b45ef63708fda833d5b4",
+          "proves": "The converter shared by both directions receives one all-streams reset."
+        },
+        {
+          "scenario": "voice/a-pipeline-reset-releases-all-streams-and-reuses-the-same-stages",
+          "pointer": "/steps/0/expect/result/released",
+          "sha256": "3bd9b7ea5ad83ec19bd3e99b985b0865d2a75d47dbf5907f5e65a5d75d4b4343",
+          "scenario_sha256": "caa9af222e5abfe6c5a531c586e9c4cea152fa6409d5b45ef63708fda833d5b4",
+          "proves": "Both live stream keys are released."
+        },
+        {
+          "scenario": "voice/a-pipeline-reset-releases-all-streams-and-reuses-the-same-stages",
+          "pointer": "/steps/0/expect/result/idle_whole_resets",
+          "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+          "scenario_sha256": "caa9af222e5abfe6c5a531c586e9c4cea152fa6409d5b45ef63708fda833d5b4",
+          "proves": "An idle reset reaches the shared converter once."
+        },
+        {
+          "scenario": "voice/a-pipeline-reset-releases-all-streams-and-reuses-the-same-stages",
+          "pointer": "/steps/0/expect/result/idle_released",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "scenario_sha256": "caa9af222e5abfe6c5a531c586e9c4cea152fa6409d5b45ef63708fda833d5b4",
+          "proves": "An idle reset has no per-stream state to release."
+        },
+        {
+          "scenario": "voice/a-pipeline-reset-releases-all-streams-and-reuses-the-same-stages",
+          "pointer": "/steps/0/expect/result/closed_by_reset",
+          "sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "scenario_sha256": "caa9af222e5abfe6c5a531c586e9c4cea152fa6409d5b45ef63708fda833d5b4",
+          "proves": "The converter remains open across both resets."
+        },
+        {
+          "scenario": "voice/a-pipeline-reset-releases-all-streams-and-reuses-the-same-stages",
+          "pointer": "/steps/0/expect/result/readmitted",
+          "sha256": "3bd9b7ea5ad83ec19bd3e99b985b0865d2a75d47dbf5907f5e65a5d75d4b4343",
+          "scenario_sha256": "caa9af222e5abfe6c5a531c586e9c4cea152fa6409d5b45ef63708fda833d5b4",
+          "proves": "Subsequent capture initializes both keys again on the original converter."
+        },
+        {
+          "scenario": "voice/a-pipeline-reset-releases-all-streams-and-reuses-the-same-stages",
+          "pointer": "/steps/0/expect/result/notified",
+          "sha256": "774d0b30b5693c82fb509f04ccdf7760838dff693f9c94be469159f7c4610c54",
+          "scenario_sha256": "caa9af222e5abfe6c5a531c586e9c4cea152fa6409d5b45ef63708fda833d5b4",
+          "proves": "The original listener observes both sessions before and after reset."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "voice-standalone-recording-reset",
+      "requirement": "RK-12.3.7-028",
+      "clause_sha256": "96e7170776597a032ffc07b9f177b94a9d37ea9c0419b94f3fa914bb7c2f38e1",
+      "scope": "Explicit reset finalizes once, preserves the provider's artifact and original session, and keeps start before stop while consent is pending.",
+      "coverage": "complete",
+      "review": "Explicit reset finalizes once, preserves the provider's artifact and original session, and keeps start before stop while consent is pending.",
+      "assertions": [
+        {
+          "scenario": "voice/a-pipeline-reset-reports-its-recording-once",
+          "pointer": "/steps/0/expect/result/notices",
+          "sha256": "a70478ddc183211b70a68ed9172a67af21e396cae356ff423e2859dec9d76fe7",
+          "scenario_sha256": "07283dbbbc9a73c077b3d474342d8bd9f3b4b63d131b7dd03fcb4e460b65ead5",
+          "proves": "The recorder announces exactly one start and stop across repeated reset, session end and close."
+        },
+        {
+          "scenario": "voice/a-pipeline-reset-reports-its-recording-once",
+          "pointer": "/steps/0/expect/result/original_session",
+          "sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "scenario_sha256": "07283dbbbc9a73c077b3d474342d8bd9f3b4b63d131b7dd03fcb4e460b65ead5",
+          "proves": "Both notifications receive the session used to open the recording."
+        },
+        {
+          "scenario": "voice/a-pipeline-reset-reports-its-recording-once",
+          "pointer": "/steps/0/expect/result/matching_handle",
+          "sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "scenario_sha256": "07283dbbbc9a73c077b3d474342d8bd9f3b4b63d131b7dd03fcb4e460b65ead5",
+          "proves": "The provider's artifact URL and handle ID are delivered to the stop observer."
+        },
+        {
+          "scenario": "voice/a-pipeline-reset-reports-its-recording-once",
+          "pointer": "/steps/0/expect/result/inbound_frames",
+          "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+          "scenario_sha256": "07283dbbbc9a73c077b3d474342d8bd9f3b4b63d131b7dd03fcb4e460b65ead5",
+          "proves": "The admitted recording receives input."
+        },
+        {
+          "scenario": "voice/a-pipeline-reset-reports-its-recording-once",
+          "pointer": "/steps/0/expect/result/outbound_frames",
+          "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+          "scenario_sha256": "07283dbbbc9a73c077b3d474342d8bd9f3b4b63d131b7dd03fcb4e460b65ead5",
+          "proves": "The admitted recording receives output."
+        },
+        {
+          "scenario": "voice/a-pipeline-reset-keeps-start-before-stop",
+          "pointer": "/steps/0/expect/result/notices",
+          "sha256": "a70478ddc183211b70a68ed9172a67af21e396cae356ff423e2859dec9d76fe7",
+          "scenario_sha256": "fbd9c270b5851b50ec9938087967a53619370a786ccc5ee8f1ce1bb1085a3b33",
+          "proves": "An unfinished start notification completes before stop is delivered."
+        },
+        {
+          "scenario": "voice/a-pipeline-reset-keeps-start-before-stop",
+          "pointer": "/steps/0/expect/result/inbound_frames",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+          "scenario_sha256": "fbd9c270b5851b50ec9938087967a53619370a786ccc5ee8f1ce1bb1085a3b33",
+          "proves": "No input is recorded before consent."
+        },
+        {
+          "scenario": "voice/a-pipeline-reset-keeps-start-before-stop",
+          "pointer": "/steps/0/expect/result/outbound_frames",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+          "scenario_sha256": "fbd9c270b5851b50ec9938087967a53619370a786ccc5ee8f1ce1bb1085a3b33",
+          "proves": "No output is recorded before consent."
+        },
+        {
+          "scenario": "voice/a-pipeline-reset-keeps-start-before-stop",
+          "pointer": "/steps/0/expect/result/finalized_before_release",
+          "sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "scenario_sha256": "fbd9c270b5851b50ec9938087967a53619370a786ccc5ee8f1ce1bb1085a3b33",
+          "proves": "The recording is finalized while the start callback is held."
+        },
+        {
+          "scenario": "voice/a-pipeline-reset-keeps-start-before-stop",
+          "pointer": "/steps/0/expect/result/matching_handle",
+          "sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "scenario_sha256": "fbd9c270b5851b50ec9938087967a53619370a786ccc5ee8f1ce1bb1085a3b33",
+          "proves": "The empty recording retains its final artifact URL and handle ID."
+        }
+      ],
+      "tests": [
+        {
+          "nodeid": "tests/voice/pipeline/test_recording_callbacks.py::test_reset_reports_the_final_wav_once_and_a_new_recording_survives",
+          "sha256": "c19c9a4296d4531cec9f8ab74e8c63d70d27975eb109d801b5a0e9870f1ac9d4",
+          "proves": "Two real WAV files delivered through the stop callback contain precisely the samples recorded before their respective resets."
         }
       ],
       "missing": []
@@ -36752,6 +36901,36 @@
         "skipped": 586
       },
       "results_sha256": "cb145c77bd9472a59098049dae781b75fec026b381f13f7fd2a7fcb6f198de0c"
+    },
+    {
+      "id": "python-standalone-pipeline-reset-1a434d5-memory",
+      "implementation": "python",
+      "implementation_commit": "1a434d5fc758d7b6d6ee705166fe4e2c4677b945",
+      "rfc_commit": "bfac6aad0b47e3481a33063feb995644f9ebb13e",
+      "corpus_commit": "c68374ac59a8f8b2730ea86929a059107a0401a4",
+      "rfc_sha256": "571a4cacd73f197e70516ff5e9dc03f7c5bf6c7c37bac221c7e6e6c8aaf939d6",
+      "backend": "memory",
+      "runtime": "asyncio",
+      "command": [
+        "env",
+        "ROOMKIT_TEST_TURN_BACKEND=memory",
+        "uv",
+        "run",
+        "pytest",
+        "tests/conformance/test_conformance.py",
+        "-k",
+        "a-pipeline-reset-",
+        "--junitxml=roomkit-reset-proof.xml"
+      ],
+      "artifact": {
+        "path": "conformance/executions/python-standalone-pipeline-reset-1a434d5.xml",
+        "format": "pytest_junit",
+        "sha256": "7b5f93e7e632c32689c6c53ff7ebbb24f893bc93ef4be51b730ca4d47926e6dc"
+      },
+      "counts": {
+        "passed": 3
+      },
+      "results_sha256": "39c4a18cb281352688d2f9f99bbafed3afc07ccc052963db76ba030f0484e5e3"
     }
   ]
 }
