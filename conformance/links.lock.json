@@ -5454,8 +5454,8 @@
       "voice/a-reply-walks-the-outbound-stages-in-their-order": "f3897ee91e73702d43106502b2729e87d35387ca47303d3308a3bffbdc579382"
     },
     "RK-12.2-039": {
-      "voice/a-reply-walks-the-outbound-stages-in-their-order": "ab1f557579fb6288881c5136435e0b11bd6ed243dc3f010c1f2a7d5aa1d21aee",
-      "voice/each-played-block-feeds-the-canceller-once-as-it-plays": "ab1f557579fb6288881c5136435e0b11bd6ed243dc3f010c1f2a7d5aa1d21aee"
+      "voice/a-reply-walks-the-outbound-stages-in-their-order": "e7a4bb3005a13725f2379c969c6042cc04b1fb163bacf114b32dab396a4669b2",
+      "voice/each-played-block-feeds-the-canceller-once-as-it-plays": "e7a4bb3005a13725f2379c969c6042cc04b1fb163bacf114b32dab396a4669b2"
     },
     "RK-12.2-040": {
       "voice/a-backchannel-leaves-the-reply-playing": "d8873a89a00dc7d77ebf96e66d165ad5b483c384982f6bcdd3232e0648b0c4c3",
@@ -6040,8 +6040,8 @@
       "voice/the-recorder-taps-the-resampled-capture-and-the-processed-reply": "3beaacf2383283af5f48e98f05ee0cb615365feff12041f6844a510e134e88bc"
     },
     "RK-12.3.14-023": {
-      "voice/a-reply-walks-the-outbound-stages-in-their-order": "77a3d1398d3b8876a31b3e325f12118038b6c21bf2084d0026d012c89f121b60",
-      "voice/a-transport-feeding-its-own-canceller-gets-no-reference-from-the-pipeline": "77a3d1398d3b8876a31b3e325f12118038b6c21bf2084d0026d012c89f121b60"
+      "voice/a-reply-walks-the-outbound-stages-in-their-order": "231417fa6bd73567766c540c3c6328b8cbcb1bfa171f508b9bc7bb4d5a28a98b",
+      "voice/a-transport-feeding-its-own-canceller-gets-no-reference-from-the-pipeline": "231417fa6bd73567766c540c3c6328b8cbcb1bfa171f508b9bc7bb4d5a28a98b"
     },
     "RK-12.3.14-024": {
       "voice/a-reply-walks-the-outbound-stages-in-their-order": "19148895ef9cb716da9ab76dbd504d2e7a42e8c4634b992980297e88809777b3"

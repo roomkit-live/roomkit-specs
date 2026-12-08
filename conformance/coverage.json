@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "rfc_sha256": "45fe062d0cbdda508cfd621e1fee3e4c97a42ef833eb71c2ab9aeab83c6e791b",
+  "rfc_sha256": "19133e5a9956c68f17e2348da6c0acf2e5060b15d1f79213edfaec2686423c53",
   "corpus_sha256": "b3c51f67601990d7a03df226311d8db127dcdcb2050b48344b5691209b7e584f",
   "python_commit": "052a74970e21f3395652fb8b15ba217144b63a04",
   "scenario_count": 4863,
@@ -7284,11 +7284,11 @@
       "section": "12.3.4",
       "title": "Echo Canceller (AEC)",
       "review": "normative",
-      "requirements": 17,
+      "requirements": 19,
       "mapping": {
         "mapped_complete": 3,
         "mapped_partial": 1,
-        "unmapped": 13
+        "unmapped": 15
       },
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
@@ -30128,6 +30128,18 @@
     },
     {
       "id": "RK-12.3.4-013",
+      "section": "12.3.4",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-12.3.4-021",
+      "section": "12.3.4",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-12.3.4-022",
       "section": "12.3.4",
       "mapping": "unmapped",
       "links": []

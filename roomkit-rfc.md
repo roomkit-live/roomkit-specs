@@ -12037,9 +12037,9 @@ session's played audio counts, what was heard of it.
      AudioFrames MUST buffer and re-chunk the stream internally)
 ```
 <!-- /rfc -->
-<!-- rfc: {"id": "RK-12.2-039", "kind": "behavior", "applies": "§12.2 Common outbound path, step 13, the voice feature: the AEC reference is fed at playback time by the transport (local hardware), or in the outbound path by the pipeline (network transports), as §12.3.4 says. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+<!-- rfc: {"id": "RK-12.2-039", "kind": "behavior", "applies": "§12.2 Common outbound path, step 13, the voice feature: the AEC reference is fed by the transport, aligned with playback (local hardware), or in the outbound path by the pipeline (network transports), as §12.3.4 says. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 ```
-13. AEC reference: Transport feeds AEC.feed_reference() at playback time (local hw)
+13. AEC reference: Transport feeds AEC.feed_reference(), aligned with playback (local hw),
     or pipeline feeds it in the outbound path (network transports) — see 12.3.4
 ```
 <!-- /rfc -->
@@ -12948,13 +12948,16 @@ canceller models an echo that never occurred.
 Implementations MUST call `AECProvider.feed_reference()` with the outbound audio
 and the stream key that audio is being played to.
 The point at which this call is made has a critical impact on echo cancellation
-quality. Two strategies are defined:<!-- /rfc --><!-- rfc: {"id": "RK-12.3.4-008", "kind": "behavior", "applies": "§12.3.4 Reference feeding, strategy 1, the voice feature: a transport with direct access to the playback hardware should feed the reference from its speaker output callback. Enclosing capability conditions and §26 levels still apply.", "level": "should"} -->
+quality. Two strategies are defined:<!-- /rfc --><!-- rfc: {"id": "RK-12.3.4-008", "kind": "behavior", "applies": "§12.3.4 Reference feeding, strategy 1, the voice feature: a transport with direct access to the playback hardware should feed the reference so that each captured frame is cancelled against what the device played while it was captured, at a distance that does not move during the session (the two ways to do so, informative, folded in). Enclosing capability conditions and §26 levels still apply.", "level": "should"} -->
 
 1. **Transport-level feeding (RECOMMENDED for local hardware).** When the
    transport has direct access to the playback hardware (e.g., a local speaker
-   via PortAudio), the transport SHOULD feed reference audio from within the
-   speaker output callback — at the exact moment audio is written to the DAC.
-   This provides the best time alignment between reference and echo. <!-- /rfc --><!-- rfc: {"id": "RK-12.3.4-009", "kind": "behavior", "applies": "§12.3.4 Reference feeding, strategy 1, the voice feature: with a VoiceBackend that takes an AECProvider and feeds the reference itself, the pipeline's outbound path does not call feed_reference(). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->The
+   via PortAudio), the transport SHOULD feed the reference so that each captured
+   frame is cancelled against the audio the device played while that frame was
+   captured, the distance between the two staying the same for the whole session.
+   It can feed each block from the speaker output callback, as the block is
+   written to the DAC. It can also feed, with each captured frame, the audio that
+   played meanwhile, both devices' audio being placed by counting their samples. <!-- /rfc --><!-- rfc: {"id": "RK-12.3.4-009", "kind": "behavior", "applies": "§12.3.4 Reference feeding, strategy 1, the voice feature: with a VoiceBackend that takes an AECProvider and feeds the reference itself, the pipeline's outbound path does not call feed_reference(). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->The
    `VoiceBackend` accepts an optional `AECProvider` and feeds reference
    internally; the pipeline's outbound path does not call `feed_reference()`.<!-- /rfc --><!-- rfc: {"id": "RK-12.3.4-010", "kind": "behavior", "applies": "§12.3.4 Reference feeding, strategy 2, the voice feature: for a network transport, the pipeline's outbound path calls feed_reference() after the postprocessors and the recorder, using samples in the pre-conversion format and excluding frames the channel cannot supply for playback (the provider's ring buffer absorbing the playback latency, informative, folded in). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 
@@ -12980,29 +12983,47 @@ Implementations MUST NOT feed reference from both levels simultaneously for the
 same AEC instance — this would double-feed and corrupt the adaptive filter.
 <!-- /rfc -->
 
-<!-- rfc: {"id": "RK-12.3.4-012", "kind": "behavior", "applies": "§12.3.4 Important considerations, the voice feature: a transport feeding the reference from its speaker callback should keep one output stream open for the session, playing silence between responses (the note on time alignment, informative, folded in). Enclosing capability conditions and §26 levels still apply.", "level": "should"} -->
+<!-- rfc: {"id": "RK-12.3.4-012", "kind": "behavior", "applies": "§12.3.4 Important considerations, the voice feature: a transport feeding the reference itself should keep one output stream open for the session, playing silence between responses (the note on time alignment, informative, folded in). Enclosing capability conditions and §26 levels still apply.", "level": "should"} -->
 **Important considerations:**
 
 - AEC effectiveness depends on accurate time alignment between the reference
   signal and the echo in the inbound stream. Transport-level feeding provides
   the best alignment for local hardware; pipeline-level feeding is sufficient
   for network transports where latency is inherently variable.
-- A transport feeding the reference from its speaker callback SHOULD keep one
-  output stream open for the session, playing silence between responses. An
+- A transport feeding the reference itself SHOULD keep one output stream open
+  for the session, playing silence between responses. An
   output stream opened per response starts at a new render-to-capture delay
   each time, which the audio server may then take seconds to settle; an
   adaptive filter cannot follow a delay that moves under it (measured on a
   desktop audio server: a quarter of the echo left above -50 dBFS, against
-  one twentieth with the delay held still).<!-- /rfc --><!-- rfc: {"id": "RK-12.3.4-013", "kind": "behavior", "applies": "§12.3.4 Important considerations, the voice feature: a transport running its own AEC should run it without pause while it captures, through responses, cuts and the silent reference, processing every captured frame. Enclosing capability conditions and §26 levels still apply.", "level": "should"} -->
+  one twentieth with the delay held still).<!-- /rfc --><!-- rfc: {"id": "RK-12.3.4-013", "kind": "behavior", "applies": "§12.3.4 Important considerations, the voice feature: a transport running its own AEC should run it without pause while it captures, through responses, cuts and the silent reference, processing every captured frame, those it then drops included. Enclosing capability conditions and §26 levels still apply.", "level": "should"} -->
 - A transport running its own AEC SHOULD run it without pause for as long as
   it captures: through a response, through a cut, and on the silent reference
-  between responses, feeding every played block and processing every captured
-  frame, including frames it then drops (mute, gating, half-duplex). Paused and
+  between responses, processing every captured frame against its reference,
+  including frames it then drops (mute, gating, half-duplex). Paused and
   resumed, the canceller's render and capture timelines come back out of step
   and its converged filter misses the next response's echo (measured: up to
   89 % of a response's first-second echo left above -50 dBFS, against none
   when it never pauses). With a silent reference it leaves the user's voice
-  untouched.<!-- /rfc --><!-- rfc: {"id": "RK-12.3.4-014", "kind": "behavior", "applies": "§12.3.4 Important considerations, the voice feature: a transport handing a pipeline canceller every played block should mark each one metadata.reference_continues = true, and the pipeline should then keep the canceller active until the stream ends, metadata.playback_ended not bypassing it; a voice channel still bypasses its canceller after each response, whatever the transport marks. Enclosing capability conditions and §26 levels still apply.", "level": "should"} -->
+  untouched.<!-- /rfc --><!-- rfc: {"id": "RK-12.3.4-021", "kind": "behavior", "applies": "§12.3.4 Important considerations, the voice feature: a transport running its own AEC should make up for audio one side lost, when it knows how much, whether the device reports the loss or the transport drops the audio itself. Enclosing capability conditions and §26 levels still apply.", "level": "should"} -->
+- Audio that only one side lost moves the echo away from its reference, and the
+  canceller lets it through until it has adapted again. A transport running its
+  own AEC SHOULD make up for a loss whose length it knows, whether the device
+  reports it or the transport drops the audio itself (a full queue): silence
+  stands for the reference that is missing; for captured audio that is missing,
+  the reference that played meanwhile is skipped, or the canceller is given as
+  much silence to process (simulated with WebRTC AEC3, 20 ms more lost on one side
+  than on the other: the echo 11 dB below the microphone signal for a second,
+  against 42 dB with the loss made up for).<!-- /rfc --><!-- rfc: {"id": "RK-12.3.4-022", "kind": "behavior", "applies": "§12.3.4 Important considerations, the voice feature: a transport running its own AEC whose runtime can hold its device callbacks past the device's deadline should exchange audio with the devices through buffers served without that runtime. Enclosing capability conditions and §26 levels still apply.", "level": "should"} -->
+- A device whose callback runs late can lose captured audio and play a hole
+  without reporting either, so that nothing can be made up for. A transport
+  running its own AEC in a runtime that can hold its callbacks past the device's
+  deadline (a global interpreter lock, a garbage collection) SHOULD exchange
+  audio with the devices through buffers that are filled and drained without that
+  runtime, deep enough for the holds it expects (measured on a laptop's speakers,
+  45 ms holds: the echo 9 dB below the microphone signal with callbacks in the
+  runtime, against 34 dB when nothing was held; in a replay of that echo, 33 dB
+  with such buffers and the same holds).<!-- /rfc --><!-- rfc: {"id": "RK-12.3.4-014", "kind": "behavior", "applies": "§12.3.4 Important considerations, the voice feature: a transport handing a pipeline canceller every played block should mark each one metadata.reference_continues = true, and the pipeline should then keep the canceller active until the stream ends, metadata.playback_ended not bypassing it; a voice channel still bypasses its canceller after each response, whatever the transport marks. Enclosing capability conditions and §26 levels still apply.", "level": "should"} -->
 - The same holds for a pipeline canceller whose reference the transport hands
   over block by block as it plays it, at the timing of strategy 1 but without a
   canceller of its own. A transport that reports every played block, the
@@ -14091,11 +14112,11 @@ Check InterruptionStrategy:
    └── recorder.record_outbound(handle, frame)
 ```
 <!-- /rfc -->
-<!-- rfc: {"id": "RK-12.3.14-023", "kind": "behavior", "applies": "§12.3.14 Outbound flow, the voice feature: with an AEC, each outbound frame is fed to it as the reference (feed_reference), unless the transport feeds the reference from its speaker output, when the pipeline skips the step so as not to feed it twice. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+<!-- rfc: {"id": "RK-12.3.14-023", "kind": "behavior", "applies": "§12.3.14 Outbound flow, the voice feature: with an AEC, each outbound frame is fed to it as the reference (feed_reference), unless the transport feeds the reference itself, when the pipeline skips the step so as not to feed it twice. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 ```
 4. IF aec configured AND transport does NOT handle AEC reference feeding:
    └── aec.feed_reference(frame, stream)
-   (When the transport feeds reference from its speaker output callback — e.g.,
+   (When the transport feeds the reference itself — e.g.,
     local audio hardware — the pipeline MUST skip this step to avoid double-feeding.
     See Section 12.3.4 for reference feeding strategies.)
 ```
@@ -14106,12 +14127,11 @@ Check InterruptionStrategy:
    └── frame = resample(frame, transport_format)
 ```
 <!-- /rfc -->
-<!-- rfc: {"id": "RK-12.3.14-025", "kind": "behavior", "applies": "§12.3.14 Outbound flow, the voice feature: the transport sends the processed frame; a local hardware transport's speaker callback feeds aec.feed_reference() with that stream's key, aligned with actual playback. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+<!-- rfc: {"id": "RK-12.3.14-025", "kind": "behavior", "applies": "§12.3.14 Outbound flow, the voice feature: the transport sends the processed frame; a local hardware transport feeds aec.feed_reference() with that stream's key, aligned with actual playback. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 ```
 6. Transport sends processed frame to client
-   (For local hardware transports, the speaker output callback feeds
-    aec.feed_reference() here with that stream's key, time-aligned with actual
-    playback.)
+   (A local hardware transport feeds aec.feed_reference() what it plays, with
+    that stream's key, time-aligned with actual playback. See Section 12.3.4.)
 ```
 <!-- /rfc -->
 
