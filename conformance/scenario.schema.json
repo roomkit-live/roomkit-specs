@@ -49,6 +49,7 @@
           "voice_pipeline_processed_frame",
           "voice_pipeline_speech_callbacks",
           "voice_pipeline_speaker_callbacks",
+          "voice_pipeline_recording_callbacks",
           "realtime",
           "realtime_pipeline",
           "conference",
@@ -7166,6 +7167,38 @@
               },
               "include_frames": {
                 "type": "boolean"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "voice.recording_lifecycle"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "actions"
+            ],
+            "properties": {
+              "hold_start": {
+                "type": "boolean"
+              },
+              "actions": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "enum": [
+                    "activate",
+                    "audio",
+                    "end",
+                    "close",
+                    "accept"
+                  ]
+                }
               }
             }
           }
