@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "python_commit": "948f507afe2a7caac40460276d3d8c7fd29551b3",
+  "python_commit": "5a8d6dc1b1a343fd814b3477ab9111babeac7ea2",
   "retired": [
     "RK-1.4-001",
     "RK-10.1-002",
@@ -27004,6 +27004,73 @@
       ],
       "tests": [],
       "missing": []
+    },
+    {
+      "id": "voice-dtmf-detection-and-display",
+      "requirement": "RK-12.3.6-007",
+      "clause_sha256": "90601bc24dc892de523a350c4937eff1fca4e90e236ee0fa9a6428518b9b38b1",
+      "scope": "In-band tones observed in a bound session, with the original digit for IVR and a masked display form in downstream metadata and the hook.",
+      "coverage": "partial",
+      "review": "In-band tones observed in a bound session, with the original digit for IVR and a masked display form in downstream metadata and the hook.",
+      "assertions": [
+        {
+          "scenario": "voice/a-redacted-tone-keeps-the-digit-in-the-hook-and-masks-the-frame",
+          "pointer": "/expect/hooks/observer/0/voice",
+          "sha256": "19273b61688b6bfa0c99cb4177c9f147630c0337fc15f35c3e23626e0d0abb52",
+          "scenario_sha256": "6530a454c6f007106cc8c0a8ac4efb3dc30dbf333bd1b84864f78121cd556eb9",
+          "proves": "The bound participant produces an ON_DTMF observation with the original digit, a masked display digit, the duration, and confidence."
+        },
+        {
+          "scenario": "voice/a-redacted-tone-keeps-the-digit-in-the-hook-and-masks-the-frame",
+          "pointer": "/steps/3/expect/result/stages/0/frame",
+          "sha256": "25f0b0a3ed1d89e3c31f295ab7935e754e41803378fdaa8cf9315a60be099fdf",
+          "scenario_sha256": "6530a454c6f007106cc8c0a8ac4efb3dc30dbf333bd1b84864f78121cd556eb9",
+          "proves": "The next capture stage receives the original PCM and only the masked digit in its tone metadata."
+        },
+        {
+          "scenario": "voice/a-detected-tone-reaches-the-dtmf-hook",
+          "pointer": "/expect/hooks/observer/0/voice",
+          "sha256": "39076ae77ecd87b28304065516dc5738e88076e8dbf0ad20064baf6377db581b",
+          "scenario_sha256": "3d62e51f4136b5b642fd6cab8dc00eaa281db18514f3a3a0452cc2f5ddc5a64d",
+          "proves": "An async hook receives the detected digit and duration for the bound participant without a masking policy."
+        }
+      ],
+      "tests": [
+        {
+          "nodeid": "tests/test_voice_security.py::TestDTMFRedaction::test_no_redaction_configured_leaves_the_digit",
+          "sha256": "1200357ec3b51dc69320d66d2022faf1eb9c3060fb316620afe5cd123a550839",
+          "proves": "Without a masking policy, the frame retains the digit and marks it unredacted."
+        }
+      ],
+      "missing": [
+        "The unconfigured hook scenario checks the original digit and duration. It does not separately assert its display field."
+      ]
+    },
+    {
+      "id": "voice-dtmf-async-hook",
+      "requirement": "RK-9.2-048",
+      "clause_sha256": "16d104aeb85b162865553d23ab666d2b16639e73b9eed169ecefde3c0b0e9613",
+      "scope": "The asynchronous ON_DTMF hook runs for the participant on whose inbound frame the detector found a tone.",
+      "coverage": "complete",
+      "review": "The asynchronous ON_DTMF hook runs for the participant on whose inbound frame the detector found a tone.",
+      "assertions": [
+        {
+          "scenario": "voice/a-detected-tone-reaches-the-dtmf-hook",
+          "pointer": "/expect/hooks/observer/0/voice",
+          "sha256": "39076ae77ecd87b28304065516dc5738e88076e8dbf0ad20064baf6377db581b",
+          "scenario_sha256": "3d62e51f4136b5b642fd6cab8dc00eaa281db18514f3a3a0452cc2f5ddc5a64d",
+          "proves": "An async hook receives the detected digit and duration for the bound participant without a masking policy."
+        },
+        {
+          "scenario": "voice/a-redacted-tone-keeps-the-digit-in-the-hook-and-masks-the-frame",
+          "pointer": "/expect/hooks/observer/0/voice",
+          "sha256": "19273b61688b6bfa0c99cb4177c9f147630c0337fc15f35c3e23626e0d0abb52",
+          "scenario_sha256": "6530a454c6f007106cc8c0a8ac4efb3dc30dbf333bd1b84864f78121cd556eb9",
+          "proves": "The bound participant produces an ON_DTMF observation with the original digit, a masked display digit, the duration, and confidence."
+        }
+      ],
+      "tests": [],
+      "missing": []
     }
   ],
   "executions": [
@@ -35469,6 +35536,98 @@
         "skipped": 586
       },
       "results_sha256": "d7a56e4eb2f48e265d268630e19d4455f93e6850136f0dd59a995db20d077ca6"
+    },
+    {
+      "id": "python-voice-dtmf-5a8d6dc-memory",
+      "implementation": "python",
+      "implementation_commit": "5a8d6dc1b1a343fd814b3477ab9111babeac7ea2",
+      "rfc_commit": "4ea71b3a73d4c399b6507676bc8138534ed7e8d5",
+      "corpus_commit": "54da45e5fe43887ced0abafe7ed7a4ddb8cbff5b",
+      "rfc_sha256": "3bc762508ee08842fdf9969de7ea47148b2fccd10dbad45757544a769c917dd3",
+      "backend": "memory",
+      "runtime": "asyncio",
+      "command": [
+        "env",
+        "ROOMKIT_TEST_TURN_BACKEND=memory",
+        "uv",
+        "run",
+        "--offline",
+        "pytest",
+        "-q",
+        "tests/conformance",
+        "-k",
+        "a-detected-tone-reaches or a-redacted-tone-keeps",
+        "--junitxml=roomkit-dtmf-python-receipt.xml"
+      ],
+      "artifact": {
+        "path": "conformance/executions/python-voice-dtmf-5a8d6dc.xml",
+        "format": "pytest_junit",
+        "sha256": "af2d5c86de62bf35f965dbcdbcb0a144a395971f27a163c9004314e01803a4c9"
+      },
+      "counts": {
+        "passed": 2
+      },
+      "results_sha256": "41645486204e03b88d5e5e20fe037890d36af919d32f5d925144b577a5f560ca"
+    },
+    {
+      "id": "rust-8ee00c5-memory-current-thread",
+      "implementation": "rust",
+      "implementation_commit": "8ee00c5824d203d4842ca5a658d0ff16acbb81a6",
+      "rfc_commit": "4ea71b3a73d4c399b6507676bc8138534ed7e8d5",
+      "corpus_commit": "54da45e5fe43887ced0abafe7ed7a4ddb8cbff5b",
+      "rfc_sha256": "3bc762508ee08842fdf9969de7ea47148b2fccd10dbad45757544a769c917dd3",
+      "backend": "memory",
+      "runtime": "current_thread",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/dtmf-final-conformance",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-8ee00c5-memory-current-thread.xml",
+        "format": "cargo_junit",
+        "sha256": "fa566b5778f19e33cd669e282c0ebe66dc8560a93179a2aed8c2373e0e13acbc"
+      },
+      "counts": {
+        "failed": 19,
+        "passed": 4236,
+        "skipped": 585
+      },
+      "results_sha256": "69a1b5a0a7b625993dbb144a558772bb31b09b3f66d5dd2a047ca07149fc3495"
+    },
+    {
+      "id": "rust-8ee00c5-memory-multi-thread-4",
+      "implementation": "rust",
+      "implementation_commit": "8ee00c5824d203d4842ca5a658d0ff16acbb81a6",
+      "rfc_commit": "4ea71b3a73d4c399b6507676bc8138534ed7e8d5",
+      "corpus_commit": "54da45e5fe43887ced0abafe7ed7a4ddb8cbff5b",
+      "rfc_sha256": "3bc762508ee08842fdf9969de7ea47148b2fccd10dbad45757544a769c917dd3",
+      "backend": "memory",
+      "runtime": "multi_thread_4",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/dtmf-final-conformance",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-8ee00c5-memory-multi-thread-4.xml",
+        "format": "cargo_junit",
+        "sha256": "dab2858ebba42a0473676f0cdb8bea27d3180341e2430595d2c234617672e58d"
+      },
+      "counts": {
+        "failed": 20,
+        "passed": 4235,
+        "skipped": 585
+      },
+      "results_sha256": "e5edd2909eec9f15fcfede5cafa39e2b56bb057dfcc5529c977d0872290d5927"
     }
   ]
 }

@@ -657,9 +657,9 @@
     },
     {
       "section": "12.3.6",
-      "sha256": "fb51916e9bba6748125d7ecf8595893ae1b05e293a966f123a3c5a5f3e92ab87",
+      "sha256": "f817146f22fac5454a1e1ca08403ac58f022594f7c68f6af26d1450468454820",
       "classification": "normative",
-      "review": "Source inventory: DTMF Detector, split to one obligation per unit, each with its level (RMK-2027): RK-12.3.6-004 to 013, the DTMFDetector interface (its purpose folded in), DTMFEvent, detection on the resampled frame beside the chain, the ON_DTMF hook, the permission to suppress the tone, and outbound DTMF: send_dtmf on the backend, the valid digits, the 160 ms default, NotImplementedError without DTMF_SIGNALING and the channel's validation. Every unit carries its level. Amended on the probes of lot P6-S1b (RMK-2086), to what Python does: DTMFEvent's confidence, 1.0 by default."
+      "review": "Source inventory: DTMF Detector, split to one obligation per unit, each with its level (RMK-2027): RK-12.3.6-004 to 013, the DTMFDetector interface (its purpose folded in), DTMFEvent, detection on the resampled frame beside the chain, the ON_DTMF hook, the permission to suppress the tone, and outbound DTMF: send_dtmf on the backend, the valid digits, the 160 ms default, NotImplementedError without DTMF_SIGNALING and the channel's validation. Every unit carries its level. Amended on the probes of lot P6-S1b (RMK-2086), to what Python does: DTMFEvent's confidence, 1.0 by default. The hook receives both the original digit and its display form. The display form also reaches the capture frame metadata and follows the configured redaction policy (007)."
     },
     {
       "section": "12.3.7",

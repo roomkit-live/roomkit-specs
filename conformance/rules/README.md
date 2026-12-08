@@ -33,10 +33,10 @@ proof: a scenario can cite a unit without covering all of it.
 | [§6 Channel System](section-6.md) | 675 | 658 | 7 | 10 | 0 | 603 | 2966 | 0 | 0 | 0 | 2 | 0 |
 | [§7 Permission Model](section-7.md) | 85 | 84 | 0 | 1 | 0 | 83 | 351 | 0 | 0 | 0 | 0 | 0 |
 | [§8 Event System](section-8.md) | 179 | 178 | 1 | 0 | 0 | 175 | 1303 | 0 | 0 | 0 | 0 | 0 |
-| [§9 Hook System](section-9.md) | 352 | 345 | 3 | 4 | 0 | 335 | 1370 | 0 | 0 | 0 | 0 | 0 |
+| [§9 Hook System](section-9.md) | 352 | 345 | 3 | 4 | 0 | 335 | 1371 | 0 | 0 | 0 | 0 | 0 |
 | [§10 Processing Pipelines](section-10.md) | 653 | 632 | 7 | 14 | 0 | 593 | 2288 | 0 | 0 | 0 | 0 | 0 |
 | [§11 Identity Resolution](section-11.md) | 110 | 108 | 2 | 0 | 0 | 102 | 394 | 0 | 0 | 0 | 0 | 0 |
-| [§12 Voice and Realtime Media](section-12.md) | 1315 | 1201 | 73 | 38 | 3 | 873 | 1211 | 0 | 0 | 0 | 0 | 0 |
+| [§12 Voice and Realtime Media](section-12.md) | 1315 | 1201 | 73 | 38 | 3 | 873 | 1214 | 0 | 0 | 0 | 0 | 0 |
 | [§13 Resilience and Error Handling](section-13.md) | 99 | 90 | 7 | 2 | 0 | 89 | 335 | 0 | 0 | 0 | 2 | 0 |
 | [§14 Storage Interface](section-14.md) | 119 | 116 | 1 | 2 | 0 | 108 | 203 | 0 | 0 | 0 | 0 | 0 |
 | [§15 Observability](section-15.md) | 71 | 58 | 11 | 1 | 1 | 54 | 80 | 0 | 0 | 0 | 1 | 2 |
