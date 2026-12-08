@@ -7221,6 +7221,7 @@
                   "enum": [
                     "activate",
                     "audio",
+                    "reset",
                     "end",
                     "close",
                     "accept"
