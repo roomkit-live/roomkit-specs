@@ -12807,6 +12807,20 @@ AECProvider (interface)
 ```
 <!-- /rfc -->
 
+<!-- rfc: {"id": "RK-12.3.4-020", "kind": "behavior", "applies": "§12.3.4 Echo activity on implicit or explicit audio streams with a configured pipeline canceller.", "level": "must"} -->
+The pipeline MUST track playback sources per stream. In
+`set_aec_active(stream, active, source)`, an omitted source means playback.
+Starting the same source twice has the same effect as starting it once.
+When the provider's `supports_stream_activity` capability is true, the first
+source starting and the last source stopping on a stream MUST call
+`set_stream_active(stream, true)` and `set_stream_active(stream, false)`,
+respectively. Otherwise, the first source across all streams and the last one
+across all streams MUST call `set_active(true)` and `set_active(false)`.
+Releasing a stream removes all its sources. A transport with `NATIVE_AEC`
+owns its playback activity as well as its reference. The first echo reference
+on an implicit stream counts as its first frame for the reset in §12.3.1.
+<!-- /rfc -->
+
 <!-- rfc: {"id": "RK-12.3.4-005", "kind": "behavior", "applies": "§12.3.4 Integration with the outbound path, the voice feature: an AEC provider keeps the reference fed through feed_reference() itself, so process() takes the inbound frame alone. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 **Integration with outbound path:**
 
