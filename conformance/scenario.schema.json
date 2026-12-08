@@ -7176,6 +7176,10 @@
               "inputs"
             ],
             "properties": {
+              "reopen_on_first_callback": {
+                "type": "string",
+                "minLength": 1
+              },
               "worker": {
                 "type": "boolean"
               },
