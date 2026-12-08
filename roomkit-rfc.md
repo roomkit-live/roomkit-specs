@@ -12630,6 +12630,14 @@ runs. A multithreaded runtime can execute successive callbacks on different
 threads.
 <!-- /rfc -->
 
+<!-- rfc: {"id": "RK-12.3.1-029", "kind": "behavior", "applies": "Standalone session capture notifications that have yet to begin when the session ends.", "level": "must"} -->
+When a voice session begins ending, the pipeline MUST discard its pending
+capture notifications. This includes listeners still waiting for their turn
+on the same frame and callbacks queued on the session runtime. Reopening
+the same session ID MUST NOT revive those notifications. Capture for other
+sessions continues.
+<!-- /rfc -->
+
 <!-- rfc: {"id": "RK-12.3.1-018", "kind": "structural", "applies": "§12.3.1 Stream identity contract, the voice feature: a frame stage's stream parameter is required, with no default value, the resampler's reset excepted (RK-12.3.1-020). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 `stream` MUST be a required parameter with **no default value**. A default
 would let an implementation accept the argument, ignore it, satisfy the
