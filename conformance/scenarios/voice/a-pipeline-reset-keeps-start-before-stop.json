@@ -6,7 +6,8 @@
     "§12.3.7"
   ],
   "requirements": [
-    "RK-12.3.7-027"
+    "RK-12.3.7-027",
+    "RK-12.3.7-028"
   ],
   "requires_features": [
     "voice_pipeline_reset",
