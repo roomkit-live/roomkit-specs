@@ -13000,9 +13000,13 @@ Transport → [Resampler] → ┬─→ [AEC] → [AGC] → [Denoiser] → [VAD]
 ```
 <!-- /rfc -->
 
-<!-- rfc: {"id": "RK-12.3.6-007", "kind": "behavior", "applies": "§12.3.6 DTMF in parallel, the voice feature: a detected tone fires the ON_DTMF hook. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+<!-- rfc: {"id": "RK-12.3.6-007", "kind": "behavior", "applies": "§12.3.6 DTMF in parallel, the voice feature: a detected tone fires the ON_DTMF hook with the original digit and its display form; subsequent frame metadata carries the display form. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 When a DTMF tone is detected, the framework MUST fire the ON_DTMF hook
-(Section 9.2). <!-- /rfc --><!-- rfc: {"id": "RK-12.3.6-008", "kind": "behavior", "applies": "§12.3.6 DTMF in parallel, the voice feature: an implementation may suppress the tone's audio from the main pipeline. Enclosing capability conditions and §26 levels still apply.", "level": "may"} -->Implementations MAY optionally suppress the DTMF audio from the
+(Section 9.2). The hook receives the original `digit` for IVR and a
+`redacted_digit` for display. With redaction enabled, the capture frame's
+DTMF metadata and the hook's display field carry the digit after masking.
+Without a redaction policy, both fields carry the original digit.
+<!-- /rfc --><!-- rfc: {"id": "RK-12.3.6-008", "kind": "behavior", "applies": "§12.3.6 DTMF in parallel, the voice feature: an implementation may suppress the tone's audio from the main pipeline. Enclosing capability conditions and §26 levels still apply.", "level": "may"} -->Implementations MAY optionally suppress the DTMF audio from the
 main pipeline to prevent the tone from being transcribed as speech.
 <!-- /rfc -->
 
