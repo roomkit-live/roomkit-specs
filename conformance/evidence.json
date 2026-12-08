@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "python_commit": "664941de42710575d49312218e7d1ef6c4226319",
+  "python_commit": "ff98099b8841cc7feb7778b63b76cf09b7a0bcd0",
   "retired": [
     "RK-1.4-001",
     "RK-10.1-002",
@@ -27309,6 +27309,123 @@
           "nodeid": "tests/voice/pipeline/test_speaker_callbacks.py::test_a_late_diarization_result_leaves_the_reopened_session_untouched",
           "sha256": "a795d5293d4acf827af1145bc1cdf80d54b08c0f6d7cc8f2b5e9bef2eadb4def",
           "proves": "An inference crossing a session end or lane release cannot consume the next session’s first result or suppress its first speaker notification."
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "voice-standalone-recording-notifications",
+      "requirement": "RK-12.3.7-027",
+      "clause_sha256": "d81363552f46765fb0bbf9b81f8e21f1e01e712438710b1998efe8df1af9173e",
+      "scope": "Standalone recording callbacks, consent for both directions, early session end and pipeline close.",
+      "coverage": "complete",
+      "review": "A live recorder and public observers track session identity, handle to result identity, an independently gated announcement and the actual number of input and output frames captured.",
+      "assertions": [
+        {
+          "scenario": "voice/a-standalone-pipeline-reports-a-recording-at-session-end",
+          "pointer": "/steps/0/expect/result/notices",
+          "sha256": "a70478ddc183211b70a68ed9172a67af21e396cae356ff423e2859dec9d76fe7",
+          "scenario_sha256": "cb53348d3e231f7cce848b3c8b548b3f338260ebd9e09690fe32580a59573bf3",
+          "proves": "Repeated session end and close report one start followed by one stop."
+        },
+        {
+          "scenario": "voice/a-standalone-pipeline-reports-a-recording-at-session-end",
+          "pointer": "/steps/0/expect/result/original_session",
+          "sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "scenario_sha256": "cb53348d3e231f7cce848b3c8b548b3f338260ebd9e09690fe32580a59573bf3",
+          "proves": "The callbacks receive the original session."
+        },
+        {
+          "scenario": "voice/a-standalone-pipeline-reports-a-recording-at-session-end",
+          "pointer": "/steps/0/expect/result/matching_handle",
+          "sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "scenario_sha256": "cb53348d3e231f7cce848b3c8b548b3f338260ebd9e09690fe32580a59573bf3",
+          "proves": "The stop result identifies the handle given at start."
+        },
+        {
+          "scenario": "voice/a-standalone-pipeline-reports-a-recording-at-session-end",
+          "pointer": "/steps/0/expect/result/inbound_frames",
+          "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+          "scenario_sha256": "cb53348d3e231f7cce848b3c8b548b3f338260ebd9e09690fe32580a59573bf3",
+          "proves": "After a successful synchronous announcement the recorder receives inbound audio."
+        },
+        {
+          "scenario": "voice/a-standalone-pipeline-reports-a-recording-at-session-end",
+          "pointer": "/steps/0/expect/result/outbound_frames",
+          "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+          "scenario_sha256": "cb53348d3e231f7cce848b3c8b548b3f338260ebd9e09690fe32580a59573bf3",
+          "proves": "After a successful synchronous announcement the recorder receives outbound audio."
+        },
+        {
+          "scenario": "voice/closing-a-standalone-pipeline-reports-its-open-recording",
+          "pointer": "/steps/0/expect/result/notices",
+          "sha256": "a70478ddc183211b70a68ed9172a67af21e396cae356ff423e2859dec9d76fe7",
+          "scenario_sha256": "abc16716e0969a84c4d36d1df332e981801ed4335df7a7597ba83e9da7702c37",
+          "proves": "Pipeline close finalizes and reports the active recording once."
+        },
+        {
+          "scenario": "voice/closing-a-standalone-pipeline-reports-its-open-recording",
+          "pointer": "/steps/0/expect/result/original_session",
+          "sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "scenario_sha256": "abc16716e0969a84c4d36d1df332e981801ed4335df7a7597ba83e9da7702c37",
+          "proves": "The session retained until pipeline close is the original object."
+        },
+        {
+          "scenario": "voice/closing-a-standalone-pipeline-reports-its-open-recording",
+          "pointer": "/steps/0/expect/result/matching_handle",
+          "sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "scenario_sha256": "abc16716e0969a84c4d36d1df332e981801ed4335df7a7597ba83e9da7702c37",
+          "proves": "The final result and original handle identify the same recording."
+        },
+        {
+          "scenario": "voice/an-empty-standalone-recording-finishes-its-start-announcement-before-its-stop",
+          "pointer": "/steps/0/expect/result/notices",
+          "sha256": "a70478ddc183211b70a68ed9172a67af21e396cae356ff423e2859dec9d76fe7",
+          "scenario_sha256": "afb22436d0d0fdcaeb721b64c822d9a7e9e59a19a6c2668a28138df2496e2444",
+          "proves": "A stopped session reports its start before its stop even if the start had not finished when it ended."
+        },
+        {
+          "scenario": "voice/an-empty-standalone-recording-finishes-its-start-announcement-before-its-stop",
+          "pointer": "/steps/0/expect/result/inbound_frames",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+          "scenario_sha256": "afb22436d0d0fdcaeb721b64c822d9a7e9e59a19a6c2668a28138df2496e2444",
+          "proves": "Inbound audio while start is pending is discarded."
+        },
+        {
+          "scenario": "voice/an-empty-standalone-recording-finishes-its-start-announcement-before-its-stop",
+          "pointer": "/steps/0/expect/result/outbound_frames",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+          "scenario_sha256": "afb22436d0d0fdcaeb721b64c822d9a7e9e59a19a6c2668a28138df2496e2444",
+          "proves": "Outbound audio while start is pending is discarded."
+        },
+        {
+          "scenario": "voice/an-empty-standalone-recording-finishes-its-start-announcement-before-its-stop",
+          "pointer": "/steps/0/expect/result/finalized_before_release",
+          "sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "scenario_sha256": "afb22436d0d0fdcaeb721b64c822d9a7e9e59a19a6c2668a28138df2496e2444",
+          "proves": "The provider finishes immediately when the session ends while consent is pending."
+        }
+      ],
+      "tests": [
+        {
+          "nodeid": "tests/voice/pipeline/test_recording_callbacks.py::test_close_reports_the_live_session_and_the_final_recording",
+          "sha256": "9eda5693d4b013846fa15dfd5e26ba3e79f76e80234bf8e0333000506caad79b",
+          "proves": "An observer sees changed session metadata and the provider result with its artifact URL after closing the pipeline."
+        },
+        {
+          "nodeid": "tests/voice/pipeline/test_recording_callbacks.py::test_an_empty_recording_reports_start_before_stop",
+          "sha256": "60c420b35c34db4f8eeb467ef911858d290414d32e1812bd11724209bdc2b4ff",
+          "proves": "Explicit end and pipeline close both finalize without samples and preserve notification order across an asynchronous start."
+        },
+        {
+          "nodeid": "tests/test_recording_consent.py::TestVoicePipelineWaitsForItsAnnouncement::test_offloop_async_consent_fails_closed",
+          "sha256": "821f7f88d736e414fc66622dc9bc567580b0adbf0062e8c7f32c9c934f2e6c54",
+          "proves": "No capture is admitted when asynchronous consent cannot run."
+        },
+        {
+          "nodeid": "tests/test_recording_consent.py::TestVoicePipelineWaitsForItsAnnouncement::test_no_frame_is_tapped_before_the_announcement_returns",
+          "sha256": "b733a1a5a7f8078609033fd05f67ba1f1a61e8c58d016d6cff747493e8386fdc",
+          "proves": "Incoming audio during announcement is excluded and the next frame after consent is admitted."
         }
       ],
       "missing": []

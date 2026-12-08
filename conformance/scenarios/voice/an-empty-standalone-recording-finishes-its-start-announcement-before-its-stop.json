@@ -6,7 +6,7 @@
     "§12.3.7"
   ],
   "requirements": [
-    "RK-12.3.7-023"
+    "RK-12.3.7-027"
   ],
   "requires_features": [
     "voice_pipeline_recording_callbacks"

@@ -6173,6 +6173,11 @@
     "RK-12.3.7-026": {
       "voice/a-session-ending-during-its-start-hook-reports-recording-start-before-stop": "567233ed448f97ecd3e42e7bfbb79593a9a239100cad7a546322448b1dd008c2"
     },
+    "RK-12.3.7-027": {
+      "voice/a-standalone-pipeline-reports-a-recording-at-session-end": "d81363552f46765fb0bbf9b81f8e21f1e01e712438710b1998efe8df1af9173e",
+      "voice/an-empty-standalone-recording-finishes-its-start-announcement-before-its-stop": "d81363552f46765fb0bbf9b81f8e21f1e01e712438710b1998efe8df1af9173e",
+      "voice/closing-a-standalone-pipeline-reports-its-open-recording": "d81363552f46765fb0bbf9b81f8e21f1e01e712438710b1998efe8df1af9173e"
+    },
     "RK-12.3.8-001": {
       "voice/speech-edges-bracket-an-utterance": "9d32c972fb5debfc2c74513e9cb4f9a5ea5946900e99801817262f9990de6a47",
       "voice/vad-reports-a-silence": "9d32c972fb5debfc2c74513e9cb4f9a5ea5946900e99801817262f9990de6a47",

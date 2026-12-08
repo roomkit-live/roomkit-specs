@@ -3976,6 +3976,7 @@
             "voice.open",
             "voice.feed",
             "voice.aec_lifecycle",
+            "voice.recording_lifecycle",
             "voice.process_inbound",
             "voice.process_outbound",
             "voice.say",
