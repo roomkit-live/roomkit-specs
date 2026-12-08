@@ -621,9 +621,9 @@
     },
     {
       "section": "12.3",
-      "sha256": "bcda10e32a3cb4cc3fcb53c152fe7d6331813d7aa18faefdba4e7193b0a9a31d",
+      "sha256": "0696f4abef7754135049cfee8005b1ff5521d8a92a0bffb6c78cb36988d9d26a",
       "classification": "normative",
-      "review": "Source inventory: Audio Processing Pipeline, split to one obligation per unit, each with its level (RMK-2027): RK-12.3-007, the inbound stage order, with the recorder tapping a copy and the DTMF detector beside the chain; RK-12.3-008, the outbound stage order, with the AEC reference fed by the pipeline for a network transport. The pipeline's purpose, the rationale table, the table of symmetry with the text hooks and the note on subsection order are informative and folded into them. Every unit carries its level. The outbound recording captures processed frames submitted for playback, including audio still buffered at interruption."
+      "review": "Source inventory: Audio Processing Pipeline, split to one obligation per unit, each with its level (RMK-2027): RK-12.3-007, the inbound stage order, with the recorder tapping a copy and the DTMF detector beside the chain; RK-12.3-008, the outbound stage order, with the AEC reference fed by the pipeline for a network transport. The pipeline's purpose, the rationale table, the table of symmetry with the text hooks and the note on subsection order are informative and folded into them. Every unit carries its level. The outbound recording captures processed frames submitted for playback, including audio still buffered at interruption. The cascaded channel validates the transport format before committing either tap. Both taps receive the accepted postprocessed samples in their original format."
     },
     {
       "section": "12.3.1",
@@ -645,9 +645,9 @@
     },
     {
       "section": "12.3.4",
-      "sha256": "e7844c7ff1746bdfab7e25009cba86d31335a1ce4cfffde97ea7aad147160509",
+      "sha256": "196670a0cbe971de003df8dc39a90340c5a702e764c5c3ec1539a0b2c890063a",
       "classification": "normative",
-      "review": "Source inventory: Echo Canceller (AEC), split to one obligation per unit, each with its level (RMK-2027): RK-12.3.4-001, the AECProvider interface (its purpose folded in); RK-12.3.4-005 to 019, the provider holding its reference, one stream key for both calls, the reference fed with its stream key, the transport-level and pipeline-level strategies, never both levels, the transport's SHOULDs (one output stream, an AEC never paused, played blocks marked), the pipeline keeping or bypassing its canceller, matching formats, the NATIVE_AEC skip, AEC before the denoiser and the SHOULD of echo_cancelled metadata. The note on time alignment and the measured figures are informative. Every unit carries its level. Amended on the probes of lot P6-S1b (RMK-2086), to what Python does: AECProvider's set_active and set_stream_active. Amended on the probes of lot P6-VO1 (RMK-2115): a voice channel still bypasses its canceller after each response, whatever the transport marks (RK-12.3.4-014); the reference matches the capture's sample rate, channel count and sample width, a canceller needing fixed-size frames re-chunking it itself (RK-12.3.4-016)."
+      "review": "Source inventory: Echo Canceller (AEC), split to one obligation per unit, each with its level (RMK-2027): RK-12.3.4-001, the AECProvider interface (its purpose folded in); RK-12.3.4-005 to 019, the provider holding its reference, one stream key for both calls, the reference fed with its stream key, the transport-level and pipeline-level strategies, never both levels, the transport's SHOULDs (one output stream, an AEC never paused, played blocks marked), the pipeline keeping or bypassing its canceller, matching formats, the NATIVE_AEC skip, AEC before the denoiser and the SHOULD of echo_cancelled metadata. The note on time alignment and the measured figures are informative. Every unit carries its level. Amended on the probes of lot P6-S1b (RMK-2086), to what Python does: AECProvider's set_active and set_stream_active. Amended on the probes of lot P6-VO1 (RMK-2115): a voice channel still bypasses its canceller after each response, whatever the transport marks (RK-12.3.4-014); the reference matches the capture's sample rate, channel count and sample width, a canceller needing fixed-size frames re-chunking it itself (RK-12.3.4-016). The cascaded channel feeds its generated reference only for an accepted transport frame. A standalone pipeline feeds it before output conversion."
     },
     {
       "section": "12.3.5",

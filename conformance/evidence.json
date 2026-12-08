@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "python_commit": "b0d11f5c22e303aacc3238989ece65ab86811479",
+  "python_commit": "948f507afe2a7caac40460276d3d8c7fd29551b3",
   "retired": [
     "RK-1.4-001",
     "RK-10.1-002",
@@ -26663,7 +26663,7 @@
     {
       "id": "voice-outbound-recording-handoff",
       "requirement": "RK-12.3-008",
-      "clause_sha256": "b5d06a94f0df28800e9d1e05977fa87f7dd1a860fa9929b523fe1432f441c761",
+      "clause_sha256": "2ac63065765a2776e5cc60e01088301151c21c29d11bef9f005127a6d49f15d3",
       "scope": "A processed TTS frame accepted by a transport that buffers playback.",
       "coverage": "partial",
       "review": "The recorder holds the postprocessed bytes while the transport holds playback open. An interruption arrives before the playback gate opens.",
@@ -26883,6 +26883,126 @@
           "proves": "The log names the processor and the returned width; playback preserves the previous effect including its nested metadata."
         }
       ],
+      "missing": []
+    },
+    {
+      "id": "voice-cascaded-output-reference",
+      "requirement": "RK-12.3-008",
+      "clause_sha256": "2ac63065765a2776e5cc60e01088301151c21c29d11bef9f005127a6d49f15d3",
+      "scope": "Cascaded output, generated reference ownership, and rejection at the PCM16 transport boundary.",
+      "coverage": "partial",
+      "review": "Cascaded output, generated reference ownership, and rejection at the PCM16 transport boundary.",
+      "assertions": [
+        {
+          "scenario": "voice/a-reply-walks-the-outbound-stages-in-their-order",
+          "pointer": "/steps/4/expect/result/stages",
+          "sha256": "1a05d13c456a78f611b45e1706eb4a7330143700dba6f29b0b17b778930b7580",
+          "scenario_sha256": "62d635578661d72d910ed3ed47e63a598cd9c7d372c65e1a27d4b74a100d5b8b",
+          "proves": "Two effects run in order on each chunk. The recorder and generated echo reference see the final effect’s samples at 16 kHz."
+        },
+        {
+          "scenario": "voice/a-reply-walks-the-outbound-stages-in-their-order",
+          "pointer": "/steps/4/expect/result/chunks/alice",
+          "sha256": "3aea73c665c85fad266e6054cf77f6d0f750494a8144f023adde80cb4df5bf0e",
+          "scenario_sha256": "62d635578661d72d910ed3ed47e63a598cd9c7d372c65e1a27d4b74a100d5b8b",
+          "proves": "The transport receives each accepted chunk converted to 8 kHz."
+        },
+        {
+          "scenario": "voice/a-transport-feeding-its-own-canceller-gets-no-reference-from-the-pipeline",
+          "pointer": "/steps/4/expect/result/stages",
+          "sha256": "4342f1f98de914139867df55a26c839a9ec0b0a66d3fd641889e5b25308182ea",
+          "scenario_sha256": "de50ab69bfa8a5483401d684b7f271a017d7d67d02159f7c6a422363b18467a0",
+          "proves": "A transport owning its reference prevents generated feeds."
+        }
+      ],
+      "tests": [
+        {
+          "nodeid": "tests/test_voice_tts_format.py::test_channel_taps_only_accepted_audio_in_its_preconversion_format",
+          "sha256": "9ae5f9318616cc06365b77df1b48e79de25b9bf2cf88a705fee9cff66393d33d",
+          "proves": "A converter mutates its input and returns 16- or 32-bit audio. Both taps see the original PCM for the accepted frame and neither sees the rejected frame."
+        }
+      ],
+      "missing": [
+        "Speech-to-speech provider output is outside the cascaded scenario."
+      ]
+    },
+    {
+      "id": "voice-generated-reference-after-recording",
+      "requirement": "RK-12.3.4-010",
+      "clause_sha256": "7292fa7bf52b9111600b1fd1318d17d2803bd4c9b928b47e2c1ba05988841f44",
+      "scope": "The cascaded channel supplies accepted samples in their pre-conversion format to the recorder and then its network echo filter.",
+      "coverage": "partial",
+      "review": "The cascaded channel supplies accepted samples in their pre-conversion format to the recorder and then its network echo filter.",
+      "assertions": [
+        {
+          "scenario": "voice/a-reply-walks-the-outbound-stages-in-their-order",
+          "pointer": "/steps/4/expect/result/stages",
+          "sha256": "1a05d13c456a78f611b45e1706eb4a7330143700dba6f29b0b17b778930b7580",
+          "scenario_sha256": "62d635578661d72d910ed3ed47e63a598cd9c7d372c65e1a27d4b74a100d5b8b",
+          "proves": "Two effects run in order on each chunk. The recorder and generated echo reference see the final effect’s samples at 16 kHz."
+        },
+        {
+          "scenario": "voice/a-reply-walks-the-outbound-stages-in-their-order",
+          "pointer": "/steps/4/expect/result/chunks/alice",
+          "sha256": "3aea73c665c85fad266e6054cf77f6d0f750494a8144f023adde80cb4df5bf0e",
+          "scenario_sha256": "62d635578661d72d910ed3ed47e63a598cd9c7d372c65e1a27d4b74a100d5b8b",
+          "proves": "The transport receives each accepted chunk converted to 8 kHz."
+        }
+      ],
+      "tests": [
+        {
+          "nodeid": "tests/test_voice_tts_format.py::test_channel_taps_only_accepted_audio_in_its_preconversion_format",
+          "sha256": "9ae5f9318616cc06365b77df1b48e79de25b9bf2cf88a705fee9cff66393d33d",
+          "proves": "A converter mutates its input and returns 16- or 32-bit audio. Both taps see the original PCM for the accepted frame and neither sees the rejected frame."
+        }
+      ],
+      "missing": [
+        "The shared scenario drives a Voice Channel. The standalone converter call order is not instrumented in this scenario."
+      ]
+    },
+    {
+      "id": "voice-played-reference-once",
+      "requirement": "RK-12.3.4-011",
+      "clause_sha256": "e0f515456623654d3633717d25f09db8da4e335a716f661c48980c4e884f81ae",
+      "scope": "Generated and physical reference delivery are mutually exclusive for the same filter.",
+      "coverage": "complete",
+      "review": "Generated and physical reference delivery are mutually exclusive for the same filter.",
+      "assertions": [
+        {
+          "scenario": "voice/a-transport-feeding-its-own-canceller-gets-no-reference-from-the-pipeline",
+          "pointer": "/steps/4/expect/result/stages",
+          "sha256": "4342f1f98de914139867df55a26c839a9ec0b0a66d3fd641889e5b25308182ea",
+          "scenario_sha256": "de50ab69bfa8a5483401d684b7f271a017d7d67d02159f7c6a422363b18467a0",
+          "proves": "A transport owning its reference prevents generated feeds."
+        },
+        {
+          "scenario": "voice/each-played-block-feeds-the-canceller-once-as-it-plays",
+          "pointer": "/steps/4/expect/result/stages",
+          "sha256": "0b5082072945779ceb1391acca2ea73d2f4a7dbad3940b05b126b15705c0cb79",
+          "scenario_sha256": "8f297d265554f28deb740d0357ba1a04623b6062295effe7f71a31c1ef21495e",
+          "proves": "The two played blocks each supply exactly one reference, with the final marker on the second."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "voice-capture-format-reference",
+      "requirement": "RK-12.3.4-016",
+      "clause_sha256": "58d676ea7c016dba2fa3d6dd5c5c0a5878762e6590e0ebb50f612e9163b7451b",
+      "scope": "The network echo filter receives a reference in the format used for capture on that stream.",
+      "coverage": "complete",
+      "review": "The network echo filter receives a reference in the format used for capture on that stream.",
+      "assertions": [
+        {
+          "scenario": "voice/the-canceller-s-reference-arrives-in-its-capture-s-format",
+          "pointer": "/steps/4/expect/result/stages",
+          "sha256": "5cfc05adf0e03825450185c78474086ae8d37c65a2121e4b1089bdccd82a7618",
+          "scenario_sha256": "e4f959b7121b3bd352ab9b64db87daa2370e740a4ddca1f47c05b46e951199c5",
+          "proves": "A reply generated at 16 kHz is presented to the echo filter at the capture format of 8 kHz."
+        }
+      ],
+      "tests": [],
       "missing": []
     }
   ],
@@ -35257,6 +35377,98 @@
         "skipped": 591
       },
       "results_sha256": "1e1bcc0dbfbd54a2999520f35af7222719d75f1a32d44b760424d82c77f7c7ef"
+    },
+    {
+      "id": "python-voice-aec-948f507-memory-948f507-memory",
+      "implementation": "python",
+      "implementation_commit": "948f507afe2a7caac40460276d3d8c7fd29551b3",
+      "rfc_commit": "854f43f345dec9b19348c52e287c2e2132aa2eba",
+      "corpus_commit": "829ee0d2d7252c53a590832ad7f77b6796dbdcf6",
+      "rfc_sha256": "9dec02310280423b8618bc26207cb18c598f06c63c0879175d1265b2ee194078",
+      "backend": "memory",
+      "runtime": "asyncio",
+      "command": [
+        "env",
+        "ROOMKIT_TEST_TURN_BACKEND=memory",
+        "uv",
+        "run",
+        "--offline",
+        "pytest",
+        "-q",
+        "tests/conformance",
+        "-k",
+        "each-played-block-feeds or an-aec-hears or the-canceller-s-reference-arrives or a-transport-feeding-its-own or a-reply-walks-the-outbound",
+        "--junitxml=roomkit-aec-python-receipt.xml"
+      ],
+      "artifact": {
+        "path": "conformance/executions/python-voice-aec-948f507-memory-948f507.xml",
+        "format": "pytest_junit",
+        "sha256": "7f7eb07e44c39fb77cf9eff7c107541eff6f5a14062c8719f2a666ca419b51d8"
+      },
+      "counts": {
+        "passed": 5
+      },
+      "results_sha256": "7b74ff110461e88ab5c75a14a9c906b8b6c2fd69896b436bb7e056fe6540781f"
+    },
+    {
+      "id": "rust-3fb6f75-memory-current-thread",
+      "implementation": "rust",
+      "implementation_commit": "3fb6f7560cd57b5c1d95b29a53a50e42273afe59",
+      "rfc_commit": "854f43f345dec9b19348c52e287c2e2132aa2eba",
+      "corpus_commit": "829ee0d2d7252c53a590832ad7f77b6796dbdcf6",
+      "rfc_sha256": "9dec02310280423b8618bc26207cb18c598f06c63c0879175d1265b2ee194078",
+      "backend": "memory",
+      "runtime": "current_thread",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/aec-final-conformance",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-3fb6f75-memory-current-thread.xml",
+        "format": "cargo_junit",
+        "sha256": "be6723ee27f0a285077e5e1296d4eff271d5105dafebb016d324f89cfc493f12"
+      },
+      "counts": {
+        "failed": 19,
+        "passed": 4230,
+        "skipped": 586
+      },
+      "results_sha256": "002fd517e5228ebdd61b99951ef34da5afe735c90d460cdfba2ac8034db3da46"
+    },
+    {
+      "id": "rust-3fb6f75-memory-multi-thread-4",
+      "implementation": "rust",
+      "implementation_commit": "3fb6f7560cd57b5c1d95b29a53a50e42273afe59",
+      "rfc_commit": "854f43f345dec9b19348c52e287c2e2132aa2eba",
+      "corpus_commit": "829ee0d2d7252c53a590832ad7f77b6796dbdcf6",
+      "rfc_sha256": "9dec02310280423b8618bc26207cb18c598f06c63c0879175d1265b2ee194078",
+      "backend": "memory",
+      "runtime": "multi_thread_4",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/aec-final-conformance",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-3fb6f75-memory-multi-thread-4.xml",
+        "format": "cargo_junit",
+        "sha256": "fd316d0ae225d3c6a5dc508d002913e83fef230fc66e51f119fc0474ff716900"
+      },
+      "counts": {
+        "failed": 20,
+        "passed": 4229,
+        "skipped": 586
+      },
+      "results_sha256": "d7a56e4eb2f48e265d268630e19d4455f93e6850136f0dd59a995db20d077ca6"
     }
   ]
 }
