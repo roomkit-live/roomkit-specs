@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "python_commit": "62fe34d5f15a3ed408b536d2c5e92e896f49ebbd",
+  "python_commit": "7cd33e607e72945876fa448bd6a3d26ed822adf9",
   "retired": [
     "RK-1.4-001",
     "RK-10.1-002",
@@ -35850,6 +35850,120 @@
         "skipped": 585
       },
       "results_sha256": "ace1c17476ed526e1eea8db982a9ccb1199fba9b0238ca5778e5d0179d697f86"
+    },
+    {
+      "id": "python-voice-playback-sources-7cd33e6-memory",
+      "implementation": "python",
+      "implementation_commit": "7cd33e607e72945876fa448bd6a3d26ed822adf9",
+      "rfc_commit": "401b2c5070498d64ce42be17055aa7cb7167ac4b",
+      "corpus_commit": "59cf9144dfdc1f519c62bd49b294ef740012a060",
+      "rfc_sha256": "2395055e22f6a954b53752bef0bd8f446249fd90531888862d91609c5044238c",
+      "backend": "memory",
+      "runtime": "asyncio",
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "tests/conformance",
+        "-k",
+        "canceller or owns-the-playback-activity",
+        "--junitxml=voice-canceller.xml",
+        "-q"
+      ],
+      "artifact": {
+        "path": "conformance/executions/python-voice-playback-sources-7cd33e6.xml",
+        "format": "pytest_junit",
+        "sha256": "d1eb84372e46037b031b4250ad331fc66751823cfd2104ff7cfc444a361cd393"
+      },
+      "counts": {
+        "passed": 10
+      },
+      "results_sha256": "2b65e85358afc85dffb3dca9188d8c6311c14e5c01c04fe5144265a7f52377a6"
+    },
+    {
+      "id": "python-voice-playback-sources-7cd33e6-sqlite",
+      "implementation": "python",
+      "implementation_commit": "7cd33e607e72945876fa448bd6a3d26ed822adf9",
+      "rfc_commit": "401b2c5070498d64ce42be17055aa7cb7167ac4b",
+      "corpus_commit": "59cf9144dfdc1f519c62bd49b294ef740012a060",
+      "rfc_sha256": "2395055e22f6a954b53752bef0bd8f446249fd90531888862d91609c5044238c",
+      "backend": "sqlite",
+      "runtime": "asyncio",
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "tests/conformance",
+        "-k",
+        "canceller or owns-the-playback-activity",
+        "--junitxml=voice-canceller.xml",
+        "-q"
+      ],
+      "artifact": {
+        "path": "conformance/executions/python-voice-playback-sources-7cd33e6.xml",
+        "format": "pytest_junit",
+        "sha256": "d1eb84372e46037b031b4250ad331fc66751823cfd2104ff7cfc444a361cd393"
+      },
+      "counts": {
+        "passed": 10
+      },
+      "results_sha256": "2b65e85358afc85dffb3dca9188d8c6311c14e5c01c04fe5144265a7f52377a6"
+    },
+    {
+      "id": "rust-11a42e5-memory-current-thread",
+      "implementation": "rust",
+      "implementation_commit": "11a42e5a69de7b3b0cb4a4526e64fe1fd2a78190",
+      "rfc_commit": "401b2c5070498d64ce42be17055aa7cb7167ac4b",
+      "corpus_commit": "59cf9144dfdc1f519c62bd49b294ef740012a060",
+      "rfc_sha256": "2395055e22f6a954b53752bef0bd8f446249fd90531888862d91609c5044238c",
+      "backend": "memory",
+      "runtime": "current_thread",
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-11a42e5-memory-current-thread.xml",
+        "format": "cargo_junit",
+        "sha256": "aafe93455922afcd6b568901ca9b55a3f7939f5705c968214f79b155042aa2d4"
+      },
+      "counts": {
+        "failed": 19,
+        "passed": 4244,
+        "skipped": 583
+      },
+      "results_sha256": "0486db0160b5b43cc13ecc6c49c073e0d86191675a74b2eeee2abc36fb39b5d5"
+    },
+    {
+      "id": "rust-11a42e5-memory-multi-thread-4",
+      "implementation": "rust",
+      "implementation_commit": "11a42e5a69de7b3b0cb4a4526e64fe1fd2a78190",
+      "rfc_commit": "401b2c5070498d64ce42be17055aa7cb7167ac4b",
+      "corpus_commit": "59cf9144dfdc1f519c62bd49b294ef740012a060",
+      "rfc_sha256": "2395055e22f6a954b53752bef0bd8f446249fd90531888862d91609c5044238c",
+      "backend": "memory",
+      "runtime": "multi_thread_4",
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-11a42e5-memory-multi-thread-4.xml",
+        "format": "cargo_junit",
+        "sha256": "e1f0665eee69c48b18bb4635993535b3ff1b635490e21ad61facbe6ae9315cf1"
+      },
+      "counts": {
+        "failed": 20,
+        "passed": 4243,
+        "skipped": 583
+      },
+      "results_sha256": "4c12c9f87571c6a498aaf3e1cdf7e0c84ba7e65496b29a808a28359d01d26650"
     }
   ]
 }
