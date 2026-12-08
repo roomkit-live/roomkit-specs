@@ -27207,6 +27207,39 @@
       "missing": [
         "The shared scenario does not pause a session runtime before delivering previously queued worker callbacks."
       ]
+    },
+    {
+      "id": "voice-standalone-speech-listeners",
+      "requirement": "RK-12.3.1-030",
+      "clause_sha256": "09a1eaab29d816780a928e499fef7742f30ba5d7f993c2a7d2150b1ee45a6b9e",
+      "scope": "Standalone session speech notifications and lane-only capture with the same detector.",
+      "coverage": "complete",
+      "review": "The callback trace distinguishes onset, unmarked interior frames, level and silence events, and speech ends with populated, empty or absent audio. A separate run records each callback on a worker submission.",
+      "assertions": [
+        {
+          "scenario": "voice/a-session-observes-vad-and-its-speech-frames-in-capture-order",
+          "pointer": "/steps/0/expect/result/speech",
+          "sha256": "31f4997d2071d5416ba9a1ee1582339495c6c423d0b8f3436c8700793138e17a",
+          "scenario_sha256": "f8d26d953d61af55b5d75a904fac7b0e9940efa33135c839639933530c9733ed",
+          "proves": "The two sessions receive their own ordered event, frame and end payloads. Missing and empty end audio are distinct."
+        },
+        {
+          "scenario": "voice/a-session-observes-vad-and-its-speech-frames-in-capture-order",
+          "pointer": "/steps/0/expect/result/returned",
+          "sha256": "76e7c488c8eecfc11e948925775ea5e459f2cd2652e268f4b83599c2f3899205",
+          "scenario_sha256": "f8d26d953d61af55b5d75a904fac7b0e9940efa33135c839639933530c9733ed",
+          "proves": "The two lane frames are returned, including the marked onset, without notifying any session listeners."
+        },
+        {
+          "scenario": "voice/a-worker-delivers-the-speech-listeners-in-capture-order",
+          "pointer": "/steps/0/expect/result/speech",
+          "sha256": "85a1bf8db81e62022ceb8cb6d233a92862eee53654258ba7ce42183b16812d56",
+          "scenario_sha256": "23e85f3c45560e30b0db8c7d2cb95dd147a2cc6804f5e4ea8ff75f70e4b2fdca",
+          "proves": "The worker observes events, denoised onset audio and end audio in order on the session runtime."
+        }
+      ],
+      "tests": [],
+      "missing": []
     }
   ],
   "executions": [

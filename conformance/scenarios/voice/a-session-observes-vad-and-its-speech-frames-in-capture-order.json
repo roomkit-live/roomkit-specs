@@ -6,7 +6,8 @@
     "§12.3.1"
   ],
   "requirements": [
-    "RK-12.3.1-027"
+    "RK-12.3.1-027",
+    "RK-12.3.1-030"
   ],
   "requires_features": [
     "voice_pipeline_speech_callbacks"
