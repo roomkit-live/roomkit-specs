@@ -45,6 +45,7 @@
           "voice_session_recording",
           "voice_pipeline_format",
           "voice_pipeline_aec",
+          "voice_pipeline_dtmf",
           "realtime",
           "realtime_pipeline",
           "conference",

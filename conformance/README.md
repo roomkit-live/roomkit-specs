@@ -131,7 +131,7 @@ scenario. `notes` says in prose what the scenario relies on when the RFC's text
 alone does not make it plain.
 
 A scenario can list the features it needs in `requires_features`. The defined
-names are `message_session`, `protocol_trace`, `voice`, `voice_session_recording`, `voice_pipeline_format`, `voice_pipeline_aec`, `realtime`, `realtime_pipeline`,
+names are `message_session`, `protocol_trace`, `voice`, `voice_session_recording`, `voice_pipeline_format`, `voice_pipeline_aec`, `voice_pipeline_dtmf`, `realtime`, `realtime_pipeline`,
 `conference`, `video`, `recording`, `executor_media`, `scoring`,
 `source_provider`, `call_recovery`, `capture_source`, `classifier_dispatch`,
 `serving_arguments`, `frontmatter_lines`, `transport_provider`,
@@ -2196,7 +2196,7 @@ channel's (§12.10.4 Admitting participants), a grant set as
 
 ### Scripted voice sessions
 
-A voice scenario declares `"requires_features": ["voice"]`. A scenario confined to the recording lifecycle and taps on a cascaded session can declare `voice_session_recording` on its own. A scenario confined to capture and echo-reference routing can declare `voice_pipeline_aec`. A scenario confined to the format contract of a cascaded channel can declare `voice_pipeline_format`. `voice.process_outbound` sends one decoded `frame` (base64 data, optional PCM parameters and timestamp) through a standalone pipeline configured with `transport_outbound_format`. It returns the actual data, rate, channels, sample width and timestamp. A fresh pipeline is used for each call. The transport feeds
+A voice scenario declares `"requires_features": ["voice"]`. Scenarios limited to in-band keypad detection, frame annotations and the digit hook may require `voice_pipeline_dtmf`. A scenario confined to the recording lifecycle and taps on a cascaded session can declare `voice_session_recording` on its own. A scenario confined to capture and echo-reference routing can declare `voice_pipeline_aec`. A scenario confined to the format contract of a cascaded channel can declare `voice_pipeline_format`. `voice.process_outbound` sends one decoded `frame` (base64 data, optional PCM parameters and timestamp) through a standalone pipeline configured with `transport_outbound_format`. It returns the actual data, rate, channels, sample width and timestamp. A fresh pipeline is used for each call. The transport feeds
 real channel input. The optional inputs on `voice.open` script its providers:
 
 - `vad` supplies one decision per inbound frame. Each is null or has a `type`
