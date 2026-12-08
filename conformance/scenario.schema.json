@@ -429,6 +429,34 @@
         "change@outside"
       ]
     },
+    "session_ending": {
+      "description": "A SessionEnding (\u00a712.2): the conditions on which a voice channel ends a session by itself, each off when absent or null.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "silence_seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "unanswered_seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "max_duration_seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        }
+      }
+    },
     "realtime_session": {
       "type": "object",
       "additionalProperties": false,
@@ -556,6 +584,9 @@
         },
         "mute_on_tool_call": {
           "type": "boolean"
+        },
+        "session_ending": {
+          "$ref": "#/$defs/session_ending"
         },
         "capture_source": {
           "description": "The id of the capture source the channel's transport subscribes each session it accepts to, from the mark the session's metadata carries (\u00a712.12).",
@@ -3964,6 +3995,7 @@
             "voice.read",
             "voice.join",
             "voice.leave",
+            "voice.hang_up",
             "voice.set_state",
             "voice.dtmf_received",
             "voice.set_stt_language",
@@ -3979,6 +4011,7 @@
             "voice.trace",
             "realtime.start",
             "realtime.end",
+            "realtime.hang_up",
             "realtime.read",
             "realtime.inject",
             "realtime.image",
@@ -6901,6 +6934,9 @@
                 "type": "integer",
                 "minimum": 1
               },
+              "session_ending": {
+                "$ref": "#/$defs/session_ending"
+              },
               "backchannel_decisions": {
                 "type": "array",
                 "items": {
@@ -7532,6 +7568,34 @@
           "if": {
             "properties": {
               "call": {
+                "const": "voice.hang_up"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "channel_id",
+              "participant_id"
+            ],
+            "properties": {
+              "channel_id": {
+                "type": "string"
+              },
+              "participant_id": {
+                "type": "string"
+              },
+              "within": {
+                "description": "The longest wait for the goodbye, in seconds; the implementation's default when absent.",
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
                 "const": "voice.leave"
               }
             }
@@ -7947,6 +8011,30 @@
                 "description": "The name the steps give the session; another start in the same room needs a name of its own.",
                 "type": "string",
                 "minLength": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "realtime.hang_up"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "channel_id"
+            ],
+            "properties": {
+              "channel_id": {
+                "type": "string"
+              },
+              "within": {
+                "description": "The longest wait for the goodbye, in seconds; the implementation's default when absent.",
+                "type": "number",
+                "exclusiveMinimum": 0
               }
             }
           }
