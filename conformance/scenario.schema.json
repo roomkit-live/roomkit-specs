@@ -48,6 +48,7 @@
           "voice_pipeline_dtmf",
           "voice_pipeline_processed_frame",
           "voice_pipeline_speech_callbacks",
+          "voice_pipeline_speaker_callbacks",
           "realtime",
           "realtime_pipeline",
           "conference",
@@ -457,6 +458,16 @@
         }
       }
     },
+    "diarization_result": {
+      "type": "object",
+      "properties": {
+        "speaker_id": { "type": ["string", "null"] },
+        "confidence": { "type": "number" },
+        "is_new_speaker": { "type": "boolean" }
+      },
+      "required": ["speaker_id", "confidence", "is_new_speaker"],
+      "additionalProperties": false
+    },
     "realtime_session": {
       "type": "object",
       "additionalProperties": false,
@@ -639,29 +650,7 @@
             },
             "speakers": {
               "type": "array",
-              "items": {
-                "type": "object",
-                "properties": {
-                  "speaker_id": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
-                  },
-                  "confidence": {
-                    "type": "number"
-                  },
-                  "is_new_speaker": {
-                    "type": "boolean"
-                  }
-                },
-                "required": [
-                  "speaker_id",
-                  "confidence",
-                  "is_new_speaker"
-                ],
-                "additionalProperties": false
-              }
+              "items": { "$ref": "#/$defs/diarization_result" }
             },
             "aec": {
               "type": "object",
@@ -6404,26 +6393,7 @@
               },
               "speakers": {
                 "type": "array",
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "speaker_id": {
-                      "type": ["string", "null"]
-                    },
-                    "confidence": {
-                      "type": "number"
-                    },
-                    "is_new_speaker": {
-                      "type": "boolean"
-                    }
-                  },
-                  "required": [
-                    "speaker_id",
-                    "confidence",
-                    "is_new_speaker"
-                  ],
-                  "additionalProperties": false
-                }
+                "items": { "$ref": "#/$defs/diarization_result" }
               },
               "turns": {
                 "type": "array",
@@ -7225,6 +7195,16 @@
               "reopen_on_first_callback": {
                 "type": "string",
                 "minLength": 1
+              },
+              "speakers": {
+                "type": "array",
+                "description": "Per-stream diarizer observations in capture order. A null entry represents a frame for which the provider returns no result.",
+                "items": {
+                  "oneOf": [
+                    { "type": "null" },
+                    { "$ref": "#/$defs/diarization_result" }
+                  ]
+                }
               },
               "vad": {
                 "type": "array",
