@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "python_commit": "7cd33e607e72945876fa448bd6a3d26ed822adf9",
+  "python_commit": "040e253abcc4267d965ddb036cda19a5d5a5bbf0",
   "retired": [
     "RK-1.4-001",
     "RK-10.1-002",
@@ -27174,6 +27174,38 @@
       "tests": [],
       "missing": [
         "This scenario instruments the echo stage only."
+      ]
+    },
+    {
+      "id": "voice-capture-listener-session-lifetime",
+      "requirement": "RK-12.3.1-029",
+      "clause_sha256": "aae2e597150497ab338c6dd620038ade0dd404b84f827ae551ad93d1ef7d49cb",
+      "scope": "An active listener ends a session while other capture work awaits delivery.",
+      "coverage": "partial",
+      "review": "The common scenario observes the next listener and an unrelated session. Native scheduler tests also exercise queued callbacks.",
+      "assertions": [
+        {
+          "scenario": "voice/a-reopened-session-drops-the-outstanding-listeners-for-its-old-frame",
+          "pointer": "/steps/0/expect/result/callbacks",
+          "sha256": "918dcafc632cc4dd8e92a7aa53fe04e0852d8a77de9722a4c6a118d4ae880e10",
+          "scenario_sha256": "9fb01b15a6d46044eb6dc2d0c5eea9c92d3d7cab7b6154aa2685f785808380c5",
+          "proves": "After the first listener reopens Alice, the second listener receives only Bob’s frame and Alice’s new frame."
+        }
+      ],
+      "tests": [
+        {
+          "nodeid": "tests/voice/pipeline/test_session_end.py::TestInbound::test_reopening_before_worker_callbacks_run_discards_the_old_frame",
+          "sha256": "3120f290300eda13c7c9ca9dc0288d5e694b33f3bf5900add0459ccd30bf88f3",
+          "proves": "An old worker notification is suppressed and the other stream still receives its frame."
+        },
+        {
+          "nodeid": "tests/voice/pipeline/test_session_end.py::TestInbound::test_reopening_before_an_async_listener_starts_discards_its_frame",
+          "sha256": "b31cc87c9df9e3297c2e01a85635e3b6c2f5b87da99f91c1bf08d569eea3a0ed",
+          "proves": "A scheduled coroutine that has not yet started receives only the replacement session’s frame."
+        }
+      ],
+      "missing": [
+        "The shared scenario does not pause a session runtime before delivering previously queued worker callbacks."
       ]
     }
   ],
