@@ -6064,8 +6064,8 @@
       "voice/an-inbound-frame-walks-the-stages-in-their-order": "605041bd81d3bf7e6956e88a7a7969933f617757c5761ed71ba78abde48578b3"
     },
     "RK-12.3.6-007": {
-      "voice/a-detected-tone-reaches-the-dtmf-hook": "04672654acfebd3fcde1980e0b889285f95c9c5c335111934bd98bbff77e023c",
-      "voice/a-redacted-tone-keeps-the-digit-in-the-hook-and-masks-the-frame": "04672654acfebd3fcde1980e0b889285f95c9c5c335111934bd98bbff77e023c"
+      "voice/a-detected-tone-reaches-the-dtmf-hook": "90601bc24dc892de523a350c4937eff1fca4e90e236ee0fa9a6428518b9b38b1",
+      "voice/a-redacted-tone-keeps-the-digit-in-the-hook-and-masks-the-frame": "90601bc24dc892de523a350c4937eff1fca4e90e236ee0fa9a6428518b9b38b1"
     },
     "RK-12.3.6-010": {
       "voice/each-dtmf-digit-is-sent-with-its-duration-or-160-ms": "497a5b7c6dc1997d70012358facd8f4166a599391d9d3746e10f70cccddb7521",
