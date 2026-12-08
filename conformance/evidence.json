@@ -36455,6 +36455,66 @@
         "passed": 3
       },
       "results_sha256": "8bb147af02edc87bbfb01f014d2f31d498b09dd8c89e96f0922b6cbf8e754068"
+    },
+    {
+      "id": "python-voice-session-ending-664941d-memory",
+      "implementation": "python",
+      "implementation_commit": "664941de42710575d49312218e7d1ef6c4226319",
+      "rfc_commit": "1d9bc0201d740c5a66481729bd0506f5aa1053a0",
+      "corpus_commit": "9338e45723f732e8ddceb5b286135001768f06b2",
+      "rfc_sha256": "53531aaf3ea3852625a1133b665bc09ad686d2d8212fdeb770f7e591dc325c71",
+      "backend": "memory",
+      "runtime": "asyncio",
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "pytest",
+        "-q",
+        "tests/conformance",
+        "-k",
+        "a-participant-who-speaks-over-the-goodbye-ends-a-session-hung-up or a-session-ends-at-its-longest-duration-whatever-is-happening or a-session-hung-up-ends-within-its-bound-though-the-assistant-goes-on or a-session-its-integrator-ends-gives-no-reason or a-session-nobody-speaks-in-ends-silence-seconds-after-the-last-words-of-either-side or hanging-up-ends-a-session-once-the-goodbye-is-over or hanging-up-leaves-the-goodbye-one-second-to-begin or silence-is-counted-from-the-end-of-the-voice-as-it-is-played or speech-the-assistant-does-not-answer-holds-a-session-no-longer-than-unanswered-seconds or the-silence-a-full-duplex-provider-sends-is-not-voice or what-the-assistant-does-and-a-session-on-hold-hold-it-against-its-silence-and-the-delay-starts-again-after or a-voice-session-nobody-speaks-in-ends-for-its-silence or hanging-up-a-voice-session-waits-for-the-goodbye or the-speech-of-one-bridged-participant-restarts-the-delays-of-each",
+        "--junitxml=session-ending-python.xml"
+      ],
+      "artifact": {
+        "path": "conformance/executions/python-voice-session-ending-664941d.xml",
+        "format": "pytest_junit",
+        "sha256": "88b1f0669c51e3d1e26485c066d9a9e7b215d391ca163b3e77d4b1887f1f27fd"
+      },
+      "counts": {
+        "passed": 14
+      },
+      "results_sha256": "ea49e6e1e9683e0cdc1bfc1e3daed3dc358e1c911aa69df20b9fa838719118e8"
+    },
+    {
+      "id": "python-voice-session-ending-664941d-sqlite",
+      "implementation": "python",
+      "implementation_commit": "664941de42710575d49312218e7d1ef6c4226319",
+      "rfc_commit": "1d9bc0201d740c5a66481729bd0506f5aa1053a0",
+      "corpus_commit": "9338e45723f732e8ddceb5b286135001768f06b2",
+      "rfc_sha256": "53531aaf3ea3852625a1133b665bc09ad686d2d8212fdeb770f7e591dc325c71",
+      "backend": "sqlite",
+      "runtime": "asyncio",
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "pytest",
+        "-q",
+        "tests/conformance",
+        "-k",
+        "a-participant-who-speaks-over-the-goodbye-ends-a-session-hung-up or a-session-ends-at-its-longest-duration-whatever-is-happening or a-session-hung-up-ends-within-its-bound-though-the-assistant-goes-on or a-session-its-integrator-ends-gives-no-reason or a-session-nobody-speaks-in-ends-silence-seconds-after-the-last-words-of-either-side or hanging-up-ends-a-session-once-the-goodbye-is-over or hanging-up-leaves-the-goodbye-one-second-to-begin or silence-is-counted-from-the-end-of-the-voice-as-it-is-played or speech-the-assistant-does-not-answer-holds-a-session-no-longer-than-unanswered-seconds or the-silence-a-full-duplex-provider-sends-is-not-voice or what-the-assistant-does-and-a-session-on-hold-hold-it-against-its-silence-and-the-delay-starts-again-after or a-voice-session-nobody-speaks-in-ends-for-its-silence or hanging-up-a-voice-session-waits-for-the-goodbye or the-speech-of-one-bridged-participant-restarts-the-delays-of-each",
+        "--junitxml=session-ending-python.xml"
+      ],
+      "artifact": {
+        "path": "conformance/executions/python-voice-session-ending-664941d.xml",
+        "format": "pytest_junit",
+        "sha256": "88b1f0669c51e3d1e26485c066d9a9e7b215d391ca163b3e77d4b1887f1f27fd"
+      },
+      "counts": {
+        "passed": 14
+      },
+      "results_sha256": "ea49e6e1e9683e0cdc1bfc1e3daed3dc358e1c911aa69df20b9fa838719118e8"
     }
   ]
 }

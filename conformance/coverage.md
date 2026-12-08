@@ -605,6 +605,8 @@ Units [gaps.json](gaps.json) lists: a scenario can test each, and none cites it 
 - `rust-4334bf0-memory-multi-thread-4`: rust `4334bf0016ef273cd3f8ad61c0a1b6100d06300e`, memory / multi_thread_4; RFC `1d9bc0201d740c5a66481729bd0506f5aa1053a0`, corpus `9338e45723f732e8ddceb5b286135001768f06b2`.
 - `python-voice-speaker-changes-664941d-memory`: python `664941de42710575d49312218e7d1ef6c4226319`, memory / asyncio; RFC `1d9bc0201d740c5a66481729bd0506f5aa1053a0`, corpus `9338e45723f732e8ddceb5b286135001768f06b2`.
 - `python-voice-speaker-changes-664941d-sqlite`: python `664941de42710575d49312218e7d1ef6c4226319`, sqlite / asyncio; RFC `1d9bc0201d740c5a66481729bd0506f5aa1053a0`, corpus `9338e45723f732e8ddceb5b286135001768f06b2`.
+- `python-voice-session-ending-664941d-memory`: python `664941de42710575d49312218e7d1ef6c4226319`, memory / asyncio; RFC `1d9bc0201d740c5a66481729bd0506f5aa1053a0`, corpus `9338e45723f732e8ddceb5b286135001768f06b2`.
+- `python-voice-session-ending-664941d-sqlite`: python `664941de42710575d49312218e7d1ef6c4226319`, sqlite / asyncio; RFC `1d9bc0201d740c5a66481729bd0506f5aa1053a0`, corpus `9338e45723f732e8ddceb5b286135001768f06b2`.
 
 States below apply only to the link's declared scope. Partial mappings remain partial.
 
