@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "python_commit": "040e253abcc4267d965ddb036cda19a5d5a5bbf0",
+  "python_commit": "17053729f7b6873705e9be642fa877408aa6706c",
   "retired": [
     "RK-1.4-001",
     "RK-10.1-002",
@@ -35996,6 +35996,124 @@
         "skipped": 583
       },
       "results_sha256": "4c12c9f87571c6a498aaf3e1cdf7e0c84ba7e65496b29a808a28359d01d26650"
+    },
+    {
+      "id": "python-voice-capture-lifetime-1705372-memory",
+      "implementation": "python",
+      "implementation_commit": "17053729f7b6873705e9be642fa877408aa6706c",
+      "rfc_commit": "fbc1d5d41bf203332b100fbff45b2a895d3153c9",
+      "corpus_commit": "8e78ca6c27a68d76998c6d3a26cad2596a9fb614",
+      "rfc_sha256": "616159207d0f4e670fa8b9cfdcea0aa87dc3a2fd227040c15875c85db40976bd",
+      "backend": "memory",
+      "runtime": "asyncio",
+      "command": [
+        "uv",
+        "run",
+        "pytest",
+        "-q",
+        "tests/conformance",
+        "-k",
+        "a-reopened-session-drops-the-outstanding-listeners-for-its-old-frame or a-worker-delivers-processed-frames-on-the-session-runtime-in-stream-order",
+        "--junitxml=roomkit-reopen-conformance-python.xml"
+      ],
+      "artifact": {
+        "path": "conformance/executions/python-voice-capture-lifetime-1705372.xml",
+        "format": "pytest_junit",
+        "sha256": "f5951db77da57cc75dfabf3d2fd9872c5d7288676342726e60eb9dc54e6005ea"
+      },
+      "counts": {
+        "passed": 2
+      },
+      "results_sha256": "bfa51e79583a60d59f7740a0c7accdf3ae26bd3953ce23df050f894f787274cf"
+    },
+    {
+      "id": "python-voice-capture-lifetime-1705372-sqlite",
+      "implementation": "python",
+      "implementation_commit": "17053729f7b6873705e9be642fa877408aa6706c",
+      "rfc_commit": "fbc1d5d41bf203332b100fbff45b2a895d3153c9",
+      "corpus_commit": "8e78ca6c27a68d76998c6d3a26cad2596a9fb614",
+      "rfc_sha256": "616159207d0f4e670fa8b9cfdcea0aa87dc3a2fd227040c15875c85db40976bd",
+      "backend": "sqlite",
+      "runtime": "asyncio",
+      "command": [
+        "uv",
+        "run",
+        "pytest",
+        "-q",
+        "tests/conformance",
+        "-k",
+        "a-reopened-session-drops-the-outstanding-listeners-for-its-old-frame or a-worker-delivers-processed-frames-on-the-session-runtime-in-stream-order",
+        "--junitxml=roomkit-reopen-conformance-python.xml"
+      ],
+      "artifact": {
+        "path": "conformance/executions/python-voice-capture-lifetime-1705372.xml",
+        "format": "pytest_junit",
+        "sha256": "f5951db77da57cc75dfabf3d2fd9872c5d7288676342726e60eb9dc54e6005ea"
+      },
+      "counts": {
+        "passed": 2
+      },
+      "results_sha256": "bfa51e79583a60d59f7740a0c7accdf3ae26bd3953ce23df050f894f787274cf"
+    },
+    {
+      "id": "rust-356f53a-memory-current-thread",
+      "implementation": "rust",
+      "implementation_commit": "356f53a3b85922d6168cdb0855c176d06d01bd94",
+      "rfc_commit": "fbc1d5d41bf203332b100fbff45b2a895d3153c9",
+      "corpus_commit": "8e78ca6c27a68d76998c6d3a26cad2596a9fb614",
+      "rfc_sha256": "616159207d0f4e670fa8b9cfdcea0aa87dc3a2fd227040c15875c85db40976bd",
+      "backend": "memory",
+      "runtime": "current_thread",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/reopen-receipts",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-356f53a-memory-current-thread.xml",
+        "format": "cargo_junit",
+        "sha256": "45ed2635b0bed4b59cecfd729c1b5fc9cbd1ffd06f95d00bfdde1172ce104972"
+      },
+      "counts": {
+        "failed": 19,
+        "passed": 4245,
+        "skipped": 583
+      },
+      "results_sha256": "b6bd5f3cda0c742d5b6ba4873bc3a6697b4acf2e993ac78a6496ea7500944753"
+    },
+    {
+      "id": "rust-356f53a-memory-multi-thread-4",
+      "implementation": "rust",
+      "implementation_commit": "356f53a3b85922d6168cdb0855c176d06d01bd94",
+      "rfc_commit": "fbc1d5d41bf203332b100fbff45b2a895d3153c9",
+      "corpus_commit": "8e78ca6c27a68d76998c6d3a26cad2596a9fb614",
+      "rfc_sha256": "616159207d0f4e670fa8b9cfdcea0aa87dc3a2fd227040c15875c85db40976bd",
+      "backend": "memory",
+      "runtime": "multi_thread_4",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/reopen-receipts",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-356f53a-memory-multi-thread-4.xml",
+        "format": "cargo_junit",
+        "sha256": "e55b1e936e6f407ba507f3d791cf3d0acc8625147f8848658f920674f8bcaf99"
+      },
+      "counts": {
+        "failed": 20,
+        "passed": 4244,
+        "skipped": 583
+      },
+      "results_sha256": "3d8b751d30db7b16526be5fc259e089100ffe92912dc2dd1fd47c53880f32489"
     }
   ]
 }
