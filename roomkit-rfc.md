@@ -5398,7 +5398,7 @@ They are NOT stored in any room timeline.
 | <!-- /rfc --><!-- rfc: {"id": "RK-8.2-043", "kind": "behavior", "applies": "§8.2 framework event table, the circuit_breaker_opened row: when circuit_breaker_opened is emitted and the data it carries; owed by the circuit breaker (Level 1, Section 13.1) (§8.2's list of features). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->circuit_breaker_opened | Channel circuit breaker tripped | channel_id, state (`open`) |
 | <!-- /rfc --><!-- rfc: {"id": "RK-8.2-044", "kind": "behavior", "applies": "§8.2 framework event table, the circuit_breaker_closed row: when circuit_breaker_closed is emitted and the data it carries; owed by the circuit breaker (Level 1, Section 13.1) (§8.2's list of features). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->circuit_breaker_closed | Channel circuit breaker recovered: a call succeeded after it tripped | channel_id, state (`closed`) |
 | <!-- /rfc --><!-- rfc: {"id": "RK-8.2-045", "kind": "behavior", "applies": "§8.2 framework event table, the voice_session_started row: when voice_session_started is emitted and the data it carries; owed by voice (Level 3, Section 12; media) (§8.2's list of features). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->voice_session_started | Voice session transitioned to ACTIVE | session_id, room_id, channel_id |
-| <!-- /rfc --><!-- rfc: {"id": "RK-8.2-046", "kind": "behavior", "applies": "§8.2 framework event table, the voice_session_ended row: when voice_session_ended is emitted and the data it carries; owed by voice (Level 3, Section 12; media) (§8.2's list of features). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->voice_session_ended | Voice session transitioned to ENDED | session_id, room_id, channel_id |
+| <!-- /rfc --><!-- rfc: {"id": "RK-8.2-046", "kind": "behavior", "applies": "§8.2 framework event table, the voice_session_ended row: when voice_session_ended is emitted and the data it carries; owed by voice (Level 3, Section 12; media) (§8.2's list of features). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->voice_session_ended | Voice session transitioned to ENDED | session_id, room_id, channel_id, reason (when the framework ended it by itself, Section 12.2) |
 | <!-- /rfc --><!-- rfc: {"id": "RK-8.2-047", "kind": "behavior", "applies": "§8.2 framework event table, the recording_started row: when recording_started is emitted and the data it carries; owed by recording (Level 3: a voice session's, a room's media or a conference track's; media) (§8.2's list of features). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->recording_started | A recording started: a voice session's audio, a room's media (Section 12.11) or a conference track (Section 12.10) | room_id, id; session_id (voice); scope = `room` (room); channel_id, track_id, participant_id (conference track) |
 | <!-- /rfc --><!-- rfc: {"id": "RK-8.2-048", "kind": "behavior", "applies": "§8.2 framework event table, the recording_stopped row: when recording_stopped is emitted and the data it carries; owed by recording (Level 3: a voice session's, a room's media or a conference track's; media) (§8.2's list of features). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->recording_stopped | A recording stopped, its result available | room_id, id, duration_seconds; session_id (voice); scope = `room`, url (room); channel_id, track_id, participant_id, url, size_bytes (conference track) |
 | <!-- /rfc --><!-- rfc: {"id": "RK-8.2-049", "kind": "behavior", "applies": "§8.2 framework event table, the stt_error row: when stt_error is emitted and the data it carries; owed by voice (Level 3, Section 12; media) (§8.2's list of features). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->stt_error | STT transcription failed | session_id, provider, error |
@@ -11417,7 +11417,8 @@ VoiceSession
 ├── state: VoiceSessionState                # Current session state
 ├── created_at: datetime                    # Session start time
 ├── metadata: map<string, any>              # Session-specific data
-└── last_usage: map<string, any>            # Read-only: what the provider recorded last (Section 12.4.2)
+├── last_usage: map<string, any>            # Read-only: what the provider recorded last (Section 12.4.2)
+└── end_reason: SessionEndReason | null     # Read-only: why the framework ended it by itself (below)
 ```
 <!-- /rfc -->
 
@@ -11457,6 +11458,83 @@ which returns a session to CONNECTING when the framework ends its provider's
 connection to build another while nobody hung up, as a provider reconfigured
 for an agent handoff does. <!-- /rfc --><!-- rfc: {"id": "RK-12.2-055", "kind": "behavior", "applies": "§12.2 VoiceSession transitions, the voice feature: a participant who reconnects gets a new session. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A new
 session MUST be created if the participant reconnects.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.2-092", "kind": "structural", "applies": "§12.2 Ending an unused session, the voice and realtime features, where an implementation offers it: the SessionEnding options and their defaults, taken by a voice channel and a realtime voice channel; a channel given none, or one whose conditions are all null, ends no session by itself. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+**Ending an unused session (OPTIONAL).** A call opened by a voice has no
+natural end: its participant walks away, and the provider's connection and the
+microphone stay open. A room's timers (Section 5.1) do not answer this: a
+conversation can stay open for days, while a call that nobody uses ends within
+seconds. A Voice Channel and a Realtime Voice Channel MAY therefore take a
+`SessionEnding`, the conditions on which the channel ends a session by itself:
+
+```
+SessionEnding
+├── silence_seconds: float | null (default null)
+│       # Nobody has spoken for this long
+├── unanswered_seconds: float | null (default null)
+│       # The assistant has neither spoken nor worked for this long, though
+│       # speech is heard
+└── max_duration_seconds: float | null (default null)
+        # This long after the session started
+```
+
+A null condition is never met. A channel given no `SessionEnding` ends no
+session by itself.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.2-093", "kind": "behavior", "applies": "§12.2 Ending an unused session, the voice and realtime features, where an implementation offers it: what silence_seconds is counted from: the latest of the participant's speech (a speech boundary, or a non-empty transcript, partial or final), the end of the assistant's voice as it is played, and the end of the assistant's work. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+**Silence.** `silence_seconds` is counted from the latest of the participant's
+speech (a speech boundary, or a non-empty transcript, partial or final), the
+end of the assistant's voice and the end of its work. The voice ends when it
+has been played, not when the provider has sent it: a provider sends its audio
+faster than it is heard. Silence a full-duplex provider sends between its words
+is not voice.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.2-094", "kind": "behavior", "applies": "§12.2 Ending an unused session, the voice and realtime features, where an implementation offers it: what holds a session against silence_seconds and unanswered_seconds, the delay starting again once nothing holds it: an answer in flight, a tool call, a delegation, a task delegated from the room (§23), a session that is not ACTIVE; and, against silence_seconds alone, a participant still heard speaking. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+A session is not ended for its silence while the assistant prepares or says an
+answer, while a tool call, a reasoning delegation (Section 12.4.1) or a task
+delegated from the room (Section 23) runs, while the participant is heard
+speaking, nor while the session is not ACTIVE (on hold, or reconnecting). The
+delay starts again when the last of them ends. A tool result the model does not
+comment on holds nothing.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.2-095", "kind": "behavior", "applies": "§12.2 Ending an unused session, the voice and realtime features, where an implementation offers it: unanswered_seconds is counted from the assistant's last voice or work, the participant's speech leaving it as it is, and is held as silence_seconds is, but by that speech. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+**Unanswered speech.** `unanswered_seconds` is counted from the assistant's
+last voice or work alone, so a song or a television heard by the microphone
+does not hold a session open. What holds a session against silence holds it
+here too, but the participant's speech.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.2-096", "kind": "behavior", "applies": "§12.2 Ending an unused session, the voice and realtime features, where an implementation offers it: participants bridged together (§12.7) are in one conversation: the speech of one restarts both delays for each of them. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+Participants bridged together (Section 12.7) answer each other: the speech of
+one restarts both delays for each of them, the one who listens included.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.2-097", "kind": "behavior", "applies": "§12.2 Ending an unused session, the voice and realtime features, where an implementation offers it: max_duration_seconds is counted from the session's start and ends it whatever is happening. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+**Longest duration.** `max_duration_seconds` is counted from the session's
+start and ends it whatever is happening.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.2-098", "kind": "behavior", "applies": "§12.2 Ending an unused session, the voice and realtime features, where an implementation offers it: hang_up(session, within = 5.0): it returns at once, then ends the session once the assistant's voice and the answer it still has to give are over, one second after the call at the earliest and within seconds at the latest, or when the participant speaks after that first second; a second call for the same session changes nothing. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+**Hanging up.** A channel that takes a `SessionEnding` also offers
+`hang_up(session, within = 5.0)`, for a tool with which the model ends the
+call, whether or not it was given one. It returns at once, so that the model
+reads the tool's result and says goodbye. The session then ends when the
+assistant's voice and the answer it still has to give are over: one second
+after the call at the earliest, the time for the goodbye to begin, and `within`
+seconds at the latest. A participant who speaks after that first second ends it
+too. Calling it again for the same session changes nothing.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.2-099", "kind": "behavior", "applies": "§12.2 Ending an unused session, the voice and realtime features, where an implementation offers it: a session the framework ends by itself ends as one its integrator ends, and tells why: the session's end_reason and the reason of voice_session_ended are silence, unanswered, max_duration or hang_up, and are absent when the participant, the transport or the integrator ended it. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+**Reason.** A session the framework ends by itself ends as one the integrator
+ends, and tells why: its `end_reason`, and the `reason` of its
+`voice_session_ended` event (Section 8.2), is `silence`, `unanswered`,
+`max_duration` or `hang_up`. Both are absent when the participant, the
+transport or the integrator ended the session.
 <!-- /rfc -->
 
 <!-- rfc: {"id": "RK-12.2-056", "kind": "structural", "applies": "§12.2 STTProvider interface, the voice feature: the STTProvider members, TranscriptionResult and SpeakerSegment, with their defaults, and what a Voice Channel does with a speech start the provider signals. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
@@ -27299,6 +27377,11 @@ VoiceChannel
 │   ├── interruption: InterruptionConfig | null   # Section 12.6 — the current surface
 ```
 <!-- /rfc -->
+<!-- rfc: {"id": "RK-A.10-017", "kind": "structural", "applies": "§A.10 Voice Channel (media feature voice; Level 3, §26.4): session_ending, a SessionEnding or null, optional: the conditions on which the channel ends a session by itself (Section 12.2). Enclosing capability conditions and §26 levels still apply.", "level": "may"} -->
+```
+│   ├── session_ending: SessionEnding | null      # OPTIONAL; Section 12.2
+```
+<!-- /rfc -->
 <!-- rfc: {"id": "RK-A.10-006", "kind": "structural", "applies": "§A.10 Voice Channel (media feature voice; Level 3, §26.4): enable_barge_in, legacy, true by default, superseded by interruption. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 ```
 │   ├── enable_barge_in: bool (default true)      # legacy; superseded by interruption
@@ -27395,7 +27478,7 @@ RealtimeVoiceChannel
 │   └── audio_pipeline: AudioPipelineConfig | null  # OPTIONAL in speech-to-speech mode
 ```
 <!-- /rfc -->
-<!-- rfc: {"id": "RK-A.11-006", "kind": "structural", "applies": "§A.11 Realtime Voice Channel (media feature realtime; Level 3, §26.4): the configuration: system_prompt, voice, tools, temperature, input and output sample rates, reasoning_timeout_s (the bound on one delegation's run, Section 12.4.1) and emit_transcription_events. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+<!-- rfc: {"id": "RK-A.11-006", "kind": "structural", "applies": "§A.11 Realtime Voice Channel (media feature realtime; Level 3, §26.4): the configuration: system_prompt, voice, tools, temperature, input and output sample rates, reasoning_timeout_s (the bound on one delegation's run, Section 12.4.1), session_ending (optional, Section 12.2) and emit_transcription_events. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 ```
 ├── configuration:
 │   ├── system_prompt: string | null
@@ -27405,6 +27488,7 @@ RealtimeVoiceChannel
 │   ├── input_sample_rate: int
 │   ├── output_sample_rate: int
 │   ├── reasoning_timeout_s: float              # Bound on one delegation's run (Section 12.4.1)
+│   ├── session_ending: SessionEnding | null    # OPTIONAL; Section 12.2
 │   └── emit_transcription_events: bool
 ```
 <!-- /rfc -->
