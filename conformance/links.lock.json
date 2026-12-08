@@ -5551,6 +5551,44 @@
     "RK-12.2-086": {
       "voice/a-dialogue-is-refused-before-any-call-it-cannot-voice": "e777a21e6cf8fba1cfdadcebea5382cfbb65b94217408f47aa57d83c7e79da48"
     },
+    "RK-12.2-092": {
+      "realtime/a-session-nobody-speaks-in-ends-silence-seconds-after-the-last-words-of-either-side": "0c87a32daf822722788765dedd5e75cca1b257abd86ac7d23af7a061fe2e3b1a",
+      "voice/a-voice-session-nobody-speaks-in-ends-for-its-silence": "0c87a32daf822722788765dedd5e75cca1b257abd86ac7d23af7a061fe2e3b1a"
+    },
+    "RK-12.2-093": {
+      "realtime/a-session-nobody-speaks-in-ends-silence-seconds-after-the-last-words-of-either-side": "b5f2ac747abe3c0eb3f3d40a730dd5c4976e7166e506ba659022f7019c87cd92",
+      "realtime/silence-is-counted-from-the-end-of-the-voice-as-it-is-played": "b5f2ac747abe3c0eb3f3d40a730dd5c4976e7166e506ba659022f7019c87cd92",
+      "realtime/the-silence-a-full-duplex-provider-sends-is-not-voice": "b5f2ac747abe3c0eb3f3d40a730dd5c4976e7166e506ba659022f7019c87cd92",
+      "voice/a-voice-session-nobody-speaks-in-ends-for-its-silence": "b5f2ac747abe3c0eb3f3d40a730dd5c4976e7166e506ba659022f7019c87cd92"
+    },
+    "RK-12.2-094": {
+      "realtime/what-the-assistant-does-and-a-session-on-hold-hold-it-against-its-silence-and-the-delay-starts-again-after": "13ee0e485b8a72789326936d43c979e8fb90b1b7341c9342e914c478c31774e3",
+      "voice/a-voice-session-nobody-speaks-in-ends-for-its-silence": "13ee0e485b8a72789326936d43c979e8fb90b1b7341c9342e914c478c31774e3"
+    },
+    "RK-12.2-095": {
+      "realtime/speech-the-assistant-does-not-answer-holds-a-session-no-longer-than-unanswered-seconds": "327466f0f07c3d2798e40d681c9f21429309ca6ef0ea920bf30dcf5ed70fb157"
+    },
+    "RK-12.2-096": {
+      "voice/the-speech-of-one-bridged-participant-restarts-the-delays-of-each": "e47aed2a958bb70639495c7d44a3cddc16d4f0e6257c76ebef55dd5535a1d85f"
+    },
+    "RK-12.2-097": {
+      "realtime/a-session-ends-at-its-longest-duration-whatever-is-happening": "cdd2bbc2967db6041ffd8443f42ba0535dd5a640744a7042ff766592ff5741a7"
+    },
+    "RK-12.2-098": {
+      "realtime/a-participant-who-speaks-over-the-goodbye-ends-a-session-hung-up": "e25b6e68a084440671f4934f5ee07466933aff938d07d36741a37c0c6dec4fe1",
+      "realtime/a-session-hung-up-ends-within-its-bound-though-the-assistant-goes-on": "e25b6e68a084440671f4934f5ee07466933aff938d07d36741a37c0c6dec4fe1",
+      "realtime/hanging-up-ends-a-session-once-the-goodbye-is-over": "e25b6e68a084440671f4934f5ee07466933aff938d07d36741a37c0c6dec4fe1",
+      "realtime/hanging-up-leaves-the-goodbye-one-second-to-begin": "e25b6e68a084440671f4934f5ee07466933aff938d07d36741a37c0c6dec4fe1",
+      "voice/hanging-up-a-voice-session-waits-for-the-goodbye": "e25b6e68a084440671f4934f5ee07466933aff938d07d36741a37c0c6dec4fe1"
+    },
+    "RK-12.2-099": {
+      "realtime/a-session-ends-at-its-longest-duration-whatever-is-happening": "ba06526d032bdaf68afbf04c45fa44e860396bda984ee09a61f7ea0f9a2ed588",
+      "realtime/a-session-its-integrator-ends-gives-no-reason": "ba06526d032bdaf68afbf04c45fa44e860396bda984ee09a61f7ea0f9a2ed588",
+      "realtime/a-session-nobody-speaks-in-ends-silence-seconds-after-the-last-words-of-either-side": "ba06526d032bdaf68afbf04c45fa44e860396bda984ee09a61f7ea0f9a2ed588",
+      "realtime/hanging-up-ends-a-session-once-the-goodbye-is-over": "ba06526d032bdaf68afbf04c45fa44e860396bda984ee09a61f7ea0f9a2ed588",
+      "voice/a-voice-session-nobody-speaks-in-ends-for-its-silence": "ba06526d032bdaf68afbf04c45fa44e860396bda984ee09a61f7ea0f9a2ed588",
+      "voice/hanging-up-a-voice-session-waits-for-the-goodbye": "ba06526d032bdaf68afbf04c45fa44e860396bda984ee09a61f7ea0f9a2ed588"
+    },
     "RK-12.2.2-008": {
       "conference/a-conference-passes-no-context-to-its-tts": "2a0f4f67aacc20dfb7c9ae00e0d7c50cf928c6322f693dc955ddbdb1437b57e8"
     },
@@ -22951,7 +22989,7 @@
       "voice/a-voice-session-announces-its-start-its-live-audio-and-its-end": "2dd0b85f55a906c70d88ab2cc666477dce3b1e3fa1f7f8932c32cf8338511e05"
     },
     "RK-8.2-046": {
-      "voice/a-voice-session-announces-its-start-its-live-audio-and-its-end": "96af0eac4fe5919c4c86b463ddef9e11efe52dd5ef1e1767b2ea1204999046f6"
+      "voice/a-voice-session-announces-its-start-its-live-audio-and-its-end": "2a602f565dcdb8a85eda99c8de77bd85a7c1b25ce2386b1cfa2eeccdefa60110"
     },
     "RK-8.2-047": {
       "conference/a-track-recording-announces-its-start-and-its-stop-with-its-track": "38d10a02b47636861b575a0bdb91d964ee12e93df61cda7b99c89f3ecada6acc",
