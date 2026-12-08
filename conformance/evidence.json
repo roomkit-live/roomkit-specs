@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "python_commit": "052a74970e21f3395652fb8b15ba217144b63a04",
+  "python_commit": "c4a7f29f3de211e515264ee23aa643a22e25db0e",
   "retired": [
     "RK-1.4-001",
     "RK-10.1-002",
@@ -27248,6 +27248,67 @@
           "nodeid": "tests/voice/pipeline/test_vad_reentry.py::test_worker_event_registers_listeners_for_the_same_frame",
           "sha256": "c4c656b71856b9cd5618fe28e905e72daab620ece7b659929ab6dffa1e35a8fc",
           "proves": "A worker event listener can register the first speech and processed listeners before those notifications run."
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "voice-standalone-speaker-changes",
+      "requirement": "RK-12.3.9-010",
+      "clause_sha256": "dab709373a6a268da805e2386c36e6ff84bbb760701f32944beb875be5ed434f",
+      "scope": "Standalone diarization listeners on direct and worker capture, shared attribution history on stream-keyed input and session reuse.",
+      "coverage": "complete",
+      "review": "Two sessions and a lane distinguish changes of raw label from changes of confidence and provider novelty. The callback trace records complete results, order and dispatch runtime.",
+      "assertions": [
+        {
+          "scenario": "voice/a-session-observes-changes-of-speaker",
+          "pointer": "/steps/0/expect/result/speech",
+          "sha256": "2bcdae35ca6fb2953d99a138f7c090aec968ddbfb0f08425e922d6ae4de36ef2",
+          "scenario_sha256": "40bedb431f4aa1651e471c6f15a880fef40d576914c80198a597a41a422072c2",
+          "proves": "Each session reports its first label, switches and returning speakers. Unattributed and repeated results preserve history. A lane using the session stream sets its initial label without notifying."
+        },
+        {
+          "scenario": "voice/a-session-observes-changes-of-speaker",
+          "pointer": "/steps/0/expect/result/returned",
+          "sha256": "5683afc924acbdda5712f2e3265b454689a2739e3d754d2b6934bafa64ed759d",
+          "scenario_sha256": "40bedb431f4aa1651e471c6f15a880fef40d576914c80198a597a41a422072c2",
+          "proves": "Stream-keyed input returns the stage label and confidence on its frame."
+        },
+        {
+          "scenario": "voice/a-worker-notifies-speaker-changes-before-the-processed-frame",
+          "pointer": "/steps/0/expect/result/speech",
+          "sha256": "bd245cb663827772908d40194900a1358a11fd82e87645828e212efb78fdf8a7",
+          "scenario_sha256": "3df1edf1faa7698b14a6b139c3defd65936cf00b52814344b84dce8cb2192668",
+          "proves": "The session runtime delivers the VAD event and speech frame, the full changed-speaker result and the processed frame in that order."
+        },
+        {
+          "scenario": "voice/a-reopened-session-reports-its-first-speaker-again",
+          "pointer": "/steps/0/expect/result/speech",
+          "sha256": "553efd063698cbe50d8d15381dbaf93db3d707fc8d1cc8658e83c9c663ffaddb",
+          "scenario_sha256": "e83e90556c82b4b19c5e85d5fb94e4e892801c2bfab52021b72469928ed8ffa5",
+          "proves": "Ending and reopening the same session makes the first label a new notification."
+        }
+      ],
+      "tests": [
+        {
+          "nodeid": "tests/voice/pipeline/test_speaker_callbacks.py::test_reopening_in_a_speaker_listener_discards_the_old_notifications",
+          "sha256": "00a9402d0861bb7577fa253ed76490f652662874a72d6a419aede3c4f316531c",
+          "proves": "Reopening during an inline speaker callback suppresses remaining notifications from the old session."
+        },
+        {
+          "nodeid": "tests/voice/pipeline/test_speaker_callbacks.py::test_a_worker_delivers_a_lone_speaker_listener_on_the_home_loop",
+          "sha256": "53dd0fd5c4046abdae3374eeb6e2ce29b550c7ddebe1fdb4d453ddffac6037bb",
+          "proves": "A first listener registered before worker delivery receives the original session on the home loop."
+        },
+        {
+          "nodeid": "tests/voice/pipeline/test_speaker_callbacks.py::test_reopening_before_diarization_preserves_the_new_sessions_first_speaker",
+          "sha256": "5f85e5904d306d9b435485ddf05210cb07cd8aaef532bc527101b17358a35d15",
+          "proves": "A speech-frame observer reopens the session before diarization. Only the new session consumes the first provider result."
+        },
+        {
+          "nodeid": "tests/voice/pipeline/test_speaker_callbacks.py::test_a_late_diarization_result_leaves_the_reopened_session_untouched",
+          "sha256": "45130402676885c9160cf173c4028d5b8172ab7ce6df17c5da25721c85c511e6",
+          "proves": "When inference crosses a session end and reopen, the expired result cannot suppress the first notification in the new session."
         }
       ],
       "missing": []

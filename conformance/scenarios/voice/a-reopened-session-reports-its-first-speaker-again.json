@@ -8,7 +8,8 @@
   ],
   "requirements": [
     "RK-12.3.1-027",
-    "RK-12.3.1-029"
+    "RK-12.3.1-029",
+    "RK-12.3.9-010"
   ],
   "requires_features": [
     "voice_pipeline_speaker_callbacks"

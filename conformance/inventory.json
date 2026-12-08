@@ -675,9 +675,9 @@
     },
     {
       "section": "12.3.9",
-      "sha256": "012903ea88b67b12ba7d1603363538e7b6937318012d850a22fbaecf930214cf",
+      "sha256": "57215b605b040827356579aa61a5800713ecc0c2d08a5282a337495940022749",
       "classification": "normative",
-      "review": "Source inventory: Diarization Provider, split to one obligation per unit, each with its level (RMK-2027): RK-12.3.9-003 to 009, the DiarizationProvider interface (its purpose folded in), DiarizationResult (its speaker_id string | null since RMK-2080), the ON_SPEAKER_CHANGE hook on a change, an unattributed result (a null or empty speaker_id, the provider's own spellings no longer listed, D2, RMK-2080) being no change, that result still reaching the frame, the speaker label as the provider's, and mapping labels to participants, the integrator's (non_testable). Every unit carries its level. Amended on the probes of lot P6-S1b (RMK-2086), to what Python does: DiarizationProvider's clear_speakers; DiarizationResult's confidence required."
+      "review": "Source inventory: Diarization Provider, split to one obligation per unit, each with its level (RMK-2027): RK-12.3.9-003 to 009, the DiarizationProvider interface (its purpose folded in), DiarizationResult (its speaker_id string | null since RMK-2080), the ON_SPEAKER_CHANGE hook on a change, an unattributed result (a null or empty speaker_id, the provider's own spellings no longer listed, D2, RMK-2080) being no change, that result still reaching the frame, the speaker label as the provider's, and mapping labels to participants, the integrator's (non_testable). Every unit carries its level. Amended on the probes of lot P6-S1b (RMK-2086), to what Python does: DiarizationProvider's clear_speakers; DiarizationResult's confidence required. RK-12.3.9-010 covers standalone session speaker changes, stream-local history and callback delivery order."
     },
     {
       "section": "12.3.10",

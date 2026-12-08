@@ -5784,16 +5784,21 @@
       "voice/a-session-s-frame-stages-are-reset-at-its-start-and-at-its-end": "64b7b4e5bbd043d5855194f59fb9b9609e4e282f519f3c063b875bb70587bba9"
     },
     "RK-12.3.1-027": {
+      "voice/a-reopened-session-reports-its-first-speaker-again": "162a973a95f756f9c4363ab9cf573bf37f102d93ae1e0c7e9191437689fe0c94",
+      "voice/a-session-observes-changes-of-speaker": "162a973a95f756f9c4363ab9cf573bf37f102d93ae1e0c7e9191437689fe0c94",
       "voice/a-session-observes-each-processed-frame-and-a-lane-receives-its-own": "162a973a95f756f9c4363ab9cf573bf37f102d93ae1e0c7e9191437689fe0c94",
       "voice/a-session-observes-vad-and-its-speech-frames-in-capture-order": "162a973a95f756f9c4363ab9cf573bf37f102d93ae1e0c7e9191437689fe0c94",
-      "voice/a-worker-delivers-the-speech-listeners-in-capture-order": "162a973a95f756f9c4363ab9cf573bf37f102d93ae1e0c7e9191437689fe0c94"
+      "voice/a-worker-delivers-the-speech-listeners-in-capture-order": "162a973a95f756f9c4363ab9cf573bf37f102d93ae1e0c7e9191437689fe0c94",
+      "voice/a-worker-notifies-speaker-changes-before-the-processed-frame": "162a973a95f756f9c4363ab9cf573bf37f102d93ae1e0c7e9191437689fe0c94"
     },
     "RK-12.3.1-028": {
       "voice/a-worker-delivers-processed-frames-on-the-session-runtime-in-stream-order": "5315474e3ed9cf01aabc5d831449d402f2ccf4a748fb12ace549067c39da54f9",
-      "voice/a-worker-delivers-the-speech-listeners-in-capture-order": "5315474e3ed9cf01aabc5d831449d402f2ccf4a748fb12ace549067c39da54f9"
+      "voice/a-worker-delivers-the-speech-listeners-in-capture-order": "5315474e3ed9cf01aabc5d831449d402f2ccf4a748fb12ace549067c39da54f9",
+      "voice/a-worker-notifies-speaker-changes-before-the-processed-frame": "5315474e3ed9cf01aabc5d831449d402f2ccf4a748fb12ace549067c39da54f9"
     },
     "RK-12.3.1-029": {
-      "voice/a-reopened-session-drops-the-outstanding-listeners-for-its-old-frame": "aae2e597150497ab338c6dd620038ade0dd404b84f827ae551ad93d1ef7d49cb"
+      "voice/a-reopened-session-drops-the-outstanding-listeners-for-its-old-frame": "aae2e597150497ab338c6dd620038ade0dd404b84f827ae551ad93d1ef7d49cb",
+      "voice/a-reopened-session-reports-its-first-speaker-again": "aae2e597150497ab338c6dd620038ade0dd404b84f827ae551ad93d1ef7d49cb"
     },
     "RK-12.3.1-030": {
       "voice/a-session-observes-vad-and-its-speech-frames-in-capture-order": "95921d6f26adca2a0191d9cc720a96bc062b83249a1f23db89c7ae53d9cffa7e",
@@ -6199,6 +6204,11 @@
     },
     "RK-12.3.9-008": {
       "voice/diarization-reports-a-new-speaker": "b51b1aa1168489f34a619f331c435ff5f5749b91bd0be9b27b7179d50606b4e9"
+    },
+    "RK-12.3.9-010": {
+      "voice/a-reopened-session-reports-its-first-speaker-again": "dab709373a6a268da805e2386c36e6ff84bbb760701f32944beb875be5ed434f",
+      "voice/a-session-observes-changes-of-speaker": "dab709373a6a268da805e2386c36e6ff84bbb760701f32944beb875be5ed434f",
+      "voice/a-worker-notifies-speaker-changes-before-the-processed-frame": "dab709373a6a268da805e2386c36e6ff84bbb760701f32944beb875be5ed434f"
     },
     "RK-12.4-018": {
       "realtime/a-full-duplex-session-s-pipeline-vad-only-observes": "428b51d651ce37440c47a744ea3c10b3980304f996bd35f2ad202ae2ea3efa61"
