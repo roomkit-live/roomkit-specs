@@ -14266,6 +14266,11 @@ holds its frames in the format they have at its capture point: the internal
 AudioFormat after the inbound resampler when a contract is set.
 <!-- /rfc -->
 
+<!-- rfc: {"id": "RK-12.3.15-025", "kind": "behavior", "applies": "§12.3.15 Diagnostic WAV capture when the destination already exists.", "level": "must"} -->
+When a diagnostic WAV path already exists, the implementation MUST preserve its
+contents and report the collision in a log. Audio processing MUST continue.
+<!-- /rfc -->
+
 <!-- rfc: {"id": "RK-12.3.15-018", "kind": "structural", "applies": "§12.3.15 Integration with pipeline config, the voice feature: AudioPipelineConfig's debug_taps field, optional and null by default. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 **Integration with pipeline config:**
 
