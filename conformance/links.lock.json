@@ -6064,6 +6064,9 @@
     "RK-12.3.15-017": {
       "voice/a-session-records-the-microphone-and-its-echo-reference": "5cdc18293fa9b6e94688e1acc44c83b751d9364ce1b7ef96c4a8ffe23728e71f"
     },
+    "RK-12.3.15-023": {
+      "voice/a-session-writes-each-completed-speech-segment-to-its-own-wav": "07edcda5b2e01280e073e01bb3a207b799c2f50b2672f035e9b4669b401c2527"
+    },
     "RK-12.3.15-025": {
       "voice/a-debug-tap-keeps-the-first-wav-when-takes-share-a-path": "f2b3b1e5c18ed34906f96ad4e6a3426bcfc93c19638f0cadb4c83c3705e44c2a"
     },
