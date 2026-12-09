@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "b014dcf1093e3736d86ba186bb01ae558ed7c99d54abd7afc887c7304bb8c3bb",
-  "corpus_sha256": "f05bfad54187ccc04b35ed455e39ecf8a9aeb76aa246e8c2d7fa1db385422bfa",
-  "python_commit": "c3a5ff24db9a249b7972c0bc8a956a536f773c25",
-  "scenario_count": 4873,
+  "corpus_sha256": "8e047bc3a34ee0bc53a701f48b5ae70c857d93a679fc855b4fdb21e728c22dca",
+  "python_commit": "11d320ecddb4bbbcdc20ac27b9901e3fce0e1e0f",
+  "scenario_count": 4874,
   "sections": [
     {
       "section": "0",
@@ -7566,12 +7566,14 @@
       "requirements": 20,
       "mapping": {
         "mapped_complete": 1,
-        "unmapped": 19
+        "mapped_partial": 2,
+        "unmapped": 17
       },
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
-        "voice/a-debug-tap-keeps-the-first-wav-when-takes-share-a-path"
+        "voice/a-debug-tap-keeps-the-first-wav-when-takes-share-a-path",
+        "voice/a-session-records-the-microphone-and-its-echo-reference"
       ]
     },
     {
@@ -14076,6 +14078,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
             }
           ]
         },
@@ -14099,6 +14117,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
@@ -14208,6 +14242,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
             }
           ]
         }
@@ -14244,6 +14294,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
@@ -14388,6 +14454,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
             }
           ]
         },
@@ -14411,6 +14493,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
@@ -15311,6 +15409,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
             }
           ]
         }
@@ -15757,6 +15871,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -17208,6 +17338,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         }
@@ -17494,6 +17640,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         },
@@ -17518,6 +17680,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -17585,6 +17763,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         },
@@ -17609,6 +17803,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -17678,6 +17888,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -18598,6 +18824,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         }
@@ -18630,6 +18872,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -18674,6 +18932,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         }
@@ -18708,6 +18982,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -18812,6 +19102,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         }
@@ -18896,6 +19202,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         }
@@ -18933,6 +19255,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         },
@@ -18960,6 +19298,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         },
@@ -18984,6 +19338,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -19025,6 +19395,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -19089,6 +19475,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         }
@@ -19147,6 +19549,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         }
@@ -19184,6 +19602,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -19239,6 +19673,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         }
@@ -19271,6 +19721,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -19312,6 +19778,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -19766,6 +20248,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
             }
           ]
         }
@@ -19864,6 +20362,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
@@ -20236,6 +20750,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         }
@@ -20284,6 +20814,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -20422,6 +20968,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         }
@@ -20450,6 +21012,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -20484,6 +21062,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
             }
           ]
         }
@@ -20512,6 +21106,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -20546,6 +21156,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         }
@@ -20577,6 +21203,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         }
@@ -20605,6 +21247,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -20644,6 +21302,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
@@ -20702,6 +21376,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
@@ -20827,6 +21517,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -21007,6 +21713,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
             }
           ]
         }
@@ -21091,6 +21813,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
@@ -21733,6 +22471,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
             }
           ]
         },
@@ -21757,6 +22511,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -21829,6 +22599,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
             }
           ]
         }
@@ -21872,6 +22658,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
@@ -22077,6 +22879,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         }
@@ -22160,6 +22978,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         }
@@ -22190,6 +23024,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -22229,6 +23079,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -22358,6 +23224,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
@@ -22523,6 +23405,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -22842,6 +23740,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -23274,6 +24188,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
             }
           ]
         }
@@ -23334,6 +24264,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -23413,6 +24359,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         }
@@ -23452,6 +24414,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         }
@@ -23488,6 +24466,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -23539,6 +24533,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
@@ -23624,6 +24634,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
@@ -23733,6 +24759,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         },
@@ -23757,6 +24799,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -23787,6 +24845,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
@@ -23823,6 +24897,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -23944,6 +25034,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         }
@@ -23981,6 +25087,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -24249,6 +25371,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
             }
           ]
         }
@@ -24372,6 +25510,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
             }
           ]
         }
@@ -24434,6 +25588,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
@@ -24552,6 +25722,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
             }
           ]
         }
@@ -24594,6 +25780,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
@@ -25111,6 +26313,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
             }
           ]
         }
@@ -25177,6 +26395,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
@@ -25789,6 +27023,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
             }
           ]
         }
@@ -26195,6 +27445,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         }
@@ -26330,6 +27596,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
             }
           ]
         }
@@ -26369,6 +27651,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
             }
           ]
         },
@@ -26392,6 +27690,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
@@ -26425,6 +27739,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -26707,6 +28037,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
             }
           ]
         }
@@ -26950,6 +28296,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
             }
           ]
         }
@@ -26992,6 +28354,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
@@ -27085,6 +28463,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
@@ -27265,6 +28659,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
             }
           ]
         }
@@ -27334,6 +28744,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
             }
           ]
         }
@@ -27379,6 +28805,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
             }
           ]
         }
@@ -27415,6 +28857,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
@@ -28062,6 +29520,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
             }
           ]
         }
@@ -28114,6 +29588,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         }
@@ -28144,6 +29634,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
@@ -28295,6 +29801,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         }
@@ -28368,6 +29890,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -28993,6 +30531,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
             }
           ]
         }
@@ -29191,6 +30745,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -29468,6 +31038,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
             }
           ]
         },
@@ -29494,6 +31080,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         },
@@ -29517,6 +31119,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
@@ -29614,6 +31232,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -31204,6 +32838,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "not_passed"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "not_passed"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "not_passed"
             }
           ]
         }
@@ -31513,6 +33163,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         },
@@ -31536,6 +33202,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
@@ -31648,6 +33330,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         }
@@ -31676,6 +33374,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -31712,6 +33426,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
             }
           ]
         }
@@ -31740,6 +33470,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
@@ -31812,6 +33558,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         }
@@ -31840,6 +33602,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -31912,6 +33690,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         }
@@ -31943,6 +33737,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
             }
           ]
         }
@@ -31971,6 +33781,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
@@ -32041,6 +33867,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         }
@@ -32104,6 +33946,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
             }
           ]
         }
@@ -32132,6 +33990,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -32199,6 +34073,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -32308,6 +34198,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
@@ -32476,6 +34382,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         }
@@ -32533,6 +34455,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         }
@@ -32564,6 +34502,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
             }
           ]
         }
@@ -32592,6 +34546,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -32692,6 +34662,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
@@ -33351,14 +35337,84 @@
     {
       "id": "RK-12.3.15-016",
       "section": "12.3.15",
-      "mapping": "unmapped",
-      "links": []
+      "mapping": "mapped_partial",
+      "links": [
+        {
+          "id": "voice-session-debug-wav-lifecycle",
+          "scope": "The standalone pipeline accepts external stage frames only for the active capture.",
+          "coverage": "partial",
+          "missing": [
+            "The scenario observes the final file contents and the absence of late writes. It does not inspect OS file descriptors."
+          ],
+          "executions": [
+            {
+              "execution": "python-transport-debug-taps-11d320e-memory",
+              "implementation": "python",
+              "commit": "11d320ecddb4bbbcdc20ac27b9901e3fce0e1e0f",
+              "backend": "memory",
+              "runtime": "asyncio",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "RK-12.3.15-017",
       "section": "12.3.15",
-      "mapping": "unmapped",
-      "links": []
+      "mapping": "mapped_partial",
+      "links": [
+        {
+          "id": "voice-transport-echo-tracks",
+          "scope": "The WAVs retain their supplied PCM16 microphone, reference and pipeline samples at 8 kHz.",
+          "coverage": "partial",
+          "missing": [
+            "The scenario uses a single rate and PCM format without an inbound resampler."
+          ],
+          "executions": [
+            {
+              "execution": "python-transport-debug-taps-11d320e-memory",
+              "implementation": "python",
+              "commit": "11d320ecddb4bbbcdc20ac27b9901e3fce0e1e0f",
+              "backend": "memory",
+              "runtime": "asyncio",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "RK-12.3.15-025",
@@ -33372,14 +35428,6 @@
           "missing": [],
           "executions": [
             {
-              "execution": "python-debug-wav-collision-c3a5ff2-memory",
-              "implementation": "python",
-              "commit": "c3a5ff24db9a249b7972c0bc8a956a536f773c25",
-              "backend": "memory",
-              "runtime": "asyncio",
-              "state": "recorded_pass"
-            },
-            {
               "execution": "rust-affe970-memory-current-thread",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
@@ -33391,6 +35439,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -34127,6 +36191,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         }
@@ -34413,6 +36493,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -37120,6 +39216,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
             }
           ]
         }
@@ -37172,6 +39284,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
             }
           ]
         },
@@ -37195,6 +39323,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
@@ -37247,6 +39391,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
@@ -39399,6 +41559,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
             }
           ]
         }
@@ -39519,6 +41695,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
@@ -39732,6 +41924,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
@@ -40296,6 +42504,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
             }
           ]
         }
@@ -40413,6 +42637,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
             }
           ]
         }
@@ -40473,6 +42713,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
@@ -40614,6 +42870,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
@@ -41350,6 +43622,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -42226,6 +44514,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         }
@@ -42932,6 +45236,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         }
@@ -43137,6 +45457,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
@@ -43467,6 +45803,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         }
@@ -43594,6 +45946,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
@@ -44346,6 +46714,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
             }
           ]
         }
@@ -44377,6 +46761,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
@@ -44519,6 +46919,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
@@ -45461,6 +47877,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         },
@@ -45485,6 +47917,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
@@ -45519,6 +47967,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -45837,6 +48301,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         }
@@ -46069,6 +48549,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         }
@@ -46242,6 +48738,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
             }
           ]
         }
@@ -46359,6 +48871,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
@@ -46553,6 +49081,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
             }
           ]
         },
@@ -46579,6 +49123,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
@@ -46893,6 +49453,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
@@ -47236,6 +49812,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         }
@@ -47332,6 +49924,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -48873,6 +51481,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         }
@@ -48909,6 +51533,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -49258,6 +51898,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         }
@@ -49295,6 +51951,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -49642,6 +52314,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         }
@@ -49744,6 +52432,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -49903,6 +52607,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -50165,6 +52885,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "incomplete"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "incomplete"
             }
           ]
         }
@@ -50273,6 +53009,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -50450,6 +53202,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -52157,6 +54925,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         }
@@ -52240,6 +55024,22 @@
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
             }
           ]
         }
@@ -52271,6 +55071,22 @@
               "execution": "rust-affe970-memory-multi-thread-4",
               "implementation": "rust",
               "commit": "affe9700f579ba903021feb453cd854941fd92c4",
+              "backend": "memory",
+              "runtime": "multi_thread_4",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-current-thread",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+              "backend": "memory",
+              "runtime": "current_thread",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "rust-915770b-memory-multi-thread-4",
+              "implementation": "rust",
+              "commit": "915770b51b6b750f46f3d267feaa36482315bda6",
               "backend": "memory",
               "runtime": "multi_thread_4",
               "state": "recorded_pass"
@@ -55497,6 +58313,33 @@
       "implementation_commit": "affe9700f579ba903021feb453cd854941fd92c4",
       "rfc_commit": "7b198c8ad5dfe7d3496416b11d647c8373aa8521",
       "corpus_commit": "0669699a3fcb92728bda60de68e23f4aa5201686",
+      "backend": "memory",
+      "runtime": "multi_thread_4"
+    },
+    {
+      "id": "python-transport-debug-taps-11d320e-memory",
+      "implementation": "python",
+      "implementation_commit": "11d320ecddb4bbbcdc20ac27b9901e3fce0e1e0f",
+      "rfc_commit": "7b198c8ad5dfe7d3496416b11d647c8373aa8521",
+      "corpus_commit": "aa1de20986fd8d9978e5ee9614943ad948497443",
+      "backend": "memory",
+      "runtime": "asyncio"
+    },
+    {
+      "id": "rust-915770b-memory-current-thread",
+      "implementation": "rust",
+      "implementation_commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+      "rfc_commit": "7b198c8ad5dfe7d3496416b11d647c8373aa8521",
+      "corpus_commit": "aa1de20986fd8d9978e5ee9614943ad948497443",
+      "backend": "memory",
+      "runtime": "current_thread"
+    },
+    {
+      "id": "rust-915770b-memory-multi-thread-4",
+      "implementation": "rust",
+      "implementation_commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+      "rfc_commit": "7b198c8ad5dfe7d3496416b11d647c8373aa8521",
+      "corpus_commit": "aa1de20986fd8d9978e5ee9614943ad948497443",
       "backend": "memory",
       "runtime": "multi_thread_4"
     }

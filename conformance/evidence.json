@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "python_commit": "c3a5ff24db9a249b7972c0bc8a956a536f773c25",
+  "python_commit": "11d320ecddb4bbbcdc20ac27b9901e3fce0e1e0f",
   "retired": [
     "RK-1.4-001",
     "RK-10.1-002",
@@ -27624,6 +27624,69 @@
       ],
       "tests": [],
       "missing": []
+    },
+    {
+      "id": "voice-transport-echo-tracks",
+      "requirement": "RK-12.3.15-017",
+      "clause_sha256": "5cdc18293fa9b6e94688e1acc44c83b751d9364ce1b7ef96c4a8ffe23728e71f",
+      "scope": "The WAVs retain their supplied PCM16 microphone, reference and pipeline samples at 8 kHz.",
+      "coverage": "partial",
+      "review": "The scenario reads the PCM and rate from each saved WAV after ending the session.",
+      "assertions": [
+        {
+          "scenario": "voice/a-session-records-the-microphone-and-its-echo-reference",
+          "pointer": "/steps/0/expect/result/tracks",
+          "sha256": "05aa74989c35fb7e4eceaec5bdd8e69cf44e158b8fd57cb2cbed4029a0112150",
+          "scenario_sha256": "46613fd4d5de05034232cf7272e71d5e178e43ff3fe4e0fe6416427ff1c834b1",
+          "proves": "Every track contains its submitted samples in order, including a silent reference for the first frame."
+        },
+        {
+          "scenario": "voice/a-session-records-the-microphone-and-its-echo-reference",
+          "pointer": "/steps/0/expect/result/rates_hz",
+          "sha256": "798b1d96d6d7558709707fc1b6b484202f1a0d81a4abbd24451e6db3241acbc6",
+          "scenario_sha256": "46613fd4d5de05034232cf7272e71d5e178e43ff3fe4e0fe6416427ff1c834b1",
+          "proves": "Each track retains the capture rate used by the transport."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "The scenario uses a single rate and PCM format without an inbound resampler."
+      ]
+    },
+    {
+      "id": "voice-session-debug-wav-lifecycle",
+      "requirement": "RK-12.3.15-016",
+      "clause_sha256": "a8a2f6345e914a87ed2e160992825d05317725010e09452bd987eabaa66e8487",
+      "scope": "The standalone pipeline accepts external stage frames only for the active capture.",
+      "coverage": "partial",
+      "review": "The scenario reads the PCM and rate from each saved WAV after ending the session.",
+      "assertions": [
+        {
+          "scenario": "voice/a-session-records-the-microphone-and-its-echo-reference",
+          "pointer": "/steps/0/expect/result/files_before_audio",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "scenario_sha256": "46613fd4d5de05034232cf7272e71d5e178e43ff3fe4e0fe6416427ff1c834b1",
+          "proves": "Neither a pre-activation frame, an empty frame nor an unselected stage creates a WAV."
+        },
+        {
+          "scenario": "voice/a-session-records-the-microphone-and-its-echo-reference",
+          "pointer": "/steps/0/expect/result/files",
+          "sha256": "e3cdac94adf42970ace52da54abe7c21058512a72ac8f19d1dffb3126f35f216",
+          "scenario_sha256": "46613fd4d5de05034232cf7272e71d5e178e43ff3fe4e0fe6416427ff1c834b1",
+          "proves": "Only the three selected stages with audio produce files."
+        },
+        {
+          "scenario": "voice/a-session-records-the-microphone-and-its-echo-reference",
+          "pointer": "/steps/0/expect/result/tracks",
+          "sha256": "05aa74989c35fb7e4eceaec5bdd8e69cf44e158b8fd57cb2cbed4029a0112150",
+          "scenario_sha256": "46613fd4d5de05034232cf7272e71d5e178e43ff3fe4e0fe6416427ff1c834b1",
+          "proves": "A frame submitted after the session ends is absent from the reference track."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "The scenario observes the final file contents and the absence of late writes. It does not inspect OS file descriptors."
+      ]
     }
   ],
   "executions": [
@@ -37127,6 +37190,96 @@
         "skipped": 586
       },
       "results_sha256": "37fad5b75c71fbb6eaedb507f8dfcb05fefa18ce355a6fa21ea0fd80ca6a8268"
+    },
+    {
+      "id": "python-transport-debug-taps-11d320e-memory",
+      "implementation": "python",
+      "implementation_commit": "11d320ecddb4bbbcdc20ac27b9901e3fce0e1e0f",
+      "rfc_commit": "7b198c8ad5dfe7d3496416b11d647c8373aa8521",
+      "corpus_commit": "aa1de20986fd8d9978e5ee9614943ad948497443",
+      "rfc_sha256": "b014dcf1093e3736d86ba186bb01ae558ed7c99d54abd7afc887c7304bb8c3bb",
+      "backend": "memory",
+      "runtime": "asyncio",
+      "command": [
+        "env",
+        "ROOMKIT_TEST_TURN_BACKEND=memory",
+        "uv",
+        "run",
+        "pytest",
+        "tests/conformance/test_conformance.py",
+        "-k",
+        "a-session-records-the-microphone",
+        "--junitxml=roomkit-transport-python.xml"
+      ],
+      "artifact": {
+        "path": "conformance/executions/python-transport-debug-taps-11d320e.xml",
+        "format": "pytest_junit",
+        "sha256": "17a11d8b1543e284aa5b7041a068acadfd01c0f8617babe3e50e4cc3241e4260"
+      },
+      "counts": {
+        "passed": 1
+      },
+      "results_sha256": "2f5a0de7c0a95729e2e0122e27eca2d20975c7d11be9a20121d3430ac1d3b014"
+    },
+    {
+      "id": "rust-915770b-memory-current-thread",
+      "implementation": "rust",
+      "implementation_commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+      "rfc_commit": "7b198c8ad5dfe7d3496416b11d647c8373aa8521",
+      "corpus_commit": "aa1de20986fd8d9978e5ee9614943ad948497443",
+      "rfc_sha256": "b014dcf1093e3736d86ba186bb01ae558ed7c99d54abd7afc887c7304bb8c3bb",
+      "backend": "memory",
+      "runtime": "current_thread",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/transport-tap-proof",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-915770b-memory-current-thread.xml",
+        "format": "cargo_junit",
+        "sha256": "0de0b03c46f1e4e2432bc574331a3f265c67de7e6dcef62bc757694d58705819"
+      },
+      "counts": {
+        "failed": 19,
+        "passed": 4269,
+        "skipped": 586
+      },
+      "results_sha256": "65ef12365b41499a47f59aa5ed220b03609c1e4191bf9cc637adae3b48c0085e"
+    },
+    {
+      "id": "rust-915770b-memory-multi-thread-4",
+      "implementation": "rust",
+      "implementation_commit": "915770b51b6b750f46f3d267feaa36482315bda6",
+      "rfc_commit": "7b198c8ad5dfe7d3496416b11d647c8373aa8521",
+      "corpus_commit": "aa1de20986fd8d9978e5ee9614943ad948497443",
+      "rfc_sha256": "b014dcf1093e3736d86ba186bb01ae558ed7c99d54abd7afc887c7304bb8c3bb",
+      "backend": "memory",
+      "runtime": "multi_thread_4",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/transport-tap-proof",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-915770b-memory-multi-thread-4.xml",
+        "format": "cargo_junit",
+        "sha256": "b0936d369773709d8430d7e07bc8ed6a373ff8e076e1c4800b5785fd127f87da"
+      },
+      "counts": {
+        "failed": 20,
+        "passed": 4268,
+        "skipped": 586
+      },
+      "results_sha256": "0ff1df917b2eb976e9019308c25053e5c3596431a49c4fef915d24e1d591e668"
     }
   ]
 }

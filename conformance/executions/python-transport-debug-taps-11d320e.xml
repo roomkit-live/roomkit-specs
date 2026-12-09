@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="2"><testcase classname="tests.conformance.test_conformance" name="test_scenario[voice/a-session-records-the-microphone-and-its-echo-reference]" /><testcase classname="tests.conformance.test_conformance" name="test_scenario[voice/a-session-records-the-microphone-and-its-echo-reference[sqlite]]" /></testsuite></testsuites>
