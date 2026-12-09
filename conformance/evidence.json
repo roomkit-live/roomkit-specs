@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "python_commit": "2fad6a5b9d42f5093b48ef036e0daf4eb3d77546",
+  "python_commit": "db1ecca0d5a6b02595474614d5a7fea84207ee7d",
   "retired": [
     "RK-1.4-001",
     "RK-10.1-002",
@@ -37726,6 +37726,97 @@
         "passed": 3
       },
       "results_sha256": "13d1cfbc9eba0537e34764c751a29c1268eb8f544ea7bc212a9956c1c318a35e"
+    },
+    {
+      "id": "python-vad-isolation-db1ecca-memory",
+      "implementation": "python",
+      "implementation_commit": "db1ecca0d5a6b02595474614d5a7fea84207ee7d",
+      "rfc_commit": "b88a2e2a134ce1a09e962be99ad90a2b97c0d478",
+      "corpus_commit": "c723b082f066ec60480a9639e4f1ef76d8d6a06e",
+      "rfc_sha256": "292f930ec6af62bf3b67d94adc7a49aa278aaee5d50cc108eeab43c4d49abc20",
+      "backend": "memory",
+      "runtime": "asyncio",
+      "command": [
+        "env",
+        "ROOMKIT_TEST_TURN_BACKEND=memory",
+        "PYTHONPATH=src",
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/conformance/test_conformance.py::test_scenario[voice/the-pipeline-hands-its-vad-config-to-the-vad]",
+        "tests/conformance/test_conformance.py::test_scenario[voice/two-voice-channels-of-a-room-keep-their-own-pipelines]",
+        "--junitxml=vad-isolation.xml"
+      ],
+      "artifact": {
+        "path": "conformance/executions/python-vad-isolation-db1ecca.xml",
+        "format": "pytest_junit",
+        "sha256": "a4bb5592f07db13ee35dd3ecbddfe747c22b33ce3cdfdd47e9215018da64082d"
+      },
+      "counts": {
+        "passed": 2
+      },
+      "results_sha256": "bf48bbdcd23b04b3adb7556a16eab0e521fb1a4c32e5ebdbc442bbc50fd08c87"
+    },
+    {
+      "id": "rust-da73c01-memory-current-thread",
+      "implementation": "rust",
+      "implementation_commit": "da73c012d0138f2ee514e1add74339a16ae569a9",
+      "rfc_commit": "b88a2e2a134ce1a09e962be99ad90a2b97c0d478",
+      "corpus_commit": "c723b082f066ec60480a9639e4f1ef76d8d6a06e",
+      "rfc_sha256": "292f930ec6af62bf3b67d94adc7a49aa278aaee5d50cc108eeab43c4d49abc20",
+      "backend": "memory",
+      "runtime": "current_thread",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/vad-isolation-conformance",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-da73c01-memory-current-thread.xml",
+        "format": "cargo_junit",
+        "sha256": "8e4a2bcc6816d661859b337d6a6825c6f1872e9d8811451450dce5f7833943b2"
+      },
+      "counts": {
+        "failed": 19,
+        "passed": 4277,
+        "skipped": 581
+      },
+      "results_sha256": "ed119c3f02c2e2abe00989d73ef34e0ddb2d8f0d61e53847f44ae20bb9e9a4bb"
+    },
+    {
+      "id": "rust-da73c01-memory-multi-thread-4",
+      "implementation": "rust",
+      "implementation_commit": "da73c012d0138f2ee514e1add74339a16ae569a9",
+      "rfc_commit": "b88a2e2a134ce1a09e962be99ad90a2b97c0d478",
+      "corpus_commit": "c723b082f066ec60480a9639e4f1ef76d8d6a06e",
+      "rfc_sha256": "292f930ec6af62bf3b67d94adc7a49aa278aaee5d50cc108eeab43c4d49abc20",
+      "backend": "memory",
+      "runtime": "multi_thread_4",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/vad-isolation-conformance",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-da73c01-memory-multi-thread-4.xml",
+        "format": "cargo_junit",
+        "sha256": "843cf2a35688c04a83333a1e8049dd7a486c31650ae5f3747432f38d79f2f7c9"
+      },
+      "counts": {
+        "failed": 20,
+        "passed": 4276,
+        "skipped": 581
+      },
+      "results_sha256": "214c97b296d8502bf6642120a131578fbcb425b9fda3e6eb4d63a802f9abfe1f"
     }
   ]
 }
