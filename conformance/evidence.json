@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "python_commit": "2cf1be944dafa8c1a48be2c722e51e3713441e66",
+  "python_commit": "8042f2aeaf185c3f945792b0caa55b4e58a83f20",
   "retired": [
     "RK-1.4-001",
     "RK-10.1-002",
@@ -37442,6 +37442,92 @@
         "skipped": 586
       },
       "results_sha256": "a12d4932ec299c0da05631c47cdd833f247b7c15eeb7fd174a164e9c3080f36d"
+    },
+    {
+      "id": "python-outbound-wavs-8042f2a-8042f2a-memory",
+      "implementation": "python",
+      "implementation_commit": "8042f2aeaf185c3f945792b0caa55b4e58a83f20",
+      "rfc_commit": "7b198c8ad5dfe7d3496416b11d647c8373aa8521",
+      "corpus_commit": "d425af9bf4a139da3fafb500e6a163a3aa98f595",
+      "rfc_sha256": "b014dcf1093e3736d86ba186bb01ae558ed7c99d54abd7afc887c7304bb8c3bb",
+      "backend": "memory",
+      "runtime": "asyncio",
+      "command": [
+        "env",
+        "ROOMKIT_TEST_TURN_BACKEND=memory",
+        "python",
+        "-m",
+        "pytest",
+        "tests/conformance/test_conformance.py",
+        "-k",
+        "a-session-captures-speech-before-and-after-output-gain",
+        "--junitxml=outwav-python.xml"
+      ],
+      "artifact": {
+        "path": "conformance/executions/python-outbound-wavs-8042f2a-8042f2a.xml",
+        "format": "pytest_junit",
+        "sha256": "55ab6bc856ffeda81fbc99b381b591f718741280fd0dcb7e723036d559198c5e"
+      },
+      "counts": {
+        "passed": 1
+      },
+      "results_sha256": "f132d163426349b506e4646caf804fe56705a3ca3a48324740231313efd66c65"
+    },
+    {
+      "id": "rust-e750dd3-memory-current-thread",
+      "implementation": "rust",
+      "implementation_commit": "e750dd34f6caed0c083a2e41067ce3818b5af702",
+      "rfc_commit": "7b198c8ad5dfe7d3496416b11d647c8373aa8521",
+      "corpus_commit": "d425af9bf4a139da3fafb500e6a163a3aa98f595",
+      "rfc_sha256": "b014dcf1093e3736d86ba186bb01ae558ed7c99d54abd7afc887c7304bb8c3bb",
+      "backend": "memory",
+      "runtime": "current_thread",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/outbound-wav-conformance",
+        "make",
+        "all",
+        "msrv"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-e750dd3-memory-current-thread.xml",
+        "format": "cargo_junit",
+        "sha256": "cb49a1e8bb242d6702fb2850b77f629b1abf0e0d588460b249d6641a1701cdd4"
+      },
+      "counts": {
+        "failed": 19,
+        "passed": 4271,
+        "skipped": 586
+      },
+      "results_sha256": "7141fc98bef3627aa3f561600d45ff7c3061192191b0b6da6f9bf59e489868e2"
+    },
+    {
+      "id": "rust-e750dd3-memory-multi-thread-4",
+      "implementation": "rust",
+      "implementation_commit": "e750dd34f6caed0c083a2e41067ce3818b5af702",
+      "rfc_commit": "7b198c8ad5dfe7d3496416b11d647c8373aa8521",
+      "corpus_commit": "d425af9bf4a139da3fafb500e6a163a3aa98f595",
+      "rfc_sha256": "b014dcf1093e3736d86ba186bb01ae558ed7c99d54abd7afc887c7304bb8c3bb",
+      "backend": "memory",
+      "runtime": "multi_thread_4",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/outbound-wav-conformance",
+        "make",
+        "all",
+        "msrv"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-e750dd3-memory-multi-thread-4.xml",
+        "format": "cargo_junit",
+        "sha256": "aeb7984ee59fde75901536c45d4165e1ce2b735453395fec50a39976b4379640"
+      },
+      "counts": {
+        "failed": 20,
+        "passed": 4270,
+        "skipped": 586
+      },
+      "results_sha256": "a1d8cf41c6d70b39853e1e21a3b8827921c4b2fa5e9d3cc2860e1f131e91a308"
     }
   ]
 }
