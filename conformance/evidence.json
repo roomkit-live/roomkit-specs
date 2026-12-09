@@ -27720,6 +27720,41 @@
       ],
       "tests": [],
       "missing": []
+    },
+    {
+      "id": "voice-outbound-wav-stages",
+      "requirement": "RK-12.3.15-011",
+      "clause_sha256": "bfe23ba907e3fc71fdabdc5b8c0d41ed5819f89a8449b4d0c65a4fea686ed6d4",
+      "scope": "The outbound_raw and outbound_final capture points.",
+      "coverage": "partial",
+      "review": "Read the saved PCM and the two WAV headers after closing the session and compare their rates to the converted output.",
+      "assertions": [
+        {
+          "scenario": "voice/a-session-captures-speech-before-and-after-output-gain",
+          "pointer": "/steps/0/expect/result/tracks",
+          "sha256": "278c5866b8db0f0b18a22dce22d01604d2df95ad915c4320bb4578287d5b6371",
+          "scenario_sha256": "160eca0e55e240229b8819f5c8c238462d3a3650361893c258e7dbc2d96d0869",
+          "proves": "The first WAV preserves the input samples. The second contains the corresponding half-gain output samples."
+        },
+        {
+          "scenario": "voice/a-session-captures-speech-before-and-after-output-gain",
+          "pointer": "/steps/0/expect/result/rates_hz",
+          "sha256": "3ed4b6a3d6b824ae530ba729510ee2ea32af87f4c80291fefc9b8de0174ce924",
+          "scenario_sha256": "160eca0e55e240229b8819f5c8c238462d3a3650361893c258e7dbc2d96d0869",
+          "proves": "Both WAVs retain the 8 kHz source rate."
+        },
+        {
+          "scenario": "voice/a-session-captures-speech-before-and-after-output-gain",
+          "pointer": "/steps/0/expect/result/returned_rate_hz",
+          "sha256": "2570901c76653e578fecf066b5fc3fa1619f1a051e928e39797bab1b1342bf40",
+          "scenario_sha256": "160eca0e55e240229b8819f5c8c238462d3a3650361893c258e7dbc2d96d0869",
+          "proves": "The same output call returns 16 kHz audio after the final capture point."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "This scenario covers the two outbound stages. The seven microphone, VAD and echo-reference stages are outside this mapping."
+      ]
     }
   ],
   "executions": [

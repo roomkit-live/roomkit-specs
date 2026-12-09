@@ -6058,6 +6058,9 @@
     "RK-12.3.14-024": {
       "voice/a-reply-walks-the-outbound-stages-in-their-order": "19148895ef9cb716da9ab76dbd504d2e7a42e8c4634b992980297e88809777b3"
     },
+    "RK-12.3.15-011": {
+      "voice/a-session-captures-speech-before-and-after-output-gain": "bfe23ba907e3fc71fdabdc5b8c0d41ed5819f89a8449b4d0c65a4fea686ed6d4"
+    },
     "RK-12.3.15-016": {
       "voice/a-session-records-the-microphone-and-its-echo-reference": "a8a2f6345e914a87ed2e160992825d05317725010e09452bd987eabaa66e8487"
     },
