@@ -4023,6 +4023,7 @@
             "voice.transport_taps",
             "voice.vad_segment_taps",
             "voice.outbound_taps",
+            "voice.diagnostic_pcm8",
             "voice.aec_lifecycle",
             "voice.recording_lifecycle",
             "voice.process_inbound",
@@ -7208,6 +7209,27 @@
                   "minimum": -32768,
                   "maximum": 32767
                 }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "voice.diagnostic_pcm8"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "audio_bytes"
+            ],
+            "properties": {
+              "audio_bytes": {
+                "type": "string",
+                "minLength": 1,
+                "contentEncoding": "base64"
               }
             }
           }
