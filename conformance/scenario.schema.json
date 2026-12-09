@@ -50,6 +50,7 @@
           "voice_pipeline_speech_callbacks",
           "voice_pipeline_speaker_callbacks",
           "voice_pipeline_reset",
+          "voice_pipeline_debug_taps",
           "voice_pipeline_recording_callbacks",
           "realtime",
           "realtime_pipeline",
@@ -3977,6 +3978,7 @@
             "voice.open",
             "voice.feed",
             "voice.reset_pipeline",
+            "voice.debug_takes",
             "voice.aec_lifecycle",
             "voice.recording_lifecycle",
             "voice.process_inbound",
@@ -7112,6 +7114,31 @@
               "repeat": {
                 "type": "integer",
                 "minimum": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "voice.debug_takes"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "takes"
+            ],
+            "properties": {
+              "takes": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "integer",
+                  "minimum": -32768,
+                  "maximum": 32767
+                }
               }
             }
           }
