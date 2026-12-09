@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "python_commit": "11d320ecddb4bbbcdc20ac27b9901e3fce0e1e0f",
+  "python_commit": "2cf1be944dafa8c1a48be2c722e51e3713441e66",
   "retired": [
     "RK-1.4-001",
     "RK-10.1-002",
@@ -27687,6 +27687,39 @@
       "missing": [
         "The scenario observes the final file contents and the absence of late writes. It does not inspect OS file descriptors."
       ]
+    },
+    {
+      "id": "voice-vad-segment-wavs",
+      "requirement": "RK-12.3.15-023",
+      "clause_sha256": "07edcda5b2e01280e073e01bb3a207b799c2f50b2672f035e9b4669b401c2527",
+      "scope": "Record the accumulated audio of each completed VAD segment in a separate numbered WAV.",
+      "coverage": "complete",
+      "review": "The session submits distinct detector segments, closes and reads back filenames, samples and rate.",
+      "assertions": [
+        {
+          "scenario": "voice/a-session-writes-each-completed-speech-segment-to-its-own-wav",
+          "pointer": "/steps/0/expect/result/files",
+          "sha256": "3b1d4a2b7c5d7798aa83cc5da901e534e0c28390375365f0deb7c7fc861b6927",
+          "scenario_sha256": "aac537db8060a87c404d86c805c59854c318bc2f3040bc26b458b423ae31ed3b",
+          "proves": "Two completed segments create distinct numbered WAVs; a start and ends without PCM create no extra files."
+        },
+        {
+          "scenario": "voice/a-session-writes-each-completed-speech-segment-to-its-own-wav",
+          "pointer": "/steps/0/expect/result/tracks",
+          "sha256": "6b92bbb2248d85e25740f244339b0afc0153e9649994d009aed08052eef395af",
+          "scenario_sha256": "aac537db8060a87c404d86c805c59854c318bc2f3040bc26b458b423ae31ed3b",
+          "proves": "Each WAV contains exactly the samples accumulated by the detector for that segment, distinct from the input blocks."
+        },
+        {
+          "scenario": "voice/a-session-writes-each-completed-speech-segment-to-its-own-wav",
+          "pointer": "/steps/0/expect/result/rates_hz",
+          "sha256": "3ed4b6a3d6b824ae530ba729510ee2ea32af87f4c80291fefc9b8de0174ce924",
+          "scenario_sha256": "aac537db8060a87c404d86c805c59854c318bc2f3040bc26b458b423ae31ed3b",
+          "proves": "Both files retain the processed input rate."
+        }
+      ],
+      "tests": [],
+      "missing": []
     }
   ],
   "executions": [
@@ -37280,6 +37313,100 @@
         "skipped": 586
       },
       "results_sha256": "0ff1df917b2eb976e9019308c25053e5c3596431a49c4fef915d24e1d591e668"
+    },
+    {
+      "id": "python-vad-segment-wavs-2cf1be9-memory",
+      "implementation": "python",
+      "implementation_commit": "2cf1be944dafa8c1a48be2c722e51e3713441e66",
+      "rfc_commit": "7b198c8ad5dfe7d3496416b11d647c8373aa8521",
+      "corpus_commit": "4cf5af0e5722986eb833862b4f73533f9b617d6e",
+      "rfc_sha256": "b014dcf1093e3736d86ba186bb01ae558ed7c99d54abd7afc887c7304bb8c3bb",
+      "backend": "memory",
+      "runtime": "asyncio",
+      "command": [
+        "env",
+        "ROOMKIT_TEST_TURN_BACKEND=memory",
+        "uv",
+        "run",
+        "pytest",
+        "tests/conformance/test_conformance.py",
+        "-k",
+        "a-session-writes-each-completed-speech-segment",
+        "--junitxml=roomkit-vad-segments-python.xml"
+      ],
+      "artifact": {
+        "path": "conformance/executions/python-vad-segment-wavs-2cf1be9.xml",
+        "format": "pytest_junit",
+        "sha256": "4c47737bd49a1c9c95d41d1dac63bf2a5cc75c8099ee5586f2badecfc8dece2c"
+      },
+      "counts": {
+        "passed": 1
+      },
+      "results_sha256": "0a087e94109fe37731670aa9054a194d9e0e80b83b85e0dfdaf7314a8e105f8e"
+    },
+    {
+      "id": "rust-76bd457-memory-current-thread",
+      "implementation": "rust",
+      "implementation_commit": "76bd45713d42e1d8f31758bac562fecbc4995090",
+      "rfc_commit": "7b198c8ad5dfe7d3496416b11d647c8373aa8521",
+      "corpus_commit": "4cf5af0e5722986eb833862b4f73533f9b617d6e",
+      "rfc_sha256": "b014dcf1093e3736d86ba186bb01ae558ed7c99d54abd7afc887c7304bb8c3bb",
+      "backend": "memory",
+      "runtime": "current_thread",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/vad-segment-conformance",
+        "cargo",
+        "test",
+        "-p",
+        "roomkit",
+        "--test",
+        "conformance",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-76bd457-memory-current-thread.xml",
+        "format": "cargo_junit",
+        "sha256": "f1f20f6c2f45030240f8af927f2eeeee2eb5558a9d47f99f0ffdbe75b605992c"
+      },
+      "counts": {
+        "failed": 19,
+        "passed": 4270,
+        "skipped": 586
+      },
+      "results_sha256": "78d2c6a57798a2ea50845a7618b1330216958b6cba230c92c968e6f5e41a860d"
+    },
+    {
+      "id": "rust-76bd457-memory-multi-thread-4",
+      "implementation": "rust",
+      "implementation_commit": "76bd45713d42e1d8f31758bac562fecbc4995090",
+      "rfc_commit": "7b198c8ad5dfe7d3496416b11d647c8373aa8521",
+      "corpus_commit": "4cf5af0e5722986eb833862b4f73533f9b617d6e",
+      "rfc_sha256": "b014dcf1093e3736d86ba186bb01ae558ed7c99d54abd7afc887c7304bb8c3bb",
+      "backend": "memory",
+      "runtime": "multi_thread_4",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/vad-segment-conformance",
+        "cargo",
+        "test",
+        "-p",
+        "roomkit",
+        "--test",
+        "conformance",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-76bd457-memory-multi-thread-4.xml",
+        "format": "cargo_junit",
+        "sha256": "f0c69229ca83516bc4195ae477108279952841f74e0eeaefdb769f1241bc1ef9"
+      },
+      "counts": {
+        "failed": 20,
+        "passed": 4269,
+        "skipped": 586
+      },
+      "results_sha256": "a12d4932ec299c0da05631c47cdd833f247b7c15eeb7fd174a164e9c3080f36d"
     }
   ]
 }
