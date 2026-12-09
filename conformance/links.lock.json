@@ -6058,6 +6058,12 @@
     "RK-12.3.14-024": {
       "voice/a-reply-walks-the-outbound-stages-in-their-order": "19148895ef9cb716da9ab76dbd504d2e7a42e8c4634b992980297e88809777b3"
     },
+    "RK-12.3.15-016": {
+      "voice/a-session-records-the-microphone-and-its-echo-reference": "a8a2f6345e914a87ed2e160992825d05317725010e09452bd987eabaa66e8487"
+    },
+    "RK-12.3.15-017": {
+      "voice/a-session-records-the-microphone-and-its-echo-reference": "5cdc18293fa9b6e94688e1acc44c83b751d9364ce1b7ef96c4a8ffe23728e71f"
+    },
     "RK-12.3.15-025": {
       "voice/a-debug-tap-keeps-the-first-wav-when-takes-share-a-path": "f2b3b1e5c18ed34906f96ad4e6a3426bcfc93c19638f0cadb4c83c3705e44c2a"
     },

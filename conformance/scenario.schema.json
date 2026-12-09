@@ -3979,6 +3979,7 @@
             "voice.feed",
             "voice.reset_pipeline",
             "voice.debug_takes",
+            "voice.transport_taps",
             "voice.aec_lifecycle",
             "voice.recording_lifecycle",
             "voice.process_inbound",
@@ -7138,6 +7139,37 @@
                   "type": "integer",
                   "minimum": -32768,
                   "maximum": 32767
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "voice.transport_taps"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "blocks"
+            ],
+            "properties": {
+              "blocks": {
+                "description": "Successive mono PCM16 samples at 8 kHz, as microphone, echo reference, and echo-cancelled capture.",
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "type": "integer",
+                    "minimum": -32768,
+                    "maximum": 32767
+                  }
                 }
               }
             }
