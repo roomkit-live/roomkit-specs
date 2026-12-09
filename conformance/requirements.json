@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "rfc_sha256": "b014dcf1093e3736d86ba186bb01ae558ed7c99d54abd7afc887c7304bb8c3bb",
+  "rfc_sha256": "292f930ec6af62bf3b67d94adc7a49aa278aaee5d50cc108eeab43c4d49abc20",
   "sections": [
     {
       "section": "0",
@@ -962,7 +962,7 @@
       "section": "12.3.15",
       "title": "Pipeline Debug Taps",
       "line": 14180,
-      "sha256": "48bf47796e0ea5ab0cc4f1301839c2e48937c87fcec4cf58b1a7cc05ae62d078",
+      "sha256": "75bff53efce5c767e57475d62187a6a296f8471a3f88d45dc34f4d3960d6870a",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": []
     },
@@ -29559,6 +29559,16 @@
       "line": 14264,
       "text": "Each file\nholds its frames in the format they have at its capture point: the internal\nAudioFormat after the inbound resampler when a contract is set.",
       "sha256": "5cdc18293fa9b6e94688e1acc44c83b751d9364ce1b7ef96c4a8ffe23728e71f"
+    },
+    {
+      "id": "RK-12.3.15-026",
+      "kind": "behavior",
+      "applies": "§12.3.15 Signed 8-bit PCM in diagnostic WAV files.",
+      "level": "must",
+      "section": "12.3.15",
+      "line": 14267,
+      "text": "Diagnostic WAV files MUST store each signed 8-bit PCM sample as an unsigned byte by adding 128. Silence is encoded as `0x80`.",
+      "sha256": "33aee41921dff0974ed317a5e5ab120526c189e88ee8c55fe5db3dd1433e2f92"
     },
     {
       "id": "RK-12.3.15-025",

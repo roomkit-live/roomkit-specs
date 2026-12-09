@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "python_commit": "8042f2aeaf185c3f945792b0caa55b4e58a83f20",
+  "python_commit": "df1da9c7b8d06f45000d661dafb16a4dc824cdb3",
   "retired": [
     "RK-1.4-001",
     "RK-10.1-002",
@@ -37547,6 +37547,93 @@
         "skipped": 586
       },
       "results_sha256": "a1d8cf41c6d70b39853e1e21a3b8827921c4b2fa5e9d3cc2860e1f131e91a308"
+    },
+    {
+      "id": "python-diagnostic-pcm8-df1da9c-memory",
+      "implementation": "python",
+      "implementation_commit": "df1da9c7b8d06f45000d661dafb16a4dc824cdb3",
+      "rfc_commit": "b88a2e2a134ce1a09e962be99ad90a2b97c0d478",
+      "corpus_commit": "b88a2e2a134ce1a09e962be99ad90a2b97c0d478",
+      "rfc_sha256": "292f930ec6af62bf3b67d94adc7a49aa278aaee5d50cc108eeab43c4d49abc20",
+      "backend": "memory",
+      "runtime": "asyncio",
+      "command": [
+        "env",
+        "ROOMKIT_TEST_TURN_BACKEND=memory",
+        "PYTHONPATH=src",
+        "python",
+        "-m",
+        "pytest",
+        "tests/conformance/test_conformance.py",
+        "-k",
+        "diagnostic-wavs-preserve-signed-pcm-samples",
+        "--junitxml=rk-pcm8-py.xml"
+      ],
+      "artifact": {
+        "path": "conformance/executions/python-diagnostic-pcm8-df1da9c.xml",
+        "format": "pytest_junit",
+        "sha256": "8ff435f38ee9c67625b0aad857e5a1c333bd123c369ce22fe97bdf9c43490678"
+      },
+      "counts": {
+        "passed": 1
+      },
+      "results_sha256": "18bfa3b3064bcaec1201ea181e86ce649ede799b7f0f36bafe572802aa11c853"
+    },
+    {
+      "id": "rust-d82f515-memory-current-thread",
+      "implementation": "rust",
+      "implementation_commit": "d82f515a4438c8be15fe88e1b0b867e6f15c9097",
+      "rfc_commit": "b88a2e2a134ce1a09e962be99ad90a2b97c0d478",
+      "corpus_commit": "b88a2e2a134ce1a09e962be99ad90a2b97c0d478",
+      "rfc_sha256": "292f930ec6af62bf3b67d94adc7a49aa278aaee5d50cc108eeab43c4d49abc20",
+      "backend": "memory",
+      "runtime": "current_thread",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/diagnostic-pcm8-conformance",
+        "make",
+        "all",
+        "msrv"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-d82f515-memory-current-thread.xml",
+        "format": "cargo_junit",
+        "sha256": "0fef708a2dae1a6c4fe44c1b6869899bff88aa1fec263b16b6d288d1e512a06e"
+      },
+      "counts": {
+        "failed": 19,
+        "passed": 4272,
+        "skipped": 586
+      },
+      "results_sha256": "52d9edddb7fd12aa185c7d39542cd5385ae8e9a7cfb3e08fdaa7f3c58ac64f49"
+    },
+    {
+      "id": "rust-d82f515-memory-multi-thread-4",
+      "implementation": "rust",
+      "implementation_commit": "d82f515a4438c8be15fe88e1b0b867e6f15c9097",
+      "rfc_commit": "b88a2e2a134ce1a09e962be99ad90a2b97c0d478",
+      "corpus_commit": "b88a2e2a134ce1a09e962be99ad90a2b97c0d478",
+      "rfc_sha256": "292f930ec6af62bf3b67d94adc7a49aa278aaee5d50cc108eeab43c4d49abc20",
+      "backend": "memory",
+      "runtime": "multi_thread_4",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/diagnostic-pcm8-conformance",
+        "make",
+        "all",
+        "msrv"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-d82f515-memory-multi-thread-4.xml",
+        "format": "cargo_junit",
+        "sha256": "4951dfa52f9424f3456d4c4bf8c58ee76431769636e756d6542bd67af482420f"
+      },
+      "counts": {
+        "failed": 20,
+        "passed": 4271,
+        "skipped": 586
+      },
+      "results_sha256": "1473cd18a993c0520c44160d449626abbfea33f143062b3191821dd6d09dffdf"
     }
   ]
 }
