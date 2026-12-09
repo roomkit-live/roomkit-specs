@@ -131,7 +131,7 @@ scenario. `notes` says in prose what the scenario relies on when the RFC's text
 alone does not make it plain.
 
 A scenario can list the features it needs in `requires_features`. The defined
-names are `message_session`, `protocol_trace`, `voice`, `voice_session_recording`, `voice_pipeline_format`, `voice_pipeline_aec`, `voice_pipeline_dtmf`, `voice_pipeline_vad_config`, `voice_channel_speech_start`, `realtime`, `realtime_pipeline`,
+names are `message_session`, `protocol_trace`, `voice`, `voice_session_recording`, `voice_pipeline_format`, `voice_pipeline_aec`, `voice_pipeline_dtmf`, `voice_pipeline_vad_config`, `voice_channel_speech_start`, `voice_session_stages`, `realtime`, `realtime_pipeline`,
 `conference`, `video`, `recording`, `executor_media`, `scoring`,
 `source_provider`, `call_recovery`, `capture_source`, `classifier_dispatch`,
 `serving_arguments`, `frontmatter_lines`, `transport_provider`,
@@ -2360,6 +2360,7 @@ the channel's pipeline, under the AudioPipelineConfig member of its name:
 - `recorder: {}` sets a recorder, which writes nothing, with the default
   RecordingConfig; its optional `mode` sets the RecordingConfig's mode:
   `both` (the default), `inbound_only` or `outbound_only` (§12.3.7).
+- A runner declaring `voice_session_stages` follows the capture stages of individual sessions through binding, interleaved speech, leaving and rebinding. It records provider resets and observes the room’s speech boundary hooks.
 - A runner declaring `voice_channel_speech_start` observes the room’s `on_speech_start` hook from a cascaded voice channel.
 - A runner declaring `voice_pipeline_vad_config` traces the configuration the channel passes to its VAD and its subsequent per-session reset.
 - `vad_config` sets the pipeline's VADConfig: `silence_threshold_ms`,
