@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="2"><testcase classname="tests.conformance.test_conformance" name="test_scenario[realtime/a-long-utterance-replayed-from-its-mark-reaches-the-provider-whole]" /><testcase classname="tests.conformance.test_conformance" name="test_scenario[realtime/a-long-utterance-replayed-from-its-mark-crosses-the-pipeline-s-workers-whole]" /></testsuite></testsuites>
