@@ -6360,7 +6360,7 @@
       "realtime/a-call-whose-arguments-came-as-text-is-refused-before-the-gate": "64d93ef2e3622745a8cbb3b681c212e2f2fd5f0849f7b599bb56f748f34707fd"
     },
     "RK-12.4-056": {
-      "realtime/a-late-cancellation-leaves-the-served-call-alone": "8d03c50f57284cdc6e14aa5a4791db060eb5cb41968355892592e5ff7c2da8af"
+      "realtime/a-late-cancellation-leaves-the-served-call-alone": "aa647c8d63a78b02622ac0138b0cc198ac817ea7b4a94d9b5d69d1c4d4665927"
     },
     "RK-12.4-059": {
       "realtime/a-provider-that-cannot-call-tools-is-declared-none": "0cd8c47d9a0a15fbb46d176dc62305961c84e2f8eb95338c4a95d7c83d9e6adf"
@@ -6515,6 +6515,11 @@
     "RK-12.4-128": {
       "realtime/the-caller-s-audio-reaches-the-provider-and-the-provider-s-reaches-the-transport": "a0edacf304335864b98541381b542f48a8c0384d5a1312112469a951d67f129e"
     },
+    "RK-12.4-134": {
+      "realtime/a-provider-whose-model-reads-images-receives-a-tool-s-parts-intact": "ed2b37bfa303123edcbb100082eb308a05758ad22bfde6cac4972939ddc1646c",
+      "realtime/a-provider-whose-model-reads-no-image-reads-a-tool-s-parts-as-text": "ed2b37bfa303123edcbb100082eb308a05758ad22bfde6cac4972939ddc1646c",
+      "realtime/a-tool-s-parts-reach-a-provider-that-reads-images-bounded-in-their-text-alone": "ed2b37bfa303123edcbb100082eb308a05758ad22bfde6cac4972939ddc1646c"
+    },
     "RK-12.4.1-011": {
       "realtime/a-full-duplex-call-can-use-audio-alone": "e1d6d197499588ca3d760c63f525b5bc8dfee1141fdb46e5ad998413697cdc5b"
     },
@@ -6562,7 +6567,7 @@
       "realtime/a-skill-activation-on-a-fixed-session-reconfigures-nothing": "e08415a611f0aa92f3168b440bd7ea11bcf86207c53e367c68d05ac8b8b04fce"
     },
     "RK-12.4.1-042": {
-      "realtime/a-hosted-backend-s-call-passes-the-gate": "814a7656ea86d9bd74f45e3aea41d0d9358e0907c68ad15d16618eb1d2b11b94"
+      "realtime/a-hosted-backend-s-call-passes-the-gate": "211b4a60cb134151858923eb3cb246704ef8bbfa3992b9fa26165b11e8c9f944"
     },
     "RK-12.4.1-047": {
       "realtime/an-integrator-delegation-is-answered-by-the-channel-s-backend": "510007d5953011f592a399a20508e82cea9ac62d69a6d1ae2c9ec08e4c62a7a1"
@@ -13167,6 +13172,7 @@
     "RK-21.4-002": {
       "eviction/a-result-of-parts-keeps-its-images": "a9faf4afcead228dfae1c155d69d1f95d87b0a7136e436c3d704096800f1719e",
       "orchestration/an-audited-answer-reaches-the-model-unchanged": "a9faf4afcead228dfae1c155d69d1f95d87b0a7136e436c3d704096800f1719e",
+      "realtime/a-provider-whose-model-reads-images-receives-a-tool-s-parts-intact": "a9faf4afcead228dfae1c155d69d1f95d87b0a7136e436c3d704096800f1719e",
       "tools/a-model-that-does-not-see-reads-a-tool-s-parts-as-text": "a9faf4afcead228dfae1c155d69d1f95d87b0a7136e436c3d704096800f1719e",
       "tools/a-tool-s-part-shaped-json-reaches-the-model-as-parts": "a9faf4afcead228dfae1c155d69d1f95d87b0a7136e436c3d704096800f1719e",
       "tools/a-tool-s-parts-reach-the-model-intact": "a9faf4afcead228dfae1c155d69d1f95d87b0a7136e436c3d704096800f1719e"
@@ -13396,17 +13402,20 @@
     },
     "RK-21.5-004": {
       "eviction/a-result-of-parts-keeps-its-images": "44c546b8fcf5d5b1cf6240e9ef5545e2040c216aea90a82d22d199f98693d182",
+      "realtime/a-tool-s-parts-reach-a-provider-that-reads-images-bounded-in-their-text-alone": "44c546b8fcf5d5b1cf6240e9ef5545e2040c216aea90a82d22d199f98693d182",
       "tools/a-compaction-stores-the-text-of-a-result-of-parts-and-keeps-its-images": "44c546b8fcf5d5b1cf6240e9ef5545e2040c216aea90a82d22d199f98693d182"
     },
     "RK-21.5-005": {
       "eviction/a-stored-result-of-parts-read-as-text-is-never-noted-as-a-repeat": "b7c33533ecbf80a1cf0a1fc099b90cb762f12e01851a00d87f460723f2ea315f",
+      "realtime/a-provider-whose-model-reads-no-image-reads-a-tool-s-parts-as-text": "b7c33533ecbf80a1cf0a1fc099b90cb762f12e01851a00d87f460723f2ea315f",
       "tools/a-model-that-does-not-see-reads-a-tool-s-parts-as-text": "b7c33533ecbf80a1cf0a1fc099b90cb762f12e01851a00d87f460723f2ea315f"
     },
     "RK-21.5-006": {
       "eviction/a-hook-s-refusal-and-its-override-past-the-threshold-are-stored": "f36458c28388015f9fb4b62d017eb081425b9d09d5e1b17eaba86c240048e255",
       "eviction/a-result-past-the-threshold-reaches-the-model-as-a-preview": "f36458c28388015f9fb4b62d017eb081425b9d09d5e1b17eaba86c240048e255",
       "provider-served/bounded-mixed-round-stream": "f36458c28388015f9fb4b62d017eb081425b9d09d5e1b17eaba86c240048e255",
-      "provider-served/bounded-mixed-round-whole": "f36458c28388015f9fb4b62d017eb081425b9d09d5e1b17eaba86c240048e255"
+      "provider-served/bounded-mixed-round-whole": "f36458c28388015f9fb4b62d017eb081425b9d09d5e1b17eaba86c240048e255",
+      "realtime/a-tool-s-parts-reach-a-provider-that-reads-images-bounded-in-their-text-alone": "f36458c28388015f9fb4b62d017eb081425b9d09d5e1b17eaba86c240048e255"
     },
     "RK-21.5-007": {
       "eviction/a-refusal-past-the-threshold-reaches-its-observer-whole": "30e60ca4da8f254ad1187795bd335828a63d9260b94eb9c8814674ed4594e54a"

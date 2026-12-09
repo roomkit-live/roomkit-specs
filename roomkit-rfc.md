@@ -14394,6 +14394,16 @@ RealtimeVoiceProvider (interface)
 │       # whether a retry is allowed (Section 22.1); null reads as unknown
 ```
 <!-- /rfc -->
+<!-- rfc: {"id": "RK-12.4-133", "kind": "structural", "applies": "§12.4 RealtimeVoiceProvider interface, the realtime feature: supports_tool_result_images (default false), whether the model reads the images of a tool's result, and submit_tool_parts(), which returns a result of text and images, by default through submit_tool_result() as its text, one part per line, each image an [image] mark (§21.5). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+```
+├── supports_tool_result_images: bool (default false)
+│       # The model reads the images of a tool's result (below)
+├── submit_tool_parts(session, call_id, parts) → void
+│       # Return a result of text and images (Section 6.4's parts);
+│       # default: submit_tool_result with their text, one part per
+│       # line, each image an [image] mark (Section 21.5)
+```
+<!-- /rfc -->
 <!-- rfc: {"id": "RK-12.4-053", "kind": "structural", "applies": "§12.4 RealtimeVoiceProvider interface, the realtime feature: its other members, inject_image() (default: fails as unsupported), submit_tool_result(), submit_tool_error() (default submit_tool_result()), submit_delegation_output() (§12.4.1), interrupt(), truncate_audio() (optional, no-op by default), send_activity_start() and send_activity_end() (no-op by default), send_event() (default: fails as unsupported), is_responding() (default false), close(), and the callback registrations on_audio() to on_error(). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 ```
 ├── inject_image(session, image_data, mime_type = "image/png", prompt = "",
@@ -14433,15 +14443,30 @@ arguments do not (invalid JSON, an array, a fragment) reaches it as the text
 the model wrote, never as a mapping that could pass for arguments.<!-- /rfc --> <!-- rfc: {"id": "RK-12.4-055", "kind": "behavior", "applies": "§12.4 What a provider owes its tool calls, the realtime feature: the channel refuses a call whose arguments reached it as text before the gate, as a tool loop refuses a partial call (§6.4): nothing runs, the model reads that its arguments could not be read, and the observers receive the refusal. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->The channel
 refuses such a call before the gate below, as a tool loop refuses a partial
 call (Section 6.4): nothing runs, the model reads that its arguments could not
-be read, and the observers receive the refusal.<!-- /rfc --> <!-- rfc: {"id": "RK-12.4-056", "kind": "behavior", "applies": "§12.4 What a provider owes its tool calls, the realtime feature: a call the provider issued is answered once, by the channel, through submit_tool_result(), or through submit_tool_error() when the call failed (refused, failed, blocked, served by nothing); a provider whose protocol marks a result as an error marks those and nothing else, so a served result whose body carries an error field is not read as a failure, and a provider whose protocol does not ignores the distinction. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A call the provider issued is
-answered once, by the channel, through `submit_tool_result`, or through
+be read, and the observers receive the refusal.<!-- /rfc --> <!-- rfc: {"id": "RK-12.4-056", "kind": "behavior", "applies": "§12.4 What a provider owes its tool calls, the realtime feature: a call the provider issued is answered once, by the channel, through submit_tool_result() (or submit_tool_parts(), for a result with images, below), or through submit_tool_error() when the call failed (refused, failed, blocked, served by nothing); a provider whose protocol marks a result as an error marks those and nothing else, so a served result whose body carries an error field is not read as a failure, and a provider whose protocol does not ignores the distinction. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A call the provider issued is
+answered once, by the channel, through `submit_tool_result` (or
+`submit_tool_parts`, for a result with images, below), or through
 `submit_tool_error` when the call failed (refused, failed, blocked,
 served by nothing): a provider whose protocol marks a result as an error
 MUST mark it, so the
 model does not read a refusal as a success, and MUST mark nothing else, so a
 served result whose body carries an error field of its own is not read as a
 failure; a provider whose protocol does not ignores the distinction, the
-result's body saying it.<!-- /rfc --> <!-- rfc: {"id": "RK-12.4-057", "kind": "behavior", "applies": "§12.4 What a provider owes its tool calls, the realtime feature's provider contract, what any realtime provider must do: a provider reports through on_tool_call_cancelled every call it abandons, whatever the cause: the model discarding it, a reconnect orphaning it (call ids are connection-scoped), its own wait on the channel timing out, the conversation ending (what an unreported abandon costs, informative, folded in). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A provider MUST report through
+result's body saying it.<!-- /rfc --> <!-- rfc: {"id": "RK-12.4-134", "kind": "behavior", "applies": "§12.4 What a provider owes its tool calls, the realtime feature: a served result that holds an image goes to a provider that declares supports_tool_result_images through submit_tool_parts(), its text bounded and its images kept in place (§21.5), the call's ON_TOOL_CALL hooks receiving those parts; to any other provider it goes through submit_tool_result() as its text, one part per line, each image an [image] mark, the text its hooks receive; a served result without an image goes through submit_tool_result() whatever the provider. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A
+served result that holds an image goes to a provider whose model reads the
+images of a tool's result (`supports_tool_result_images`) through
+`submit_tool_parts`, its text bounded and its images kept in place (Section
+21.5), and the call's ON_TOOL_CALL hooks receive those parts, as the model
+does; to any other provider it goes through `submit_tool_result` as its
+text, one part per line, each image an `[image]` mark, the text its hooks
+receive. A served result without an image goes through `submit_tool_result`
+whatever the provider.<!-- /rfc --> <!-- rfc: {"id": "RK-12.4-135", "kind": "behavior", "applies": "§12.4 What a provider owes its tool calls, the realtime feature's provider contract, a provider that declares supports_tool_result_images: it declares it only for a model that reads images given with a tool's result, and brings each image of the parts submit_tool_parts() hands it to the model before the model answers the call, in the result itself where its protocol takes images there, else beside the result in the conversation; an image its protocol cannot carry (a format or a kind of address it refuses) reads as its [image] mark. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A
+provider declares `supports_tool_result_images` only for a model that reads
+images given with a tool's result, and MUST bring each image of the parts
+`submit_tool_parts` hands it to the model before the model answers the call:
+in the result itself where its protocol takes images there, else beside the
+result, in the conversation. An image its protocol cannot carry (a format or a
+kind of address it refuses) reads as its `[image]` mark.<!-- /rfc --> <!-- rfc: {"id": "RK-12.4-057", "kind": "behavior", "applies": "§12.4 What a provider owes its tool calls, the realtime feature's provider contract, what any realtime provider must do: a provider reports through on_tool_call_cancelled every call it abandons, whatever the cause: the model discarding it, a reconnect orphaning it (call ids are connection-scoped), its own wait on the channel timing out, the conversation ending (what an unreported abandon costs, informative, folded in). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A provider MUST report through
 `on_tool_call_cancelled` every call it abandons, whatever the cause: the
 model discarding it, a reconnect orphaning it (call ids are
 connection-scoped), its own wait on the channel timing out, the conversation
@@ -15018,13 +15043,15 @@ instruction that quotes it), so that no piece of the text reaches the model
 outside its frame, an instructions append least of all.
 <!-- /rfc -->
 
-<!-- rfc: {"id": "RK-12.4.1-042", "kind": "behavior", "applies": "§12.4.1 Reasoning delegation, hosted backend, the realtime feature, a provider whose service runs the backend model and exposes the channel's application tools to it: every function call the backend emits reaches on_tool_call and passes the channel's pre-execution gate (§12.4) unchanged, ON_TOOL_CALL fires as always, and the result returns through submit_tool_result. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+<!-- rfc: {"id": "RK-12.4.1-042", "kind": "behavior", "applies": "§12.4.1 Reasoning delegation, hosted backend, the realtime feature, a provider whose service runs the backend model and exposes the channel's application tools to it: every function call the backend emits reaches on_tool_call and passes the channel's pre-execution gate (§12.4) unchanged, ON_TOOL_CALL fires as always, and the result returns as any call's does (§12.4: through submit_tool_result(), or submit_tool_parts() for one whose images the model reads). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 **Reasoning delegation, hosted backend (normative).** In the hosted mode the
 provider's service runs the backend model. Where the provider offers the
 channel's application tools to that backend, every
 function call the backend emits MUST reach `on_tool_call` and pass the
 pre-execution gate of this section unchanged, ON_TOOL_CALL fires as always,
-and the result returns through `submit_tool_result`.<!-- /rfc --> <!-- rfc: {"id": "RK-12.4.1-043", "kind": "behavior", "applies": "§12.4.1 Reasoning delegation, hosted backend, the realtime feature, a provider whose service runs the backend model and exposes the channel's tools to it, its provider contract: the provider does not resume the backend while any call of the same delegation is unanswered, and resumes it once the last result is in, the rule of §12.4 counted per delegation. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->For calls issued by that backend, the provider MUST NOT
+and the result returns as any call's does (Section 12.4: through
+`submit_tool_result`, or `submit_tool_parts` for one whose images the model
+reads).<!-- /rfc --> <!-- rfc: {"id": "RK-12.4.1-043", "kind": "behavior", "applies": "§12.4.1 Reasoning delegation, hosted backend, the realtime feature, a provider whose service runs the backend model and exposes the channel's tools to it, its provider contract: the provider does not resume the backend while any call of the same delegation is unanswered, and resumes it once the last result is in, the rule of §12.4 counted per delegation. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->For calls issued by that backend, the provider MUST NOT
 resume it while any call of the same delegation is unanswered — the
 hosted service rejects a partial continuation — and MUST resume it once the
 last result is in: the rule of Section 12.4, counted per delegation.<!-- /rfc --> <!-- rfc: {"id": "RK-12.4.1-044", "kind": "behavior", "applies": "§12.4.1 Reasoning delegation, hosted backend, the realtime feature, a provider whose service runs the backend model and exposes the channel's tools to it, its provider contract: a result submitted after the session ended is dropped, as for any provider. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A result

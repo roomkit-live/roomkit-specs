@@ -538,6 +538,10 @@
         "supports_tools": {
           "type": "boolean"
         },
+        "tool_result_images": {
+          "description": "The provider's supports_tool_result_images (§12.4): whether its model reads the images of a tool's result, which the channel then hands it through submit_tool_parts; false by default.",
+          "type": "boolean"
+        },
         "supports_mid_session_reconfigure": {
           "type": "boolean"
         },
@@ -773,6 +777,11 @@
                 "required": [
                   "declines"
                 ]
+              },
+              {
+                "required": [
+                  "returns_parts"
+                ]
               }
             ],
             "properties": {
@@ -785,6 +794,45 @@
               "returns_context": {
                 "description": "In place of its result, the handler returns its call's tool context as a JSON object, as tool_context.read reads it, with room_metadata (§21.4).",
                 "const": true
+              },
+              "returns_parts": {
+                "description": "The handler answers these content parts in order, each `{text}` or `{image, mime_type}` (§21.4), in place of its `result`: a provider whose model reads images receives them through submit_tool_parts, any other their text (§12.4).",
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "text"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "text": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "image"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "image": {
+                          "type": "string"
+                        },
+                        "mime_type": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
               },
               "declines": {
                 "description": "Past its gate, the handler declines the call with the implementation's unserved signal (§21.4).",
