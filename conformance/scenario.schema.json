@@ -377,6 +377,47 @@
     }
   ],
   "$defs": {
+    "scripted_capture_vad": {
+      "type": "array",
+      "description": "The detector emits this sequence independently for each stream. A null entry emits no event.",
+      "items": {
+        "oneOf": [
+          {
+            "type": "null"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "enum": [
+                  "speech_start",
+                  "speech_end",
+                  "audio_level",
+                  "silence"
+                ]
+              },
+              "audio_bytes": {
+                "type": "string",
+                "description": "Base64-encoded audio attached to this observation."
+              },
+              "confidence": {
+                "type": "number"
+              },
+              "duration_ms": {
+                "type": "number"
+              },
+              "level_db": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
     "by_realtime_feature": {
       "if": {
         "required": ["requires_features"],
@@ -3980,6 +4021,7 @@
             "voice.reset_pipeline",
             "voice.debug_takes",
             "voice.transport_taps",
+            "voice.vad_segment_taps",
             "voice.aec_lifecycle",
             "voice.recording_lifecycle",
             "voice.process_inbound",
@@ -7148,6 +7190,25 @@
           "if": {
             "properties": {
               "call": {
+                "const": "voice.vad_segment_taps"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "vad"
+            ],
+            "properties": {
+              "vad": {
+                "$ref": "#/$defs/scripted_capture_vad"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
                 "const": "voice.transport_taps"
               }
             }
@@ -7326,47 +7387,7 @@
                   ]
                 }
               },
-              "vad": {
-                "type": "array",
-                "description": "The detector emits this sequence independently for each stream. A null entry emits no event.",
-                "items": {
-                  "oneOf": [
-                    {
-                      "type": "null"
-                    },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "type": {
-                          "enum": [
-                            "speech_start",
-                            "speech_end",
-                            "audio_level",
-                            "silence"
-                          ]
-                        },
-                        "audio_bytes": {
-                          "type": "string",
-                          "description": "Base64-encoded audio attached to this observation."
-                        },
-                        "confidence": {
-                          "type": "number"
-                        },
-                        "duration_ms": {
-                          "type": "number"
-                        },
-                        "level_db": {
-                          "type": "number"
-                        }
-                      },
-                      "required": [
-                        "type"
-                      ],
-                      "additionalProperties": false
-                    }
-                  ]
-                }
-              },
+              "vad": { "$ref": "#/$defs/scripted_capture_vad" },
               "worker": {
                 "type": "boolean"
               },
