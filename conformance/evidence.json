@@ -27570,6 +27570,17 @@
           "proves": "The empty recording retains its final artifact URL and handle ID."
         }
       ],
+      "missing": [],
+      "tests": []
+    },
+    {
+      "id": "voice-standalone-reset-wav-files",
+      "requirement": "RK-12.3.7-028",
+      "clause_sha256": "96e7170776597a032ffc07b9f177b94a9d37ea9c0419b94f3fa914bb7c2f38e1",
+      "scope": "WAV artifacts created by an explicit reset and by an observer reopening a recording.",
+      "coverage": "partial",
+      "review": "The Python file recorder writes two WAV files and the test checks the sample count of each path returned to the application.",
+      "assertions": [],
       "tests": [
         {
           "nodeid": "tests/voice/pipeline/test_recording_callbacks.py::test_reset_reports_the_final_wav_once_and_a_new_recording_survives",
@@ -27577,7 +27588,9 @@
           "proves": "Two real WAV files delivered through the stop callback contain precisely the samples recorded before their respective resets."
         }
       ],
-      "missing": []
+      "missing": [
+        "This specialized file-recorder test covers artifact contents; notification order and generic recorder results are exercised by the shared scenarios."
+      ]
     }
   ],
   "executions": [
@@ -36931,6 +36944,66 @@
         "passed": 3
       },
       "results_sha256": "39c4a18cb281352688d2f9f99bbafed3afc07ccc052963db76ba030f0484e5e3"
+    },
+    {
+      "id": "rust-2bd1d6b-memory-current-thread",
+      "implementation": "rust",
+      "implementation_commit": "2bd1d6b397fc8b35d1aec0b0a1095b5c79088430",
+      "rfc_commit": "bfac6aad0b47e3481a33063feb995644f9ebb13e",
+      "corpus_commit": "c68374ac59a8f8b2730ea86929a059107a0401a4",
+      "rfc_sha256": "571a4cacd73f197e70516ff5e9dc03f7c5bf6c7c37bac221c7e6e6c8aaf939d6",
+      "backend": "memory",
+      "runtime": "current_thread",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/serde-reset-receipts",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-2bd1d6b-memory-current-thread.xml",
+        "format": "cargo_junit",
+        "sha256": "1d15734bba294602bbdf5c391e8f51e479ce9c6c7c1164ea8a96882a580b51bb"
+      },
+      "counts": {
+        "failed": 19,
+        "passed": 4267,
+        "skipped": 586
+      },
+      "results_sha256": "b9d05414e3b7561a369d6dbb7aa7e91bb6954807d1ad29d9baf4bc96f2538be9"
+    },
+    {
+      "id": "rust-2bd1d6b-memory-multi-thread-4",
+      "implementation": "rust",
+      "implementation_commit": "2bd1d6b397fc8b35d1aec0b0a1095b5c79088430",
+      "rfc_commit": "bfac6aad0b47e3481a33063feb995644f9ebb13e",
+      "corpus_commit": "c68374ac59a8f8b2730ea86929a059107a0401a4",
+      "rfc_sha256": "571a4cacd73f197e70516ff5e9dc03f7c5bf6c7c37bac221c7e6e6c8aaf939d6",
+      "backend": "memory",
+      "runtime": "multi_thread_4",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/serde-reset-receipts",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-2bd1d6b-memory-multi-thread-4.xml",
+        "format": "cargo_junit",
+        "sha256": "674acdecc0f5b5e3979a345a6ec405386e222fb523a703d53b1e336d6bf26ede"
+      },
+      "counts": {
+        "failed": 20,
+        "passed": 4266,
+        "skipped": 586
+      },
+      "results_sha256": "ad4adf971a8e3199f6072fe4f224539c6baeec88def4a89fac3d70a40ceb34c3"
     }
   ]
 }
