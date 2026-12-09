@@ -27591,6 +27591,39 @@
       "missing": [
         "This specialized file-recorder test covers artifact contents; notification order and generic recorder results are exercised by the shared scenarios."
       ]
+    },
+    {
+      "id": "voice-debug-wav-collision",
+      "requirement": "RK-12.3.15-025",
+      "clause_sha256": "f2b3b1e5c18ed34906f96ad4e6a3426bcfc93c19638f0cadb4c83c3705e44c2a",
+      "scope": "Reopening a diagnostic file path during successive microphone captures.",
+      "coverage": "complete",
+      "review": "The captures use different PCM samples at the same path and observe the saved bytes, warning and processed output.",
+      "assertions": [
+        {
+          "scenario": "voice/a-debug-tap-keeps-the-first-wav-when-takes-share-a-path",
+          "pointer": "/steps/0/expect/result/first_wav_preserved",
+          "sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "scenario_sha256": "20920f23090695449e5b8a058ccc18c1de47f2437fc669e3ffbed3534d1b5ddb",
+          "proves": "The second take leaves the first WAV byte-for-byte intact."
+        },
+        {
+          "scenario": "voice/a-debug-tap-keeps-the-first-wav-when-takes-share-a-path",
+          "pointer": "/steps/0/expect/result/collision_reported",
+          "sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "scenario_sha256": "20920f23090695449e5b8a058ccc18c1de47f2437fc669e3ffbed3534d1b5ddb",
+          "proves": "The diagnostic log identifies the occupied path."
+        },
+        {
+          "scenario": "voice/a-debug-tap-keeps-the-first-wav-when-takes-share-a-path",
+          "pointer": "/steps/0/expect/result/processed_samples",
+          "sha256": "94669e72ec281ea4da3523f621446c952fbf2d1cc52de52a7615f9f975c446e3",
+          "scenario_sha256": "20920f23090695449e5b8a058ccc18c1de47f2437fc669e3ffbed3534d1b5ddb",
+          "proves": "Both takes deliver their distinct PCM samples through the pipeline."
+        }
+      ],
+      "tests": [],
+      "missing": []
     }
   ],
   "executions": [
