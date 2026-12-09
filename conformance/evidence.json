@@ -27755,6 +27755,25 @@
       "missing": [
         "This scenario covers the two outbound stages. The seven microphone, VAD and echo-reference stages are outside this mapping."
       ]
+    },
+    {
+      "id": "voice-diagnostic-pcm-encoding",
+      "requirement": "RK-12.3.15-026",
+      "clause_sha256": "33aee41921dff0974ed317a5e5ab120526c189e88ee8c55fe5db3dd1433e2f92",
+      "scope": "Signed 8-bit PCM at the diagnostic WAV boundary.",
+      "coverage": "complete",
+      "review": "The scenario reads the sample width and payload of the finalized microphone, speech segment and playback files and checks the signed frames returned by the pipeline.",
+      "assertions": [
+        {
+          "scenario": "voice/diagnostic-wavs-preserve-signed-pcm-samples",
+          "pointer": "/steps/0/expect/result",
+          "sha256": "bdbec88349ce88ebecacbe909794c751b0e83ef8965a46ec2e13a95ef4223a1d",
+          "scenario_sha256": "a3ef5a87722a9e50bf269882fc8e124db2d5a755ffba759dbcebfbb85ad5e648",
+          "proves": "The 8-bit WAV headers and sample bytes match the microphone, VAD and playback capture points, and pipeline frames retain their signed samples."
+        }
+      ],
+      "tests": [],
+      "missing": []
     }
   ],
   "executions": [

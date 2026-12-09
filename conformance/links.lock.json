@@ -6073,6 +6073,9 @@
     "RK-12.3.15-025": {
       "voice/a-debug-tap-keeps-the-first-wav-when-takes-share-a-path": "f2b3b1e5c18ed34906f96ad4e6a3426bcfc93c19638f0cadb4c83c3705e44c2a"
     },
+    "RK-12.3.15-026": {
+      "voice/diagnostic-wavs-preserve-signed-pcm-samples": "33aee41921dff0974ed317a5e5ab120526c189e88ee8c55fe5db3dd1433e2f92"
+    },
     "RK-12.3.3-003": {
       "voice/a-contract-hands-every-inbound-stage-the-internal-format": "487f9ca8d30be93c78ccbfc8dd9499fe9be0c55b9eb6ee957f1c365d08397509"
     },

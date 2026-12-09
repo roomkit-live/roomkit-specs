@@ -14264,8 +14264,8 @@ and capture.
 Files are opened lazily on first write and closed on session end. <!-- /rfc --><!-- rfc: {"id": "RK-12.3.15-017", "kind": "behavior", "applies": "§12.3.15 Output files, the voice feature: each file holds its frames in the format they have at its capture point, the internal format after the inbound resampler when a contract is set. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->Each file
 holds its frames in the format they have at its capture point: the internal
 AudioFormat after the inbound resampler when a contract is set.
-<!-- /rfc -->
-
+<!-- /rfc --><!-- rfc: {"id": "RK-12.3.15-026", "kind": "behavior", "applies": "§12.3.15 Signed 8-bit PCM in diagnostic WAV files.", "level": "must"} -->
+Diagnostic WAV files MUST store each signed 8-bit PCM sample as an unsigned byte by adding 128. Silence is encoded as `0x80`.<!-- /rfc -->
 <!-- rfc: {"id": "RK-12.3.15-025", "kind": "behavior", "applies": "§12.3.15 Diagnostic WAV capture when the destination already exists.", "level": "must"} -->
 When a diagnostic WAV path already exists, the implementation MUST preserve its
 contents and report the collision in a log. Audio processing MUST continue.
