@@ -5305,6 +5305,8 @@
       "capture/a-subscription-reports-the-bytes-it-replayed-whatever-its-mark": "c8343fcbcb482bdec7310212901f38c6846bcec9bbf04e0c691e28edbdca4974"
     },
     "RK-12.12-030": {
+      "realtime/a-long-utterance-replayed-from-its-mark-crosses-the-pipeline-s-workers-whole": "3b0de77c0cfe7d478125ee88d9957a5c15829d7e7f7f569e8b44a6de7a4684c7",
+      "realtime/a-long-utterance-replayed-from-its-mark-reaches-the-provider-whole": "3b0de77c0cfe7d478125ee88d9957a5c15829d7e7f7f569e8b44a6de7a4684c7",
       "realtime/an-utterance-replayed-from-its-mark-reaches-the-provider-ahead-of-the-live-audio": "3b0de77c0cfe7d478125ee88d9957a5c15829d7e7f7f569e8b44a6de7a4684c7"
     },
     "RK-12.12-031": {
@@ -6468,6 +6470,7 @@
       "realtime/a-start-for-another-organization-s-room-creates-no-session": "ca5685cf1643efe581232f6b65059eef33b98d8f16f0a7cab72d040bfca733c1"
     },
     "RK-12.4-114": {
+      "realtime/a-long-utterance-replayed-from-its-mark-reaches-the-provider-whole": "05b46aad5b902d1a488f5be648aa8eb7b767917cfa4bdf1fbf50a7dfb4dbe532",
       "realtime/audio-received-while-the-provider-connects-reaches-it-in-order-before-the-session-starts": "05b46aad5b902d1a488f5be648aa8eb7b767917cfa4bdf1fbf50a7dfb4dbe532"
     },
     "RK-12.4-115": {
@@ -6506,6 +6509,7 @@
       "realtime/a-full-duplex-session-s-pipeline-vad-only-observes": "8961ca104031e23380eadb1c3b04f1a3db395efc525cf3372e0df67bac8c57bf"
     },
     "RK-12.4-127": {
+      "realtime/a-long-utterance-replayed-from-its-mark-crosses-the-pipeline-s-workers-whole": "d0f8b94d399219f0343b75ad120cfed087955a8ee33a5a5f2bfd1d12fd7758ff",
       "realtime/the-pipeline-processes-the-caller-s-audio-before-the-provider-hears-it": "d0f8b94d399219f0343b75ad120cfed087955a8ee33a5a5f2bfd1d12fd7758ff"
     },
     "RK-12.4-128": {

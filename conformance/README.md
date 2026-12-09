@@ -889,6 +889,8 @@ The provider's traits and its scripted answers are members of `realtime` too:
   pipeline in speech-to-speech mode) with scripted stages, written as on
   `voice.open` (Scripted voice sessions): `vad`, `speakers`, `aec`, `agc`,
   `denoiser` and `recorder`. Without `vad`, the pipeline has no VAD.
+  `inbound_dsp_threads` has that many threads run its inbound stages
+  (§12.3.1); without it, the caller's thread runs them.
   `realtime.read`'s `stages` lists the calls these stages received, as
   `voice.read`'s does.
 

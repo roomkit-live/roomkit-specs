@@ -737,6 +737,11 @@
                 }
               },
               "additionalProperties": false
+            },
+            "inbound_dsp_threads": {
+              "description": "Threads that run the inbound stage chain (§12.3.1); without it, the caller's thread runs it.",
+              "type": "integer",
+              "minimum": 1
             }
           }
         },

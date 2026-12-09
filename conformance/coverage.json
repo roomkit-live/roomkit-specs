@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "292f930ec6af62bf3b67d94adc7a49aa278aaee5d50cc108eeab43c4d49abc20",
-  "corpus_sha256": "cf1a83c02382477cfdeb29595938fb0d90055fc0e87790a6799bd7e89e9caea8",
+  "corpus_sha256": "e9ce23ecd487c868d6eaa3ce9bf25b2e523bfe4bb1ea96c49760972f29240c49",
   "python_commit": "db1ecca0d5a6b02595474614d5a7fea84207ee7d",
-  "scenario_count": 4877,
+  "scenario_count": 4879,
   "sections": [
     {
       "section": "0",
@@ -7232,6 +7232,7 @@
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
+        "realtime/a-long-utterance-replayed-from-its-mark-crosses-the-pipeline-s-workers-whole",
         "voice/a-contract-hands-every-inbound-stage-the-internal-format",
         "voice/a-pipeline-reset-releases-all-streams-and-reuses-the-same-stages",
         "voice/a-reopened-session-drops-the-outstanding-listeners-for-its-old-frame",
@@ -7674,6 +7675,8 @@
         "realtime/a-handler-that-ends-its-session-from-a-task-it-starts-runs-on",
         "realtime/a-handler-that-ends-its-session-runs-on-and-the-other-call-is-cut",
         "realtime/a-hook-on-the-model-s-words-posts-at-the-depth-of-what-it-hears",
+        "realtime/a-long-utterance-replayed-from-its-mark-crosses-the-pipeline-s-workers-whole",
+        "realtime/a-long-utterance-replayed-from-its-mark-reaches-the-provider-whole",
         "realtime/a-missing-skill-s-hint-on-a-fixed-session-points-to-call-tool",
         "realtime/a-missing-skill-s-hint-reads-and-reveals-on-a-realtime-session-as-on-a-text-turn",
         "realtime/a-model-s-transcribed-answer-names-no-event-it-responds-to",
@@ -8841,6 +8844,8 @@
         "capture/each-subscriber-receives-the-frames-raw-in-the-source-s-one-format",
         "capture/frames-captured-during-a-replay-reach-the-subscriber-after-it",
         "capture/the-backlog-keeps-the-newest-frames-within-its-byte-and-duration-bounds",
+        "realtime/a-long-utterance-replayed-from-its-mark-crosses-the-pipeline-s-workers-whole",
+        "realtime/a-long-utterance-replayed-from-its-mark-reaches-the-provider-whole",
         "realtime/an-utterance-replayed-from-its-mark-is-discarded-when-the-handshake-fails",
         "realtime/an-utterance-replayed-from-its-mark-reaches-the-provider-ahead-of-the-live-audio"
       ]
