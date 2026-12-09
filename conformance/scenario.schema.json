@@ -4022,6 +4022,7 @@
             "voice.debug_takes",
             "voice.transport_taps",
             "voice.vad_segment_taps",
+            "voice.outbound_taps",
             "voice.aec_lifecycle",
             "voice.recording_lifecycle",
             "voice.process_inbound",
@@ -7177,6 +7178,31 @@
               "takes": {
                 "type": "array",
                 "minItems": 2,
+                "items": {
+                  "type": "integer",
+                  "minimum": -32768,
+                  "maximum": 32767
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "voice.outbound_taps"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "samples"
+            ],
+            "properties": {
+              "samples": {
+                "type": "array",
+                "minItems": 1,
                 "items": {
                   "type": "integer",
                   "minimum": -32768,
