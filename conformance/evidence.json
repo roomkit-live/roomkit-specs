@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "python_commit": "1a434d5fc758d7b6d6ee705166fe4e2c4677b945",
+  "python_commit": "c3a5ff24db9a249b7972c0bc8a956a536f773c25",
   "retired": [
     "RK-1.4-001",
     "RK-10.1-002",
@@ -37037,6 +37037,96 @@
         "skipped": 586
       },
       "results_sha256": "ad4adf971a8e3199f6072fe4f224539c6baeec88def4a89fac3d70a40ceb34c3"
+    },
+    {
+      "id": "python-debug-wav-collision-c3a5ff2-memory",
+      "implementation": "python",
+      "implementation_commit": "c3a5ff24db9a249b7972c0bc8a956a536f773c25",
+      "rfc_commit": "7b198c8ad5dfe7d3496416b11d647c8373aa8521",
+      "corpus_commit": "0669699a3fcb92728bda60de68e23f4aa5201686",
+      "rfc_sha256": "b014dcf1093e3736d86ba186bb01ae558ed7c99d54abd7afc887c7304bb8c3bb",
+      "backend": "memory",
+      "runtime": "asyncio",
+      "command": [
+        "env",
+        "ROOMKIT_TEST_TURN_BACKEND=memory",
+        "uv",
+        "run",
+        "pytest",
+        "tests/conformance/test_conformance.py",
+        "-k",
+        "a-debug-tap-keeps",
+        "--junitxml=roomkit-wav-collision-proof.xml"
+      ],
+      "artifact": {
+        "path": "conformance/executions/python-debug-wav-collision-c3a5ff2.xml",
+        "format": "pytest_junit",
+        "sha256": "9aebb17d04283c97decb7808a34f68a4e31f9369b8147b5d85eb5afdc4d1d0a5"
+      },
+      "counts": {
+        "passed": 1
+      },
+      "results_sha256": "c1ee20f576abba8421dc2154b75104649d2275c59797c75d62d41e7179ca3eb2"
+    },
+    {
+      "id": "rust-affe970-memory-current-thread",
+      "implementation": "rust",
+      "implementation_commit": "affe9700f579ba903021feb453cd854941fd92c4",
+      "rfc_commit": "7b198c8ad5dfe7d3496416b11d647c8373aa8521",
+      "corpus_commit": "0669699a3fcb92728bda60de68e23f4aa5201686",
+      "rfc_sha256": "b014dcf1093e3736d86ba186bb01ae558ed7c99d54abd7afc887c7304bb8c3bb",
+      "backend": "memory",
+      "runtime": "current_thread",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/wav-collision-full",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-affe970-memory-current-thread.xml",
+        "format": "cargo_junit",
+        "sha256": "b7df536cf1e46a0b53e3e1cf1755895b8dece6c38e7061952661da8aa06fe163"
+      },
+      "counts": {
+        "failed": 19,
+        "passed": 4268,
+        "skipped": 586
+      },
+      "results_sha256": "a1ad3efebe71a3397e3a1309b46c585a65ccae9ab3d031e45c83f1d09ccc7073"
+    },
+    {
+      "id": "rust-affe970-memory-multi-thread-4",
+      "implementation": "rust",
+      "implementation_commit": "affe9700f579ba903021feb453cd854941fd92c4",
+      "rfc_commit": "7b198c8ad5dfe7d3496416b11d647c8373aa8521",
+      "corpus_commit": "0669699a3fcb92728bda60de68e23f4aa5201686",
+      "rfc_sha256": "b014dcf1093e3736d86ba186bb01ae558ed7c99d54abd7afc887c7304bb8c3bb",
+      "backend": "memory",
+      "runtime": "multi_thread_4",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/wav-collision-full",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-affe970-memory-multi-thread-4.xml",
+        "format": "cargo_junit",
+        "sha256": "19f2bc40e5c2dc7b825681b80272d69a9951040705da73cdeb98d80c2fe36c57"
+      },
+      "counts": {
+        "failed": 20,
+        "passed": 4267,
+        "skipped": 586
+      },
+      "results_sha256": "37fad5b75c71fbb6eaedb507f8dfcb05fefa18ce355a6fa21ea0fd80ca6a8268"
     }
   ]
 }
