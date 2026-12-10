@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "python_commit": "2603b9dd9d7530ef8e0c68143631f347179ba01a",
+  "python_commit": "84aa29ef9ae166545df911ab154014ac888d11df",
   "retired": [
     "RK-1.4-001",
     "RK-10.1-002",
@@ -27861,7 +27861,7 @@
           "scenario": "voice/a-word-heard-only-with-its-final-that-is-no-backchannel-cuts-the-reply",
           "pointer": "/expect",
           "sha256": "edc8e964126ec913c732adab9d26dcf5ccd3c70be2e48287521ec8be46e08aad",
-          "scenario_sha256": "19539afb022ce3334b1b62ac887b368fb56aa7bd3e8127e364dc43195f157105",
+          "scenario_sha256": "072d142baf171fa4d9e7ad3c860ab457cfdca07febe467e1b87033de839ba1a3",
           "proves": "The final word stops the active utterance and is the caller’s next turn. The timeline also holds one interruption record."
         },
         {
@@ -27875,7 +27875,7 @@
           "scenario": "voice/a-word-heard-only-with-its-final-that-is-no-backchannel-cuts-the-reply",
           "pointer": "/steps/9/expect",
           "sha256": "eb1cce53e0bbb06d8b2e2ae53320ffa085bd45fd45482100a165bc48a9655aad",
-          "scenario_sha256": "19539afb022ce3334b1b62ac887b368fb56aa7bd3e8127e364dc43195f157105",
+          "scenario_sha256": "072d142baf171fa4d9e7ad3c860ab457cfdca07febe467e1b87033de839ba1a3",
           "proves": "The transport cancellation count is observed with the playback gate still held. The only classifier input is explicitly final."
         }
       ],
@@ -27901,7 +27901,7 @@
           "scenario": "voice/a-word-heard-only-with-its-final-that-is-no-backchannel-cuts-the-reply",
           "pointer": "/expect",
           "sha256": "edc8e964126ec913c732adab9d26dcf5ccd3c70be2e48287521ec8be46e08aad",
-          "scenario_sha256": "19539afb022ce3334b1b62ac887b368fb56aa7bd3e8127e364dc43195f157105",
+          "scenario_sha256": "072d142baf171fa4d9e7ad3c860ab457cfdca07febe467e1b87033de839ba1a3",
           "proves": "The final word stops the active utterance and is the caller’s next turn. The timeline also holds one interruption record."
         },
         {
@@ -27915,7 +27915,7 @@
           "scenario": "voice/a-word-heard-only-with-its-final-that-is-no-backchannel-cuts-the-reply",
           "pointer": "/steps/9/expect",
           "sha256": "eb1cce53e0bbb06d8b2e2ae53320ffa085bd45fd45482100a165bc48a9655aad",
-          "scenario_sha256": "19539afb022ce3334b1b62ac887b368fb56aa7bd3e8127e364dc43195f157105",
+          "scenario_sha256": "072d142baf171fa4d9e7ad3c860ab457cfdca07febe467e1b87033de839ba1a3",
           "proves": "The transport cancellation count is observed with the playback gate still held. The only classifier input is explicitly final."
         }
       ],
@@ -27943,7 +27943,7 @@
           "scenario": "voice/a-word-heard-only-with-its-final-that-is-no-backchannel-cuts-the-reply",
           "pointer": "/expect",
           "sha256": "edc8e964126ec913c732adab9d26dcf5ccd3c70be2e48287521ec8be46e08aad",
-          "scenario_sha256": "19539afb022ce3334b1b62ac887b368fb56aa7bd3e8127e364dc43195f157105",
+          "scenario_sha256": "072d142baf171fa4d9e7ad3c860ab457cfdca07febe467e1b87033de839ba1a3",
           "proves": "The final word stops the active utterance and is the caller’s next turn. The timeline also holds one interruption record."
         },
         {
@@ -27957,7 +27957,7 @@
           "scenario": "voice/a-word-heard-only-with-its-final-that-is-no-backchannel-cuts-the-reply",
           "pointer": "/steps/9/expect",
           "sha256": "eb1cce53e0bbb06d8b2e2ae53320ffa085bd45fd45482100a165bc48a9655aad",
-          "scenario_sha256": "19539afb022ce3334b1b62ac887b368fb56aa7bd3e8127e364dc43195f157105",
+          "scenario_sha256": "072d142baf171fa4d9e7ad3c860ab457cfdca07febe467e1b87033de839ba1a3",
           "proves": "The transport cancellation count is observed with the playback gate still held. The only classifier input is explicitly final."
         }
       ],
@@ -28018,14 +28018,14 @@
           "scenario": "voice/immediate-with-a-vad-cuts-before-words-can-tell-an-echo",
           "pointer": "/expect",
           "sha256": "2c29be8d170d4678eda0395aa919b8f40231b2faa15d46e1a90149660cd72294",
-          "scenario_sha256": "6f579a7a112c6bdba68e0918f90899050105f84b85d7b992e2338ea95ff4211e",
+          "scenario_sha256": "6417d233da94a7b8b912ae58effe89090953227bb16aabb9750a4b1a1fcc7b7c",
           "proves": "The interruption is observed before the end frame supplies the transcript; the echoed words still reach the room as a caller turn."
         },
         {
           "scenario": "voice/immediate-with-a-vad-cuts-before-words-can-tell-an-echo",
           "pointer": "/steps/10/expect",
           "sha256": "8b2a19eb1cf9168ad5f5df27aec0fa293d6f0541f9105e62eecc4248367f55af",
-          "scenario_sha256": "6f579a7a112c6bdba68e0918f90899050105f84b85d7b992e2338ea95ff4211e",
+          "scenario_sha256": "6417d233da94a7b8b912ae58effe89090953227bb16aabb9750a4b1a1fcc7b7c",
           "proves": "The transport cancellation count is observed with the playback gate still held."
         }
       ],
@@ -28044,14 +28044,14 @@
           "scenario": "voice/immediate-with-a-vad-cuts-before-words-can-tell-an-echo",
           "pointer": "/expect",
           "sha256": "2c29be8d170d4678eda0395aa919b8f40231b2faa15d46e1a90149660cd72294",
-          "scenario_sha256": "6f579a7a112c6bdba68e0918f90899050105f84b85d7b992e2338ea95ff4211e",
+          "scenario_sha256": "6417d233da94a7b8b912ae58effe89090953227bb16aabb9750a4b1a1fcc7b7c",
           "proves": "The interruption is observed before the end frame supplies the transcript; the echoed words still reach the room as a caller turn."
         },
         {
           "scenario": "voice/immediate-with-a-vad-cuts-before-words-can-tell-an-echo",
           "pointer": "/steps/10/expect",
           "sha256": "8b2a19eb1cf9168ad5f5df27aec0fa293d6f0541f9105e62eecc4248367f55af",
-          "scenario_sha256": "6f579a7a112c6bdba68e0918f90899050105f84b85d7b992e2338ea95ff4211e",
+          "scenario_sha256": "6417d233da94a7b8b912ae58effe89090953227bb16aabb9750a4b1a1fcc7b7c",
           "proves": "The transport cancellation count is observed with the playback gate still held."
         }
       ],
@@ -38542,6 +38542,120 @@
         "passed": 5
       },
       "results_sha256": "e0ece713caed089f05afdc25becedb85455ec10bb2e93474caee895735c3e9cc"
+    },
+    {
+      "id": "python-caller-publication-84aa29e-memory",
+      "implementation": "python",
+      "implementation_commit": "84aa29ef9ae166545df911ab154014ac888d11df",
+      "rfc_commit": "c24b5a7bdb4a075bfcd45f071fd9027e76ad3378",
+      "corpus_commit": "e529105159d180043a231077d817753705f9d47f",
+      "rfc_sha256": "8e7065d619e7515c1f022780ef2b5b9f67870dd297189dc68ede916ebef44c80",
+      "backend": "memory",
+      "runtime": "asyncio",
+      "command": [
+        "pytest",
+        "-q",
+        "tests/conformance/test_conformance.py",
+        "-k",
+        "a-backchannel-heard-only or a-word-heard-only or confirmed-speech-shorter or confirmed-speech-that-lasts or immediate-with-a-vad",
+        "--junitxml=report.xml"
+      ],
+      "artifact": {
+        "path": "conformance/executions/python-caller-publication-84aa29e.xml",
+        "format": "pytest_junit",
+        "sha256": "9dd4d9cb0f72331e08b2439790d03d5b6795b35fe9677928944f71201f8ef0f5"
+      },
+      "counts": {
+        "passed": 5
+      },
+      "results_sha256": "9243e8865265c0443c4d0247d7435a5a5e022149bf7fa694a789883c1b23b085"
+    },
+    {
+      "id": "python-caller-publication-84aa29e-sqlite",
+      "implementation": "python",
+      "implementation_commit": "84aa29ef9ae166545df911ab154014ac888d11df",
+      "rfc_commit": "c24b5a7bdb4a075bfcd45f071fd9027e76ad3378",
+      "corpus_commit": "e529105159d180043a231077d817753705f9d47f",
+      "rfc_sha256": "8e7065d619e7515c1f022780ef2b5b9f67870dd297189dc68ede916ebef44c80",
+      "backend": "sqlite",
+      "runtime": "asyncio",
+      "command": [
+        "pytest",
+        "-q",
+        "tests/conformance/test_conformance.py",
+        "-k",
+        "a-backchannel-heard-only or a-word-heard-only or confirmed-speech-shorter or confirmed-speech-that-lasts or immediate-with-a-vad",
+        "--junitxml=report.xml"
+      ],
+      "artifact": {
+        "path": "conformance/executions/python-caller-publication-84aa29e.xml",
+        "format": "pytest_junit",
+        "sha256": "9dd4d9cb0f72331e08b2439790d03d5b6795b35fe9677928944f71201f8ef0f5"
+      },
+      "counts": {
+        "passed": 5
+      },
+      "results_sha256": "9243e8865265c0443c4d0247d7435a5a5e022149bf7fa694a789883c1b23b085"
+    },
+    {
+      "id": "rust-79b14e5-memory-current-thread",
+      "implementation": "rust",
+      "implementation_commit": "79b14e53387bc6526e4c9df044ad57a74216d26d",
+      "rfc_commit": "c24b5a7bdb4a075bfcd45f071fd9027e76ad3378",
+      "corpus_commit": "e529105159d180043a231077d817753705f9d47f",
+      "rfc_sha256": "8e7065d619e7515c1f022780ef2b5b9f67870dd297189dc68ede916ebef44c80",
+      "backend": "memory",
+      "runtime": "current_thread",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/observed-junit",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-79b14e5-memory-current-thread.xml",
+        "format": "cargo_junit",
+        "sha256": "43bb43a80c026aee7603f5d1ffd8768db25d8449021364df5e47bcd0208798ac"
+      },
+      "counts": {
+        "failed": 19,
+        "passed": 4314,
+        "skipped": 573
+      },
+      "results_sha256": "467da1db01e177225e355f8a4c9892edd06812a3dc0b9b1e75d9d522859e445e"
+    },
+    {
+      "id": "rust-79b14e5-memory-multi-thread-4",
+      "implementation": "rust",
+      "implementation_commit": "79b14e53387bc6526e4c9df044ad57a74216d26d",
+      "rfc_commit": "c24b5a7bdb4a075bfcd45f071fd9027e76ad3378",
+      "corpus_commit": "e529105159d180043a231077d817753705f9d47f",
+      "rfc_sha256": "8e7065d619e7515c1f022780ef2b5b9f67870dd297189dc68ede916ebef44c80",
+      "backend": "memory",
+      "runtime": "multi_thread_4",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/observed-junit",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-79b14e5-memory-multi-thread-4.xml",
+        "format": "cargo_junit",
+        "sha256": "e4c2c69b924e779b5136dd9e8d32b4c196b51eb42ee0bd0c491704c6899ff605"
+      },
+      "counts": {
+        "failed": 20,
+        "passed": 4313,
+        "skipped": 573
+      },
+      "results_sha256": "71ea89b37c3d7e03afd88d26d5a27a3839f18729b88b457bb34fd656bab329fb"
     }
   ]
 }
