@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "python_commit": "58a98eab71d0207b19a1e483a9a61809292cfbbf",
+  "python_commit": "a45e1a9479635cb1789b651465b2a8e719b2cb80",
   "retired": [
     "RK-1.4-001",
     "RK-10.1-002",
@@ -27774,6 +27774,73 @@
       ],
       "tests": [],
       "missing": []
+    },
+    {
+      "id": "voice-batch-pcm-format",
+      "requirement": "RK-12.3.8-009",
+      "clause_sha256": "2c745e501a8ce181c62edf600abfb3c8792af6fa091079a0fb613acd2c5cfa30",
+      "scope": "The bytes and format of each caller-delimited batch, including format changes.",
+      "coverage": "complete",
+      "review": "The recognizer records the actual frames it receives. The intermediate batch changes format immediately after a flush and is counted before being cleared.",
+      "assertions": [
+        {
+          "scenario": "voice/each-batch-keeps-its-processed-pcm-format",
+          "pointer": "/steps/10/expect/result/batch_inputs",
+          "sha256": "4115f6d5bfa3df105d0807c7817b353a3376bb0adc1f00c1bad32b540729a2aa",
+          "scenario_sha256": "4e93096b24787ba09e439afa715265b587b98d3a6c19b35675ae5e36644110fc",
+          "proves": "The recognizer receives the original stereo 32-bit payload, excluding the incompatible frame, and the later mono 8-bit payload at the new rate."
+        },
+        {
+          "scenario": "voice/each-batch-keeps-its-processed-pcm-format",
+          "pointer": "/steps/6/expect/result/bytes",
+          "sha256": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3",
+          "scenario_sha256": "4e93096b24787ba09e439afa715265b587b98d3a6c19b35675ae5e36644110fc",
+          "proves": "Eight bytes in a third format are accepted immediately after a flush and discarded by an explicit clear."
+        }
+      ],
+      "tests": [
+        {
+          "nodeid": "tests/test_voice_batch_stt.py::test_each_batch_preserves_its_pcm_format",
+          "sha256": "883b02b483f7e40745cfbdee2b0cad5ba8c86d0fbed34ecf670d9cffb0a8e8f4",
+          "proves": "An incompatible frame produces a warning and leaves the pending byte count and audio unchanged."
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "voice-channel-boundaries-without-vad",
+      "requirement": "RK-12.3.8-005",
+      "clause_sha256": "65d688789d601e11c14a4ab592628e9e1b7ef1cb2acfd7dcaccaa45916db1c6c",
+      "scope": "A voice channel using streaming or caller-delimited STT without a VAD.",
+      "coverage": "partial",
+      "review": "The two rooms use the same input API. One recognizer ends its stream and the other is explicitly flushed with routing enabled.",
+      "assertions": [
+        {
+          "scenario": "voice/without-a-vad-the-recognizer-or-a-flush-ends-the-speech",
+          "pointer": "/expect/timeline",
+          "sha256": "b8f7691b81439209c6d8cedd98893ef7a203d088ff7d829509bbd8904f44e0de",
+          "scenario_sha256": "c5c14abde4b736049d94e15dc01f029a17e6748f168d9867a8dc8926fdf57ff1",
+          "proves": "Both rooms receive exactly the text from their respective recognizers."
+        },
+        {
+          "scenario": "voice/without-a-vad-the-recognizer-or-a-flush-ends-the-speech",
+          "pointer": "/steps/5/expect/result/text",
+          "sha256": "97accde0bb024b6207362b8710755a8e42735254357cc4d1a43aa2f776b03aaa",
+          "scenario_sha256": "c5c14abde4b736049d94e15dc01f029a17e6748f168d9867a8dc8926fdf57ff1",
+          "proves": "The caller receives the batch transcription at the explicit boundary."
+        },
+        {
+          "scenario": "voice/each-batch-keeps-its-processed-pcm-format",
+          "pointer": "/steps/3/expect/result/batch_inputs",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "scenario_sha256": "4e93096b24787ba09e439afa715265b587b98d3a6c19b35675ae5e36644110fc",
+          "proves": "Feeding a manual batch does not call the recognizer before a flush."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "Speech boundaries selected by a configured VAD and provider-managed speech-to-speech turn detection are outside this link."
+      ]
     }
   ],
   "executions": [
@@ -38094,6 +38161,105 @@
         "passed": 3
       },
       "results_sha256": "7b00a871048542210fdb289438f3fb5d8cd260bff777800b8282a9cc600ff554"
+    },
+    {
+      "id": "python-batch-stt-a45e1a9-memory",
+      "implementation": "python",
+      "implementation_commit": "a45e1a9479635cb1789b651465b2a8e719b2cb80",
+      "rfc_commit": "d736d6434c72be88b181c6a0454ffa26bd6f2eb0",
+      "corpus_commit": "f63b779f0048e0f7c25cddec16b7d6d2b1073082",
+      "rfc_sha256": "a2fc1457c27d2bdfa08f21b16589f538ad12dd2ca344d9331d3cdbc7d97dbe47",
+      "backend": "memory",
+      "runtime": "asyncio",
+      "command": [
+        "env",
+        "ROOMKIT_TEST_TURN_BACKEND=memory",
+        "PYTHONPATH=src",
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/conformance/test_conformance.py::test_scenario[voice/each-batch-keeps-its-processed-pcm-format]",
+        "tests/conformance/test_conformance.py::test_scenario[voice/without-a-vad-the-recognizer-or-a-flush-ends-the-speech]",
+        "--junitxml=batch-stt.xml"
+      ],
+      "artifact": {
+        "path": "conformance/executions/python-batch-stt-a45e1a9.xml",
+        "format": "pytest_junit",
+        "sha256": "2b549451ac832fdc17eb6023a6d3de5056218988fcc8722c7ad1102d10be7dce"
+      },
+      "counts": {
+        "passed": 2
+      },
+      "results_sha256": "cdd02242c1e9eb1e925ed61e4a269afbb272e2601d02fe63d519ced69a46c369"
+    },
+    {
+      "id": "rust-b71b867-memory-current-thread",
+      "implementation": "rust",
+      "implementation_commit": "b71b867e348c216130ea8417a68e8fd82a587315",
+      "rfc_commit": "d736d6434c72be88b181c6a0454ffa26bd6f2eb0",
+      "corpus_commit": "f63b779f0048e0f7c25cddec16b7d6d2b1073082",
+      "rfc_sha256": "a2fc1457c27d2bdfa08f21b16589f538ad12dd2ca344d9331d3cdbc7d97dbe47",
+      "backend": "memory",
+      "runtime": "current_thread",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/conformance",
+        "cargo",
+        "test",
+        "--locked",
+        "--all-features",
+        "-p",
+        "roomkit",
+        "--test",
+        "conformance",
+        "every_scenario_gives"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-b71b867-memory-current-thread.xml",
+        "format": "cargo_junit",
+        "sha256": "2cf7b5845a4297e6140e8f9e24ea8331776029bf3a9d44bd0187d24ba22072de"
+      },
+      "counts": {
+        "failed": 19,
+        "passed": 4303,
+        "skipped": 578
+      },
+      "results_sha256": "ea1da01969ae6d1fe525605397d3725e9db035207f1e140835236195fe943a2f"
+    },
+    {
+      "id": "rust-b71b867-memory-multi-thread-4",
+      "implementation": "rust",
+      "implementation_commit": "b71b867e348c216130ea8417a68e8fd82a587315",
+      "rfc_commit": "d736d6434c72be88b181c6a0454ffa26bd6f2eb0",
+      "corpus_commit": "f63b779f0048e0f7c25cddec16b7d6d2b1073082",
+      "rfc_sha256": "a2fc1457c27d2bdfa08f21b16589f538ad12dd2ca344d9331d3cdbc7d97dbe47",
+      "backend": "memory",
+      "runtime": "multi_thread_4",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/conformance",
+        "cargo",
+        "test",
+        "--locked",
+        "--all-features",
+        "-p",
+        "roomkit",
+        "--test",
+        "conformance",
+        "every_scenario_gives"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-b71b867-memory-multi-thread-4.xml",
+        "format": "cargo_junit",
+        "sha256": "408eec14376aae8e132c5abd1909d86f546308e38fa716b937695cb01e130618"
+      },
+      "counts": {
+        "failed": 20,
+        "passed": 4302,
+        "skipped": 578
+      },
+      "results_sha256": "03a1dcc5125e5ccd5438ece042d7621502db460c3ce4d808b91936d5fcb78466"
     }
   ]
 }
