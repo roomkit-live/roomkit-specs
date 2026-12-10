@@ -675,9 +675,9 @@
     },
     {
       "section": "12.3.8",
-      "sha256": "9afa6716e7bdbfbfb2a04f653edf7a50ad71bc92a6b5ffc976542f2040b7f868",
+      "sha256": "8c829a4ffdd0b9eccf7921ac545afe5a63dffcc0d4dca4be149f052ec5ce08c2",
       "classification": "normative",
-      "review": "Source inventory: VAD Provider, split to one obligation per unit, each with its level (RMK-2027): RK-12.3.8-001 kept, VAD events as the source of the four VAD hooks; RK-12.3.8-005, a VAD for a Voice Channel, the integrator's (non_testable); RK-12.3.8-006 to 008, the VADProvider interface, VADEvent and VADEventType, the relationship with speech-to-speech providers, which restates the two VAD roles of §12.4, folded into the last. Every unit carries its level. Amended on the probes of lot P6-S1b (RMK-2086), to what Python does: the note, now a behavior unit, says a Voice Channel finds speech boundaries through its VAD, or without one through a streaming STT (continuous mode) or the caller (batch mode)."
+      "review": "Source inventory: VAD Provider, split to one obligation per unit, each with its level (RMK-2027): RK-12.3.8-001 kept, VAD events as the source of the four VAD hooks; RK-12.3.8-005, a VAD for a Voice Channel, the integrator's (non_testable); RK-12.3.8-006 to 008, the VADProvider interface, VADEvent and VADEventType, the relationship with speech-to-speech providers, which restates the two VAD roles of §12.4, folded into the last. Every unit carries its level. Amended on the probes of lot P6-S1b (RMK-2086), to what Python does: the note, now a behavior unit, says a Voice Channel finds speech boundaries through its VAD, or without one through a streaming STT (continuous mode) or the caller (batch mode). RK-12.3.8-009 describes the format of the processed PCM supplied to batch transcription, including a change before and after the batch boundary."
     },
     {
       "section": "12.3.9",

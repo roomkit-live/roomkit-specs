@@ -51,6 +51,7 @@
           "voice_pipeline_vad_config",
           "voice_channel_speech_start",
           "voice_channel_vad_hooks",
+          "voice_channel_batch_stt",
           "voice_session_stages",
           "voice_pipeline_speaker_callbacks",
           "voice_pipeline_reset",
@@ -4134,6 +4135,7 @@
             "voice.dtmf_received",
             "voice.set_stt_language",
             "voice.flush_stt",
+            "voice.clear_stt_buffer",
             "stt.transcribe_stream",
             "voice.add_backend",
             "voice.connect",
@@ -7239,6 +7241,9 @@
                 },
                 "minItems": 1
               },
+              "sample_width": {
+                "enum": [1, 2, 4]
+              },
               "sample_rate": {
                 "type": "integer",
                 "minimum": 1
@@ -7962,6 +7967,29 @@
                 },
                 "route": {
                   "type": "boolean"
+                }
+              }
+            }
+        },
+        {
+            "if": {
+              "properties": {
+                "call": {
+                  "const": "voice.clear_stt_buffer"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "channel_id",
+                "participant_id"
+              ],
+              "properties": {
+                "channel_id": {
+                  "type": "string"
+                },
+                "participant_id": {
+                  "type": "string"
                 }
               }
             }

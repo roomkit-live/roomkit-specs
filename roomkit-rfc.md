@@ -13555,6 +13555,14 @@ without one, a streaming STT finds them (continuous mode, Section 12.2), or the
 caller marks them (batch mode).
 <!-- /rfc -->
 
+<!-- rfc: {"id": "RK-12.3.8-009", "kind": "behavior", "applies": "Voice Channels supporting caller-delimited batch STT.", "level": "must"} -->
+A batch recognizer MUST receive the processed PCM bytes with their sample
+rate, channel count and sample width. The first nonempty frame sets the format
+for that batch. If a later processed frame has a different format, the channel
+MUST warn and discard that frame while keeping the pending audio. Flushing or
+clearing the buffer lets the next batch start with a new format.
+<!-- /rfc -->
+
 <!-- rfc: {"id": "RK-12.3.8-006", "kind": "structural", "applies": "§12.3.8 VADProvider, the voice feature: the interface, configure() applying the pipeline's vad_config. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 ```
 VADProvider (interface)
