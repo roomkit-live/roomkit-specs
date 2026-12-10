@@ -1507,7 +1507,12 @@ scripted.
   `tool_search_threshold_tokens`: its Tool Search (§6.4), each the
   implementation's default when absent; `model.context_window`, the window
   of the model's catalogue entry (§6.7), which it measures a catalogue
-  against, unknown when absent; a tool's `tags`, which `find_tools` searches.
+  against, unknown when absent; `model.max_tools`, the most tools the model's
+  provider accepts in one request (§6.7, a provider's `max_tools`), none when
+  absent: past it a turn runs under Tool Search whatever its settings, and the
+  channel makes no request that would declare more (§6.4), so the model keeps
+  none of it, a `fallback_model` and a router's models taking it too; a tool's
+  `tags`, which `find_tools` searches.
 - `audit`: the auditor its tool calls are recorded to (§15.8): its tool
   handler, serving every scripted tool, is wrapped in the implementation's
   `audit_tool_handler` under the agent's id, recording to the run's **tool

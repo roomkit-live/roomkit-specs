@@ -21232,6 +21232,20 @@
     "RK-6.4-552": {
       "speaking/a-reported-event-goes-to-the-speak-policy": "653b10614e7ab85bf1b2c1f158a493835927dad155ccf69ba5bf047eacb9ed95"
     },
+    "RK-6.4-553": {
+      "tool-search/a-tool-the-policy-denies-does-not-count-toward-the-provider-s-maximum": "0cd9b7bb7be765ae21c849f3c84b9d49fad660f4a0c081092be6e67012d3ae9e",
+      "tool-search/at-the-provider-s-maximum-tool-search-off-declares-the-whole-catalogue": "0cd9b7bb7be765ae21c849f3c84b9d49fad660f4a0c081092be6e67012d3ae9e",
+      "tool-search/past-the-provider-s-maximum-an-automatic-choice-hides-the-catalogue-under-its-thresholds": "0cd9b7bb7be765ae21c849f3c84b9d49fad660f4a0c081092be6e67012d3ae9e",
+      "tool-search/past-the-provider-s-maximum-tool-search-off-hides-the-catalogue": "0cd9b7bb7be765ae21c849f3c84b9d49fad660f4a0c081092be6e67012d3ae9e",
+      "tool-search/past-the-provider-s-maximum-what-tool-search-cannot-hide-fails-the-turn-before-any-request": "0cd9b7bb7be765ae21c849f3c84b9d49fad660f4a0c081092be6e67012d3ae9e"
+    },
+    "RK-6.4-555": {
+      "tool-search/past-the-provider-s-maximum-a-tool-named-find-tools-fails-the-turn-before-any-request": "fb971d3ce12a1e9144d4314d5cdf9a75dcb40425184d7b44fcd3afa76f6057c5",
+      "tool-search/past-the-provider-s-maximum-tool-search-off-hides-the-catalogue": "fb971d3ce12a1e9144d4314d5cdf9a75dcb40425184d7b44fcd3afa76f6057c5"
+    },
+    "RK-6.4-556": {
+      "tool-search/past-the-provider-s-maximum-what-tool-search-cannot-hide-fails-the-turn-before-any-request": "5da4bb45c83ad120cdb8b0f83b3f82260bc685686f45644e00d9d1b98147cfd9"
+    },
     "RK-6.5-005": {
       "sources/a-message-a-source-emits-goes-through-the-inbound-pipeline": "5fcf69b93713b0b1c3d75cb8eefc67f4ad1e3fea0377b3079497afd502d9225e"
     },
@@ -21975,6 +21989,14 @@
     },
     "RK-6.7-114": {
       "response-schema/a-binding-s-schema-outside-the-portable-subset-fails-the-turn": "d4bf096e07f2624c134537b724011dce5fbdfb80127570fe7c06468180ae60ce"
+    },
+    "RK-6.7-118": {
+      "tool-search/a-tool-the-policy-denies-does-not-count-toward-the-provider-s-maximum": "d202534036c0da127337bfce19e0824b10e6ba26862902994f67df386fb16cc8",
+      "tool-search/at-the-provider-s-maximum-tool-search-off-declares-the-whole-catalogue": "d202534036c0da127337bfce19e0824b10e6ba26862902994f67df386fb16cc8",
+      "tool-search/past-the-provider-s-maximum-a-tool-named-find-tools-fails-the-turn-before-any-request": "d202534036c0da127337bfce19e0824b10e6ba26862902994f67df386fb16cc8",
+      "tool-search/past-the-provider-s-maximum-an-automatic-choice-hides-the-catalogue-under-its-thresholds": "d202534036c0da127337bfce19e0824b10e6ba26862902994f67df386fb16cc8",
+      "tool-search/past-the-provider-s-maximum-tool-search-off-hides-the-catalogue": "d202534036c0da127337bfce19e0824b10e6ba26862902994f67df386fb16cc8",
+      "tool-search/past-the-provider-s-maximum-what-tool-search-cannot-hide-fails-the-turn-before-any-request": "d202534036c0da127337bfce19e0824b10e6ba26862902994f67df386fb16cc8"
     },
     "RK-7.1-002": {
       "permissions/all-source-access-and-mute-combinations": "09e15544fea0657bef56fbca15075385d6cd074a82f5f472f02ac5c31fb5fe92",

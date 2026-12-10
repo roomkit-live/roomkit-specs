@@ -3007,6 +3007,37 @@ call, keeps the round's declaration and tells the model that no further call
 will run: none of that round's calls runs, and the turn ends `force_stopped`.
 <!-- /rfc -->
 
+<!-- rfc: {"id": "RK-6.4-553", "kind": "behavior", "applies": "§6.4 A provider's most tools: a turn whose tools pass the maximum of the provider it starts on runs under Tool Search whatever the channel's tool_search says, off and an automatic choice under its thresholds alike; the tools counted (the policy's admitted ones, a skill-gated one included, and the re-read of a stored result) and when the maximum is read. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+**The most tools a request may declare.** A provider may state the most tools
+its vendor accepts in one request (`max_tools`, Section 6.7): the vendor
+refuses a request that declares more, whatever it asks. A turn whose tools
+pass that maximum on the provider it starts on MUST run under Tool Search,
+whatever the channel's `tool_search` says: off yields to it, as does an
+automatic choice whose thresholds the catalogue stays under. The tools counted
+are those the turn may declare: the tools of its toolset the tool policy
+admits, one a skill's gating keeps closed included (activating the skill
+declares it), and the re-read of a stored result when it is declared (above),
+Tool Search's discovery tools aside. The maximum is read at the turn's start,
+as the provider's context window is. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-554", "kind": "behavior", "applies": "§6.4 A provider's most tools: a warning naming the count and the maximum when the maximum alone turns Tool Search on. Enclosing capability conditions and §26 levels still apply.", "level": "should"} -->The implementation SHOULD log a
+warning naming the count and the maximum when the maximum alone turns Tool
+Search on. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-555", "kind": "behavior", "applies": "§6.4 A provider's most tools: a channel whose tool_search is off serves its discovery tools for a turn past the maximum, and a tool of the turn under one of their names fails the turn before any request. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A channel whose `tool_search` is off serves its
+discovery tools for such a turn as it does under Tool Search; a tool of the
+turn under one of their names, which only such a channel admits, leaves it
+unable to, and the turn fails before any request, with the error below.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-6.4-556", "kind": "behavior", "applies": "§6.4 A provider's most tools: a request that would declare more tools than the maximum of the provider it goes to is never made; its generation fails with a provider error not worth another try, raised before any request and no refusal of the content, naming the provider, the maximum and the count. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+A request that would declare more tools than the maximum of the provider it
+goes to, a tool held unseen counted, MUST NOT be made: its generation fails
+with a provider error not worth another try, raised before any request and no
+refusal of the content, whose text names the provider, its maximum and how
+many tools the request declares. So a turn whose floor under Tool Search
+passes the maximum by itself (what Tool Search never hides, the pinned tools,
+the tools a generation hook added and the discovery tools) fails before any
+request rather than on the vendor's refusal, and so does a later request that
+the tools a turn opened push past it.
+<!-- /rfc -->
+
 <!-- rfc: {"id": "RK-6.4-246", "kind": "behavior", "applies": "§6.4 Anti-loop guard: the third identical call of a turn refused before it runs, in words that say so, its outcome a refusal. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 **The anti-loop guard.** A small model can re-issue one call round after round and
 burn the whole turn without answering. Within one turn, an implementation counts
@@ -4618,6 +4649,12 @@ AIProvider (interface)
 ```
 ├── supports_structured_streaming: bool (default false)
 │       # Whether generate_structured_stream streams natively (else it wraps generate)
+```
+<!-- /rfc -->
+<!-- rfc: {"id": "RK-6.7-118", "kind": "behavior", "applies": "§6.7 AIProvider: max_tools, null by default, the most tools the active model's vendor accepts in one request; null states none, and none is enforced (Section 6.4). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+```
+├── max_tools: int | null (default null)    # Most tools one request may declare, when known;
+│       # null: none known, none enforced (Section 6.4)
 ```
 <!-- /rfc -->
 <!-- rfc: {"id": "RK-6.7-112", "kind": "structural", "applies": "§6.7 AIProvider: supports_response_schema and supports_response_schema_with_tools, false by default (their rules in the paragraphs below), context_window and generate(). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->

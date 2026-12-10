@@ -14279,6 +14279,11 @@
           "type": "integer",
           "minimum": 0
         },
+        "max_tools": {
+          "description": "The most tools the provider accepts in one request (\u00a76.7, a provider's max_tools): past it a turn runs under Tool Search, and a request that would declare more is refused before it is made, no request kept (\u00a76.4). None when absent.",
+          "type": "integer",
+          "minimum": 1
+        },
         "name": {
           "description": "The model's name (\u00a76.7, a provider's model_name), which a turn's record names as ai_model (\u00a76.4): scripted when absent.",
           "type": "string"
