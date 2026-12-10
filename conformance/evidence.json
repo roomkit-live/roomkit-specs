@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "python_commit": "102ab1682314e9ee445f28170d25507de3500961",
+  "python_commit": "58a98eab71d0207b19a1e483a9a61809292cfbbf",
   "retired": [
     "RK-1.4-001",
     "RK-10.1-002",
@@ -38002,6 +38002,98 @@
         "skipped": 579
       },
       "results_sha256": "aba1e8ba7e62c9d0078391cb3816256317e9998722a18ff3c7d0cf3a3a5f980c"
+    },
+    {
+      "id": "rust-a620917-memory-current-thread",
+      "implementation": "rust",
+      "implementation_commit": "a62091761cbb668aa1e2c63e2661b1feecb36fdb",
+      "rfc_commit": "eed0706cc2b021c220c635098e08e9c431abfc9a",
+      "corpus_commit": "051ea02c858fa873d0b6e1ef434bf143644c3202",
+      "rfc_sha256": "98167d26f1c1a5ed5215483780f05e971163bf7f36f0e4a04ecc2541d9958764",
+      "backend": "memory",
+      "runtime": "current_thread",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/conformance",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-a620917-memory-current-thread.xml",
+        "format": "cargo_junit",
+        "sha256": "f8514abc06e50ed21fbb066d055caf6cd6bca31cba5535737cc648cbbe3a011c"
+      },
+      "counts": {
+        "failed": 19,
+        "passed": 4287,
+        "skipped": 576
+      },
+      "results_sha256": "da168b7d093fbe5ceaa5fb3fe9c5007bb41bdea9353807f24d314b60e0c1472b"
+    },
+    {
+      "id": "rust-a620917-memory-multi-thread-4",
+      "implementation": "rust",
+      "implementation_commit": "a62091761cbb668aa1e2c63e2661b1feecb36fdb",
+      "rfc_commit": "eed0706cc2b021c220c635098e08e9c431abfc9a",
+      "corpus_commit": "051ea02c858fa873d0b6e1ef434bf143644c3202",
+      "rfc_sha256": "98167d26f1c1a5ed5215483780f05e971163bf7f36f0e4a04ecc2541d9958764",
+      "backend": "memory",
+      "runtime": "multi_thread_4",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/conformance",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-a620917-memory-multi-thread-4.xml",
+        "format": "cargo_junit",
+        "sha256": "e1ed8ea860cb1f37d17651f9cd6724c82c3f8cb1eb522fb30612b2aa224efd45"
+      },
+      "counts": {
+        "failed": 20,
+        "passed": 4286,
+        "skipped": 576
+      },
+      "results_sha256": "d4a2d64519cd69e248cf4d83283e3c4ac7ff20b30963193b3991c9c34fbe2a63"
+    },
+    {
+      "id": "python-vad-hooks-58a98ea-memory",
+      "implementation": "python",
+      "implementation_commit": "58a98eab71d0207b19a1e483a9a61809292cfbbf",
+      "rfc_commit": "eed0706cc2b021c220c635098e08e9c431abfc9a",
+      "corpus_commit": "051ea02c858fa873d0b6e1ef434bf143644c3202",
+      "rfc_sha256": "98167d26f1c1a5ed5215483780f05e971163bf7f36f0e4a04ecc2541d9958764",
+      "backend": "memory",
+      "runtime": "asyncio",
+      "command": [
+        "env",
+        "ROOMKIT_TEST_TURN_BACKEND=memory",
+        "PYTHONPATH=src",
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/conformance/test_conformance.py::test_scenario[voice/speech-edges-bracket-an-utterance]",
+        "tests/conformance/test_conformance.py::test_scenario[voice/vad-reports-a-silence]",
+        "tests/conformance/test_conformance.py::test_scenario[voice/vad-reports-its-measured-level]",
+        "--junitxml=vad-hooks.xml"
+      ],
+      "artifact": {
+        "path": "conformance/executions/python-vad-hooks-58a98ea.xml",
+        "format": "pytest_junit",
+        "sha256": "b66b00b58f0154b2f9fcaec7c97eacd435cfa48a2f1a639f36f6ae6092523969"
+      },
+      "counts": {
+        "passed": 3
+      },
+      "results_sha256": "7b00a871048542210fdb289438f3fb5d8cd260bff777800b8282a9cc600ff554"
     }
   ]
 }
