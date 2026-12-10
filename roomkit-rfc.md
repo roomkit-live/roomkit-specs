@@ -737,6 +737,7 @@ RoomEvent
 | MESSAGE | Core | Text, media, or rich content message |
 | SYSTEM | Core | Framework-generated notification |
 | INSTRUCTION | Directive | The application directs an agent; delivered to it, never stored (§10.1.1) |
+| REPORT | Core | An event the application reports: what happened outside the conversation, stored and shown, for the agents to judge (§10.1.2) |
 | TYPING | Ephemeral | User is typing |
 | READ_RECEIPT | Status | User has read up to an index |
 | DELIVERY_RECEIPT | Status | Provider confirms delivery |
@@ -1735,6 +1736,10 @@ InboundMessage
 ├── chain_depth: int = 0                    # The chain the message continues (Section 8.3)
 ├── standalone: bool = false                # INSTRUCTION only: the turn reads nothing
 │                                           # of the room (Section 10.1.1)
+├── report: EventReport | null              # What happened outside the conversation:
+│                                           # the message is a REPORT (Section 10.1.2)
+├── silent: bool = false                    # A report only: shown to the room, read
+│                                           # by no agent (Section 10.1.2)
 └── delivery_key: string | null             # The caller's name for the message's delivery
                                             # while in flight, for its cancellation
                                             # (Section 10.1); never stored
@@ -2561,7 +2566,11 @@ decides on every event the channel would answer whether the agent speaks now,
 offers to, or stays silent: an agent in a conversation with several people, or
 listening to one who thinks aloud, does not answer every turn. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-131", "kind": "behavior", "applies": "§6.4 Speak policy: an instruction (§10.1.1), a delegated task's hand-back among them. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->An instruction
 (Section 10.1.1), a delegated task's hand-back (Section 23.3) among them, is not
-submitted to it: the application asked for that turn. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-132", "kind": "behavior", "applies": "§6.4 Speak policy: when the channel consults it in a turn. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->The channel consults the
+submitted to it: the application asked for that turn. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-552", "kind": "behavior", "applies": "§6.4 Speak policy: a reported event (§10.1.2), which is no instruction, is submitted to it as any event the channel would answer, and the policy's silence ends the turn with nothing said. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A reported
+event (Section 10.1.2), which is no instruction, is submitted to it as any
+event the channel would answer: the application tells the agent what happened
+and asks for no answer, so the policy decides, and its silence ends the turn
+with nothing said. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-132", "kind": "behavior", "applies": "§6.4 Speak policy: when the channel consults it in a turn. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->The channel consults the
 policy once per event, after building the turn's context and before
 `BEFORE_AI_GENERATION`. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-133", "kind": "behavior", "applies": "§6.4 Speak policy: the recent events a policy reads, and an event withheld from the channel at delivery (§7.5 rule 8). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->The recent events a policy reads are those the channel
 may know, as its context has them (Section 7.5 rule 8): a policy may hand them
@@ -3185,6 +3194,7 @@ running over adjacent text parts, MUST be replaced before the model reads it
 by a fixed mark saying the runtime did not write it, as a fenced block's
 closing tag is neutralised. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-289", "kind": "behavior", "applies": "§6.4 Runtime marks: the other marks the runtime writes in a model's input (the sentence also names a realtime provider's marks). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->The same holds for every other mark the runtime
 writes in a model's input: the mark of the application's instruction, the
+mark of an event the application reports (Section 10.1.2), the
 mark of an answer that was cut off, a summary's header (a compaction's or a
 memory provider's), the lines that open and close the room context handed
 to an ACP agent, the mark that opens an ACP agent's standing instructions,
@@ -3555,8 +3565,9 @@ call's error.
 **Text from outside in a model's context (normative).** Text the runtime places
 in a model's context without having written it (a person's words or name, a
 worker's output or progress, a tool's result, a passage a memory retrieved, a
-skill an MCP server serves, the instructions an MCP server publishes, a model's output such as a thought, a summary, or
-the task a tool call asked for) can hold anything, a frame of the runtime's
+skill an MCP server serves, the instructions an MCP server publishes, a model's output such as a thought, a summary,
+the task a tool call asked for, or what an event an application reports
+says) can hold anything, a frame of the runtime's
 own included. Every rendering that places such text, present and future, MUST
 keep it in a frame it cannot leave, so that nothing it holds reads as written
 by the runtime:<!-- /rfc --><!-- rfc: {"id": "RK-6.4-352", "kind": "behavior", "applies": "§6.4 External text, block: a closing tag of the block's name in the text neutralised, in every form a model could read as one (the list of tags also names a realtime provider's context, a vision provider's and a speech model's transcript). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
@@ -3572,7 +3583,8 @@ by the runtime:<!-- /rfc --><!-- rfc: {"id": "RK-6.4-352", "kind": "behavior", "
   it, Section 23, `<transcript>` for the text a
   speech model's prompt asks it to speak, `<skill>` for a skill an MCP
   server serves, Section 24.7, `<server_instructions>` for what an MCP server
-  publishes on using its tools, Section 21.2), where any
+  publishes on using its tools, Section 21.2, `<reported_event>` for what an
+  event an application reports says, Section 10.1.2), where any
   closing tag of that name the text holds is neutralised where it starts,
   its end bracket there or not and what follows kept: compared in any case
   and under NFKC folding (fullwidth and mathematical letters, `＜／tag＞`)
@@ -4360,6 +4372,58 @@ last status reported during that run is ERROR keeps it, with its own
 error. This does not apply to a source that reports no status to the
 framework, which keeps the status it states, as it is announced neither
 connected nor disconnected (Section 8.2).
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-6.5-007", "kind": "structural", "applies": "§6.5 Source providers, where an implementation offers them, for a source attached with a delivery: the delivery an attachment carries, a SourceDelivery or the integrator's function, and SourceDelivery's fields. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+**A source that delivers (normative).** What a source emits enters the
+inbound pipeline as a participant's message, on the channel it is attached
+to. Some sources carry nobody's words: a notification on the user's desktop,
+an alert on a bus, a status an outside system reports. What they tell is for
+the room's agents, who judge whether it calls for anything. Such a source is
+attached with a `delivery`, and what it emits is then delivered (Section 22)
+as a reported event (Section 10.1.2), never as anybody's words nor as
+the application's direction. The source itself is unchanged: any source can be attached either way.
+
+```
+delivery: SourceDelivery | function(InboundMessage) → SourceDelivery | null
+
+SourceDelivery                              # Where and how one event is delivered
+├── room_id: string                         # The room whose agents are told
+├── addressed_to: list<string> | null       # The agents told (Section 19.3)
+├── channel_id: string | null               # The transport that carries it (§22.1)
+├── session_id: string | null               # The exact realtime session (§22.1)
+├── strategy: DeliveryStrategy | string | null  # When (Section 22.2)
+└── silent: bool = false                    # Shown to the room, read by no
+                                            # agent (Section 10.1.2)
+```
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-6.5-008", "kind": "behavior", "applies": "§6.5 Source providers, where an implementation offers them, for a source attached with a delivery: the integrator's decision for each emitted message, a SourceDelivery alike for every one, a function per message, null delivering nothing. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+The delivery is the integrator's decision, never the framework's: which
+events reach an agent, which agent, which are only shown to the room, and
+when. A
+`SourceDelivery` delivers every event the source emits alike; a function is
+called with each emitted message and returns the `SourceDelivery` for it, or
+null to deliver nothing, reading what the message carries (its report's kind
+and priority, its metadata, its content) to decide. <!-- /rfc --><!-- rfc: {"id": "RK-6.5-009", "kind": "behavior", "applies": "§6.5 Source providers, where an implementation offers them, for a source attached with a delivery: each event delivered is one deliver() with the decision's fields, the message's content, metadata and report, its source the source's name; the delivery hooks run on it. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->Each event it
+delivers is one `deliver()` (Section 22.1) with the decision's fields, the
+message's content and metadata, and the message's report, its `source` the
+source's `name`; a message with no report is delivered with a report of
+that source, an empty kind and a `normal` priority. The delivery hooks
+(Section 22.3) run on it as on any delivery, so a hook that gates proactive
+content gates it too. <!-- /rfc --><!-- rfc: {"id": "RK-6.5-010", "kind": "behavior", "applies": "§6.5 Source providers, where an implementation offers them, for a source attached with a delivery: emit answers an InboundResult as for any source, blocked unless the delivery was sent or queued, its reason the delivery's, the outcome under delivery_outcome; an event delivered nothing for is an outcome blocked not_delivered, a decision that raises an outcome failed, announced as source_decision_failed, nothing written, the source not ended. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->The `emit` callback answers as it
+does for any source, with an `InboundResult` (Section 10.1): `blocked`
+unless the delivery was `sent` or `queued`, its `reason` then the
+delivery's, `event` null, and the delivery's outcome under
+`delivery_outcome`, so that a source reads it as it reads any answer. An
+event its decision delivers nothing for is an outcome `blocked`, reason
+`not_delivered`, and a decision that raises an outcome `failed`, its error
+the outcome's, announced as `source_decision_failed` (Section 8.2); nothing
+is written for either, and neither ends the source.
+<!-- /rfc --><!-- rfc: {"id": "RK-6.5-011", "kind": "behavior", "applies": "§6.5 Source providers, where an implementation offers them, for a source attached with a delivery: the attachment's channel id names the source, announced as any source (Section 8.2); no channel need be registered under it, and the message's channel_id and sender_id choose nothing. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->The attachment's channel id then names the source
+among the framework's sources, under which it is announced as any source is
+(Section 8.2); no channel need be registered under it, and the message's
+own `channel_id` and `sender_id` choose nothing.
 <!-- /rfc -->
 
 ### 6.6 Content Transcoding
@@ -5372,6 +5436,7 @@ They are NOT stored in any room timeline.
 | <!-- /rfc --><!-- rfc: {"id": "RK-8.2-017", "kind": "behavior", "applies": "§8.2 framework event table, the source_detached row: when source_detached is emitted and the data it carries; owed by event sources (Level 2, Section 6.5) (§8.2's list of features). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->source_detached | Source provider detached from its channel, or let go once its `start()` returned on its own; either way after its `source_attached`, unless the framework's `close()` is called from one of its handlers, and after its `source_disconnected`, if one is owed | channel_id, source_name |
 | <!-- /rfc --><!-- rfc: {"id": "RK-8.2-018", "kind": "behavior", "applies": "§8.2 framework event table, the source_error row: when source_error is emitted and the data it carries; owed by event sources (Level 2, Section 6.5) (§8.2's list of features). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->source_error | A source provider's run failed, after the `source_disconnected` of a connection the failure ended; `attempt` counts its failures in a row, from 1 again after a run in which it connected | channel_id, source_name, error, attempt |
 | <!-- /rfc --><!-- rfc: {"id": "RK-8.2-019", "kind": "behavior", "applies": "§8.2 framework event table, the source_exhausted row: when source_exhausted is emitted and the data it carries; owed by event sources (Level 2, Section 6.5) (§8.2's list of features). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->source_exhausted | Source provider given up after its last restart attempt, its failures in a row counted as `source_error`'s `attempt` is: a source that connects between its failures is never given up | channel_id, source_name, attempts, last_error |
+| <!-- /rfc --><!-- rfc: {"id": "RK-8.2-067", "kind": "behavior", "applies": "§8.2 framework event table, the source_decision_failed row: when source_decision_failed is emitted and the data it carries; owed by event sources attached with a delivery (Level 2, Section 6.5). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->source_decision_failed | The delivery decision of a source attached with a function raised (Section 6.5); nothing is delivered for that message and the source runs on | channel_id, source_name, error |
 | <!-- /rfc --><!-- rfc: {"id": "RK-8.2-020", "kind": "behavior", "applies": "§8.2 framework event table, the event_processed row: when event_processed is emitted and the data it carries; owed by Level 0 (§8.2's list of features). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->event_processed | An event that entered through the inbound pipeline or direct injection (§10.5) finished its delivery set and its `AFTER_BROADCAST` hooks; not emitted for the events its processing produced (responses, streamed rows, hook-injected events) | room_id, event_id |
 | <!-- /rfc --><!-- rfc: {"id": "RK-8.2-021", "kind": "behavior", "applies": "§8.2 framework event table, the event_blocked row: when event_blocked is emitted and the data it carries; owed by Level 0 (§8.2's list of features). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->event_blocked | Event blocked by a hook, or by a source that cannot write or has no binding in the room (§7.5 rule 2); a chain-depth record emits `chain_depth_exceeded` instead | room_id, event_id, channel_id (the event's source), reason, blocked_by |
 | <!-- /rfc --><!-- rfc: {"id": "RK-8.2-022", "kind": "behavior", "applies": "§8.2 framework event table, the process_timeout row: when process_timeout is emitted and the data it carries; owed by the processing timeout (Section 13.6) (§8.2's list of features). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->process_timeout | The pre-commit phase exceeded `process_timeout` (§13.6) | room_id (null when the deadline passed while the message was routed), channel_id (expired before the room lock) or event_id (under it), timeout; `operation = regenerate` for a regeneration, which carries neither `channel_id` nor `event_id` |
@@ -5445,7 +5510,7 @@ provides it. Each row is owed by Level 0 or by one feature:
   `tool_call`, `user_input_required`.
 - **Event sources** (Level 2, Section 6.5): `source_connected`,
   `source_disconnected`, `source_attached`, `source_detached`,
-  `source_error`, `source_exhausted`.
+  `source_error`, `source_exhausted`, `source_decision_failed`.
 - **StatusBus** (Level 2, Section 19.8): `status_posted`.
 - **Feedback** (`submit_feedback`, Section 15.9): `feedback`.
 - **Voice** (Level 3, Section 12): `voice_session_started`,
@@ -8243,6 +8308,8 @@ InboundResult
 │                                           # under way, a turn or not (§12.10.4)
 ├── response_metadata: ResponseMetadata     # Final records of root response turns
 ├── delivery: CompletionHandle | null       # Detached completion only (step 18)
+├── delivery_outcome: DeliveryOutcome | null  # A source that delivers: the
+│                                           # outcome of its delivery (§6.5)
 └── delivery_results: map<string, DeliveryResult>
 ```
 <!-- /rfc -->
@@ -8485,6 +8552,100 @@ response carries (step 6), being no response. <!-- /rfc --><!-- rfc: {"id": "RK-
 kept, one from before the channel kept them, is not replayed. <!-- /rfc --><!-- rfc: {"id": "RK-10.1.1-049", "kind": "behavior", "applies": "§10.1.1 The instruction a turn read: a standalone instruction. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A standalone instruction is not kept:
 its turn reads nothing of the room, and its text, often long (a summary to run
 again), would double the history.
+<!-- /rfc -->
+
+#### 10.1.2 Reported Events
+
+<!-- rfc: {"id": "RK-10.1.2-001", "kind": "structural", "applies": "§10.1.2 Reported events: a REPORT event, what happened outside the conversation that the application tells a room, its content what the event says, described by the EventReport its message carries (source, kind, priority). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+An application reports an event to a room when it tells what happened outside
+the conversation, for the room's agents to judge, rather than directs them or
+speaks for anybody: someone reaching the user through another application, a
+reminder falling due, a task finishing, the user's desktop changing. An inbound
+message carrying `report` (Section 5.12) is committed as a `REPORT` event, its
+content what the event says, and `report` describes it:
+
+```
+EventReport
+├── source: string                  # Where it comes from: the name of the
+│                                   # source that emitted it (Section 6.5),
+│                                   # else the application's choice
+├── kind: string = ""               # What happened, in the source's words
+│                                   # ("notification", "file_created")
+└── priority: string = "normal"     # "low", "normal", "high" or "critical",
+                                    # as the source rated it
+```
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-10.1.2-002", "kind": "behavior", "applies": "§10.1.2 Reported events: the framework acts on neither kind nor priority, the integrator's, read in the same fields whatever the source. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+The framework acts on neither `kind` nor `priority`: they are the integrator's,
+read by the decision of a source that delivers (Section 6.5), a hook or a tool's
+gate (Section 21.4) in the same fields whatever the source, as a desktop
+notification's urgency is. <!-- /rfc --><!-- rfc: {"id": "RK-10.1.2-003", "kind": "behavior", "applies": "§10.1.2 Reported events: the event carries its report in its metadata under report, and silent under silent when true, stamped from the typed fields alone: the same keys the caller's metadata or the parser set are dropped. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->The event carries its report in its
+metadata under `report` (`source`, `kind`, `priority`), and `silent` under
+`silent` when it is true, stamped from the typed fields alone: the same keys the
+caller's metadata or the transport's parser set are dropped, as `standalone` is
+the typed field's word (Section 10.1.1 step 4), so that nothing but an
+application's report reads as one, and a hook, a channel and a delivery backend
+read it in the same place. <!-- /rfc --><!-- rfc: {"id": "RK-10.1.2-004", "kind": "behavior", "applies": "§10.1.2 Reported events: report set on a message whose event_type is neither MESSAGE nor REPORT, a REPORT with no report, and silent on a message with no report are refused before anything is written. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->`report` set on a message whose
+`event_type` is neither `MESSAGE` nor `REPORT`, a `REPORT` with no report, and
+`silent` set on a message that reports nothing MUST be refused before anything
+is written.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-10.1.2-005", "kind": "behavior", "applies": "§10.1.2 Reported events rule 1: a report is committed as any event: the room's next index, the broadcast hooks, a hook's block stored BLOCKED, delivered to the room's transport channels as any event. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+1. **It is an event of the room.** A report is committed as any event is
+   (Section 10.1): it takes the room's next index, `BEFORE_BROADCAST` and
+   `AFTER_BROADCAST` run on it, a hook's block storing it `BLOCKED` (Section
+   10.1 step 10), and it is delivered to the room's transport channels as any
+   event is (Section 10.2), so that the room's members are shown what their
+   agents are told. <!-- /rfc --><!-- rfc: {"id": "RK-10.1.2-006", "kind": "behavior", "applies": "§10.1.2 Reported events rule 2: an agent reads a report marked as an event the application reports, naming before the content its source, then its kind unless empty and its priority unless normal, its content text from outside in a reported_event block, in its turn and in every later history. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+2. **It is marked as an event.** Neither a participant's words nor the
+   application's direction, a report reaches an agent marked as an event the
+   application reports: the marking, before the content, names its source,
+   then its kind unless it is empty and its priority unless it is `normal`,
+   says that nobody in the conversation said it and that the agent decides
+   whether it calls for saying or doing anything, and places the content after
+   it as text from outside (Section 6.4), a block of its own,
+   `<reported_event>`. Every later turn reads it so in its history. <!-- /rfc --><!-- rfc: {"id": "RK-10.1.2-007", "kind": "behavior", "applies": "§10.1.2 Reported events rule 3: a report that is not silent needs a non-empty addressed_to, refused report_unaddressed before anything is written, but the record of a realtime delivery; the intelligence channels it addresses alone are solicited, each turn submitted to the speak policy. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+3. **The agents it addresses judge it.** A report that is not silent needs a
+   non-empty `addressed_to`, and is otherwise refused before anything is
+   written, reason `report_unaddressed`: an event nobody is asked about is
+   one an application meant to show, and says so with `silent`. The record a
+   realtime delivery commits is the exception (Section 22.1, Report
+   delivery). The intelligence channels the report addresses are the only
+   ones solicited (Section 19.3), each turn it opens submitted to the
+   channel's speak policy (Section 6.4, Whether the agent speaks): the
+   application asks for no answer. <!-- /rfc --><!-- rfc: {"id": "RK-10.1.2-008", "kind": "behavior", "applies": "§10.1.2 Reported events rule 3: a turn a report opened may end with no text, which is no empty round: not tried again, the turn completed. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->The turn MAY end with no
+   text: an empty answer to a report is the agent saying nothing, not an empty
+   round, so it is not tried again (Appendix A.9, `max_empty_retries`) and the
+   turn ends `completed`. <!-- /rfc --><!-- rfc: {"id": "RK-10.1.2-009", "kind": "behavior", "applies": "§10.1.2 Reported events rule 4: a silent report is committed with its visibility intersected with transport: shown to the room's transports, delivered to no intelligence channel, read in no history, speak policy or memory; it needs no addressed_to. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+4. **A report MAY be shown and read by no agent.** `silent = true` asks that
+   the report be shown to the room and told to no agent: it is committed with
+   its visibility intersected with `transport` (Section 7.3), so the room's
+   transports are shown it, and no intelligence channel is delivered it, opens
+   a turn on it, or reads it in its history, its speak policy's recent events
+   or a memory (Section 7.5 rule 8). It needs no `addressed_to`. An agent
+   learns of it only from what reads the room for it, never by being told. <!-- /rfc --><!-- rfc: {"id": "RK-10.1.2-010", "kind": "behavior", "applies": "§10.1.2 Reported events rule 5: a synchronous hook that modifies a report may make it silent, never the reverse: any other change to the report and silent keys is undone. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+5. **A hook MAY make a report silent, never the reverse.** A synchronous hook
+   that modifies a report (`BEFORE_BROADCAST`, Section 9; `BEFORE_DELIVER` on a
+   report delivery, Section 22.3) MAY set `silent` in its metadata, and the
+   report is then silent as rule 4 says; it MUST NOT make a silent report
+   heard nor change what is reported: any other change it makes to the
+   `report` and `silent` keys is undone, the original's put back. <!-- /rfc --><!-- rfc: {"id": "RK-10.1.2-011", "kind": "behavior", "applies": "§10.1.2 Reported events rule 6: no voice transport speaks a report itself, and a channel hosting a realtime model injects no report the room delivers to it. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+6. **No voice speaks a report itself.** A voice transport (Section 12)
+   presents no report: its synthesizer never speaks one, as its text is from
+   outside, for the agents to judge, and an agent that answers it would be
+   heard after it. A channel hosting a realtime model injects no report the
+   room delivers to it: a report reaches a realtime session by a delivery
+   alone (Section 12.4, A reported event). <!-- /rfc --><!-- rfc: {"id": "RK-10.1.2-012", "kind": "behavior", "applies": "§10.1.2 Reported events rule 7: a report enters by process_inbound() or a delivery alone; direct injection refuses an event typed REPORT, one a hook injects is dropped with a warning, a channel's response typed REPORT does not re-enter. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+7. **Only the application reports.** A report enters by `process_inbound()`
+   or a delivery (Section 22.1) alone, which stamp it from their typed fields:
+   direct injection (`send_event()`, Section 10.5) refuses an event typed
+   `REPORT` as an invalid argument, one a hook injects is dropped with a
+   warning before any pass, as an injected instruction is (Section 9.4), and a
+   channel's response typed `REPORT` does not re-enter, dropped with a warning
+   as one typed `INSTRUCTION` is (Section 8.5): an agent's answer is never an
+   event it reports in the application's name.
 <!-- /rfc -->
 
 ### 10.2 Broadcast Pipeline
@@ -14725,7 +14886,15 @@ integrator means, and each provider maps that meaning onto what its wire offers:
   primitive does; otherwise it asks the model to say the line, as an
   instruction that quotes the line as Section 6.4 quotes a text, so the line
   cannot end the instruction and add to it. It MUST NOT reach the model as
-  something the user said: the model would answer its own line.<!-- /rfc --><!-- rfc: {"id": "RK-12.4-097", "kind": "behavior", "applies": "§12.4 The role is an intent, the realtime feature's provider contract, what any realtime provider must do with silent, whatever the intent: the text is added as context, without asking for a response. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+  something the user said: the model would answer its own line.<!-- /rfc --><!-- rfc: {"id": "RK-12.4-137", "kind": "behavior", "applies": "§12.4 The role is an intent, the realtime feature's provider contract, what any realtime provider must do with the event intent: an event the application reports (§10.1.2), information the model judges, placed where the wire takes information rather than an instruction, else as system. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+- `event` — an **event** the application reports (Section 10.1.2): what
+  happened outside the conversation, information the model judges, free to say
+  nothing, never a direction to act on nor something the user said. The
+  provider places it where its wire takes information rather than an
+  instruction (a full-duplex provider that takes only appends: content the
+  model relays in its own words, Section 12.4.1), and documents where; one
+  whose wire has no such place takes it as `system`, its marking saying what
+  it is.<!-- /rfc --><!-- rfc: {"id": "RK-12.4-097", "kind": "behavior", "applies": "§12.4 The role is an intent, the realtime feature's provider contract, what any realtime provider must do with silent, whatever the intent: the text is added as context, without asking for a response. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 - `silent` — any intent, added as context without asking for a response.<!-- /rfc -->
 
 <!-- rfc: {"id": "RK-12.4-098", "kind": "non_testable", "applies": "§12.4 The role is an intent, the realtime feature's provider contract, where a provider accepts further intents its wire carries: it documents them, which only a review of its documentation shows (the pointer to the INSTRUCTION event that carries the same intent outside a realtime session, §10.1.1, informative, folded in). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
@@ -14735,6 +14904,18 @@ Outside a realtime session the same intent is an `INSTRUCTION` event
 (§10.1.1): it reaches a room's intelligence channels through the inbound
 pipeline, as the input of one turn marked as the application's, and is never
 stored.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.4-136", "kind": "behavior", "applies": "§12.4 A reported event, the realtime feature: a report reaches a realtime session by a delivery alone, with the event intent, marked as §10.1.2 marks it; a silent one is never injected; a report the room delivers to the channel is not injected. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+**A reported event (normative).** An event the application reports (Section
+10.1.2) reaches a realtime session by a delivery alone (Section 22.1), with
+the `event` intent, its text marked as that section marks it: an event nobody
+in the conversation said, which the model judges, free to say nothing, its
+content a block of its own (`<reported_event>`, Section 6.4). A silent report
+is never injected: it is shown to the room alone. A report the room delivers
+to a channel hosting a realtime model is not injected as text from another
+channel (below). No speak policy is consulted there: the model decides from
+the marking.
 <!-- /rfc -->
 
 <!-- rfc: {"id": "RK-12.4-099", "kind": "behavior", "applies": "§12.4 Text from another channel, the realtime feature: a text event another channel broadcast into the room reaches a realtime session (a realtime voice channel's, a conference's with a realtime model plugged in) as content someone else wrote. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
@@ -24320,6 +24501,7 @@ least:
 | <!-- /rfc --><!-- rfc: {"id": "RK-21.4-019", "kind": "behavior", "applies": "Resolving the waking sender to the channel's participant ID or the sender ID.", "level": "must"} -->`current_tool_actor_id()` | The participant id of the event that woke the channel this round: the id identity resolution gave its sender when it gave one (Section 11), else the id the message came under, <!-- /rfc --><!-- rfc: {"id": "RK-21.4-020", "kind": "behavior", "applies": "The actor of a framework message or a sender named system in a host-named room.", "level": "must"} -->which is `system`, the framework's own sender (Section 10.4), for a message the framework writes under that sender (a `deliver()`) as for one under that name in a room its host names; <!-- /rfc --><!-- rfc: {"id": "RK-21.4-021", "kind": "behavior", "applies": "The empty actor when no participant is named or when a participant is known only on a different channel.", "level": "must"} -->empty when the event names no participant (one the host commits itself without naming one, another agent's answer, a task's brief to its worker), and when the sender's id is a participant's the room reached through other channels only (Section 5.5), whom it would otherwise name. An empty actor does not single out the host, since a sender's message can read so too: a gate compares the value with the id it expects |
 | <!-- /rfc --><!-- rfc: {"id": "RK-21.4-022", "kind": "behavior", "applies": "A text turn's live tool names include resolved and newly declared tools, exclude withdrawals and policy denials, and retain skill-gated tools.", "level": "must"} -->`current_tool_allowed_names()` | Every tool name the turn resolved, and every tool a round declared beyond it (the re-read of a stored result), nothing withdrawn, that its tool policy admits for its actor, so a call is validated against the live toolset rather than an attach-time snapshot: a tool the policy denies is left out on every door, since the gate refuses it before any handler, while a tool a skill keeps closed stays in; <!-- /rfc --><!-- rfc: {"id": "RK-21.4-023", "kind": "behavior", "applies": "Realtime feature: the session's admitted catalogue, including an empty name set without a catalogue.", "level": "must"} -->on a realtime door, every tool the session declares (its catalogue, what orchestration set up, the channel's own) that its policy admits, and none when the session declares no catalogue: it names no list, and its gate, policy included, still judges each call |
 | <!-- /rfc --><!-- rfc: {"id": "RK-21.4-024", "kind": "behavior", "applies": "The waking author's conversation label, with its empty cases for one-to-one, instructions, authorless events and outside a turn.", "level": "must"} -->`current_tool_requester()` | Who asked: the label the conversation gives the author of the event the turn answers when it labels its speakers (Section 6.4: several speak, or two people or more take part), the label a task the turn delegates is headed with (§19.7); empty in a one-to-one conversation, for an instruction or a turn with no author, and outside a turn. It names a speaker; it authenticates no one |
+| <!-- /rfc --><!-- rfc: {"id": "RK-21.4-044", "kind": "behavior", "applies": "The report of the event that opened the turn (§10.1.2), empty for any other turn, outside a turn and on a realtime tool call.", "level": "must"} -->`current_tool_report()` | The report of the event that opened the turn (Section 10.1.2): its source, kind and priority, so that a gate can ask the user before a tool runs in a turn an event opened rather than a person; empty for any other turn, outside a turn, and on a realtime tool call, which runs no turn: a host that gates a realtime session's tools keeps what it delivered there itself |
 | <!-- /rfc --><!-- rfc: {"id": "RK-21.4-025", "kind": "behavior", "applies": "The active tool-call ID, channel and structured-result reverse channel.", "level": "must"} -->`current_tool_call()` | The per-call record: the call's id, its channel, and the structured-result reverse channel |
 | <!-- /rfc --><!-- rfc: {"id": "RK-21.4-026", "kind": "behavior", "applies": "The current turn's shared response-metadata record.", "level": "must"} -->`current_response_metadata()` | The turn's one response-metadata record (§6.7); <!-- /rfc --><!-- rfc: {"id": "RK-21.4-027", "kind": "behavior", "applies": "Realtime feature: absence of response metadata where no turn will merge it.", "level": "must"} -->empty where no turn will merge it (a realtime tool call) |
 | <!-- /rfc --><!-- rfc: {"id": "RK-21.4-028", "kind": "behavior", "applies": "Access to the current room-bound turn host from tools and executor-fired hooks with the documented outside-turn boundary.", "level": "must"} -->`current_turn_host()` | The turn's `TurnHost` (§10.6.5), the only way a host tool or a hook an executor fires writes to a room; inside a hook a turn fires it is bound to the turn's room; between turns it is empty while the implementation carries no host call outside a turn's link; empty anywhere else |
@@ -24511,6 +24693,8 @@ DeliveryContext
 ├── idempotency_key: string | null          # Publication/injection identity
 ├── session_id: string | null               # Exact realtime model session
 ├── instruction: bool                       # The application's direction (§10.1.1)
+├── report: EventReport | null              # What happened, reported (§10.1.2)
+├── silent: bool                            # A report shown, read by no agent
 └── metadata: map<string, any>              # Delivery metadata
 ```
 
@@ -24589,6 +24773,31 @@ written. <!-- /rfc --><!-- rfc: {"id": "RK-22.1-047", "kind": "behavior", "appli
 it unchanged. <!-- /rfc --><!-- rfc: {"id": "RK-22.1-049", "kind": "non_testable", "applies": "How an application should send content intended for an agent.", "level": "should"} -->Content an application produces for an agent (a background
 task's result, a scheduled nudge) SHOULD be delivered this way, so it is
 never stored, shown or read as a participant's words.
+
+<!-- /rfc -->
+<!-- rfc: {"id": "RK-22.1-106", "kind": "behavior", "applies": "Delivering an event the application reports: through the text pipeline a REPORT event the framework's sender writes on the transport, with §10.1.2's rules; into a realtime session a REPORT record committed first, shown to the transports alone, then the event intent unless blocked or silent; refused instruction_and_report with instruction.", "level": "must"} -->
+**Report delivery.** `report`, set, delivers the content as an event the
+application reports (§10.1.2): what happened, for the agents to judge, shown to
+the room. Through the text pipeline it is a `REPORT` event the framework's
+sender writes on the transport that carries it (The publication, above), with
+that section's rules, its `addressed_to` naming the agents told. Into a
+realtime session it is first committed to the room, through the inbound
+pipeline, as a `REPORT` event the framework's sender writes on the channel
+hosting the session, its visibility intersected with `transport` (§7.3) and
+needing no `addressed_to`: the session is the agent told, and no other agent
+is solicited. Then, unless a hook blocked the record or made it silent
+(§10.1.2 rule 5), it is injected with the `event` intent (§12.4). A report is
+no instruction: a
+delivery setting both is refused with `blocked`, reason
+`instruction_and_report`, before anything is written. <!-- /rfc --><!-- rfc: {"id": "RK-22.1-107", "kind": "behavior", "applies": "A silent report delivery is shown to the room and read by no agent (§10.1.2 rule 4), nothing injected into a realtime session; refused silent_without_report before writing when it reports nothing.", "level": "must"} -->`silent = true`
+delivers a report shown to the room and read by no agent (§10.1.2 rule 4):
+nothing is injected into a realtime session. On a delivery that reports nothing
+it is refused with `blocked`, reason `silent_without_report`, before anything
+is written. <!-- /rfc --><!-- rfc: {"id": "RK-22.1-108", "kind": "non_testable", "applies": "How an application should deliver what it learns from outside the conversation for the room's agents.", "level": "should"} -->What an application learns from
+outside the conversation for the room's agents (a notification, an alert, a
+status) SHOULD be delivered this way, from a source that delivers (Section
+6.5) or by the application itself, so it is shown and read as what it is,
+never as a participant's words nor as the application's direction.
 
 <!-- /rfc -->
 <!-- rfc: {"id": "RK-22.1-050", "kind": "behavior", "applies": "Realtime feature: the scope of injection with an explicit destination.", "level": "must"} -->
@@ -24729,7 +24938,9 @@ answer and the user's speech; <!-- /rfc --><!-- rfc: {"id": "RK-22.2-015", "kind
 <!-- /rfc -->
 <!-- rfc: {"id": "RK-22.2-016", "kind": "behavior", "applies": "Queued delivery separates requests with incompatible rooms, transports or intelligence addresses.", "level": "must"} -->
 `Queued` MUST keep incompatible rooms, transports, intelligence addresses,<!-- /rfc --><!-- rfc: {"id": "RK-22.2-029", "kind": "behavior", "applies": "Realtime feature: queued callers addressing different sessions remain separate.", "level": "must"} -->
-sessions, <!-- /rfc --><!-- rfc: {"id": "RK-22.2-030", "kind": "behavior", "applies": "Queued delivery preserves distinct message or instruction intent and metadata.", "level": "must"} -->intents (message or instruction) and metadata separate. <!-- /rfc --><!-- rfc: {"id": "RK-22.2-017", "kind": "behavior", "applies": "Preservation of each queued caller's key and attributed outcome.", "level": "must"} -->Keyed
+sessions, <!-- /rfc --><!-- rfc: {"id": "RK-22.2-030", "kind": "behavior", "applies": "Queued delivery preserves distinct message or instruction intent and metadata.", "level": "must"} -->intents (message or instruction) and metadata separate. <!-- /rfc --><!-- rfc: {"id": "RK-22.2-034", "kind": "behavior", "applies": "Queued keeps reports apart from messages and instructions and never batches two.", "level": "must"} -->A report is an
+intent of its own there: `Queued` keeps reports apart from messages and
+instructions and never batches two, each telling its own event. <!-- /rfc --><!-- rfc: {"id": "RK-22.2-017", "kind": "behavior", "applies": "Preservation of each queued caller's key and attributed outcome.", "level": "must"} -->Keyed
 requests MUST preserve their individual publication keys and outcome
 attribution rather than merging into an event with a different key. <!-- /rfc --><!-- rfc: {"id": "RK-22.2-018", "kind": "behavior", "applies": "Returning outcomes to the waiting callers, including arrivals during a drain.", "level": "must"} -->Every
 waiting caller MUST receive its own outcome, including requests arriving
@@ -24744,7 +24955,8 @@ holding a lock that finds no drain under way drains as any caller does.
 <!-- /rfc -->
 <!-- rfc: {"id": "RK-22.2-021", "kind": "behavior", "applies": "Delivery backends preserve intelligence addresses and keys in serialized items and across retries.", "level": "must"} -->
 Delivery backends MUST preserve addresses, keys, <!-- /rfc --><!-- rfc: {"id": "RK-22.2-031", "kind": "behavior", "applies": "Realtime feature: preserving a queued delivery’s session target in serialized items and across retries.", "level": "must"} -->session targets <!-- /rfc --><!-- rfc: {"id": "RK-22.2-032", "kind": "behavior", "applies": "A queued item retains its instruction flag through serialization and retry.", "level": "must"} -->and the
-instruction flag in their serialized items and across retries. <!-- /rfc --><!-- rfc: {"id": "RK-22.2-022", "kind": "behavior", "applies": "Distinguishing queue acceptance from transmission.", "level": "must"} -->Enqueue
+instruction flag in their serialized items and across retries. <!-- /rfc --><!-- rfc: {"id": "RK-22.2-035", "kind": "behavior", "applies": "A queued item retains its report and silent flag through serialization and retry.", "level": "must"} -->They preserve a
+delivery's report and its silent flag the same way. <!-- /rfc --><!-- rfc: {"id": "RK-22.2-022", "kind": "behavior", "applies": "Distinguishing queue acceptance from transmission.", "level": "must"} -->Enqueue
 acceptance is not transmission.<!-- /rfc --><!-- rfc: {"id": "RK-22.2-023", "kind": "behavior", "applies": "Distinguishing refusal from retryable failure and avoiding a successful acknowledgement on absence.", "level": "must"} -->
 Workers MUST distinguish a refusal from a retryable unavailable/failed target;
 an absent recipient MUST NOT be acknowledged as successful transmission.
@@ -24797,9 +25009,11 @@ refuses (`empty_idempotency_key`, `invalid_session_target`) is reported to
 `AFTER_DELIVER` before anything is enqueued or executed.
 
 <!-- /rfc -->
-<!-- rfc: {"id": "RK-22.3-013", "kind": "behavior", "applies": "Instruction event type in both proactive delivery hooks.", "level": "must"} -->
+<!-- rfc: {"id": "RK-22.3-013", "kind": "behavior", "applies": "Instruction and report event types in both proactive delivery hooks, a report delivery carrying its report and silence in its metadata.", "level": "must"} -->
 Both hooks see an instruction delivery as an event of type `INSTRUCTION`,
-so a hook that gates proactive content gates it too.
+and a report delivery as one of type `REPORT` carrying its report and its
+silence in its metadata (§10.1.2), so a hook that gates proactive content
+gates them too.
 
 <!-- /rfc -->
 ---

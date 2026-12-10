@@ -22000,7 +22000,7 @@
     {
       "id": "acp-standing-instruction-mark-copies",
       "requirement": "RK-6.4-289",
-      "clause_sha256": "1002cc2e9f46ffde4328181f749282cdd9fccd1dbb0ca9434a275788e26efbc5",
+      "clause_sha256": "31102e9b59100f25f71e2c09ade62e9812c34c7af6d1bf1091829d6ddbe0feb0",
       "coverage": "partial",
       "scope": "Replacement of literal copies of the standing-instructions header and its recognized bracketed opening in a participant request.",
       "assertions": [

@@ -1063,8 +1063,8 @@
       "delivery/an-answer-from-response-gets-grace-when-its-observer-closes-the-kit": "7b0b300750850733735d4d049b935850cb3b0c5102c317a1678389d3ec126be8"
     },
     "RK-10.1-123": {
-      "delivery/a-cut-call-reads-the-failure-it-met-before-its-cut": "5c569ee2ddab76b351495a41bc9e9c74e79d70ed626982b35a2e96a5bb92f271",
-      "inbound/a-clean-delivery-set-records-nothing": "5c569ee2ddab76b351495a41bc9e9c74e79d70ed626982b35a2e96a5bb92f271"
+      "delivery/a-cut-call-reads-the-failure-it-met-before-its-cut": "b0c26f83009437f8246b08042768c3108b3343488f99d9db5d34f9b4400aacaf",
+      "inbound/a-clean-delivery-set-records-nothing": "b0c26f83009437f8246b08042768c3108b3343488f99d9db5d34f9b4400aacaf"
     },
     "RK-10.1-124": {
       "inbound/a-retried-blocked-message-replays-its-block": "8879cb7663deeaee1913175ceae5ab8aa1313c9ddb7a7eb67cff9cfa976ec5e2",
@@ -1382,6 +1382,55 @@
     },
     "RK-10.1.1-049": {
       "instructions/a-standalone-instruction-is-not-kept": "70a736c12267cd4478eb0de4efab2a3bc4f6dc44a69e14e456c59d8d3ff12a7d"
+    },
+    "RK-10.1.2-001": {
+      "reports/a-report-is-stored-shown-and-read-by-the-agent-it-addresses": "b31496d9bb5d1b3ef6804a6bef7c9de8f0c08e1c2e98811104951c1e928039df",
+      "sources/a-source-attached-with-a-delivery-reports-each-event": "b31496d9bb5d1b3ef6804a6bef7c9de8f0c08e1c2e98811104951c1e928039df"
+    },
+    "RK-10.1.2-002": {
+      "reports/an-empty-answer-to-a-report-is-not-tried-again": "426d3143526d0d36d1fdecd2f2c25c986a800f0cefe8b9d886a09dcac5120ae4"
+    },
+    "RK-10.1.2-003": {
+      "delivery/a-delivery-reports-an-event": "892c1c5560f1b88c159a55e7961a1ba962653a4e7fdd3eea086b8782f53d4ed4",
+      "reports/a-report-at-the-normal-priority-names-no-priority": "892c1c5560f1b88c159a55e7961a1ba962653a4e7fdd3eea086b8782f53d4ed4",
+      "reports/a-report-is-stored-shown-and-read-by-the-agent-it-addresses": "892c1c5560f1b88c159a55e7961a1ba962653a4e7fdd3eea086b8782f53d4ed4",
+      "reports/a-silent-report-is-shown-and-read-by-no-agent": "892c1c5560f1b88c159a55e7961a1ba962653a4e7fdd3eea086b8782f53d4ed4"
+    },
+    "RK-10.1.2-004": {
+      "reports/report-and-silent-are-refused-where-they-do-not-belong": "f1a74279ea053d65863cf766ea2558ba70806a68d640125a7099c07240d339ba"
+    },
+    "RK-10.1.2-005": {
+      "reports/a-hook-makes-a-report-silent-never-the-reverse": "b9919336a6398c34dce40cdb1da343a4184efeca1f43f076daa11ed09853beb9",
+      "reports/a-report-is-stored-shown-and-read-by-the-agent-it-addresses": "b9919336a6398c34dce40cdb1da343a4184efeca1f43f076daa11ed09853beb9"
+    },
+    "RK-10.1.2-006": {
+      "reports/a-report-at-the-normal-priority-names-no-priority": "6cec334c419833a785be4c259e1864b2fbd628f8fc2696d1cac62778e40f6887",
+      "reports/a-report-is-stored-shown-and-read-by-the-agent-it-addresses": "6cec334c419833a785be4c259e1864b2fbd628f8fc2696d1cac62778e40f6887",
+      "reports/a-report-s-text-cannot-close-its-block": "6cec334c419833a785be4c259e1864b2fbd628f8fc2696d1cac62778e40f6887",
+      "speaking/a-reported-event-goes-to-the-speak-policy": "6cec334c419833a785be4c259e1864b2fbd628f8fc2696d1cac62778e40f6887"
+    },
+    "RK-10.1.2-007": {
+      "delivery/a-delivery-reports-an-event": "c9e288b3f9bc0ad6907ff2e85be15ed42a6159c564a1bd4ef2a1b18720bd53fd",
+      "reports/a-report-is-stored-shown-and-read-by-the-agent-it-addresses": "c9e288b3f9bc0ad6907ff2e85be15ed42a6159c564a1bd4ef2a1b18720bd53fd",
+      "reports/report-and-silent-are-refused-where-they-do-not-belong": "c9e288b3f9bc0ad6907ff2e85be15ed42a6159c564a1bd4ef2a1b18720bd53fd",
+      "speaking/a-reported-event-goes-to-the-speak-policy": "c9e288b3f9bc0ad6907ff2e85be15ed42a6159c564a1bd4ef2a1b18720bd53fd"
+    },
+    "RK-10.1.2-008": {
+      "reports/an-empty-answer-to-a-report-is-not-tried-again": "7900fa50d16ba9051bf253ba56682b0679bd685a13105e92e9938a9457ab6ebf"
+    },
+    "RK-10.1.2-009": {
+      "delivery/a-delivery-reports-an-event": "1e3eda43caa6e3b3f20280d01aa6109ffa5e6d683c61877b7e6c4152bd750d21",
+      "reports/a-silent-report-is-shown-and-read-by-no-agent": "1e3eda43caa6e3b3f20280d01aa6109ffa5e6d683c61877b7e6c4152bd750d21"
+    },
+    "RK-10.1.2-010": {
+      "reports/a-hook-makes-a-report-silent-never-the-reverse": "07f546f6b048b78ee6c9fb212e8c6feff74f864da56982f38672e9f82fa3aba9"
+    },
+    "RK-10.1.2-011": {
+      "realtime/a-delivered-report-enters-the-session-as-an-event-and-a-silent-one-not-at-all": "10b626e3a70351c0da64b577b6198a0626fac7fbdfef5ed1fc75eb3a9d4aa431",
+      "reports/a-voice-transport-never-speaks-a-report": "10b626e3a70351c0da64b577b6198a0626fac7fbdfef5ed1fc75eb3a9d4aa431"
+    },
+    "RK-10.1.2-012": {
+      "reports/only-the-application-reports-an-event": "f51d479b520e91b7e64439ef20fe95a6d112775e1ffb92e08721d4cd916b81af"
     },
     "RK-10.2-001": {
       "broadcast/one-event-reaches-twelve-transports": "70601b2670209646c5e50daa8477bc43e292474f706b0e2a5b67755ba92c2a7f",
@@ -6519,6 +6568,12 @@
       "realtime/a-provider-whose-model-reads-images-receives-a-tool-s-parts-intact": "ed2b37bfa303123edcbb100082eb308a05758ad22bfde6cac4972939ddc1646c",
       "realtime/a-provider-whose-model-reads-no-image-reads-a-tool-s-parts-as-text": "ed2b37bfa303123edcbb100082eb308a05758ad22bfde6cac4972939ddc1646c",
       "realtime/a-tool-s-parts-reach-a-provider-that-reads-images-bounded-in-their-text-alone": "ed2b37bfa303123edcbb100082eb308a05758ad22bfde6cac4972939ddc1646c"
+    },
+    "RK-12.4-136": {
+      "realtime/a-delivered-report-enters-the-session-as-an-event-and-a-silent-one-not-at-all": "2d597f193dbfb23690acca1f17b1d0b6bbeeb75f05c87b9d622dc102edc921b7"
+    },
+    "RK-12.4-137": {
+      "realtime/a-delivered-report-enters-the-session-as-an-event-and-a-silent-one-not-at-all": "1836488195ac8abe7e081876a6751726d12abb6f96ab498fefd17bc337e69657"
     },
     "RK-12.4.1-011": {
       "realtime/a-full-duplex-call-can-use-audio-alone": "e1d6d197499588ca3d760c63f525b5bc8dfee1141fdb46e5ad998413697cdc5b"
@@ -13385,6 +13440,9 @@
     "RK-21.4-043": {
       "realtime/a-call-its-handler-declines-is-served-by-nothing-issued-or-recovered-from-speech": "de1cd9d14386259929a9ed15917f277578dd27a9150604154cf546fc6db5eb90"
     },
+    "RK-21.4-044": {
+      "tools/a-tool-reads-the-report-of-the-event-that-opened-its-turn": "14bfede9231cba154581880482fc3a723203c5a0fa46852688f4472b56f1a13d"
+    },
     "RK-21.5-002": {
       "eviction/a-call-id-reused-in-a-later-turn-is-stored-under-a-new-id": "8f35f6d476b0b8f64e42ab1466dac1965422c7469c3d9580825662e3b76fd74d",
       "eviction/a-call-under-an-id-its-round-holds-is-refused-unstored": "8f35f6d476b0b8f64e42ab1466dac1965422c7469c3d9580825662e3b76fd74d",
@@ -13972,6 +14030,14 @@
       "delivery/no-transport-and-an-unbound-channel-are-not-success": "379d3d7ded58beb6207e4b4c9d6d9aabbfb4f0faaf0778e395221f175f7f3294",
       "delivery/the-worker-does-not-retry-a-refusal": "379d3d7ded58beb6207e4b4c9d6d9aabbfb4f0faaf0778e395221f175f7f3294"
     },
+    "RK-22.1-106": {
+      "delivery/a-delivery-reports-an-event": "74cd78006fdec2d3e2f72d7ae32afad0cd5012212c9261573141f8813525c20d",
+      "realtime/a-delivered-report-enters-the-session-as-an-event-and-a-silent-one-not-at-all": "74cd78006fdec2d3e2f72d7ae32afad0cd5012212c9261573141f8813525c20d"
+    },
+    "RK-22.1-107": {
+      "delivery/a-delivery-reports-an-event": "60c36b21d45a0c2b1d977b3b5165ebb8e39415bf96a19b0a511ac0577b0a08da",
+      "realtime/a-delivered-report-enters-the-session-as-an-event-and-a-silent-one-not-at-all": "60c36b21d45a0c2b1d977b3b5165ebb8e39415bf96a19b0a511ac0577b0a08da"
+    },
     "RK-22.2-003": {
       "delivery/a-delivery-enters-the-room-as-the-framework-s-message": "7d7ed099a6efc199d354c6702dd33cc694f4d593909a7447c270776ef56e5a44",
       "delivery/a-keyed-delivery-from-an-off-lock-hook-waits-for-its-agent-s-answer": "7d7ed099a6efc199d354c6702dd33cc694f4d593909a7447c270776ef56e5a44"
@@ -14068,6 +14134,12 @@
     "RK-22.2-033": {
       "delivery/the-kit-s-close-queues-again-the-item-its-worker-held": "70eabb47e68063c6076bbfb1256807ac79c708345805c4620277a9c2149646af"
     },
+    "RK-22.2-034": {
+      "delivery-strategy/queued-never-batches-two-reports": "e4be364f48a323dc58963aed53da44099391595c83a4fc37f23893826fd242b3"
+    },
+    "RK-22.2-035": {
+      "delivery/a-queued-report-keeps-its-report-when-the-worker-retries-it": "44f5c2fca4e2b02cd8d1ebb18ccaa741305fb1bd50654de6989c3abd5a285c9f"
+    },
     "RK-22.3-002": {
       "delivery/a-before-deliver-refusal-is-reported-to-the-caller-and-after-deliver": "35124713dcb41edb814ee35c3286f942ca356098d3a8bfba1b7fd075401558b1",
       "delivery/an-instruction-is-delivered-as-the-application-s-direction": "35124713dcb41edb814ee35c3286f942ca356098d3a8bfba1b7fd075401558b1",
@@ -14137,10 +14209,12 @@
       "delivery/an-invalid-request-is-refused-before-it-is-queued": "75415037ec96c7f6b1a28d6221b4bc45f87e690a1fbc0d63b78b6d05ff51f917"
     },
     "RK-22.3-013": {
-      "delivery/an-instruction-is-delivered-as-the-application-s-direction": "923aeb2f294929b5434755be86afe1ff5acddea8feb1e6a5673476962fe35abe",
-      "orchestration/a-background-worker-past-its-task-timeout-is-cut-and-told-as-not-completed": "923aeb2f294929b5434755be86afe1ff5acddea8feb1e6a5673476962fe35abe",
-      "tasks/a-background-delegation-relays-its-result-to-the-notified-agent": "923aeb2f294929b5434755be86afe1ff5acddea8feb1e6a5673476962fe35abe",
-      "tasks/a-relayed-task-result-names-its-worker-by-the-discussion-handle": "923aeb2f294929b5434755be86afe1ff5acddea8feb1e6a5673476962fe35abe"
+      "delivery/a-queued-report-keeps-its-report-when-the-worker-retries-it": "1da7e29ce21e68e3a9051aa67d4d042ca461a7f7e3582b6dd13782ffb15b03c4",
+      "delivery/an-instruction-is-delivered-as-the-application-s-direction": "1da7e29ce21e68e3a9051aa67d4d042ca461a7f7e3582b6dd13782ffb15b03c4",
+      "orchestration/a-background-worker-past-its-task-timeout-is-cut-and-told-as-not-completed": "1da7e29ce21e68e3a9051aa67d4d042ca461a7f7e3582b6dd13782ffb15b03c4",
+      "sources/a-source-attached-with-a-delivery-reports-each-event": "1da7e29ce21e68e3a9051aa67d4d042ca461a7f7e3582b6dd13782ffb15b03c4",
+      "tasks/a-background-delegation-relays-its-result-to-the-notified-agent": "1da7e29ce21e68e3a9051aa67d4d042ca461a7f7e3582b6dd13782ffb15b03c4",
+      "tasks/a-relayed-task-result-names-its-worker-by-the-discussion-handle": "1da7e29ce21e68e3a9051aa67d4d042ca461a7f7e3582b6dd13782ffb15b03c4"
     },
     "RK-22.3-014": {
       "delivery/a-before-broadcast-refusal-is-reported-to-the-caller-and-after-deliver": "824db2ee8cb99cb559d18e8e30cec6f6b36d7afabca3ed5e777e23138053b36e",
@@ -17031,9 +17105,9 @@
       "streaming/an-answer-streams-to-its-first-streaming-target-and-is-delivered-whole-to-the-others": "5494f4eded2e49a2bbcfd96f2a59c6052c4f44969653d36dd44bc8416ded7a9e"
     },
     "RK-5.12-004": {
-      "inbound/a-field-the-parse-set-stands": "3b633253a0c67ff7689a5114f1c6a1267f113811dd5b5c4e7d4f2b8052bc908f",
-      "transports/a-buzz-channel-keeps-the-message-a-reply-answers-as-its-thread": "3b633253a0c67ff7689a5114f1c6a1267f113811dd5b5c4e7d4f2b8052bc908f",
-      "transports/a-discord-channel-keeps-the-message-a-reply-answers-as-its-thread": "3b633253a0c67ff7689a5114f1c6a1267f113811dd5b5c4e7d4f2b8052bc908f"
+      "inbound/a-field-the-parse-set-stands": "f1ccda43b3c36746df27ae10ec7604baf429a39cdd029a9ef70403590bdb8137",
+      "transports/a-buzz-channel-keeps-the-message-a-reply-answers-as-its-thread": "f1ccda43b3c36746df27ae10ec7604baf429a39cdd029a9ef70403590bdb8137",
+      "transports/a-discord-channel-keeps-the-message-a-reply-answers-as-its-thread": "f1ccda43b3c36746df27ae10ec7604baf429a39cdd029a9ef70403590bdb8137"
     },
     "RK-5.12-005": {
       "inbound/a-field-the-parse-set-stands": "e968b5cba38366773fe51557f6804448bd6b035fbc20ba4ccbc1ea3525cdccdd"
@@ -17099,7 +17173,7 @@
       "streaming/a-text-follows-the-row-the-room-held-when-its-writing-began": "11db879e2589f6da3d026ac3862fbb808b18edc81a759c7e7b373af88f2cb0bf"
     },
     "RK-5.2-002": {
-      "store/every-stored-event-type-is-read-back-by-its-value": "0243a306d72eb931447e1ac8a5d0d6fdc7dd688d637e5c9059623da9b4bc47b7"
+      "store/every-stored-event-type-is-read-back-by-its-value": "2e797637b743b194bb2b9aa48e4fdb2ca4860f3fd41b7cb9bad8a7515c22a9ed"
     },
     "RK-5.2-003": {
       "store/a-read-leaves-the-message-delivered": "dd407fa5a66426fc980b3b05d3928b18e622e5cdcdf396b5d82329478364351e"
@@ -19301,9 +19375,9 @@
       "orchestration/a-mark-s-opening-behind-any-opening-bracket-is-a-copy-the-notes-header-s-included": "3b50062ff1b39b68e4491436da990149a498c89c0af3d9cbe85c8868929b87f9"
     },
     "RK-6.4-289": {
-      "acp/a-copy-of-the-room-context-lines-is-replaced-and-the-runtime-s-are-kept": "1002cc2e9f46ffde4328181f749282cdd9fccd1dbb0ca9434a275788e26efbc5",
-      "acp/instructions-forged-request": "1002cc2e9f46ffde4328181f749282cdd9fccd1dbb0ca9434a275788e26efbc5",
-      "tools/a-copy-of-the-replayed-images-header-is-replaced-and-the-runtime-s-is-kept": "1002cc2e9f46ffde4328181f749282cdd9fccd1dbb0ca9434a275788e26efbc5"
+      "acp/a-copy-of-the-room-context-lines-is-replaced-and-the-runtime-s-are-kept": "31102e9b59100f25f71e2c09ade62e9812c34c7af6d1bf1091829d6ddbe0feb0",
+      "acp/instructions-forged-request": "31102e9b59100f25f71e2c09ade62e9812c34c7af6d1bf1091829d6ddbe0feb0",
+      "tools/a-copy-of-the-replayed-images-header-is-replaced-and-the-runtime-s-is-kept": "31102e9b59100f25f71e2c09ade62e9812c34c7af6d1bf1091829d6ddbe0feb0"
     },
     "RK-6.4-290": {
       "acp/a-copy-of-the-room-context-lines-is-replaced-and-the-runtime-s-are-kept": "b269c7c1af151c0b59f869b3409fffe92ebee7a4635eed87845c1a8160fefab1"
@@ -19557,17 +19631,20 @@
       "resilience/a-fallback-whose-answer-fails-its-check-leaves-the-primary-s-error": "0d3753548d3f8953e69e56e965e384806517424ace84a69fe40904f28c249479"
     },
     "RK-6.4-351": {
-      "memory/a-passage-retrieved-from-a-turn-reads-after-its-author-s-label": "ae5e5a4b8228d483b9219535060085ca6c92072ab63f6d07f308ac196b816052",
-      "tasks/a-hand-back-bounds-the-result-and-fences-it-as-data": "ae5e5a4b8228d483b9219535060085ca6c92072ab63f6d07f308ac196b816052",
-      "tasks/delegate-task-frames-and-bounds-what-the-model-passed": "ae5e5a4b8228d483b9219535060085ca6c92072ab63f6d07f308ac196b816052",
-      "tasks/delegate-task-hands-its-worker-what-the-model-passed-as-data": "ae5e5a4b8228d483b9219535060085ca6c92072ab63f6d07f308ac196b816052"
+      "memory/a-passage-retrieved-from-a-turn-reads-after-its-author-s-label": "1921df5325369603b9d16bf6581e1483ddaf079d317bca313c5923dc9bdc765d",
+      "reports/a-report-is-stored-shown-and-read-by-the-agent-it-addresses": "1921df5325369603b9d16bf6581e1483ddaf079d317bca313c5923dc9bdc765d",
+      "reports/a-report-s-text-cannot-close-its-block": "1921df5325369603b9d16bf6581e1483ddaf079d317bca313c5923dc9bdc765d",
+      "tasks/a-hand-back-bounds-the-result-and-fences-it-as-data": "1921df5325369603b9d16bf6581e1483ddaf079d317bca313c5923dc9bdc765d",
+      "tasks/delegate-task-frames-and-bounds-what-the-model-passed": "1921df5325369603b9d16bf6581e1483ddaf079d317bca313c5923dc9bdc765d",
+      "tasks/delegate-task-hands-its-worker-what-the-model-passed-as-data": "1921df5325369603b9d16bf6581e1483ddaf079d317bca313c5923dc9bdc765d"
     },
     "RK-6.4-352": {
-      "tasks/a-background-task-cannot-close-its-frame": "5d130c814cecb49001c29f4672ed024422658f5a3a6c69274d12916eb0438ba9",
-      "tasks/a-hand-back-bounds-the-result-and-fences-it-as-data": "5d130c814cecb49001c29f4672ed024422658f5a3a6c69274d12916eb0438ba9",
-      "tasks/a-worker-s-output-cannot-close-its-block-past-a-combining-mark-of-any-script": "5d130c814cecb49001c29f4672ed024422658f5a3a6c69274d12916eb0438ba9",
-      "tasks/a-worker-s-output-cannot-close-its-block-with-a-disguised-separator": "5d130c814cecb49001c29f4672ed024422658f5a3a6c69274d12916eb0438ba9",
-      "tasks/delegate-task-frames-and-bounds-what-the-model-passed": "5d130c814cecb49001c29f4672ed024422658f5a3a6c69274d12916eb0438ba9"
+      "reports/a-report-s-text-cannot-close-its-block": "ca95499c180e000fbee30d9653681e25e075795f8697755900734b17f5051d5d",
+      "tasks/a-background-task-cannot-close-its-frame": "ca95499c180e000fbee30d9653681e25e075795f8697755900734b17f5051d5d",
+      "tasks/a-hand-back-bounds-the-result-and-fences-it-as-data": "ca95499c180e000fbee30d9653681e25e075795f8697755900734b17f5051d5d",
+      "tasks/a-worker-s-output-cannot-close-its-block-past-a-combining-mark-of-any-script": "ca95499c180e000fbee30d9653681e25e075795f8697755900734b17f5051d5d",
+      "tasks/a-worker-s-output-cannot-close-its-block-with-a-disguised-separator": "ca95499c180e000fbee30d9653681e25e075795f8697755900734b17f5051d5d",
+      "tasks/delegate-task-frames-and-bounds-what-the-model-passed": "ca95499c180e000fbee30d9653681e25e075795f8697755900734b17f5051d5d"
     },
     "RK-6.4-353": {
       "tasks/delegate-task-frames-and-bounds-what-the-model-passed": "0b97212694dee6fd4223d78dc4fd1f6e10dcacb42db112019383c3508fda5635"
@@ -21149,12 +21226,31 @@
       "acp/standalone-second-cancel-during-the-cut-session-s-close": "8adbe2b69153e24709811cb8c713e04ddaa3e95b6945393d3ce36e57962197be",
       "acp/standalone-two-cancels-in-a-row-during-its-setup": "8adbe2b69153e24709811cb8c713e04ddaa3e95b6945393d3ce36e57962197be"
     },
+    "RK-6.4-552": {
+      "speaking/a-reported-event-goes-to-the-speak-policy": "653b10614e7ab85bf1b2c1f158a493835927dad155ccf69ba5bf047eacb9ed95"
+    },
     "RK-6.5-005": {
       "sources/a-message-a-source-emits-goes-through-the-inbound-pipeline": "5fcf69b93713b0b1c3d75cb8eefc67f4ad1e3fea0377b3079497afd502d9225e"
     },
     "RK-6.5-006": {
       "sources/a-source-not-restarted-is-listed-in-error-once-its-run-failed": "635ace9910c304a26447c7565dc5423b925e12816efe54cf8a12c2d313b5ae83",
       "sources/a-source-whose-run-fails-is-listed-in-error-until-its-next-run": "635ace9910c304a26447c7565dc5423b925e12816efe54cf8a12c2d313b5ae83"
+    },
+    "RK-6.5-007": {
+      "sources/a-source-attached-with-a-delivery-reports-each-event": "e9f5ba2b25ebf3527af0080ee21b6df0fd070b93c01342cf895e35cb6cbd8807"
+    },
+    "RK-6.5-008": {
+      "sources/a-source-attached-with-a-delivery-reports-each-event": "23bb39cb54d290f9cef55ed44eeaee6beeb13257a0f6d09e5a21ff27eedd2104",
+      "sources/a-source-s-decision-delivers-each-event-or-none": "23bb39cb54d290f9cef55ed44eeaee6beeb13257a0f6d09e5a21ff27eedd2104"
+    },
+    "RK-6.5-009": {
+      "sources/a-source-attached-with-a-delivery-reports-each-event": "15d105abb243e48264e290a8d82859ddddc1e8f35e13fa16e258dcb137e93212"
+    },
+    "RK-6.5-010": {
+      "sources/a-source-s-decision-delivers-each-event-or-none": "54e0811aa02de37101c14b4b96647637b06a010f2c417e6208662e9cf03d4919"
+    },
+    "RK-6.5-011": {
+      "sources/a-source-attached-with-a-delivery-reports-each-event": "5287a0cb94c99798bf4cf9f5ff5f9a848605e47aa2c2baf2f832798462bc852d"
     },
     "RK-6.6-005": {
       "transcoding/a-composite-flattens-to-one-text": "cc8097d852b621c93252ac57876376a15f9719258e41bae857a3561b5fcd6c9e",
@@ -23206,6 +23302,9 @@
     },
     "RK-8.2-066": {
       "hooks/a-handler-registered-while-its-event-s-handlers-run-runs-from-the-next-event": "a69e23e635baa562a7a9e0c4a2733b7611981c0c6bbbe589f14f7c0469c69929"
+    },
+    "RK-8.2-067": {
+      "sources/a-source-s-decision-delivers-each-event-or-none": "d81af831881e857cd0a7fb782d3bbb0e5443d7bf25cf7069b23af02a3ca2c82b"
     },
     "RK-8.3-004": {
       "tasks/a-delegated-agent-s-failed-stream-fails-its-task-once-every-stream-is-kept": "adec36f2f03b12014065d81074e80193e2b0b9fe1e0153175faf3e8959efa84b",

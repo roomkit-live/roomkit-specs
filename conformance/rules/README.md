@@ -30,13 +30,13 @@ proof: a scenario can cite a unit without covering all of it.
 | [§3 Architecture Overview](section-3.md) | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [§4 Core Concepts](section-4.md) | 11 | 0 | 0 | 0 | 11 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [§5 Data Models](section-5.md) | 191 | 178 | 9 | 4 | 0 | 176 | 705 | 0 | 0 | 0 | 0 | 0 |
-| [§6 Channel System](section-6.md) | 675 | 658 | 7 | 10 | 0 | 603 | 2966 | 0 | 0 | 0 | 2 | 0 |
+| [§6 Channel System](section-6.md) | 681 | 664 | 7 | 10 | 0 | 609 | 2976 | 0 | 0 | 0 | 2 | 0 |
 | [§7 Permission Model](section-7.md) | 85 | 84 | 0 | 1 | 0 | 83 | 351 | 0 | 0 | 0 | 0 | 0 |
-| [§8 Event System](section-8.md) | 179 | 178 | 1 | 0 | 0 | 175 | 1303 | 0 | 0 | 0 | 0 | 0 |
+| [§8 Event System](section-8.md) | 180 | 179 | 1 | 0 | 0 | 176 | 1304 | 0 | 0 | 0 | 0 | 0 |
 | [§9 Hook System](section-9.md) | 352 | 345 | 3 | 4 | 0 | 335 | 1371 | 0 | 0 | 0 | 0 | 0 |
-| [§10 Processing Pipelines](section-10.md) | 653 | 632 | 7 | 14 | 0 | 593 | 2288 | 0 | 0 | 0 | 0 | 0 |
+| [§10 Processing Pipelines](section-10.md) | 665 | 644 | 7 | 14 | 0 | 605 | 2313 | 0 | 0 | 0 | 0 | 0 |
 | [§11 Identity Resolution](section-11.md) | 110 | 108 | 2 | 0 | 0 | 102 | 394 | 0 | 0 | 0 | 0 | 0 |
-| [§12 Voice and Realtime Media](section-12.md) | 1339 | 1223 | 75 | 38 | 3 | 899 | 1284 | 0 | 0 | 0 | 0 | 0 |
+| [§12 Voice and Realtime Media](section-12.md) | 1341 | 1225 | 75 | 38 | 3 | 901 | 1286 | 0 | 0 | 0 | 0 | 0 |
 | [§13 Resilience and Error Handling](section-13.md) | 99 | 90 | 7 | 2 | 0 | 89 | 335 | 0 | 0 | 0 | 2 | 0 |
 | [§14 Storage Interface](section-14.md) | 119 | 116 | 1 | 2 | 0 | 108 | 203 | 0 | 0 | 0 | 0 | 0 |
 | [§15 Observability](section-15.md) | 71 | 58 | 11 | 1 | 1 | 54 | 80 | 0 | 0 | 0 | 1 | 2 |
@@ -45,8 +45,8 @@ proof: a scenario can cite a unit without covering all of it.
 | [§18 Design Principles](section-18.md) | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [§19 Multi-Agent Orchestration](section-19.md) | 569 | 562 | 3 | 3 | 1 | 552 | 1998 | 0 | 0 | 0 | 0 | 0 |
 | [§20 Memory System](section-20.md) | 63 | 62 | 0 | 1 | 0 | 60 | 246 | 0 | 0 | 0 | 0 | 0 |
-| [§21 Tool Access Control](section-21.md) | 239 | 223 | 14 | 2 | 0 | 217 | 1076 | 0 | 0 | 0 | 4 | 1 |
-| [§22 Delivery Strategies](section-22.md) | 144 | 130 | 5 | 8 | 1 | 123 | 331 | 0 | 0 | 0 | 0 | 1 |
+| [§21 Tool Access Control](section-21.md) | 240 | 224 | 14 | 2 | 0 | 218 | 1077 | 0 | 0 | 0 | 4 | 1 |
+| [§22 Delivery Strategies](section-22.md) | 149 | 134 | 6 | 8 | 1 | 127 | 339 | 0 | 0 | 0 | 0 | 1 |
 | [§23 Task Delegation](section-23.md) | 208 | 206 | 1 | 0 | 1 | 200 | 645 | 0 | 0 | 0 | 0 | 0 |
 | [§24 Skills Framework](section-24.md) | 187 | 177 | 3 | 6 | 1 | 173 | 820 | 0 | 0 | 0 | 0 | 0 |
 | [§25 Image Generation](section-25.md) | 38 | 30 | 0 | 7 | 1 | 1 | 15 | 0 | 0 | 0 | 0 | 0 |
