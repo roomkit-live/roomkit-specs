@@ -1,8 +1,8 @@
 {
   "version": 1,
   "rfc_sha256": "8e7065d619e7515c1f022780ef2b5b9f67870dd297189dc68ede916ebef44c80",
-  "corpus_sha256": "f2064d268e2b0d0bd14e28bad7a4ca7e107685c99aacb5fb98f1e313806d0437",
-  "python_commit": "a45e1a9479635cb1789b651465b2a8e719b2cb80",
+  "corpus_sha256": "65cf6ec8792b5cd1f340b65bbb3161df099a23f74b0e57ea06151551cd8896c7",
+  "python_commit": "2603b9dd9d7530ef8e0c68143631f347179ba01a",
   "scenario_count": 4906,
   "sections": [
     {
@@ -7522,7 +7522,9 @@
       "review": "normative",
       "requirements": 51,
       "mapping": {
-        "unmapped": 51
+        "mapped_complete": 2,
+        "mapped_partial": 3,
+        "unmapped": 46
       },
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
@@ -7942,7 +7944,8 @@
       "review": "normative",
       "requirements": 18,
       "mapping": {
-        "unmapped": 18
+        "mapped_complete": 1,
+        "unmapped": 17
       },
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
@@ -31027,14 +31030,66 @@
     {
       "id": "RK-12.3.13-009",
       "section": "12.3.13",
-      "mapping": "unmapped",
-      "links": []
+      "mapping": "mapped_complete",
+      "links": [
+        {
+          "id": "microphone-immediate-onset",
+          "scope": "Immediate interruption when local VAD reports speech during direct playback.",
+          "coverage": "complete",
+          "missing": [],
+          "executions": [
+            {
+              "execution": "python-caller-interruption-2603b9d-memory",
+              "implementation": "python",
+              "commit": "2603b9dd9d7530ef8e0c68143631f347179ba01a",
+              "backend": "memory",
+              "runtime": "asyncio",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "python-caller-interruption-2603b9d-sqlite",
+              "implementation": "python",
+              "commit": "2603b9dd9d7530ef8e0c68143631f347179ba01a",
+              "backend": "sqlite",
+              "runtime": "asyncio",
+              "state": "recorded_pass"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "RK-12.3.13-010",
       "section": "12.3.13",
-      "mapping": "unmapped",
-      "links": []
+      "mapping": "mapped_partial",
+      "links": [
+        {
+          "id": "microphone-confirmed-duration",
+          "scope": "Configured minimum speech duration during direct playback.",
+          "coverage": "partial",
+          "missing": [
+            "The default configuration is not selected in these scenarios."
+          ],
+          "executions": [
+            {
+              "execution": "python-caller-interruption-2603b9d-memory",
+              "implementation": "python",
+              "commit": "2603b9dd9d7530ef8e0c68143631f347179ba01a",
+              "backend": "memory",
+              "runtime": "asyncio",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "python-caller-interruption-2603b9d-sqlite",
+              "implementation": "python",
+              "commit": "2603b9dd9d7530ef8e0c68143631f347179ba01a",
+              "backend": "sqlite",
+              "runtime": "asyncio",
+              "state": "recorded_pass"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "RK-12.3.13-011",
@@ -31123,20 +31178,99 @@
     {
       "id": "RK-12.3.13-024",
       "section": "12.3.13",
-      "mapping": "unmapped",
-      "links": []
+      "mapping": "mapped_complete",
+      "links": [
+        {
+          "id": "microphone-semantic-finalization",
+          "scope": "The first words arrive only on STT finalization after a VAD segment.",
+          "coverage": "complete",
+          "missing": [],
+          "executions": [
+            {
+              "execution": "python-caller-interruption-2603b9d-memory",
+              "implementation": "python",
+              "commit": "2603b9dd9d7530ef8e0c68143631f347179ba01a",
+              "backend": "memory",
+              "runtime": "asyncio",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "python-caller-interruption-2603b9d-sqlite",
+              "implementation": "python",
+              "commit": "2603b9dd9d7530ef8e0c68143631f347179ba01a",
+              "backend": "sqlite",
+              "runtime": "asyncio",
+              "state": "recorded_pass"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "RK-12.3.13-025",
       "section": "12.3.13",
-      "mapping": "unmapped",
-      "links": []
+      "mapping": "mapped_partial",
+      "links": [
+        {
+          "id": "microphone-semantic-final-verdict",
+          "scope": "Acknowledgements and interruptions returned on the final transcript during direct playback.",
+          "coverage": "partial",
+          "missing": [
+            "An empty final and a reply that has already ended are outside these scenarios."
+          ],
+          "executions": [
+            {
+              "execution": "python-caller-interruption-2603b9d-memory",
+              "implementation": "python",
+              "commit": "2603b9dd9d7530ef8e0c68143631f347179ba01a",
+              "backend": "memory",
+              "runtime": "asyncio",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "python-caller-interruption-2603b9d-sqlite",
+              "implementation": "python",
+              "commit": "2603b9dd9d7530ef8e0c68143631f347179ba01a",
+              "backend": "sqlite",
+              "runtime": "asyncio",
+              "state": "recorded_pass"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "RK-12.3.13-026",
       "section": "12.3.13",
-      "mapping": "unmapped",
-      "links": []
+      "mapping": "mapped_partial",
+      "links": [
+        {
+          "id": "microphone-immediate-echo-exception",
+          "scope": "Immediate strategy with a VAD when the recognized words repeat the reply.",
+          "coverage": "partial",
+          "missing": [
+            "Echo rejection under the other interruption strategies and cumulative playback duration are outside this scenario."
+          ],
+          "executions": [
+            {
+              "execution": "python-caller-interruption-2603b9d-memory",
+              "implementation": "python",
+              "commit": "2603b9dd9d7530ef8e0c68143631f347179ba01a",
+              "backend": "memory",
+              "runtime": "asyncio",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "python-caller-interruption-2603b9d-sqlite",
+              "implementation": "python",
+              "commit": "2603b9dd9d7530ef8e0c68143631f347179ba01a",
+              "backend": "sqlite",
+              "runtime": "asyncio",
+              "state": "recorded_pass"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "RK-12.3.13-027",
@@ -33131,8 +33265,33 @@
     {
       "id": "RK-12.6-019",
       "section": "12.6",
-      "mapping": "unmapped",
-      "links": []
+      "mapping": "mapped_complete",
+      "links": [
+        {
+          "id": "microphone-short-semantic-segment",
+          "scope": "A locally ended segment has no words until its streaming recognizer closes.",
+          "coverage": "complete",
+          "missing": [],
+          "executions": [
+            {
+              "execution": "python-caller-interruption-2603b9d-memory",
+              "implementation": "python",
+              "commit": "2603b9dd9d7530ef8e0c68143631f347179ba01a",
+              "backend": "memory",
+              "runtime": "asyncio",
+              "state": "recorded_pass"
+            },
+            {
+              "execution": "python-caller-interruption-2603b9d-sqlite",
+              "implementation": "python",
+              "commit": "2603b9dd9d7530ef8e0c68143631f347179ba01a",
+              "backend": "sqlite",
+              "runtime": "asyncio",
+              "state": "recorded_pass"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "RK-12.6-020",
@@ -53213,6 +53372,24 @@
       "corpus_commit": "f63b779f0048e0f7c25cddec16b7d6d2b1073082",
       "backend": "memory",
       "runtime": "multi_thread_4"
+    },
+    {
+      "id": "python-caller-interruption-2603b9d-memory",
+      "implementation": "python",
+      "implementation_commit": "2603b9dd9d7530ef8e0c68143631f347179ba01a",
+      "rfc_commit": "c24b5a7bdb4a075bfcd45f071fd9027e76ad3378",
+      "corpus_commit": "422265dbc551831e78681b27988d091dd1883479",
+      "backend": "memory",
+      "runtime": "asyncio"
+    },
+    {
+      "id": "python-caller-interruption-2603b9d-sqlite",
+      "implementation": "python",
+      "implementation_commit": "2603b9dd9d7530ef8e0c68143631f347179ba01a",
+      "rfc_commit": "c24b5a7bdb4a075bfcd45f071fd9027e76ad3378",
+      "corpus_commit": "422265dbc551831e78681b27988d091dd1883479",
+      "backend": "sqlite",
+      "runtime": "asyncio"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "python_commit": "a45e1a9479635cb1789b651465b2a8e719b2cb80",
+  "python_commit": "2603b9dd9d7530ef8e0c68143631f347179ba01a",
   "retired": [
     "RK-1.4-001",
     "RK-10.1-002",
@@ -27841,6 +27841,224 @@
       "missing": [
         "Speech boundaries selected by a configured VAD and provider-managed speech-to-speech turn detection are outside this link."
       ]
+    },
+    {
+      "id": "microphone-semantic-finalization",
+      "requirement": "RK-12.3.13-024",
+      "clause_sha256": "ca17aed9ada98c8e2267ff65b29caadcc9dc98a706f6564ab9c24fdfb6f4c9a8",
+      "scope": "The first words arrive only on STT finalization after a VAD segment.",
+      "coverage": "complete",
+      "review": "Two decisions on the same end-of-input boundary yield different room histories.",
+      "assertions": [
+        {
+          "scenario": "voice/a-backchannel-heard-only-with-its-final-leaves-the-reply-playing",
+          "pointer": "/expect",
+          "sha256": "766c4a2ae2b0838dbfaa8dfe0259898aefb8ed4e5ee2e6233edb2960296d5383",
+          "scenario_sha256": "22f99df326f47f8eea854b4f526910269bc77051f6e9d013493983e273b183f0",
+          "proves": "The detector receives the word after closing the microphone segment. It reports one acknowledgement and the room has no caller turn or interruption."
+        },
+        {
+          "scenario": "voice/a-word-heard-only-with-its-final-that-is-no-backchannel-cuts-the-reply",
+          "pointer": "/expect",
+          "sha256": "edc8e964126ec913c732adab9d26dcf5ccd3c70be2e48287521ec8be46e08aad",
+          "scenario_sha256": "19539afb022ce3334b1b62ac887b368fb56aa7bd3e8127e364dc43195f157105",
+          "proves": "The final word stops the active utterance and is the caller’s next turn. The timeline also holds one interruption record."
+        },
+        {
+          "scenario": "voice/a-backchannel-heard-only-with-its-final-leaves-the-reply-playing",
+          "pointer": "/steps/7/expect",
+          "sha256": "bb07cf875e1ef8fff255a01fef074e81aa40d433f9af56b787435b93dcd2d73a",
+          "scenario_sha256": "22f99df326f47f8eea854b4f526910269bc77051f6e9d013493983e273b183f0",
+          "proves": "The transport cancellation count is observed with the playback gate still held. The only classifier input is explicitly final."
+        },
+        {
+          "scenario": "voice/a-word-heard-only-with-its-final-that-is-no-backchannel-cuts-the-reply",
+          "pointer": "/steps/9/expect",
+          "sha256": "eb1cce53e0bbb06d8b2e2ae53320ffa085bd45fd45482100a165bc48a9655aad",
+          "scenario_sha256": "19539afb022ce3334b1b62ac887b368fb56aa7bd3e8127e364dc43195f157105",
+          "proves": "The transport cancellation count is observed with the playback gate still held. The only classifier input is explicitly final."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "microphone-semantic-final-verdict",
+      "requirement": "RK-12.3.13-025",
+      "clause_sha256": "a2cb5e89805f76a36c7cb2f0fc386aa7b74cd4577f39e9e372bc4767024431b4",
+      "scope": "Acknowledgements and interruptions returned on the final transcript during direct playback.",
+      "coverage": "partial",
+      "review": "The caller turn, interruption marker and hook counts expose both outcomes.",
+      "assertions": [
+        {
+          "scenario": "voice/a-backchannel-heard-only-with-its-final-leaves-the-reply-playing",
+          "pointer": "/expect",
+          "sha256": "766c4a2ae2b0838dbfaa8dfe0259898aefb8ed4e5ee2e6233edb2960296d5383",
+          "scenario_sha256": "22f99df326f47f8eea854b4f526910269bc77051f6e9d013493983e273b183f0",
+          "proves": "The detector receives the word after closing the microphone segment. It reports one acknowledgement and the room has no caller turn or interruption."
+        },
+        {
+          "scenario": "voice/a-word-heard-only-with-its-final-that-is-no-backchannel-cuts-the-reply",
+          "pointer": "/expect",
+          "sha256": "edc8e964126ec913c732adab9d26dcf5ccd3c70be2e48287521ec8be46e08aad",
+          "scenario_sha256": "19539afb022ce3334b1b62ac887b368fb56aa7bd3e8127e364dc43195f157105",
+          "proves": "The final word stops the active utterance and is the caller’s next turn. The timeline also holds one interruption record."
+        },
+        {
+          "scenario": "voice/a-backchannel-heard-only-with-its-final-leaves-the-reply-playing",
+          "pointer": "/steps/7/expect",
+          "sha256": "bb07cf875e1ef8fff255a01fef074e81aa40d433f9af56b787435b93dcd2d73a",
+          "scenario_sha256": "22f99df326f47f8eea854b4f526910269bc77051f6e9d013493983e273b183f0",
+          "proves": "The transport cancellation count is observed with the playback gate still held. The only classifier input is explicitly final."
+        },
+        {
+          "scenario": "voice/a-word-heard-only-with-its-final-that-is-no-backchannel-cuts-the-reply",
+          "pointer": "/steps/9/expect",
+          "sha256": "eb1cce53e0bbb06d8b2e2ae53320ffa085bd45fd45482100a165bc48a9655aad",
+          "scenario_sha256": "19539afb022ce3334b1b62ac887b368fb56aa7bd3e8127e364dc43195f157105",
+          "proves": "The transport cancellation count is observed with the playback gate still held. The only classifier input is explicitly final."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "An empty final and a reply that has already ended are outside these scenarios."
+      ]
+    },
+    {
+      "id": "microphone-short-semantic-segment",
+      "requirement": "RK-12.6-019",
+      "clause_sha256": "39af85240941d507a990d6bfd5c52724538e8136e4b3c626765b9fbf7d7a2921",
+      "scope": "A locally ended segment has no words until its streaming recognizer closes.",
+      "coverage": "complete",
+      "review": "Both possible word verdicts are exercised through the bound voice channel.",
+      "assertions": [
+        {
+          "scenario": "voice/a-backchannel-heard-only-with-its-final-leaves-the-reply-playing",
+          "pointer": "/expect",
+          "sha256": "766c4a2ae2b0838dbfaa8dfe0259898aefb8ed4e5ee2e6233edb2960296d5383",
+          "scenario_sha256": "22f99df326f47f8eea854b4f526910269bc77051f6e9d013493983e273b183f0",
+          "proves": "The detector receives the word after closing the microphone segment. It reports one acknowledgement and the room has no caller turn or interruption."
+        },
+        {
+          "scenario": "voice/a-word-heard-only-with-its-final-that-is-no-backchannel-cuts-the-reply",
+          "pointer": "/expect",
+          "sha256": "edc8e964126ec913c732adab9d26dcf5ccd3c70be2e48287521ec8be46e08aad",
+          "scenario_sha256": "19539afb022ce3334b1b62ac887b368fb56aa7bd3e8127e364dc43195f157105",
+          "proves": "The final word stops the active utterance and is the caller’s next turn. The timeline also holds one interruption record."
+        },
+        {
+          "scenario": "voice/a-backchannel-heard-only-with-its-final-leaves-the-reply-playing",
+          "pointer": "/steps/7/expect",
+          "sha256": "bb07cf875e1ef8fff255a01fef074e81aa40d433f9af56b787435b93dcd2d73a",
+          "scenario_sha256": "22f99df326f47f8eea854b4f526910269bc77051f6e9d013493983e273b183f0",
+          "proves": "The transport cancellation count is observed with the playback gate still held. The only classifier input is explicitly final."
+        },
+        {
+          "scenario": "voice/a-word-heard-only-with-its-final-that-is-no-backchannel-cuts-the-reply",
+          "pointer": "/steps/9/expect",
+          "sha256": "eb1cce53e0bbb06d8b2e2ae53320ffa085bd45fd45482100a165bc48a9655aad",
+          "scenario_sha256": "19539afb022ce3334b1b62ac887b368fb56aa7bd3e8127e364dc43195f157105",
+          "proves": "The transport cancellation count is observed with the playback gate still held. The only classifier input is explicitly final."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "microphone-confirmed-duration",
+      "requirement": "RK-12.3.13-010",
+      "clause_sha256": "c1a15a0b5e73a02947014fee5a52a82c6610968a82bbde9461b9e5138a207eb5",
+      "scope": "Configured minimum speech duration during direct playback.",
+      "coverage": "partial",
+      "review": "A brief sound is tolerated and sustained microphone audio cuts the reply.",
+      "assertions": [
+        {
+          "scenario": "voice/confirmed-speech-shorter-than-min-speech-ms-leaves-the-reply-playing",
+          "pointer": "/expect",
+          "sha256": "ffa2b0393dd8f974d3803e568816ddb8726678e6048eb0ffa16f7838584cbb70",
+          "scenario_sha256": "a20fac85ef78af2d751c44688f0c24e15d06a9cdf7fcce5053c718721616cbcd",
+          "proves": "A speech segment shorter than the configured minimum leaves both the interruption and cancellation hooks silent."
+        },
+        {
+          "scenario": "voice/confirmed-speech-that-lasts-min-speech-ms-cuts-the-reply",
+          "pointer": "/expect",
+          "sha256": "dccc5fee1855b3a300bb5ef6290b95c5de5c42f1fe34c8152d2407aa385a5b26",
+          "scenario_sha256": "0e46df94a8695ca1152864cfa462604306c6db5056d447557d94c1a27865c55a",
+          "proves": "Enough microphone audio to reach the configured minimum raises the interruption and cancellation hooks once, before the microphone segment ends."
+        },
+        {
+          "scenario": "voice/confirmed-speech-shorter-than-min-speech-ms-leaves-the-reply-playing",
+          "pointer": "/steps/5/expect",
+          "sha256": "480c8af8b5ae6738ff4507d24817941dd2db7fcbe5a8158bb0af5275accd91a5",
+          "scenario_sha256": "a20fac85ef78af2d751c44688f0c24e15d06a9cdf7fcce5053c718721616cbcd",
+          "proves": "The transport cancellation count is observed with the playback gate still held."
+        },
+        {
+          "scenario": "voice/confirmed-speech-that-lasts-min-speech-ms-cuts-the-reply",
+          "pointer": "/steps/8/expect",
+          "sha256": "8b2a19eb1cf9168ad5f5df27aec0fa293d6f0541f9105e62eecc4248367f55af",
+          "scenario_sha256": "0e46df94a8695ca1152864cfa462604306c6db5056d447557d94c1a27865c55a",
+          "proves": "The transport cancellation count is observed with the playback gate still held."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "The default configuration is not selected in these scenarios."
+      ]
+    },
+    {
+      "id": "microphone-immediate-onset",
+      "requirement": "RK-12.3.13-009",
+      "clause_sha256": "fd9d46ba2baab8f9b4de7d53b62c4dcb2daaa6913d020895bc62beea2e7a5f34",
+      "scope": "Immediate interruption when local VAD reports speech during direct playback.",
+      "coverage": "complete",
+      "review": "The scenario waits for the interruption hook before sending the speech-end frame.",
+      "assertions": [
+        {
+          "scenario": "voice/immediate-with-a-vad-cuts-before-words-can-tell-an-echo",
+          "pointer": "/expect",
+          "sha256": "2c29be8d170d4678eda0395aa919b8f40231b2faa15d46e1a90149660cd72294",
+          "scenario_sha256": "6f579a7a112c6bdba68e0918f90899050105f84b85d7b992e2338ea95ff4211e",
+          "proves": "The interruption is observed before the end frame supplies the transcript; the echoed words still reach the room as a caller turn."
+        },
+        {
+          "scenario": "voice/immediate-with-a-vad-cuts-before-words-can-tell-an-echo",
+          "pointer": "/steps/10/expect",
+          "sha256": "8b2a19eb1cf9168ad5f5df27aec0fa293d6f0541f9105e62eecc4248367f55af",
+          "scenario_sha256": "6f579a7a112c6bdba68e0918f90899050105f84b85d7b992e2338ea95ff4211e",
+          "proves": "The transport cancellation count is observed with the playback gate still held."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "microphone-immediate-echo-exception",
+      "requirement": "RK-12.3.13-026",
+      "clause_sha256": "81e3fcc39397040cf6dc25303d36e945ad579827fd1c7e71f4a932fa6ea1ff4f",
+      "scope": "Immediate strategy with a VAD when the recognized words repeat the reply.",
+      "coverage": "partial",
+      "review": "The caller turn is committed even though its text repeats the opening of the interrupted utterance.",
+      "assertions": [
+        {
+          "scenario": "voice/immediate-with-a-vad-cuts-before-words-can-tell-an-echo",
+          "pointer": "/expect",
+          "sha256": "2c29be8d170d4678eda0395aa919b8f40231b2faa15d46e1a90149660cd72294",
+          "scenario_sha256": "6f579a7a112c6bdba68e0918f90899050105f84b85d7b992e2338ea95ff4211e",
+          "proves": "The interruption is observed before the end frame supplies the transcript; the echoed words still reach the room as a caller turn."
+        },
+        {
+          "scenario": "voice/immediate-with-a-vad-cuts-before-words-can-tell-an-echo",
+          "pointer": "/steps/10/expect",
+          "sha256": "8b2a19eb1cf9168ad5f5df27aec0fa293d6f0541f9105e62eecc4248367f55af",
+          "scenario_sha256": "6f579a7a112c6bdba68e0918f90899050105f84b85d7b992e2338ea95ff4211e",
+          "proves": "The transport cancellation count is observed with the playback gate still held."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "Echo rejection under the other interruption strategies and cumulative playback duration are outside this scenario."
+      ]
     }
   ],
   "executions": [
@@ -38260,6 +38478,70 @@
         "skipped": 578
       },
       "results_sha256": "03a1dcc5125e5ccd5438ece042d7621502db460c3ce4d808b91936d5fcb78466"
+    },
+    {
+      "id": "python-caller-interruption-2603b9d-memory",
+      "implementation": "python",
+      "implementation_commit": "2603b9dd9d7530ef8e0c68143631f347179ba01a",
+      "rfc_commit": "c24b5a7bdb4a075bfcd45f071fd9027e76ad3378",
+      "corpus_commit": "422265dbc551831e78681b27988d091dd1883479",
+      "rfc_sha256": "8e7065d619e7515c1f022780ef2b5b9f67870dd297189dc68ede916ebef44c80",
+      "backend": "memory",
+      "runtime": "asyncio",
+      "command": [
+        "env",
+        "ROOMKIT_TEST_TURN_BACKEND=memory",
+        "PYTHONPATH=src",
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/conformance/test_conformance.py",
+        "-k",
+        "a-backchannel-heard-only or a-word-heard-only or confirmed-speech-shorter or confirmed-speech-that-lasts or immediate-with-a-vad",
+        "--junitxml=rk-voicewin-py-synced.xml"
+      ],
+      "artifact": {
+        "path": "conformance/executions/python-caller-interruption-2603b9d.xml",
+        "format": "pytest_junit",
+        "sha256": "9dd4d9cb0f72331e08b2439790d03d5b6795b35fe9677928944f71201f8ef0f5"
+      },
+      "counts": {
+        "passed": 5
+      },
+      "results_sha256": "e0ece713caed089f05afdc25becedb85455ec10bb2e93474caee895735c3e9cc"
+    },
+    {
+      "id": "python-caller-interruption-2603b9d-sqlite",
+      "implementation": "python",
+      "implementation_commit": "2603b9dd9d7530ef8e0c68143631f347179ba01a",
+      "rfc_commit": "c24b5a7bdb4a075bfcd45f071fd9027e76ad3378",
+      "corpus_commit": "422265dbc551831e78681b27988d091dd1883479",
+      "rfc_sha256": "8e7065d619e7515c1f022780ef2b5b9f67870dd297189dc68ede916ebef44c80",
+      "backend": "sqlite",
+      "runtime": "asyncio",
+      "command": [
+        "env",
+        "ROOMKIT_TEST_TURN_BACKEND=memory",
+        "PYTHONPATH=src",
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/conformance/test_conformance.py",
+        "-k",
+        "a-backchannel-heard-only or a-word-heard-only or confirmed-speech-shorter or confirmed-speech-that-lasts or immediate-with-a-vad",
+        "--junitxml=rk-voicewin-py-synced.xml"
+      ],
+      "artifact": {
+        "path": "conformance/executions/python-caller-interruption-2603b9d.xml",
+        "format": "pytest_junit",
+        "sha256": "9dd4d9cb0f72331e08b2439790d03d5b6795b35fe9677928944f71201f8ef0f5"
+      },
+      "counts": {
+        "passed": 5
+      },
+      "results_sha256": "e0ece713caed089f05afdc25becedb85455ec10bb2e93474caee895735c3e9cc"
     }
   ]
 }
