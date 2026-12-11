@@ -1,7 +1,7 @@
 {
   "version": 1,
   "rfc_sha256": "8e7065d619e7515c1f022780ef2b5b9f67870dd297189dc68ede916ebef44c80",
-  "corpus_sha256": "7130cdf667495852302d57730c82cf62979a8e5cbbeb96de135ebc8a70a35dae",
+  "corpus_sha256": "d4be02767ea1e574985606c20184430dfd143972f11d159bee6d7e51814efa81",
   "python_commit": "a61c975f63049dce29f5fa8775a9738cee19117c",
   "scenario_count": 4907,
   "sections": [
@@ -36803,56 +36803,7 @@
           "missing": [
             "Speech boundaries selected by a configured VAD and provider-managed speech-to-speech turn detection are outside this link."
           ],
-          "executions": [
-            {
-              "execution": "rust-79b14e5-memory-current-thread",
-              "implementation": "rust",
-              "commit": "79b14e53387bc6526e4c9df044ad57a74216d26d",
-              "backend": "memory",
-              "runtime": "current_thread",
-              "state": "recorded_pass"
-            },
-            {
-              "execution": "rust-79b14e5-memory-multi-thread-4",
-              "implementation": "rust",
-              "commit": "79b14e53387bc6526e4c9df044ad57a74216d26d",
-              "backend": "memory",
-              "runtime": "multi_thread_4",
-              "state": "recorded_pass"
-            },
-            {
-              "execution": "rust-67b80fb-memory-current-thread",
-              "implementation": "rust",
-              "commit": "67b80fb3c15f51c54ae0ae237c0871a24eb0b671",
-              "backend": "memory",
-              "runtime": "current_thread",
-              "state": "recorded_pass"
-            },
-            {
-              "execution": "rust-67b80fb-memory-multi-thread-4",
-              "implementation": "rust",
-              "commit": "67b80fb3c15f51c54ae0ae237c0871a24eb0b671",
-              "backend": "memory",
-              "runtime": "multi_thread_4",
-              "state": "recorded_pass"
-            },
-            {
-              "execution": "rust-efe0264-memory-current-thread",
-              "implementation": "rust",
-              "commit": "efe0264cfa3881ae2901dab92ff8da18bb68eccd",
-              "backend": "memory",
-              "runtime": "current_thread",
-              "state": "recorded_pass"
-            },
-            {
-              "execution": "rust-efe0264-memory-multi-thread-4",
-              "implementation": "rust",
-              "commit": "efe0264cfa3881ae2901dab92ff8da18bb68eccd",
-              "backend": "memory",
-              "runtime": "multi_thread_4",
-              "state": "recorded_pass"
-            }
-          ]
+          "executions": []
         }
       ]
     },

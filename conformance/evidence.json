@@ -27819,15 +27819,15 @@
           "scenario": "voice/without-a-vad-the-recognizer-or-a-flush-ends-the-speech",
           "pointer": "/expect/timeline",
           "sha256": "b8f7691b81439209c6d8cedd98893ef7a203d088ff7d829509bbd8904f44e0de",
-          "scenario_sha256": "c5c14abde4b736049d94e15dc01f029a17e6748f168d9867a8dc8926fdf57ff1",
+          "scenario_sha256": "0e1dec5c0e56ecbe7f7b2b5311f6c9a850de2e87579c921fbdb667ed23febc19",
           "proves": "Both rooms receive exactly the text from their respective recognizers."
         },
         {
           "scenario": "voice/without-a-vad-the-recognizer-or-a-flush-ends-the-speech",
           "pointer": "/steps/5/expect/result/text",
           "sha256": "97accde0bb024b6207362b8710755a8e42735254357cc4d1a43aa2f776b03aaa",
-          "scenario_sha256": "c5c14abde4b736049d94e15dc01f029a17e6748f168d9867a8dc8926fdf57ff1",
-          "proves": "The caller receives the batch transcription at the explicit boundary."
+          "scenario_sha256": "0e1dec5c0e56ecbe7f7b2b5311f6c9a850de2e87579c921fbdb667ed23febc19",
+          "proves": "The explicit flush returns the final batch transcript, even after a partial result."
         },
         {
           "scenario": "voice/each-batch-keeps-its-processed-pcm-format",
