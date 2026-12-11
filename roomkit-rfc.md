@@ -4457,6 +4457,15 @@ among the framework's sources, under which it is announced as any source is
 own `channel_id` and `sender_id` choose nothing.
 <!-- /rfc -->
 
+<!-- rfc: {"id": "RK-6.5-012", "kind": "behavior", "applies": "§6.5 Source providers, where an implementation offers them: the lifetime of the emit callback handed to each attachment.", "level": "must"} -->
+The `emit` callback belongs to the attachment that received it. After
+detachment, a call to that callback MUST return a blocked `InboundResult`
+with reason `source_detached` and write nothing to the room. For an
+attachment with a delivery, its `delivery_outcome` MUST also be blocked
+with that reason. Attaching the same source or reusing its channel ID
+does not reactivate the callback.
+<!-- /rfc -->
+
 ### 6.6 Content Transcoding
 
 <!-- rfc: {"id": "RK-6.6-005", "kind": "behavior", "applies": "§6.6 Content transcoding on broadcast: each target's media_types (Section 5.8) decides; a content of a category it names is delivered unchanged, one of a category it does not name is replaced by its text form per the table, and so is a file whose type or size the target does not take. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->

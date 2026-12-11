@@ -1907,6 +1907,7 @@ run's own kit when absent.
 | `close` | none | null once the kit's shutdown ended (§12.10.4) |
 | `source_health` | `channel_id`: the kit's `source_health` (§6.5), a read | the `status` of the health of the source attached for the channel; null for none |
 | `attach_source` | `source`, a scripted source as in the setup's `sources`: the kit's `attach_source` (§6.5) for its `channel_id`, with its `auto_restart` (false when absent, as in the setup; the kit's own default restarts), `restart_delay_ms` and `max_restart_attempts` | null |
+| `source.emit` | `channel_id`, `message` (an InboundMessage): invoke the emit callback retained from the scripted source's latest start, including after detach | InboundResult |
 | `detach_source` | `channel_id`: the kit's `detach_source` (§6.5), which stops the source attached for the channel | null |
 | `enter` | optional `kit`: enters the kit's context, as an integrator opens the kit (§12.10.4): roomkit's `async with` (its `__aenter__`), roomkit-rs's `start` | null; once the kit's close started, `kit_closed` |
 | `steer` | `room_id`, the room whose turns it reaches, `channel_id`, the agent, optional `kit` selecting the owner, and `directive` (a SteeringDirective in the serialized form: `{"type": "cancel", "reason"}`, ...) (§21.3) | how many of the agent's running loops in the room it reached |

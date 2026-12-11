@@ -4358,6 +4358,7 @@
             "enter",
             "source_health",
             "attach_source",
+            "source.emit",
             "detach_source",
             "room_strategy_is_current",
             "pause_room",
@@ -11366,6 +11367,29 @@
               "source": {
                 "description": "A scripted source as in the setup's sources.",
                 "$ref": "#/$defs/setup/properties/sources/items"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "source.emit"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "channel_id",
+              "message"
+            ],
+            "properties": {
+              "channel_id": {
+                "type": "string"
+              },
+              "message": {
+                "$ref": "#/$defs/record"
               }
             }
           }

@@ -21267,10 +21267,14 @@
       "sources/a-source-attached-with-a-delivery-reports-each-event": "15d105abb243e48264e290a8d82859ddddc1e8f35e13fa16e258dcb137e93212"
     },
     "RK-6.5-010": {
+      "sources/a-detached-source-cannot-send-another-report": "54e0811aa02de37101c14b4b96647637b06a010f2c417e6208662e9cf03d4919",
       "sources/a-source-s-decision-delivers-each-event-or-none": "54e0811aa02de37101c14b4b96647637b06a010f2c417e6208662e9cf03d4919"
     },
     "RK-6.5-011": {
       "sources/a-source-attached-with-a-delivery-reports-each-event": "5287a0cb94c99798bf4cf9f5ff5f9a848605e47aa2c2baf2f832798462bc852d"
+    },
+    "RK-6.5-012": {
+      "sources/a-detached-source-cannot-send-another-report": "14426b5648e7fc7c310e63098933d94ec85528839169acd45e4b34f203d02562"
     },
     "RK-6.6-005": {
       "transcoding/a-composite-flattens-to-one-text": "cc8097d852b621c93252ac57876376a15f9719258e41bae857a3561b5fcd6c9e",
