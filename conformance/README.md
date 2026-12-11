@@ -131,7 +131,7 @@ scenario. `notes` says in prose what the scenario relies on when the RFC's text
 alone does not make it plain.
 
 A scenario can list the features it needs in `requires_features`. The defined
-names are `message_session`, `protocol_trace`, `voice`, `voice_session_recording`, `voice_pipeline_format`, `voice_pipeline_aec`, `voice_pipeline_dtmf`, `voice_pipeline_vad_config`, `voice_channel_speech_start`, `voice_channel_vad_hooks`, `voice_channel_batch_stt`, `voice_channel_caller_interruption`, `voice_channel_transport_interruption`, `voice_session_stages`, `realtime`, `realtime_pipeline`,
+names are `message_session`, `protocol_trace`, `voice`, `voice_session_recording`, `voice_pipeline_format`, `voice_pipeline_aec`, `voice_pipeline_dtmf`, `voice_pipeline_vad_config`, `voice_channel_speech_start`, `voice_channel_vad_hooks`, `voice_channel_turn_detection`, `voice_channel_batch_stt`, `voice_channel_caller_interruption`, `voice_channel_transport_interruption`, `voice_session_stages`, `realtime`, `realtime_pipeline`,
 `conference`, `video`, `recording`, `executor_media`, `scoring`,
 `source_provider`, `call_recovery`, `capture_source`, `classifier_dispatch`,
 `serving_arguments`, `frontmatter_lines`, `transport_provider`,
@@ -2384,6 +2384,7 @@ the channel's pipeline, under the AudioPipelineConfig member of its name:
 - A runner declaring `voice_session_stages` follows the capture stages of individual sessions through binding, interleaved speech, leaving and rebinding. It records provider resets and observes the room’s speech boundary hooks.
 - A runner declaring `voice_channel_transport_interruption` accepts a transport speech notification during direct playback. It exercises immediate, confirmed and semantic interruption, the minimum played duration, and the legacy threshold used when no explicit policy is configured. A transport report uses the audio heard since the report or, on a session that has received no PCM, elapsed time. A segment already under evaluation retains its own decision.
 - A runner declaring `voice_channel_caller_interruption` exercises direct speech with immediate, duration-confirmed and semantic microphone interruptions. The recognizer may first supply words when the VAD segment ends. The detector can leave partial words pending, recognize an acknowledgement, or interrupt when later words are no longer an acknowledgement.
+- A runner declaring `voice_channel_turn_detection` drives a cascaded channel through a held turn verdict, renewed speech and expiry of the detector’s suggested or configured silence wait. The scenario clock controls that wait.
 - A runner declaring `voice_channel_batch_stt` supports continuous recognition without a VAD and caller-delimited batch recognition. In `voice.read`, `batch_inputs` lists the captured PCM (`data` in base64, `sample_rate`, `channels`, `sample_width`) delivered to the scripted recognizer by complete transcription calls.
 - A runner declaring `voice_channel_vad_hooks` observes speech boundaries, silence duration and audio levels through the cascaded voice channel’s VAD hooks.
 - A runner declaring `voice_channel_speech_start` observes the room’s `on_speech_start` hook from a cascaded voice channel.
