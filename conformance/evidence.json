@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "python_commit": "f4e34975d30af216459577b0e9e3eeac833caad3",
+  "python_commit": "ec862eced31b04abac53abe3f88ab30341169015",
   "retired": [
     "RK-1.4-001",
     "RK-10.1-002",
@@ -39435,6 +39435,98 @@
         "skipped": 541
       },
       "results_sha256": "88cbcfd9cbe2fe1e626777213a58971358e172edc0853c5cf77832d33e50e4cc"
+    },
+    {
+      "id": "python-voice-resumed-speech-ec862ec-memory",
+      "implementation": "python",
+      "implementation_commit": "ec862eced31b04abac53abe3f88ab30341169015",
+      "rfc_commit": "e9a2320a2608460cf5f78df1dc7560abda11bd8b",
+      "corpus_commit": "95dbc3b82408a9bdb7e52074b202b739397deecc",
+      "rfc_sha256": "080faf71943a8498da8c0b347c94e816a69c73f146fbf50e60a460113bd12dea",
+      "backend": "memory",
+      "runtime": "asyncio",
+      "command": [
+        "env",
+        "PYTHONPATH=src",
+        "ROOMKIT_TEST_TURN_BACKEND=memory",
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/conformance/test_conformance.py",
+        "-k",
+        "a-turn-held-for-speech-that-resumed-is-routed-once-its-wait-ends-in-silence or a-turn-s-wait-takes-in-the-transcript-of-speech-that-ended or speech-that-starts-while-a-turn-is-judged-keeps-it-open or a-turn-judged-complete-while-the-user-speaks-again-is-held-and-joined-by-the-new-speech or an-incomplete-turn-is-routed-once-its-wait-passes-in-silence or a-resumption-ending-during-judgment-starts-the-silence-wait",
+        "--junitxml=late-voice-python-six.xml"
+      ],
+      "artifact": {
+        "path": "conformance/executions/python-voice-resumed-speech-ec862ec.xml",
+        "format": "pytest_junit",
+        "sha256": "ed12150f6ed2d015d9865fe1411a4b6ce79462ef7ead05639dfc54e2b7bf9a03"
+      },
+      "counts": {
+        "passed": 6
+      },
+      "results_sha256": "a23c5d3ec9fefbccc088d39701cbe0fe526e6319e2f7f9071e315c0e2b19db56"
+    },
+    {
+      "id": "rust-2a58f60-memory-current-thread",
+      "implementation": "rust",
+      "implementation_commit": "2a58f6009bebea143b45ccd1486875e5cee7b1ef",
+      "rfc_commit": "e9a2320a2608460cf5f78df1dc7560abda11bd8b",
+      "corpus_commit": "95dbc3b82408a9bdb7e52074b202b739397deecc",
+      "rfc_sha256": "080faf71943a8498da8c0b347c94e816a69c73f146fbf50e60a460113bd12dea",
+      "backend": "memory",
+      "runtime": "current_thread",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/conformance-joined",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-2a58f60-memory-current-thread.xml",
+        "format": "cargo_junit",
+        "sha256": "2a9ef14ede937358d95e6a0006daa8ee4733c4e873d16ff54433f9c815305aab"
+      },
+      "counts": {
+        "failed": 19,
+        "passed": 4366,
+        "skipped": 538
+      },
+      "results_sha256": "b10cb672b028658ec328e1d4afa3e5a8131d805c0d60058c8484581cac73ec84"
+    },
+    {
+      "id": "rust-2a58f60-memory-multi-thread-4",
+      "implementation": "rust",
+      "implementation_commit": "2a58f6009bebea143b45ccd1486875e5cee7b1ef",
+      "rfc_commit": "e9a2320a2608460cf5f78df1dc7560abda11bd8b",
+      "corpus_commit": "95dbc3b82408a9bdb7e52074b202b739397deecc",
+      "rfc_sha256": "080faf71943a8498da8c0b347c94e816a69c73f146fbf50e60a460113bd12dea",
+      "backend": "memory",
+      "runtime": "multi_thread_4",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/conformance-joined",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-2a58f60-memory-multi-thread-4.xml",
+        "format": "cargo_junit",
+        "sha256": "8f0f28f5347b19df245d632b98134a4736d1e4028ac5c520b3f694822d4aa9c8"
+      },
+      "counts": {
+        "failed": 20,
+        "passed": 4365,
+        "skipped": 538
+      },
+      "results_sha256": "32128edecefa05b241a13a6f8325de4229689d25ef8e2c32f70dcd8ba8379b40"
     }
   ]
 }
