@@ -19345,6 +19345,155 @@ address form well. Implementations SHOULD treat the wake word's presence as
 intended rather than filter it.
 
 <!-- /rfc -->
+
+### 12.13 Audio Focus
+
+<!-- rfc: {"id": "RK-12.13-001", "kind": "structural", "applies": "§12.13 Audio Focus, the voice feature (audio focus): the DuckingProvider interface: lower with its level_db and fade_ms, raising when it cannot, restore with its fade_ms, and close (why a local transport's session competes with the other applications of its machine, and the framework deciding when they are lowered while a provider lowers them, folded in). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+A **local transport** — a voice transport that captures from and plays to the
+devices of the machine it runs on — shares them with every other application
+there: music, a video, a notification sound. The person then talks over them,
+the microphone hears them, and the agent is heard under them. Mobile
+platforms let a voice session lower the other applications for as long as it
+lasts, a transient audio focus that ducks them; desktop platforms offer no
+such service. The **audio focus** is that service: the framework decides when
+the others are lowered and brought back, and a **ducking provider** lowers
+them on its platform.
+
+```
+DuckingProvider (interface)
+├── lower(level_db: float, fade_ms: int) → void   # Lower every other application's output
+│                                                  # to level_db, fading over fade_ms;
+│                                                  # raises when it cannot
+├── restore(fade_ms: int) → void                   # Bring them back to their own level,
+│                                                  # fading over fade_ms
+└── close() → void                                 # Release its resources
+```
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.13-002", "kind": "structural", "applies": "§12.13 Audio Focus, the voice feature (audio focus): the AudioFocusConfig record (level_db, -15.0 by default, and fade_ms, 300 by default) and the AudioFocus interface: built on a provider and a configuration, request with its holder answering whether the others are lowered, abandon, holders in the order they first requested, lowered, error and close. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+```
+AudioFocusConfig
+├── level_db: float = -15.0          # The others' level while lowered, in dB
+└── fade_ms: int = 300               # How long each fade lasts, in ms
+
+AudioFocus
+├── AudioFocus(provider: DuckingProvider, config: AudioFocusConfig = AudioFocusConfig())
+├── request(holder: string) → bool   # Hold the focus; true when the others are lowered
+├── abandon(holder: string) → void   # Stop holding it
+├── holders: list<string>            # Who holds it, in the order they first requested it
+├── lowered: bool                    # Whether the others are lowered
+├── error: string | null             # Why the provider's last call failed; null when it succeeded
+└── close() → void
+```
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.13-003", "kind": "behavior", "applies": "§12.13 Audio Focus, the voice feature (audio focus): a configuration whose level_db is not a finite number from -60 to 0, or whose fade_ms is not a whole number from 0 to 5000, is refused when it is built. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+A configuration whose `level_db` is not a finite number from -60 to 0, or
+whose `fade_ms` is not a whole number from 0 to 5000, MUST be refused when it
+is built.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.13-004", "kind": "behavior", "applies": "§12.13 Audio Focus, the voice feature (audio focus): the focus is held while one holder at least holds it; the first request lowers the others through the provider's lower with the configuration's level_db and fade_ms, a request while it is held calls nothing, and a holder requesting again still holds it once, one abandon releasing it. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+**Holders.** The focus is held while one holder at least holds it, whatever
+each holder stands for: a session, a wake word, the application. The first
+request lowers the others: the focus calls its provider's `lower` with its
+configuration's `level_db` and `fade_ms`. A request while the focus is held
+calls nothing. A holder that requests the focus again still holds it once,
+and one abandon releases it.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.13-005", "kind": "behavior", "applies": "§12.13 Audio Focus, the voice feature (audio focus): the abandon of the last holder brings the others back through the provider's restore with the configuration's fade_ms, and an abandon by a holder that does not hold the focus changes nothing. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+The abandon of the last holder brings the others back: the focus calls its
+provider's `restore` with its configuration's `fade_ms`. An abandon by a
+holder that does not hold the focus changes nothing.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.13-006", "kind": "behavior", "applies": "§12.13 Audio Focus, the voice feature (audio focus): the focus calls its provider one call at a time; a request or an abandon made while a call runs takes effect once it returned, the focus then bringing the provider to what its holders want (lowered while one remains, restored once none does, the others coming back when their last holder left during their lowering); a request returns once the others are lowered or their lowering failed, an abandon once the change it made is carried out. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+**One call at a time.** The focus calls its provider one call at a time. A
+request or an abandon made while a call runs takes effect once that call has
+returned: the focus then brings the provider to what its holders want,
+lowered while one holder at least remains and restored once none does, so
+that the others come back even when their last holder left while they were
+being lowered. A request returns once the others are lowered or their
+lowering failed; an abandon returns once the change it made is carried out.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.13-007", "kind": "behavior", "applies": "§12.13 Audio Focus, the voice feature (audio focus): a lowering that fails fails no request: the holder holds the focus, its request returns false, lowered stays false and error says why; the focus does not try again while it is held and calls no restore for it, and once no holder remains the next request tries again (a voice session going on at the others' own level, folded in). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+**A failure is the provider's, never its holder's.** A lowering that fails
+(the provider's `lower` raises) fails no request: the holder holds the focus,
+its request returns false, `lowered` stays false and `error` says why. The
+focus does not try again while it is held, and calls no `restore` for a
+lowering that failed; once no holder remains, the next request tries again.
+A voice session whose transport's request failed therefore goes on, the
+others at their own level.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.13-008", "kind": "behavior", "applies": "§12.13 Audio Focus, the voice feature (audio focus): a restoring that fails fails no abandon: lowered becomes false, error says why, and the next request lowers again. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+A restoring that fails (`restore` raises) fails no abandon: `lowered` becomes
+false, `error` says why, and the next request lowers again.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.13-009", "kind": "behavior", "applies": "§12.13 Audio Focus, the voice feature (audio focus): a request its caller cancels leaves no hold: the focus drops its holder as an abandon would, and brings the others back when they were lowered for it alone, once the call that runs has returned. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+**Cancellation.** A request its caller cancels leaves no hold: the focus
+drops its holder as an abandon would, and brings the others back if they were
+lowered for it alone, once the call that runs has returned.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.13-010", "kind": "behavior", "applies": "§12.13 Audio Focus, the voice feature (audio focus): close() drops every holder, brings the others back when they are lowered, then closes the provider; after it a request holds nothing and returns false, an abandon changes nothing and a second close does nothing. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+**Close.** `close()` drops every holder, brings the others back if they are
+lowered, and then closes the provider. After it, a request holds nothing and
+returns false, an abandon changes nothing, and a second `close()` does
+nothing.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.13-011", "kind": "behavior", "applies": "§12.13 Audio Focus, the voice feature (audio focus): a local transport built with a focus requests it for each session it opens, under the session's id, before it starts capturing for it, and abandons it when that session ends (its disconnect, a failed opening, the transport's close for each session still open); one built without a focus lowers nothing, which is the default. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+**The local transport.** A local transport built with a focus requests it for
+each session it opens, under the session's id, before it starts capturing for
+that session, and abandons it when that session ends: at its disconnect, when
+opening it failed, and at the transport's close for each session still open.
+A local transport built without one lowers nothing, which is the default.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.13-012", "kind": "non_testable", "applies": "§12.13 Audio Focus, the voice feature (audio focus): a host that opens a session on a wake word should request the focus as the phrase is detected, under a holder of its own, and abandon it once the session's transport holds it or that start failed (the person speaking on before the transport opens, and the holders' count handing over without the others coming back, folded in). Enclosing capability conditions and §26 levels still apply.", "level": "should"} -->
+**Ahead of a session.** A host that opens a session on a wake word SHOULD
+request the focus as the phrase is detected, under a holder of its own, and
+abandon it once the session's transport holds it, or once that start has
+failed: the person speaks on right after the phrase, before the transport has
+opened. Counting holders is what lets the two hand over without the others
+coming back in between.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.13-013", "kind": "non_testable", "applies": "§12.13 Audio Focus, the voice feature (audio focus): a host should not hold the focus for a session in which the agent joins a call the person takes part in through another application, lowering the others lowering the call. Enclosing capability conditions and §26 levels still apply.", "level": "should"} -->
+A host SHOULD NOT hold the focus for a session in which the agent joins a
+call the person takes part in through another application: lowering the
+others would lower the call.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.13-014", "kind": "non_testable", "applies": "§12.13 Audio Focus, the voice feature (audio focus): a ducking provider does not lower the output of the process the focus runs in, the agent's own voice. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+**The provider.** A ducking provider MUST NOT lower the output of the process
+the focus runs in: that output is the agent's own voice.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.13-015", "kind": "non_testable", "applies": "§12.13 Audio Focus, the voice feature (audio focus): what a provider lowered comes back when the process that lowered it ends without a restore or a close, the provider relying on what its platform releases with that process, or, where the platform keeps the change, recording it before lowering and undoing it as it is next built. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+What a provider lowered MUST come back when the process that lowered it ends
+without a `restore` or a `close` (a crash, a kill). A provider relies on what
+its platform releases with that process; where the platform keeps the change,
+the provider records it before lowering and undoes it as it is next built.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.13-016", "kind": "non_testable", "applies": "§12.13 Audio Focus, the voice feature (audio focus): a provider that cannot lower the others (its platform lacks the means, or a permission it needs was not granted) raises from lower before it changes any output, never silencing what it cannot play back lowered. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+A provider that cannot lower the others — its platform lacks the means, or the
+person has not granted a permission it needs — MUST raise from `lower` before
+it changes any output: it never silences what it cannot play back lowered.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.13-017", "kind": "non_testable", "applies": "§12.13 Audio Focus, the voice feature (audio focus): a provider should keep the others lowered on the device the system plays to when that device changes during a hold, and should not change how a device it plays through is set up (a headset kept in its listening profile). Enclosing capability conditions and §26 levels still apply.", "level": "should"} -->
+A provider SHOULD keep the others lowered on the device the system plays to
+when that device changes during a hold, and SHOULD NOT change how a device it
+plays through is set up: a headset stays in its listening profile, never
+switched to its call profile.
+<!-- /rfc -->
+
 ---
 
 ## 13. Resilience and Error Handling
@@ -26807,6 +26956,7 @@ A Level 3 implementation MAY additionally support audio and/or video real-time m
 - Voice channel (STT/TTS pipeline)
 - VoiceBackend interface with at least one implementation
 - AudioCaptureSource interface (OPTIONAL, REQUIRED for capture that outlives a session — Section 12.12)
+- AudioFocus and DuckingProvider interfaces (OPTIONAL, REQUIRED for a local transport that lowers the other applications — Section 12.13)
 - Packet loss concealment for lossy transports (OPTIONAL, RECOMMENDED for RTP backends — Section 12.2.1)
 - TTS conversation context — TTSContextLevel, TTSContext, `release_context` (OPTIONAL — Section 12.2.2)
 - STTProvider interface with at least one implementation

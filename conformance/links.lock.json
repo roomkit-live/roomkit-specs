@@ -5364,6 +5364,44 @@
     "RK-12.12-032": {
       "realtime/an-utterance-replayed-from-its-mark-reaches-the-provider-ahead-of-the-live-audio": "170520047937e38d6e8b55dbde68eb41876c8e42a28f444875fb0dad6f304aef"
     },
+    "RK-12.13-001": {
+      "audio-focus/close-brings-the-others-back-then-closes-the-provider": "28a699b724ef5f06c027999cf4b6b46f7394e7a8219bdc4d33c9ff4283c2eadd",
+      "audio-focus/the-first-request-lowers-the-others-at-the-default-level-and-fade": "28a699b724ef5f06c027999cf4b6b46f7394e7a8219bdc4d33c9ff4283c2eadd"
+    },
+    "RK-12.13-002": {
+      "audio-focus/the-first-request-lowers-the-others-at-the-default-level-and-fade": "5d31eb5ad62cdca596a7d92a23c1d9fd02a12489387c35e655a6a0a45fa81f29"
+    },
+    "RK-12.13-003": {
+      "audio-focus/a-configuration-out-of-its-bounds-is-refused": "d089a4715066abc397ef2dd9e18cac7e83f9c2d7d4c8d2ca393d81d17f7a17a3"
+    },
+    "RK-12.13-004": {
+      "audio-focus/a-holder-that-requests-again-holds-the-focus-once": "9babaf4b79528536dd8601c71e7e177739f957996961e55d39f85c4077cc7d0b",
+      "audio-focus/a-second-holder-calls-nothing-and-the-last-abandon-restores": "9babaf4b79528536dd8601c71e7e177739f957996961e55d39f85c4077cc7d0b",
+      "audio-focus/the-first-request-lowers-the-others-at-the-default-level-and-fade": "9babaf4b79528536dd8601c71e7e177739f957996961e55d39f85c4077cc7d0b"
+    },
+    "RK-12.13-005": {
+      "audio-focus/a-second-holder-calls-nothing-and-the-last-abandon-restores": "c3a05b03355ff9bbf55f91e2897eca627c454f4935b4a086054f6243927ebb22",
+      "audio-focus/an-abandon-by-no-holder-changes-nothing": "c3a05b03355ff9bbf55f91e2897eca627c454f4935b4a086054f6243927ebb22"
+    },
+    "RK-12.13-006": {
+      "audio-focus/a-request-during-the-lowering-returns-once-it-is-done": "ff5eaf8117e32358cf7b0ce62eed950b39d521c70aa916b189d0a38658949435",
+      "audio-focus/an-abandon-during-the-lowering-brings-the-others-back-once-it-returned": "ff5eaf8117e32358cf7b0ce62eed950b39d521c70aa916b189d0a38658949435",
+      "audio-focus/close-during-the-lowering-waits-for-it-then-brings-the-others-back": "ff5eaf8117e32358cf7b0ce62eed950b39d521c70aa916b189d0a38658949435"
+    },
+    "RK-12.13-007": {
+      "audio-focus/a-failed-lowering-fails-no-request-and-is-tried-again-once-released": "a64eea837e62efcc1a39689484fb78b1ccc5cf1899e4f96522a1ea9840482b2e"
+    },
+    "RK-12.13-008": {
+      "audio-focus/a-failed-restoring-fails-no-abandon": "cea52ad7a0bd83c0cfe18c709c8110133615d0448265f46aae166c89e30e62d7"
+    },
+    "RK-12.13-009": {
+      "audio-focus/a-cancelled-request-leaves-no-hold": "7dfadaf24a44e3158aa1559f45fd16fdd0ce8b81b30cb28d78b6b0fad71c8842",
+      "audio-focus/a-cancelled-request-leaves-the-other-holders-lowered": "7dfadaf24a44e3158aa1559f45fd16fdd0ce8b81b30cb28d78b6b0fad71c8842"
+    },
+    "RK-12.13-010": {
+      "audio-focus/close-brings-the-others-back-then-closes-the-provider": "e08528aa7e6b477d20ccaa544306f2576f22f611ac3d527f64cca01d3cb509c3",
+      "audio-focus/close-during-the-lowering-waits-for-it-then-brings-the-others-back": "e08528aa7e6b477d20ccaa544306f2576f22f611ac3d527f64cca01d3cb509c3"
+    },
     "RK-12.2-017": {
       "voice/a-contract-hands-every-inbound-stage-the-internal-format": "e9e6ee137ea6eefa6d675ba5796faa77b5906755634af63549f5ad4792f41a96",
       "voice/an-inbound-frame-walks-the-stages-in-their-order": "e9e6ee137ea6eefa6d675ba5796faa77b5906755634af63549f5ad4792f41a96"
