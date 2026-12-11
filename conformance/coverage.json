@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "080faf71943a8498da8c0b347c94e816a69c73f146fbf50e60a460113bd12dea",
-  "corpus_sha256": "f594345c1eac3fce0afd0b736f02423a0f634c48198ce870e27f5ba05c267e17",
+  "corpus_sha256": "4ec6407c599a10177a8d44e66f57a1bd7800a1776f969dec2ce4f15817eefef8",
   "python_commit": "f4e34975d30af216459577b0e9e3eeac833caad3",
-  "scenario_count": 4922,
+  "scenario_count": 4923,
   "sections": [
     {
       "section": "0",
@@ -7507,6 +7507,7 @@
       "candidate_scenarios": [
         "kit-close/a-voice-turn-waiting-for-more-speech-is-cut-at-once",
         "memory/history-omits-only-responses-marked-superseded",
+        "voice/a-resumption-ending-during-judgment-starts-the-silence-wait",
         "voice/a-turn-held-for-speech-that-resumed-is-routed-once-its-wait-ends-in-silence",
         "voice/a-turn-judged-complete-while-the-user-speaks-again-is-held-and-joined-by-the-new-speech",
         "voice/a-turn-s-wait-takes-in-the-transcript-of-speech-that-ended",
