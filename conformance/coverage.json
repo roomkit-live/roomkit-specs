@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "8e7065d619e7515c1f022780ef2b5b9f67870dd297189dc68ede916ebef44c80",
-  "corpus_sha256": "d4be02767ea1e574985606c20184430dfd143972f11d159bee6d7e51814efa81",
+  "corpus_sha256": "fd20c97874a7f131e71457805091eb752af227ba2656a47ced57715eba08f93f",
   "python_commit": "e1ae73ba8e73296c20c07c70b9bb3dfb6661b8a9",
-  "scenario_count": 4907,
+  "scenario_count": 4908,
   "sections": [
     {
       "section": "0",
@@ -7548,6 +7548,7 @@
         "voice/a-final-after-a-pending-partial-that-is-no-backchannel-cuts-and-is-the-turn",
         "voice/a-final-discarded-as-echo-leaves-a-kept-stream-open",
         "voice/a-final-ending-on-part-of-the-reply-s-word-is-no-echo",
+        "voice/a-local-final-acknowledgement-can-end-on-part-of-the-reply-s-word",
         "voice/a-lone-partial-word-starting-the-reply-s-first-word-cuts",
         "voice/a-malformed-cut-record-fails-no-turn",
         "voice/a-new-voice-repeating-the-reply-it-spoke-over-is-no-turn",
