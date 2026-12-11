@@ -5998,7 +5998,8 @@
       "voice/a-voice-heard-alone-is-nobody-on-the-next-stream": "0ad0b4544d1e222cc7c8c98b35ed3906a84eca4bacf0f45c1c29d47f925c3446"
     },
     "RK-12.3.13-041": {
-      "voice/a-transport-barge-in-is-judged-on-the-words-heard-so-far": "97c0d877bed48c1ab2c7bdbe17727789bd8e04096bb365cc56d3ae6fd8b8de71"
+      "voice/a-transport-barge-in-is-judged-on-the-words-heard-so-far": "97c0d877bed48c1ab2c7bdbe17727789bd8e04096bb365cc56d3ae6fd8b8de71",
+      "voice/a-transport-report-can-reclassify-a-continuous-partial": "97c0d877bed48c1ab2c7bdbe17727789bd8e04096bb365cc56d3ae6fd8b8de71"
     },
     "RK-12.3.13-042": {
       "voice/an-acknowledged-stretch-is-cut-only-by-words-that-are-no-backchannel": "f7e7a9a8ea961b6f5198c4fe4028d0d0db1a86eea6aa6bba5cb2ae3005033b39",
