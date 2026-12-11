@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "python_commit": "a61c975f63049dce29f5fa8775a9738cee19117c",
+  "python_commit": "e1ae73ba8e73296c20c07c70b9bb3dfb6661b8a9",
   "retired": [
     "RK-1.4-001",
     "RK-10.1-002",
@@ -39004,6 +39004,130 @@
         "skipped": 564
       },
       "results_sha256": "63d9daa3f7c6fc526e9861dad9de9b3d4bf2bf1c9b470158efcd7e67440eea4c"
+    },
+    {
+      "id": "python-pending-caller-speech-e1ae73b-memory",
+      "implementation": "python",
+      "implementation_commit": "e1ae73ba8e73296c20c07c70b9bb3dfb6661b8a9",
+      "rfc_commit": "c24b5a7bdb4a075bfcd45f071fd9027e76ad3378",
+      "corpus_commit": "8c94c9d4f6b9b71cd1d03975ebbd1f98f184d58b",
+      "rfc_sha256": "8e7065d619e7515c1f022780ef2b5b9f67870dd297189dc68ede916ebef44c80",
+      "backend": "memory",
+      "runtime": "asyncio",
+      "command": [
+        "env",
+        "PYTHONPATH=src",
+        "ROOMKIT_TEST_TURN_BACKEND=memory",
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/conformance/test_conformance.py",
+        "-k",
+        "an-acknowledged-stretch-is-not-cut-on-its-duration or an-acknowledged-stretch-is-cut-only-by-words-that-are-no-backchannel or a-pending-verdict-leaves-the-reply-playing-until-the-next-words or a-final-after-a-pending-partial-that-is-no-backchannel-cuts-and-is-the-turn or without-a-vad-the-recognizer-or-a-flush-ends-the-speech",
+        "--junitxml=voice-verdict-accepted.xml"
+      ],
+      "artifact": {
+        "path": "conformance/executions/python-pending-caller-speech-e1ae73b.xml",
+        "format": "pytest_junit",
+        "sha256": "1d005886ee1cc47802fac545c1d811282ec6473aac868eb80ff8ef277613a111"
+      },
+      "counts": {
+        "passed": 5
+      },
+      "results_sha256": "db3687a359921f6a562a7e9f24ae42ff0e4a124e7fd3516a8274c373157b30d1"
+    },
+    {
+      "id": "python-pending-caller-speech-e1ae73b-sqlite",
+      "implementation": "python",
+      "implementation_commit": "e1ae73ba8e73296c20c07c70b9bb3dfb6661b8a9",
+      "rfc_commit": "c24b5a7bdb4a075bfcd45f071fd9027e76ad3378",
+      "corpus_commit": "8c94c9d4f6b9b71cd1d03975ebbd1f98f184d58b",
+      "rfc_sha256": "8e7065d619e7515c1f022780ef2b5b9f67870dd297189dc68ede916ebef44c80",
+      "backend": "sqlite",
+      "runtime": "asyncio",
+      "command": [
+        "env",
+        "PYTHONPATH=src",
+        "ROOMKIT_TEST_TURN_BACKEND=memory",
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/conformance/test_conformance.py",
+        "-k",
+        "an-acknowledged-stretch-is-not-cut-on-its-duration or an-acknowledged-stretch-is-cut-only-by-words-that-are-no-backchannel or a-pending-verdict-leaves-the-reply-playing-until-the-next-words or a-final-after-a-pending-partial-that-is-no-backchannel-cuts-and-is-the-turn or without-a-vad-the-recognizer-or-a-flush-ends-the-speech",
+        "--junitxml=voice-verdict-accepted.xml"
+      ],
+      "artifact": {
+        "path": "conformance/executions/python-pending-caller-speech-e1ae73b.xml",
+        "format": "pytest_junit",
+        "sha256": "1d005886ee1cc47802fac545c1d811282ec6473aac868eb80ff8ef277613a111"
+      },
+      "counts": {
+        "passed": 5
+      },
+      "results_sha256": "db3687a359921f6a562a7e9f24ae42ff0e4a124e7fd3516a8274c373157b30d1"
+    },
+    {
+      "id": "rust-5d48aa1-memory-current-thread",
+      "implementation": "rust",
+      "implementation_commit": "5d48aa1447c4af3b12091c040ad054c46e31a6b9",
+      "rfc_commit": "c24b5a7bdb4a075bfcd45f071fd9027e76ad3378",
+      "corpus_commit": "8c94c9d4f6b9b71cd1d03975ebbd1f98f184d58b",
+      "rfc_sha256": "8e7065d619e7515c1f022780ef2b5b9f67870dd297189dc68ede916ebef44c80",
+      "backend": "memory",
+      "runtime": "current_thread",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/voice-verdict-final-junit",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-5d48aa1-memory-current-thread.xml",
+        "format": "cargo_junit",
+        "sha256": "6834ad8519fb9e7f769cda8e9abfd5ad5380c583b1c9a574b9691d6657e67940"
+      },
+      "counts": {
+        "failed": 19,
+        "passed": 4328,
+        "skipped": 560
+      },
+      "results_sha256": "920a9b8bce4d59934d144cb19db2cea283873b397404c61c6f04f84d212541cf"
+    },
+    {
+      "id": "rust-5d48aa1-memory-multi-thread-4",
+      "implementation": "rust",
+      "implementation_commit": "5d48aa1447c4af3b12091c040ad054c46e31a6b9",
+      "rfc_commit": "c24b5a7bdb4a075bfcd45f071fd9027e76ad3378",
+      "corpus_commit": "8c94c9d4f6b9b71cd1d03975ebbd1f98f184d58b",
+      "rfc_sha256": "8e7065d619e7515c1f022780ef2b5b9f67870dd297189dc68ede916ebef44c80",
+      "backend": "memory",
+      "runtime": "multi_thread_4",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/voice-verdict-final-junit",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-5d48aa1-memory-multi-thread-4.xml",
+        "format": "cargo_junit",
+        "sha256": "7d8d5069995bbd5067d1c84c257aa9529ef1f6775bd0566f8bf6c7f7bd8a480a"
+      },
+      "counts": {
+        "failed": 20,
+        "passed": 4327,
+        "skipped": 560
+      },
+      "results_sha256": "377fb22f475be9b22ce8c0b4b5f4ec106a613c279d5cfbf0528919f0fc9c6e6d"
     }
   ]
 }
