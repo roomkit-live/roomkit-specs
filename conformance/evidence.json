@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "python_commit": "0d4e42d3c9ca29c997a59cdb75a473a111f139e8",
+  "python_commit": "a61c975f63049dce29f5fa8775a9738cee19117c",
   "retired": [
     "RK-1.4-001",
     "RK-10.1-002",
@@ -38880,6 +38880,130 @@
         "skipped": 568
       },
       "results_sha256": "d3746866b8d794667fcdc130fe5f12ed957a0a85c68a3ca3e8c99a936a1e6eda"
+    },
+    {
+      "id": "python-native-confirmation-a61c975-memory",
+      "implementation": "python",
+      "implementation_commit": "a61c975f63049dce29f5fa8775a9738cee19117c",
+      "rfc_commit": "c24b5a7bdb4a075bfcd45f071fd9027e76ad3378",
+      "corpus_commit": "6ed364c7fb857788be9e45129c16e9556b93c6f1",
+      "rfc_sha256": "8e7065d619e7515c1f022780ef2b5b9f67870dd297189dc68ede916ebef44c80",
+      "backend": "memory",
+      "runtime": "asyncio",
+      "command": [
+        "env",
+        "ROOMKIT_TEST_TURN_BACKEND=memory",
+        "PYTHONPATH=src",
+        "python",
+        "-m",
+        "pytest",
+        "tests/conformance/test_conformance.py",
+        "-q",
+        "-k",
+        "a-stall-after-a-transport or a-transport-barge-in-is-judged or a-transport-report-leaves or a-transport-barge-in-is-the-strategy or a-transport-report-can-reclassify",
+        "--junitxml=native-confirm-python-final.xml"
+      ],
+      "artifact": {
+        "path": "conformance/executions/python-native-confirmation-a61c975.xml",
+        "format": "pytest_junit",
+        "sha256": "f25084b6a3e0100de77f7093a3c9730dfe6be1d55dbd0550d760f3c873643f5a"
+      },
+      "counts": {
+        "passed": 5
+      },
+      "results_sha256": "00d43543c16c5e6e67db1dd6597558554626d0faefe68555ffb21f5e1b430f58"
+    },
+    {
+      "id": "python-native-confirmation-a61c975-sqlite",
+      "implementation": "python",
+      "implementation_commit": "a61c975f63049dce29f5fa8775a9738cee19117c",
+      "rfc_commit": "c24b5a7bdb4a075bfcd45f071fd9027e76ad3378",
+      "corpus_commit": "6ed364c7fb857788be9e45129c16e9556b93c6f1",
+      "rfc_sha256": "8e7065d619e7515c1f022780ef2b5b9f67870dd297189dc68ede916ebef44c80",
+      "backend": "sqlite",
+      "runtime": "asyncio",
+      "command": [
+        "env",
+        "ROOMKIT_TEST_TURN_BACKEND=memory",
+        "PYTHONPATH=src",
+        "python",
+        "-m",
+        "pytest",
+        "tests/conformance/test_conformance.py",
+        "-q",
+        "-k",
+        "a-stall-after-a-transport or a-transport-barge-in-is-judged or a-transport-report-leaves or a-transport-barge-in-is-the-strategy or a-transport-report-can-reclassify",
+        "--junitxml=native-confirm-python-final.xml"
+      ],
+      "artifact": {
+        "path": "conformance/executions/python-native-confirmation-a61c975.xml",
+        "format": "pytest_junit",
+        "sha256": "f25084b6a3e0100de77f7093a3c9730dfe6be1d55dbd0550d760f3c873643f5a"
+      },
+      "counts": {
+        "passed": 5
+      },
+      "results_sha256": "00d43543c16c5e6e67db1dd6597558554626d0faefe68555ffb21f5e1b430f58"
+    },
+    {
+      "id": "rust-efe0264-memory-current-thread",
+      "implementation": "rust",
+      "implementation_commit": "efe0264cfa3881ae2901dab92ff8da18bb68eccd",
+      "rfc_commit": "c24b5a7bdb4a075bfcd45f071fd9027e76ad3378",
+      "corpus_commit": "6ed364c7fb857788be9e45129c16e9556b93c6f1",
+      "rfc_sha256": "8e7065d619e7515c1f022780ef2b5b9f67870dd297189dc68ede916ebef44c80",
+      "backend": "memory",
+      "runtime": "current_thread",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/native-delivery-junit",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-efe0264-memory-current-thread.xml",
+        "format": "cargo_junit",
+        "sha256": "51cdc3aa54b1db0c68cd792bbe60bd11eb93081c5efd5916a88f7d169f891b5f"
+      },
+      "counts": {
+        "failed": 19,
+        "passed": 4324,
+        "skipped": 564
+      },
+      "results_sha256": "adf08ad32125a7ba9c788b7b42f29bf5db6e181b9c3bef5c4c89cc685a65d80a"
+    },
+    {
+      "id": "rust-efe0264-memory-multi-thread-4",
+      "implementation": "rust",
+      "implementation_commit": "efe0264cfa3881ae2901dab92ff8da18bb68eccd",
+      "rfc_commit": "c24b5a7bdb4a075bfcd45f071fd9027e76ad3378",
+      "corpus_commit": "6ed364c7fb857788be9e45129c16e9556b93c6f1",
+      "rfc_sha256": "8e7065d619e7515c1f022780ef2b5b9f67870dd297189dc68ede916ebef44c80",
+      "backend": "memory",
+      "runtime": "multi_thread_4",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/native-delivery-junit",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-efe0264-memory-multi-thread-4.xml",
+        "format": "cargo_junit",
+        "sha256": "203a8897ced925468308fe24204f0389f92aebbbf325ae3e75765876ebd5b1a5"
+      },
+      "counts": {
+        "failed": 20,
+        "passed": 4323,
+        "skipped": 564
+      },
+      "results_sha256": "63d9daa3f7c6fc526e9861dad9de9b3d4bf2bf1c9b470158efcd7e67440eea4c"
     }
   ]
 }
