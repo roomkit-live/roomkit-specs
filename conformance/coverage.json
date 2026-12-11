@@ -56915,6 +56915,15 @@
       "corpus_commit": "95dbc3b82408a9bdb7e52074b202b739397deecc",
       "backend": "memory",
       "runtime": "multi_thread_4"
+    },
+    {
+      "id": "python-audio-focus-ec862ec-memory",
+      "implementation": "python",
+      "implementation_commit": "ec862eced31b04abac53abe3f88ab30341169015",
+      "rfc_commit": "e9a2320a2608460cf5f78df1dc7560abda11bd8b",
+      "corpus_commit": "95dbc3b82408a9bdb7e52074b202b739397deecc",
+      "backend": "memory",
+      "runtime": "asyncio"
     }
   ]
 }

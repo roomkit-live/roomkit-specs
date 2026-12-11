@@ -680,6 +680,7 @@ Units [gaps.json](gaps.json) lists: a scenario can test each, and none cites it 
 - `python-voice-resumed-speech-ec862ec-memory`: python `ec862eced31b04abac53abe3f88ab30341169015`, memory / asyncio; RFC `e9a2320a2608460cf5f78df1dc7560abda11bd8b`, corpus `95dbc3b82408a9bdb7e52074b202b739397deecc`.
 - `rust-2a58f60-memory-current-thread`: rust `2a58f6009bebea143b45ccd1486875e5cee7b1ef`, memory / current_thread; RFC `e9a2320a2608460cf5f78df1dc7560abda11bd8b`, corpus `95dbc3b82408a9bdb7e52074b202b739397deecc`.
 - `rust-2a58f60-memory-multi-thread-4`: rust `2a58f6009bebea143b45ccd1486875e5cee7b1ef`, memory / multi_thread_4; RFC `e9a2320a2608460cf5f78df1dc7560abda11bd8b`, corpus `95dbc3b82408a9bdb7e52074b202b739397deecc`.
+- `python-audio-focus-ec862ec-memory`: python `ec862eced31b04abac53abe3f88ab30341169015`, memory / asyncio; RFC `e9a2320a2608460cf5f78df1dc7560abda11bd8b`, corpus `95dbc3b82408a9bdb7e52074b202b739397deecc`.
 
 States below apply only to the link's declared scope. Partial mappings remain partial.
 
