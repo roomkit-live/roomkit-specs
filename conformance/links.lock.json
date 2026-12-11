@@ -5910,6 +5910,7 @@
       "voice/an-incomplete-turn-is-routed-once-its-wait-passes-in-silence": "5fd393996ac40343ae1e3774a405f625a4d5fc71b27c9aef04253a7320d3a1b9"
     },
     "RK-12.3.12-011": {
+      "voice/a-resumption-ending-during-judgment-starts-the-silence-wait": "e0cd637810b30e7b5fa033882803a54b6bcb6174ace26566d45c7e98c7ad15f4",
       "voice/speech-that-starts-while-a-turn-is-judged-keeps-it-open": "e0cd637810b30e7b5fa033882803a54b6bcb6174ace26566d45c7e98c7ad15f4"
     },
     "RK-12.3.12-012": {
