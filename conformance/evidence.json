@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "python_commit": "84aa29ef9ae166545df911ab154014ac888d11df",
+  "python_commit": "0d4e42d3c9ca29c997a59cdb75a473a111f139e8",
   "retired": [
     "RK-1.4-001",
     "RK-10.1-002",
@@ -28059,6 +28059,118 @@
       "missing": [
         "Echo rejection under the other interruption strategies and cumulative playback duration are outside this scenario."
       ]
+    },
+    {
+      "id": "transport-protected-playback",
+      "requirement": "RK-12.6-013",
+      "clause_sha256": "7c519c07a43d4ec36075a627fa73a72f5e5b51394278e8a94025e2fa46f299d5",
+      "scope": "Native speech onset during the opening of a direct utterance.",
+      "coverage": "partial",
+      "review": "The explicit 60-second guard covers an utterance under that duration; neither hook fires and the transport records zero cancellations.",
+      "assertions": [
+        {
+          "scenario": "voice/a-barge-in-before-allow-during-first-ms-of-playback-cuts-nothing",
+          "pointer": "/steps/8/expect",
+          "sha256": "480c8af8b5ae6738ff4507d24817941dd2db7fcbe5a8158bb0af5275accd91a5",
+          "scenario_sha256": "8ad06953bb3b4acf47582962d149d63299ed0cf474618321a0bb32e55fa8c233",
+          "proves": "The bound transport reports the number of actual cancellations after both the speech report and playback have settled."
+        },
+        {
+          "scenario": "voice/a-barge-in-before-allow-during-first-ms-of-playback-cuts-nothing",
+          "pointer": "/expect",
+          "sha256": "ffa2b0393dd8f974d3803e568816ddb8726678e6048eb0ffa16f7838584cbb70",
+          "scenario_sha256": "8ad06953bb3b4acf47582962d149d63299ed0cf474618321a0bb32e55fa8c233",
+          "proves": "The observed interruption and TTS cancellation hooks agree with the transport outcome."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "The shared scenario does not compare two positions on either side of a positive threshold."
+      ]
+    },
+    {
+      "id": "transport-legacy-playback-threshold",
+      "requirement": "RK-A.10-007",
+      "clause_sha256": "a7f616b6fff66f6a4407c544379624bbb9736dd6971318567c018bbb65991d5b",
+      "scope": "Legacy threshold selection and precedence for an immediate transport interruption.",
+      "coverage": "partial",
+      "review": "The same 199 ms utterance is protected by the default and interrupted by a zero threshold or an explicit immediate policy.",
+      "assertions": [
+        {
+          "scenario": "voice/given-an-interruption-config-the-legacy-threshold-holds-no-barge-in-back",
+          "pointer": "/steps/9/expect",
+          "sha256": "8b2a19eb1cf9168ad5f5df27aec0fa293d6f0541f9105e62eecc4248367f55af",
+          "scenario_sha256": "60cd26a30378983d0a55d81b03abf9b77b0225ff94753e94f73af3c1000dae8c",
+          "proves": "The bound transport reports the number of actual cancellations after both the speech report and playback have settled."
+        },
+        {
+          "scenario": "voice/given-an-interruption-config-the-legacy-threshold-holds-no-barge-in-back",
+          "pointer": "/expect",
+          "sha256": "5889b24274e98e523ea4814d19b5edc06287d9f543e7fbf29cfa08fc05574079",
+          "scenario_sha256": "60cd26a30378983d0a55d81b03abf9b77b0225ff94753e94f73af3c1000dae8c",
+          "proves": "The observed interruption and TTS cancellation hooks agree with the transport outcome."
+        },
+        {
+          "scenario": "voice/with-no-interruption-config-a-barge-in-at-the-reply-s-start-cuts-nothing",
+          "pointer": "/steps/8/expect",
+          "sha256": "480c8af8b5ae6738ff4507d24817941dd2db7fcbe5a8158bb0af5275accd91a5",
+          "scenario_sha256": "608e2ba207560d95ce6e41e2758f7199a8bea5909cdc59fd6f97c7eaaa284984",
+          "proves": "The bound transport reports the number of actual cancellations after both the speech report and playback have settled."
+        },
+        {
+          "scenario": "voice/with-no-interruption-config-a-barge-in-at-the-reply-s-start-cuts-nothing",
+          "pointer": "/expect",
+          "sha256": "ffa2b0393dd8f974d3803e568816ddb8726678e6048eb0ffa16f7838584cbb70",
+          "scenario_sha256": "608e2ba207560d95ce6e41e2758f7199a8bea5909cdc59fd6f97c7eaaa284984",
+          "proves": "The observed interruption and TTS cancellation hooks agree with the transport outcome."
+        },
+        {
+          "scenario": "voice/with-no-interruption-config-a-legacy-threshold-of-zero-lets-a-barge-in-cut",
+          "pointer": "/steps/9/expect",
+          "sha256": "8b2a19eb1cf9168ad5f5df27aec0fa293d6f0541f9105e62eecc4248367f55af",
+          "scenario_sha256": "7d0ea866f331ba476504257bc109dee0aa5ebd6738058148fd8cf31fcf007d78",
+          "proves": "The bound transport reports the number of actual cancellations after both the speech report and playback have settled."
+        },
+        {
+          "scenario": "voice/with-no-interruption-config-a-legacy-threshold-of-zero-lets-a-barge-in-cut",
+          "pointer": "/expect",
+          "sha256": "5889b24274e98e523ea4814d19b5edc06287d9f543e7fbf29cfa08fc05574079",
+          "scenario_sha256": "7d0ea866f331ba476504257bc109dee0aa5ebd6738058148fd8cf31fcf007d78",
+          "proves": "The observed interruption and TTS cancellation hooks agree with the transport outcome."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "The shared scenarios do not exercise the exact default boundary of 200 ms of played audio."
+      ]
+    },
+    {
+      "id": "transport-cancels-utterance",
+      "requirement": "RK-12.6-005",
+      "clause_sha256": "a0af278bfb58ccaaf185b5f3e43114aa44bc1df9c83b57137f5e46c69fd84070",
+      "scope": "Cancellation of current direct playback after an immediate native speech report.",
+      "coverage": "partial",
+      "review": "An acknowledged device cancellation releases the scenario before the normal end-of-playback gate is opened.",
+      "assertions": [
+        {
+          "scenario": "voice/a-transport-barge-in-cancels-active-playback",
+          "pointer": "/steps/8/expect",
+          "sha256": "8b2a19eb1cf9168ad5f5df27aec0fa293d6f0541f9105e62eecc4248367f55af",
+          "scenario_sha256": "d7af43e1b80edc22d79eaf1ca6b463285ce6b86b547c9db63cba555d914e36d0",
+          "proves": "The bound transport reports the number of actual cancellations after both the speech report and playback have settled."
+        },
+        {
+          "scenario": "voice/a-transport-barge-in-cancels-active-playback",
+          "pointer": "/expect",
+          "sha256": "3be32f1e71ce0cb8d94a3860793c2db6690f0d089c31a81e110ceec90dc258ee",
+          "scenario_sha256": "d7af43e1b80edc22d79eaf1ca6b463285ce6b86b547c9db63cba555d914e36d0",
+          "proves": "The observed interruption and TTS cancellation hooks agree with the transport outcome."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "Other interruption strategies and transports without interruption support are outside this scenario."
+      ]
     }
   ],
   "executions": [
@@ -38656,6 +38768,118 @@
         "skipped": 573
       },
       "results_sha256": "71ea89b37c3d7e03afd88d26d5a27a3839f18729b88b457bb34fd656bab329fb"
+    },
+    {
+      "id": "python-transport-interruption-0d4e42d-memory",
+      "implementation": "python",
+      "implementation_commit": "0d4e42d3c9ca29c997a59cdb75a473a111f139e8",
+      "rfc_commit": "c24b5a7bdb4a075bfcd45f071fd9027e76ad3378",
+      "corpus_commit": "cd2fd5e00011aba15445ae3d6f78d7d50feaaa31",
+      "rfc_sha256": "8e7065d619e7515c1f022780ef2b5b9f67870dd297189dc68ede916ebef44c80",
+      "backend": "memory",
+      "runtime": "asyncio",
+      "command": [
+        "pytest",
+        "-q",
+        "tests/conformance/test_conformance.py",
+        "-k",
+        "a-barge-in-before-allow-during-first-ms or a-transport-barge-in-cancels-active-playback or given-an-interruption-config-the-legacy or with-no-interruption-config-a-barge-in-at or with-no-interruption-config-a-legacy-threshold"
+      ],
+      "artifact": {
+        "path": "conformance/executions/python-transport-interruption-0d4e42d.xml",
+        "format": "pytest_junit",
+        "sha256": "d9564a60987462676a6d335de344662e106899f8f14e540156f10fc5bf4e89b1"
+      },
+      "counts": {
+        "passed": 5
+      },
+      "results_sha256": "f978b94306a9aa9276a41f0aeeae6ae1f6a019c3d62288de20aaf3632d9ba26b"
+    },
+    {
+      "id": "python-transport-interruption-0d4e42d-sqlite",
+      "implementation": "python",
+      "implementation_commit": "0d4e42d3c9ca29c997a59cdb75a473a111f139e8",
+      "rfc_commit": "c24b5a7bdb4a075bfcd45f071fd9027e76ad3378",
+      "corpus_commit": "cd2fd5e00011aba15445ae3d6f78d7d50feaaa31",
+      "rfc_sha256": "8e7065d619e7515c1f022780ef2b5b9f67870dd297189dc68ede916ebef44c80",
+      "backend": "sqlite",
+      "runtime": "asyncio",
+      "command": [
+        "pytest",
+        "-q",
+        "tests/conformance/test_conformance.py",
+        "-k",
+        "a-barge-in-before-allow-during-first-ms or a-transport-barge-in-cancels-active-playback or given-an-interruption-config-the-legacy or with-no-interruption-config-a-barge-in-at or with-no-interruption-config-a-legacy-threshold"
+      ],
+      "artifact": {
+        "path": "conformance/executions/python-transport-interruption-0d4e42d.xml",
+        "format": "pytest_junit",
+        "sha256": "d9564a60987462676a6d335de344662e106899f8f14e540156f10fc5bf4e89b1"
+      },
+      "counts": {
+        "passed": 5
+      },
+      "results_sha256": "f978b94306a9aa9276a41f0aeeae6ae1f6a019c3d62288de20aaf3632d9ba26b"
+    },
+    {
+      "id": "rust-67b80fb-memory-current-thread",
+      "implementation": "rust",
+      "implementation_commit": "67b80fb3c15f51c54ae0ae237c0871a24eb0b671",
+      "rfc_commit": "c24b5a7bdb4a075bfcd45f071fd9027e76ad3378",
+      "corpus_commit": "cd2fd5e00011aba15445ae3d6f78d7d50feaaa31",
+      "rfc_sha256": "8e7065d619e7515c1f022780ef2b5b9f67870dd297189dc68ede916ebef44c80",
+      "backend": "memory",
+      "runtime": "current_thread",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/transport-junit",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-67b80fb-memory-current-thread.xml",
+        "format": "cargo_junit",
+        "sha256": "a01cc9083a40727e806943aaf49f70248f95ab4b831147bf51f92024fa59e529"
+      },
+      "counts": {
+        "failed": 19,
+        "passed": 4319,
+        "skipped": 568
+      },
+      "results_sha256": "c53f83a296e42455103a2d4ebec2507a934299abd619f3cc0170f34703cb965e"
+    },
+    {
+      "id": "rust-67b80fb-memory-multi-thread-4",
+      "implementation": "rust",
+      "implementation_commit": "67b80fb3c15f51c54ae0ae237c0871a24eb0b671",
+      "rfc_commit": "c24b5a7bdb4a075bfcd45f071fd9027e76ad3378",
+      "corpus_commit": "cd2fd5e00011aba15445ae3d6f78d7d50feaaa31",
+      "rfc_sha256": "8e7065d619e7515c1f022780ef2b5b9f67870dd297189dc68ede916ebef44c80",
+      "backend": "memory",
+      "runtime": "multi_thread_4",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/transport-junit",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-67b80fb-memory-multi-thread-4.xml",
+        "format": "cargo_junit",
+        "sha256": "a417e19d5e4f93a6730d07590b2eabd8fb5b614a9dc9717e876bfb7c9724c9eb"
+      },
+      "counts": {
+        "failed": 20,
+        "passed": 4318,
+        "skipped": 568
+      },
+      "results_sha256": "d3746866b8d794667fcdc130fe5f12ed957a0a85c68a3ca3e8c99a936a1e6eda"
     }
   ]
 }
