@@ -5933,7 +5933,8 @@
       "voice/without-words-the-detector-judges-the-speech-on-its-duration-alone": "41ad271ca444512a5a0f606e1cd9aaa4e94bf4f7410d4c68b043a5da450bd6f7"
     },
     "RK-12.3.13-023": {
-      "voice/a-backchannel-leaves-the-reply-playing": "5df2f294597cd25ec73ceb5b983eec40c26d81aa4f3819ec1a8b57b70eef0c4f"
+      "voice/a-backchannel-leaves-the-reply-playing": "5df2f294597cd25ec73ceb5b983eec40c26d81aa4f3819ec1a8b57b70eef0c4f",
+      "voice/a-local-final-acknowledgement-can-end-on-part-of-the-reply-s-word": "5df2f294597cd25ec73ceb5b983eec40c26d81aa4f3819ec1a8b57b70eef0c4f"
     },
     "RK-12.3.13-024": {
       "voice/a-backchannel-heard-only-with-its-final-leaves-the-reply-playing": "ca17aed9ada98c8e2267ff65b29caadcc9dc98a706f6564ab9c24fdfb6f4c9a8",
@@ -5955,7 +5956,8 @@
       "voice/a-partial-ending-on-the-start-of-the-reply-s-next-word-is-echo": "1c1392c5a88afb12c1ec87a86ca1f006b7d5c77fd42a9a7046e53ab2629d467f"
     },
     "RK-12.3.13-029": {
-      "voice/a-final-ending-on-part-of-the-reply-s-word-is-no-echo": "9a786676a1ff4c0dd6886c768d628a1d6202bdd169aef894e9bbcf3445ec7444"
+      "voice/a-final-ending-on-part-of-the-reply-s-word-is-no-echo": "9a786676a1ff4c0dd6886c768d628a1d6202bdd169aef894e9bbcf3445ec7444",
+      "voice/a-local-final-acknowledgement-can-end-on-part-of-the-reply-s-word": "9a786676a1ff4c0dd6886c768d628a1d6202bdd169aef894e9bbcf3445ec7444"
     },
     "RK-12.3.13-030": {
       "voice/a-final-adding-a-word-after-the-reply-ended-is-the-turn": "d75c8f34f168da4f0a7b9aa6b1d40c60d50836d71bb847eb726e16f2bd158680",
