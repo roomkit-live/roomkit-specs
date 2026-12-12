@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "python_commit": "25a6b89d31163ebe88c868558922d535f4522c89",
+  "python_commit": "ff94e9fea8af26ba311129afd20732ecbbce7cef",
   "retired": [
     "RK-1.4-001",
     "RK-10.1-002",
@@ -39657,6 +39657,100 @@
         "skipped": 533
       },
       "results_sha256": "65b3499af310d1de067a1d9c382b0442d3b33d0aa5d625c932fc86f713dc1b03"
+    },
+    {
+      "id": "python-audio-pipeline-ff94e9f-memory",
+      "implementation": "python",
+      "implementation_commit": "ff94e9fea8af26ba311129afd20732ecbbce7cef",
+      "rfc_commit": "e9a2320a2608460cf5f78df1dc7560abda11bd8b",
+      "corpus_commit": "cdb1761c31b707d36055dc5833ab8582a2fcd0c8",
+      "rfc_sha256": "080faf71943a8498da8c0b347c94e816a69c73f146fbf50e60a460113bd12dea",
+      "backend": "memory",
+      "runtime": "asyncio",
+      "command": [
+        "env",
+        "ROOMKIT_TEST_TURN_BACKEND=memory",
+        "PYTHONPATH=src",
+        "uv",
+        "run",
+        "--frozen",
+        "pytest",
+        "-n0",
+        "-q",
+        "tests/conformance/test_conformance.py",
+        "-k",
+        "a-transport-s-own-canceller-and-gain-replace-the-pipeline-s or an-inbound-frame-walks-the-stages-in-their-order or each-dtmf-digit-is-sent-with-its-duration-or-160-ms or the-channel-refuses-a-digit-a-duration-or-a-session-it-cannot-send or a-transport-without-dtmf-signalling-refuses-a-sent-digit or diarization-reports-a-new-speaker or a-stage-result-naming-nobody-changes-no-speaker or a-voice-the-stage-attributed-to-nobody-heard-the-longest-is-unknown or a-backchannel-leaves-the-reply-playing or disabled-speech-during-playback-waits-for-the-reply-to-end or speech-held-for-the-detector-s-verdict-reaches-no-room-before-it or with-a-streaming-stt-semantic-waits-past-min-speech-ms-for-the-first-words or with-a-streaming-stt-wordless-speech-is-judged-once-transcript-wait-ms-passed or without-a-streaming-stt-semantic-speech-is-judged-once-min-speech-ms-passed or without-words-the-detector-judges-the-speech-on-its-duration-alone or an-echo-of-the-reply-s-opening-is-no-turn or an-echo-is-heard-without-case-punctuation-or-accents or a-lone-partial-word-starting-the-reply-s-first-word-cuts or a-partial-ending-on-the-start-of-the-reply-s-next-word-is-echo or a-final-ending-on-part-of-the-reply-s-word-is-no-echo or a-final-adding-a-word-after-the-reply-ended-is-the-turn or an-echo-verdict-ends-with-its-utterance-s-final or an-echo-verdict-ends-with-the-stream-that-heard-its-words or an-echo-verdict-lapses-ten-seconds-after-the-reply-ended or an-echo-verdict-outlives-the-reply-until-its-final or an-echo-verdict-still-holds-just-under-ten-seconds-after-the-reply-ended or speech-the-recognizer-starts-once-nothing-plays-is-nobody-s-echo or an-echo-verdict-s-words-decide-no-barge-in-on-the-reply-that-cut-it-short-or-the-next or an-echo-verdict-that-lapses-with-its-utterance-open-takes-its-words-with-it or a-final-adding-its-own-word-to-the-echo-cuts-and-is-the-turn or loud-audio-with-no-words-waits-transcript-wait-ms-before-it-cuts-on-its-duration or a-file-played-whole-counts-toward-the-echo-guard or past-echo-guard-ms-of-played-audio-the-reply-s-own-words-cut-it or with-the-echo-guard-off-the-reply-s-own-words-cut-it or a-new-voice-repeating-the-reply-it-spoke-over-is-no-turn or a-new-voice-s-first-words-cut-the-reply-and-its-echo-final-does-not-undo-it or a-voice-heard-alone-is-nobody-on-the-next-stream or a-cut-drops-the-unplayed-audio-unless-flush-partial-tts-is-off or a-cut-reply-is-stored-as-interrupted-with-how-far-it-played or a-streamed-answer-cut-while-synthesized-keeps-what-was-handed-to-the-tts or a-cut-answer-s-record-names-the-answer-not-the-listener or a-reply-cut-after-part-of-its-audio-records-what-was-heard or speech-that-cuts-the-reply-is-the-user-s-turn or each-joined-session-reports-its-start-once or stages-close-with-the-channel-never-with-a-session",
+        "--junitxml=audio-pipeline.xml"
+      ],
+      "artifact": {
+        "path": "conformance/executions/python-audio-pipeline-ff94e9f.xml",
+        "format": "pytest_junit",
+        "sha256": "6652df171bb305146b3639017b2183f7197e3598c4bf9405af3bfa4e76906676"
+      },
+      "counts": {
+        "passed": 45
+      },
+      "results_sha256": "bcbb46bd4b5430ff505eb67dd17929a342f844dc15a0711e193971e45d09968d"
+    },
+    {
+      "id": "rust-91e34b6-memory-current-thread",
+      "implementation": "rust",
+      "implementation_commit": "91e34b62b54df2522a98e9b28ce0f6edd3d3c160",
+      "rfc_commit": "e9a2320a2608460cf5f78df1dc7560abda11bd8b",
+      "corpus_commit": "cdb1761c31b707d36055dc5833ab8582a2fcd0c8",
+      "rfc_sha256": "080faf71943a8498da8c0b347c94e816a69c73f146fbf50e60a460113bd12dea",
+      "backend": "memory",
+      "runtime": "current_thread",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/conformance",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-91e34b6-memory-current-thread.xml",
+        "format": "cargo_junit",
+        "sha256": "0c93575457e50b60454cefe0f18fdddf8d64981dd59ecfb92ea04830c05f8a1d"
+      },
+      "counts": {
+        "failed": 19,
+        "passed": 4416,
+        "skipped": 488
+      },
+      "results_sha256": "36fb8563eff2609c8dac45eef46b9ceeaa77e0969f3968344c819879250e8b87"
+    },
+    {
+      "id": "rust-91e34b6-memory-multi-thread-4",
+      "implementation": "rust",
+      "implementation_commit": "91e34b62b54df2522a98e9b28ce0f6edd3d3c160",
+      "rfc_commit": "e9a2320a2608460cf5f78df1dc7560abda11bd8b",
+      "corpus_commit": "cdb1761c31b707d36055dc5833ab8582a2fcd0c8",
+      "rfc_sha256": "080faf71943a8498da8c0b347c94e816a69c73f146fbf50e60a460113bd12dea",
+      "backend": "memory",
+      "runtime": "multi_thread_4",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/conformance",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-91e34b6-memory-multi-thread-4.xml",
+        "format": "cargo_junit",
+        "sha256": "15c60e519d2de595539b23c03f8371241c160e91246e2bc85356c216b0bc672f"
+      },
+      "counts": {
+        "failed": 20,
+        "passed": 4415,
+        "skipped": 488
+      },
+      "results_sha256": "dafe1de02d40e235faef6174f516d85ae19c235ec20f0cb752917b7accb46670"
     }
   ]
 }
