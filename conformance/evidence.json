@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "python_commit": "ec862eced31b04abac53abe3f88ab30341169015",
+  "python_commit": "25a6b89d31163ebe88c868558922d535f4522c89",
   "retired": [
     "RK-1.4-001",
     "RK-10.1-002",
@@ -24007,8 +24007,8 @@
         },
         {
           "nodeid": "tests/skills/test_local_files.py::test_lists_preserve_non_utf8_filenames_and_python_sort_order",
-          "sha256": "9c91ce66b7eeebad8602dd7e10b9fad2bb8b1560d1d098f1cada66f9beecaed2",
-          "proves": "Direct Skill filesystem contract: lists preserve non utf8 filenames and python sort order."
+          "sha256": "e582205ba63a001def3b70e34934782212a263f9ea650524e9eccbd5d5164d46",
+          "proves": "On POSIX systems other than macOS, both script and reference listings preserve non-UTF-8 filenames and follow Python's sort order. The test skips macOS because APFS rejects the fixture."
         },
         {
           "nodeid": "tests/skills/test_local_files.py::test_direct_file_helpers_follow_links_that_stay_inside_the_skill",
@@ -27584,8 +27584,8 @@
       "tests": [
         {
           "nodeid": "tests/voice/pipeline/test_recording_callbacks.py::test_reset_reports_the_final_wav_once_and_a_new_recording_survives",
-          "sha256": "c19c9a4296d4531cec9f8ab74e8c63d70d27975eb109d801b5a0e9870f1ac9d4",
-          "proves": "Two real WAV files delivered through the stop callback contain precisely the samples recorded before their respective resets."
+          "sha256": "9bf55f602b5d62f7aefdf8371539207739ff59d39e08a42081089f74336d1ede",
+          "proves": "The stop callbacks return two WAV files in the configured directory, compared after resolving symlinks. Each file contains exactly the samples recorded before its reset."
         }
       ],
       "missing": [
@@ -39563,6 +39563,100 @@
         "passed": 13
       },
       "results_sha256": "59b1bc0ce8418a9afeeeaca8cf34a9a48804f90e772a337ca3248736db17049c"
+    },
+    {
+      "id": "python-voice-turn-detection-25a6b89-memory",
+      "implementation": "python",
+      "implementation_commit": "25a6b89d31163ebe88c868558922d535f4522c89",
+      "rfc_commit": "e9a2320a2608460cf5f78df1dc7560abda11bd8b",
+      "corpus_commit": "850afabef1de419046ef5382dc04d2242e0123ac",
+      "rfc_sha256": "080faf71943a8498da8c0b347c94e816a69c73f146fbf50e60a460113bd12dea",
+      "backend": "memory",
+      "runtime": "asyncio",
+      "command": [
+        "env",
+        "ROOMKIT_TEST_TURN_BACKEND=memory",
+        "PYTHONPATH=src",
+        "uv",
+        "run",
+        "--frozen",
+        "pytest",
+        "-n0",
+        "-q",
+        "tests/conformance/test_conformance.py",
+        "-k",
+        "a-resumption-ending-during-judgment-starts-the-silence-wait or a-turn-held-for-speech-that-resumed-is-routed-once-its-wait-ends-in-silence or a-turn-judged-complete-while-the-user-speaks-again-is-held-and-joined-by-the-new-speech or a-turn-s-wait-takes-in-the-transcript-of-speech-that-ended or a-turn-waits-for-its-last-fragment or an-incomplete-turn-is-routed-once-its-wait-passes-in-silence or blocked-speech-before-the-reply-is-heard-releases-it or history-omits-only-responses-marked-superseded or speech-that-resumes-past-min-speech-ms-supersedes-the-unheard-reply or speech-that-starts-before-the-reply-is-heard-holds-it-as-a-user-turn or speech-that-starts-while-a-turn-is-judged-keeps-it-open or the-transcription-hook-replaces-the-routed-words",
+        "--junitxml=turn-detection.xml"
+      ],
+      "artifact": {
+        "path": "conformance/executions/python-voice-turn-detection-25a6b89.xml",
+        "format": "pytest_junit",
+        "sha256": "bbfcc5084188702c32764e61122316c7bea1f6806b39ff20e1fb4442216408a8"
+      },
+      "counts": {
+        "passed": 12
+      },
+      "results_sha256": "e9e6f7c3f3f92ae05c3044815f93622ef6ec19bd623bff16ae8c0da9db901982"
+    },
+    {
+      "id": "rust-6af90eb-memory-current-thread",
+      "implementation": "rust",
+      "implementation_commit": "6af90ebe1d17997c6b442ab7aa31279f3e84896b",
+      "rfc_commit": "e9a2320a2608460cf5f78df1dc7560abda11bd8b",
+      "corpus_commit": "850afabef1de419046ef5382dc04d2242e0123ac",
+      "rfc_sha256": "080faf71943a8498da8c0b347c94e816a69c73f146fbf50e60a460113bd12dea",
+      "backend": "memory",
+      "runtime": "current_thread",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/conformance-unheard",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-6af90eb-memory-current-thread.xml",
+        "format": "cargo_junit",
+        "sha256": "c4d9f943ec1a213fbfe9724d94b545c7326c027af41ab58bad7d1a86c603a395"
+      },
+      "counts": {
+        "failed": 19,
+        "passed": 4371,
+        "skipped": 533
+      },
+      "results_sha256": "74305bfd9742ba12fc2f75a286744c69655e3de435028072e224c18e8dc2f2cd"
+    },
+    {
+      "id": "rust-6af90eb-memory-multi-thread-4",
+      "implementation": "rust",
+      "implementation_commit": "6af90ebe1d17997c6b442ab7aa31279f3e84896b",
+      "rfc_commit": "e9a2320a2608460cf5f78df1dc7560abda11bd8b",
+      "corpus_commit": "850afabef1de419046ef5382dc04d2242e0123ac",
+      "rfc_sha256": "080faf71943a8498da8c0b347c94e816a69c73f146fbf50e60a460113bd12dea",
+      "backend": "memory",
+      "runtime": "multi_thread_4",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/conformance-unheard",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-6af90eb-memory-multi-thread-4.xml",
+        "format": "cargo_junit",
+        "sha256": "710d9b04469e1be745e77c0007fdd2c722ce8b9f1c0595701da81f7a948aacec"
+      },
+      "counts": {
+        "failed": 20,
+        "passed": 4370,
+        "skipped": 533
+      },
+      "results_sha256": "65b3499af310d1de067a1d9c382b0442d3b33d0aa5d625c932fc86f713dc1b03"
     }
   ]
 }
