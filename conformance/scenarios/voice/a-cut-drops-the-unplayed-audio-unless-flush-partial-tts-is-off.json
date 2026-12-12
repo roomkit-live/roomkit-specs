@@ -11,7 +11,7 @@
     "RK-12.6-006"
   ],
   "requires_features": [
-    "voice"
+    "voice_channel_transport_interruption"
   ],
   "setup": {
     "rooms": [
