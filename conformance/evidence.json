@@ -29490,6 +29490,704 @@
       "missing": [
         "A sequential feed cannot demonstrate exclusion of concurrent calls or behavior across handles."
       ]
+    },
+    {
+      "id": "capture-lifetime",
+      "requirement": "RK-12.12-011",
+      "clause_sha256": "174d36227decc52d42813b5f9588f9b353866d1fe0af46fdb9a2291707b75806",
+      "scope": "Device lifetime in the source contract.",
+      "coverage": "complete",
+      "review": "Compare start counts across subscription, stop and restart.",
+      "assertions": [
+        {
+          "scenario": "capture/a-source-s-lifetime-is-its-start-and-stop-alone",
+          "pointer": "/steps/0/expect/result",
+          "sha256": "dfef9f699197badd4a938f62e4d52bd1ddca35c04ec4f4e2f4b752bfd2d4889a",
+          "scenario_sha256": "9828caf9ae622e84a631c1cda68b98b0cf658f74aefe9ef25d26fba711e723ac",
+          "proves": "The source is running before any subscription."
+        },
+        {
+          "scenario": "capture/a-source-s-lifetime-is-its-start-and-stop-alone",
+          "pointer": "/steps/6/expect/result",
+          "sha256": "dfef9f699197badd4a938f62e4d52bd1ddca35c04ec4f4e2f4b752bfd2d4889a",
+          "scenario_sha256": "9828caf9ae622e84a631c1cda68b98b0cf658f74aefe9ef25d26fba711e723ac",
+          "proves": "Detaching the last subscriber keeps that acquisition."
+        },
+        {
+          "scenario": "capture/a-source-s-lifetime-is-its-start-and-stop-alone",
+          "pointer": "/steps/11/expect/result",
+          "sha256": "0ae94ec5d83cd3ad03ce70da49993eb7dfd9805a4a0b845a84055121a9dd0565",
+          "scenario_sha256": "9828caf9ae622e84a631c1cda68b98b0cf658f74aefe9ef25d26fba711e723ac",
+          "proves": "An explicit stop persists across a subscription."
+        },
+        {
+          "scenario": "capture/a-source-s-lifetime-is-its-start-and-stop-alone",
+          "pointer": "/steps/13/expect/result",
+          "sha256": "e5dcb729c288906c6393f8e256b59be2822e34376830d01740f38206267b7386",
+          "scenario_sha256": "9828caf9ae622e84a631c1cda68b98b0cf658f74aefe9ef25d26fba711e723ac",
+          "proves": "An explicit start acquires the source a second time."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "capture-last-detach",
+      "requirement": "RK-12.12-012",
+      "clause_sha256": "db230d0a7e508e3bc3dd809ac35e2a9973f56fd7ea0dca21a43eadd1822b3d6e",
+      "scope": "Unsubscribing the last consumer.",
+      "coverage": "complete",
+      "review": "The source captures another block while nobody listens.",
+      "assertions": [
+        {
+          "scenario": "capture/a-source-s-lifetime-is-its-start-and-stop-alone",
+          "pointer": "/steps/6/expect/result",
+          "sha256": "dfef9f699197badd4a938f62e4d52bd1ddca35c04ec4f4e2f4b752bfd2d4889a",
+          "scenario_sha256": "9828caf9ae622e84a631c1cda68b98b0cf658f74aefe9ef25d26fba711e723ac",
+          "proves": "The source remains started with the same start count."
+        },
+        {
+          "scenario": "capture/a-source-s-lifetime-is-its-start-and-stop-alone",
+          "pointer": "/steps/11/expect/result",
+          "sha256": "0ae94ec5d83cd3ad03ce70da49993eb7dfd9805a4a0b845a84055121a9dd0565",
+          "scenario_sha256": "9828caf9ae622e84a631c1cda68b98b0cf658f74aefe9ef25d26fba711e723ac",
+          "proves": "The later subscriber received the intervening block."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "capture-independent-subscribers",
+      "requirement": "RK-12.12-013",
+      "clause_sha256": "f85fadb0a67310e76543241e28d95386ee7057f72c70aecf902ac26cc02fb85d",
+      "scope": "Subscription and device independence.",
+      "coverage": "complete",
+      "review": "Check the stopped source and the separate live consumers.",
+      "assertions": [
+        {
+          "scenario": "capture/a-source-s-lifetime-is-its-start-and-stop-alone",
+          "pointer": "/steps/11/expect/result",
+          "sha256": "0ae94ec5d83cd3ad03ce70da49993eb7dfd9805a4a0b845a84055121a9dd0565",
+          "scenario_sha256": "9828caf9ae622e84a631c1cda68b98b0cf658f74aefe9ef25d26fba711e723ac",
+          "proves": "A subscriber can attach without starting capture."
+        },
+        {
+          "scenario": "capture/a-subscriber-that-leaves-takes-no-frame-from-the-others",
+          "pointer": "/steps/7/expect/result",
+          "sha256": "838430bddb967085a65d3a7a03175cf88aab6e63ffa8892927cf2a9cf3c53e2b",
+          "scenario_sha256": "d2bdc68a616eddac8efac9858a25bddf52c63ce811a811043f5c0bc985bd7967",
+          "proves": "Only the remaining subscriber sees the intervening block, and both receive the final block after reattachment."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "capture-raw",
+      "requirement": "RK-12.12-014",
+      "clause_sha256": "bf9b9b66f8897b2e1691a97bbcf9822f24acc3ac9fbdf7d0684fd8390b83dfa7",
+      "scope": "PCM at the source boundary.",
+      "coverage": "complete",
+      "review": "Compare bytes delivered to each subscriber against the three input blocks.",
+      "assertions": [
+        {
+          "scenario": "capture/each-subscriber-receives-the-frames-raw-in-the-source-s-one-format",
+          "pointer": "/steps/3/expect/result",
+          "sha256": "977579572048e5f4d2d691c7549cabbdfb3965c8f4abe0b11ab0c6c50de1e940",
+          "scenario_sha256": "96408f64e1ffb44404cf3081bff64d3e2e711748ad66afc9f00dc6b51fbc5c92",
+          "proves": "Both receive all bytes unchanged."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "capture-format",
+      "requirement": "RK-12.12-017",
+      "clause_sha256": "333da3495e9a251361c1f2cb5364dd2e11a0432f22c07f2935beca7a2afa9050",
+      "scope": "Format at fan-out.",
+      "coverage": "complete",
+      "review": "Inspect every frame received by both subscribers.",
+      "assertions": [
+        {
+          "scenario": "capture/each-subscriber-receives-the-frames-raw-in-the-source-s-one-format",
+          "pointer": "/steps/3/expect/result",
+          "sha256": "977579572048e5f4d2d691c7549cabbdfb3965c8f4abe0b11ab0c6c50de1e940",
+          "scenario_sha256": "96408f64e1ffb44404cf3081bff64d3e2e711748ad66afc9f00dc6b51fbc5c92",
+          "proves": "The 8 kHz stereo PCM16 format and payload survive fan-out unchanged."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "capture-subscriber-errors",
+      "requirement": "RK-12.12-021",
+      "clause_sha256": "ac701cc77af88ff60b9e2e0be989af5e4df4ebd5b73419f200d4748689e3aca1",
+      "scope": "Exception isolation during replay and live delivery.",
+      "coverage": "partial",
+      "review": "Inspect both callbacks that raise and the continuing peer.",
+      "assertions": [
+        {
+          "scenario": "capture/a-subscriber-that-raises-is-caught-and-the-capture-goes-on",
+          "pointer": "/steps/6/expect/result",
+          "sha256": "f0e070d977612b8b23ed93f83a16c5fe636fc9b8e0f569392e75346c49d52b66",
+          "scenario_sha256": "33632a15ad2015e397a1d706d8276e7ae99bb6f4f327bb8090381854340f0dcd",
+          "proves": "Both failures are contained on three blocks each and the subscriptions stay active."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "The scenario does not inspect the diagnostic log."
+      ]
+    },
+    {
+      "id": "capture-stream-survival",
+      "requirement": "RK-12.12-022",
+      "clause_sha256": "9a0aafc8a149d38b0ff3a737aa6f2be88c4ffe435ebfcd1574588b6cd16483e9",
+      "scope": "Capture after callback failure.",
+      "coverage": "complete",
+      "review": "Compare an unaffected subscriber with failing live and replay subscribers.",
+      "assertions": [
+        {
+          "scenario": "capture/a-subscriber-that-raises-is-caught-and-the-capture-goes-on",
+          "pointer": "/steps/6/expect/result",
+          "sha256": "f0e070d977612b8b23ed93f83a16c5fe636fc9b8e0f569392e75346c49d52b66",
+          "scenario_sha256": "33632a15ad2015e397a1d706d8276e7ae99bb6f4f327bb8090381854340f0dcd",
+          "proves": "All blocks reach the quiet subscriber in order while capture remains active."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "capture-backlog",
+      "requirement": "RK-12.12-023",
+      "clause_sha256": "c996c7e2cdab09668351972ae2514222d84a16497aed0bfdf09df7ff67e3915b",
+      "scope": "Eviction by byte count and by duration.",
+      "coverage": "complete",
+      "review": "Compare the retained suffixes from two differently bounded sources.",
+      "assertions": [
+        {
+          "scenario": "capture/the-backlog-keeps-the-newest-frames-within-its-byte-and-duration-bounds",
+          "pointer": "/steps/6/expect/result",
+          "sha256": "d14c08b95b1415140dedef302721bd76c99526a67822a38e5ce5802483d430ca",
+          "scenario_sha256": "c50dbb3a5c8f4388e15b3e2d2eeca4022a36d3eedaecabd75431c19907892475",
+          "proves": "The byte limit retains only the two newest blocks."
+        },
+        {
+          "scenario": "capture/the-backlog-keeps-the-newest-frames-within-its-byte-and-duration-bounds",
+          "pointer": "/steps/7/expect/result",
+          "sha256": "58c3774121d8aab5a64ab3e2c07c36029761929ffe1d57f6cf15224aea68e9e7",
+          "scenario_sha256": "c50dbb3a5c8f4388e15b3e2d2eeca4022a36d3eedaecabd75431c19907892475",
+          "proves": "The duration limit retains only the four newest blocks."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "capture-mark",
+      "requirement": "RK-12.12-024",
+      "clause_sha256": "50cc264ade2f2f2f44d7c42ece57a95a9faa65f5df10e5d4b4b6c1e24f18d60a",
+      "scope": "Subscription from a position in capture history.",
+      "coverage": "complete",
+      "review": "Read once immediately after subscribe and again after live capture.",
+      "assertions": [
+        {
+          "scenario": "capture/a-mark-replays-from-its-position-before-anything-live",
+          "pointer": "/steps/4/expect/result",
+          "sha256": "a0c8955c2dc7161b9f2364dc56982210e60bd85df7b8684cf6c32fbb8988ffad",
+          "scenario_sha256": "764af09d6a84e4d09d542cec32fcc1fe9a13572c474bc7b5816c3e0d22ae51b3",
+          "proves": "Replay begins at the mark and excludes the earlier block."
+        },
+        {
+          "scenario": "capture/a-mark-replays-from-its-position-before-anything-live",
+          "pointer": "/steps/6/expect/result",
+          "sha256": "7dec37ed938511f73b3f0ce7af56ebc6fcdae2ac8f02ce2980cdeb0fddee28e9",
+          "scenario_sha256": "764af09d6a84e4d09d542cec32fcc1fe9a13572c474bc7b5816c3e0d22ae51b3",
+          "proves": "The new live block follows the replay."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "capture-no-interleaving",
+      "requirement": "RK-12.12-025",
+      "clause_sha256": "9dde5e4ef0c1fc4c548017d32cfea215a60c41049d19c5c6e4a5f708871078c4",
+      "scope": "Frames arriving inside a replay callback.",
+      "coverage": "complete",
+      "review": "Compare the catching-up subscriber against a continuous one.",
+      "assertions": [
+        {
+          "scenario": "capture/frames-captured-during-a-replay-reach-the-subscriber-after-it",
+          "pointer": "/steps/5/expect/result",
+          "sha256": "7a72162b61666e469d80b570f700dab7990faaa3bdb40551b88c056fc890fb57",
+          "scenario_sha256": "d38568b921826e5ae602a7a167b5dc3321c55fdc22edad838b5a98a3843f746e",
+          "proves": "Both replayed frames precede the two concurrent arrivals and the following live frame."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "capture-stale-mark",
+      "requirement": "RK-12.12-027",
+      "clause_sha256": "5bbbd7587c6ca5e262cc5e9b9e546b25740a0ea9e4753754fb0a39a66710c583",
+      "scope": "Subscription after eviction.",
+      "coverage": "complete",
+      "review": "Compare stale and still valid marks in the same source.",
+      "assertions": [
+        {
+          "scenario": "capture/a-stale-mark-replays-what-remains-and-reports-it-truncated",
+          "pointer": "/steps/7/expect/result",
+          "sha256": "1e95420bf243543693249562a7adf98a217b0a94f449761ad1a594a9abf55fa9",
+          "scenario_sha256": "6efb607ebde60b3b5216af6f752f9ddcabe09543991c8c260c36c34ce47c4a8d",
+          "proves": "Both consumers receive the retained suffix followed by live audio."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "capture-truncated",
+      "requirement": "RK-12.12-028",
+      "clause_sha256": "3a8fac7f56cdc8981c8877dd27df3a15eff7615bce2277e3cce27379cd857cab",
+      "scope": "Truncation reporting on a subscription.",
+      "coverage": "partial",
+      "review": "Check the flag independently of replay size.",
+      "assertions": [
+        {
+          "scenario": "capture/a-stale-mark-replays-what-remains-and-reports-it-truncated",
+          "pointer": "/steps/7/expect/result",
+          "sha256": "1e95420bf243543693249562a7adf98a217b0a94f449761ad1a594a9abf55fa9",
+          "scenario_sha256": "6efb607ebde60b3b5216af6f752f9ddcabe09543991c8c260c36c34ce47c4a8d",
+          "proves": "Only the evicted mark reports truncation despite equal byte counts."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "The diagnostic log line is outside the scenario observations."
+      ]
+    },
+    {
+      "id": "capture-byte-count",
+      "requirement": "RK-12.12-029",
+      "clause_sha256": "c8343fcbcb482bdec7310212901f38c6846bcec9bbf04e0c691e28edbdca4974",
+      "scope": "Replay sizes including empty subscriptions.",
+      "coverage": "complete",
+      "review": "Compare unmarked, end, interior and stale positions.",
+      "assertions": [
+        {
+          "scenario": "capture/a-subscription-reports-the-bytes-it-replayed-whatever-its-mark",
+          "pointer": "/steps/9/expect/result",
+          "sha256": "663facbcef4fc9aa6e30ec811505b3dbdfdb1913be50d37fa02392fe14edd0b0",
+          "scenario_sha256": "2e554e217862a1ba82efcb2029667f44347f7f698cc39b9bfd5cecf9ddfcaca5",
+          "proves": "Reported counts are zero for live and end, eight for middle and twelve for the evicted start."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "capture-realtime-order",
+      "requirement": "RK-12.12-030",
+      "clause_sha256": "3b0de77c0cfe7d478125ee88d9957a5c15829d7e7f7f569e8b44a6de7a4684c7",
+      "scope": "Session startup with a marked utterance.",
+      "coverage": "complete",
+      "review": "Check provider audio across the handshake, both directly and with an inbound worker.",
+      "assertions": [
+        {
+          "scenario": "realtime/an-utterance-replayed-from-its-mark-reaches-the-provider-ahead-of-the-live-audio",
+          "pointer": "/steps/5/expect/result",
+          "sha256": "757123127de08a0fe933b639f16e087f3e700fb97f7711861749cd15fc135a1b",
+          "scenario_sha256": "3b72004ac2c70669457b06e2fb57af78ed6a054114e3af673c96eb6c099c224b",
+          "proves": "No audio escapes while the provider is connecting."
+        },
+        {
+          "scenario": "realtime/an-utterance-replayed-from-its-mark-reaches-the-provider-ahead-of-the-live-audio",
+          "pointer": "/steps/10/expect/result",
+          "sha256": "00cb068e8a249f93113e67ad0cba3a98120b65cc67129dd102ff3a18646a11c3",
+          "scenario_sha256": "3b72004ac2c70669457b06e2fb57af78ed6a054114e3af673c96eb6c099c224b",
+          "proves": "Marked and live blocks reach the provider in capture order."
+        },
+        {
+          "scenario": "realtime/a-long-utterance-replayed-from-its-mark-reaches-the-provider-whole",
+          "pointer": "/steps/6/expect/result",
+          "sha256": "a640d43e645127c168b9781b481bb25d993f34b017717e32fe9c037f0fb49abf",
+          "scenario_sha256": "e8605d57c8813fd72399dd69e57c6da014a0a848f7265b1680127cdffffc1a7e",
+          "proves": "The direct path preserves the long marked suffix and subsequent live frame."
+        },
+        {
+          "scenario": "realtime/a-long-utterance-replayed-from-its-mark-crosses-the-pipeline-s-workers-whole",
+          "pointer": "/steps/6/expect/result",
+          "sha256": "a640d43e645127c168b9781b481bb25d993f34b017717e32fe9c037f0fb49abf",
+          "scenario_sha256": "b7897e617035b174cb9e571d42773a3d4df920f9fd67e079985a08cebcf51e91",
+          "proves": "All 160 replayed frames precede the live frame through one worker."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "capture-failed-handshake",
+      "requirement": "RK-12.12-031",
+      "clause_sha256": "d7738c0e9abca7659a8fbc4d5eb6a874fc3990158fade0d8e1348eb5a9e027cf",
+      "scope": "Provider rejects a session carrying replay.",
+      "coverage": "complete",
+      "review": "Check the startup error and the provider after teardown.",
+      "assertions": [
+        {
+          "scenario": "realtime/an-utterance-replayed-from-its-mark-is-discarded-when-the-handshake-fails",
+          "pointer": "/steps/6/expect/error",
+          "sha256": "68cb5dea6a97bb67eb6807d3ef7abe6cebc3a232a9acf7ee2298ddada7e28b17",
+          "scenario_sha256": "d9ab9325748c0b01e3158709fb96858826f2fa7c10acccacc651ef04b745ed79",
+          "proves": "The scripted failure reaches the caller."
+        },
+        {
+          "scenario": "realtime/an-utterance-replayed-from-its-mark-is-discarded-when-the-handshake-fails",
+          "pointer": "/steps/8/expect/result",
+          "sha256": "be3c12df2a073fe747593d1590f8d7002c788030da72a3a976d542b61b58f7f0",
+          "scenario_sha256": "d9ab9325748c0b01e3158709fb96858826f2fa7c10acccacc651ef04b745ed79",
+          "proves": "The session ends and the provider receives no retained PCM."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "capture-wake-phrase",
+      "requirement": "RK-12.12-032",
+      "clause_sha256": "170520047937e38d6e8b55dbde68eb41876c8e42a28f444875fb0dad6f304aef",
+      "scope": "Preserve the trigger in replay.",
+      "coverage": "complete",
+      "review": "Compare the marked trigger and request with the provider input.",
+      "assertions": [
+        {
+          "scenario": "realtime/an-utterance-replayed-from-its-mark-reaches-the-provider-ahead-of-the-live-audio",
+          "pointer": "/steps/10/expect/result",
+          "sha256": "00cb068e8a249f93113e67ad0cba3a98120b65cc67129dd102ff3a18646a11c3",
+          "scenario_sha256": "3b72004ac2c70669457b06e2fb57af78ed6a054114e3af673c96eb6c099c224b",
+          "proves": "The first marked block is included along with the subsequent request and live audio."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "capture-retention",
+      "requirement": "RK-12.4-114",
+      "clause_sha256": "05b46aad5b902d1a488f5be648aa8eb7b767917cfa4bdf1fbf50a7dfb4dbe532",
+      "scope": "Audio retained before connect.",
+      "coverage": "partial",
+      "review": "Replay more blocks than the worker queue might hold.",
+      "assertions": [
+        {
+          "scenario": "realtime/a-long-utterance-replayed-from-its-mark-reaches-the-provider-whole",
+          "pointer": "/steps/6/expect/result",
+          "sha256": "a640d43e645127c168b9781b481bb25d993f34b017717e32fe9c037f0fb49abf",
+          "scenario_sha256": "e8605d57c8813fd72399dd69e57c6da014a0a848f7265b1680127cdffffc1a7e",
+          "proves": "The provider receives the entire marked sequence in order."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "This utterance is below the 1 MiB cap. Overflow and logging are outside this assertion."
+      ]
+    },
+    {
+      "id": "capture-preprocessing",
+      "requirement": "RK-12.4-120",
+      "clause_sha256": "4978567ba43e99c7205b1f3c730383f5997a0adacc9aebf217782f6c86122842",
+      "scope": "Optional stages between transport and model.",
+      "coverage": "partial",
+      "review": "Each filter substitutes a distinct value so the input to the next stage is observable.",
+      "assertions": [
+        {
+          "scenario": "realtime/the-pipeline-processes-the-caller-s-audio-before-the-provider-hears-it",
+          "pointer": "/steps/3/expect/result",
+          "sha256": "b5ee809c90422d35a283b65b6c3210863fe70407a39042d46006f0abcca77ef4",
+          "scenario_sha256": "f98fcc8f38f1717bafcacdf4619f5ec6734ca1b1f8e80b0e571d558a637ab422",
+          "proves": "AEC, gain, denoising and speaker identification run in order before the provider receives processed audio."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "The fixture does not change sample rates or observe meters and metrics."
+      ]
+    },
+    {
+      "id": "capture-vad-roles",
+      "requirement": "RK-12.4-121",
+      "clause_sha256": "8ea9ec628e36c52566bf92ccd8197468776bbb0cfbab1cfe1e3084ed07436237",
+      "scope": "Server endpointing policy at connect.",
+      "coverage": "complete",
+      "review": "Compare optional VAD across turn-based and full-duplex connections.",
+      "assertions": [
+        {
+          "scenario": "realtime/a-pipeline-vad-takes-the-role-its-provider-sets",
+          "pointer": "/steps/4/expect/result",
+          "sha256": "3a235cf87d4fd8adb37aefb94db48f57331a4a8ddb58119e706dda26ee5104cd",
+          "scenario_sha256": "dfb73377db9366c8d4aebda905dc17e59e703bdde6c1b4b1d4a4a8bcb0e17b56",
+          "proves": "Turn-based local VAD disables server endpointing."
+        },
+        {
+          "scenario": "realtime/a-pipeline-vad-takes-the-role-its-provider-sets",
+          "pointer": "/steps/5/expect/result",
+          "sha256": "6a1e2e13fce1a27d2afcb09353c8f79e332a3a64b30d0bf240ae88a89c856d0d",
+          "scenario_sha256": "dfb73377db9366c8d4aebda905dc17e59e703bdde6c1b4b1d4a4a8bcb0e17b56",
+          "proves": "A duplex session keeps its server VAD."
+        },
+        {
+          "scenario": "realtime/a-pipeline-vad-takes-the-role-its-provider-sets",
+          "pointer": "/steps/6/expect/result",
+          "sha256": "6a1e2e13fce1a27d2afcb09353c8f79e332a3a64b30d0bf240ae88a89c856d0d",
+          "scenario_sha256": "dfb73377db9366c8d4aebda905dc17e59e703bdde6c1b4b1d4a4a8bcb0e17b56",
+          "proves": "A pipeline without a VAD retains server endpointing."
+        },
+        {
+          "scenario": "realtime/a-pipeline-vad-takes-the-role-its-provider-sets",
+          "pointer": "/steps/7/expect/result",
+          "sha256": "6a1e2e13fce1a27d2afcb09353c8f79e332a3a64b30d0bf240ae88a89c856d0d",
+          "scenario_sha256": "dfb73377db9366c8d4aebda905dc17e59e703bdde6c1b4b1d4a4a8bcb0e17b56",
+          "proves": "The default connection retains server endpointing."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "capture-observation",
+      "requirement": "RK-12.4-018",
+      "clause_sha256": "428b51d651ce37440c47a744ea3c10b3980304f996bd35f2ad202ae2ea3efa61",
+      "scope": "Local VAD during an active full-duplex reply.",
+      "coverage": "partial",
+      "review": "Compare hooks, control calls and playback across speech.",
+      "assertions": [
+        {
+          "scenario": "realtime/a-full-duplex-session-s-pipeline-vad-only-observes",
+          "pointer": "/expect/hooks",
+          "sha256": "872ebcad6a0c2c576e0bfbc55c61adeb0783d6baea0dc90f5020203b8e252274",
+          "scenario_sha256": "0930fb902a4c6ed737be52fc358fe90b51ef76eb33fb309a8341f452491cbef6",
+          "proves": "The speech hook fires without a barge-in."
+        },
+        {
+          "scenario": "realtime/a-full-duplex-session-s-pipeline-vad-only-observes",
+          "pointer": "/steps/10/expect/result",
+          "sha256": "7ca8d3251c0673ddeb3204851a4c782e186d6e05670e1c0eb8d3cd0e52bf75bb",
+          "scenario_sha256": "0930fb902a4c6ed737be52fc358fe90b51ef76eb33fb309a8341f452491cbef6",
+          "proves": "Both audio blocks reach the client and neither peer is interrupted."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "Metering, diarization and metrics are not observed here."
+      ]
+    },
+    {
+      "id": "capture-endpointing",
+      "requirement": "RK-12.4-122",
+      "clause_sha256": "8686b84f8f64b8cb1d98fb7bc53bbbd1a5429641a283bc0fe1a21e1ba9be8ccd",
+      "scope": "Turn boundaries with a local VAD.",
+      "coverage": "complete",
+      "review": "Only the room with local speech should emit the speech hook.",
+      "assertions": [
+        {
+          "scenario": "realtime/a-pipeline-vad-that-endpoints-takes-the-speech-edges-from-the-provider",
+          "pointer": "/steps/2/expect/result",
+          "sha256": "3a235cf87d4fd8adb37aefb94db48f57331a4a8ddb58119e706dda26ee5104cd",
+          "scenario_sha256": "67033aebe2a7a3cdf83995e351346643cfdc81fe3245223c11baecc118ef4540",
+          "proves": "Server VAD is disabled."
+        },
+        {
+          "scenario": "realtime/a-pipeline-vad-that-endpoints-takes-the-speech-edges-from-the-provider",
+          "pointer": "/expect/hooks",
+          "sha256": "a266ddb8d1668275ba9a3c628b4568e8cabe6d337cd5bfe6244dcac15e2685b4",
+          "scenario_sha256": "67033aebe2a7a3cdf83995e351346643cfdc81fe3245223c11baecc118ef4540",
+          "proves": "Provider speech is ignored and local speech is announced."
+        },
+        {
+          "scenario": "realtime/an-endpointing-pipeline-vad-signals-each-turn-to-the-provider",
+          "pointer": "/steps/8/expect/result",
+          "sha256": "4144da6fd921839f5708e352640179f5b06869bd16f872fc731eb5c5738a2458",
+          "scenario_sha256": "b62c426f371cff6b24b1b452a32636136ccfb550d90da76796005cc2711babc3",
+          "proves": "The model receives both local edges."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "capture-activity",
+      "requirement": "RK-12.4-123",
+      "clause_sha256": "6b09f3bb20265325ce95b09637dd61d27f0c327f2b005745233be845c0e7d4d0",
+      "scope": "Explicit activity signaling.",
+      "coverage": "complete",
+      "review": "Inspect the provider before and after local speech.",
+      "assertions": [
+        {
+          "scenario": "realtime/an-endpointing-pipeline-vad-signals-each-turn-to-the-provider",
+          "pointer": "/steps/5/expect/result",
+          "sha256": "9c7d77833b987dbb26655bf088129b65c4996cda94c1419b3c46c2aff02c4e72",
+          "scenario_sha256": "b62c426f371cff6b24b1b452a32636136ccfb550d90da76796005cc2711babc3",
+          "proves": "Server callbacks produce no activity calls."
+        },
+        {
+          "scenario": "realtime/an-endpointing-pipeline-vad-signals-each-turn-to-the-provider",
+          "pointer": "/steps/8/expect/result",
+          "sha256": "4144da6fd921839f5708e352640179f5b06869bd16f872fc731eb5c5738a2458",
+          "scenario_sha256": "b62c426f371cff6b24b1b452a32636136ccfb550d90da76796005cc2711babc3",
+          "proves": "One start and one end reach the provider in order."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "capture-duplex-contrast",
+      "requirement": "RK-12.4-125",
+      "clause_sha256": "8961ca104031e23380eadb1c3b04f1a3db395efc525cf3372e0df67bac8c57bf",
+      "scope": "Observation when speech overlaps playback.",
+      "coverage": "complete",
+      "review": "Compare the same onset on two provider types.",
+      "assertions": [
+        {
+          "scenario": "realtime/a-full-duplex-provider-keeps-the-pipeline-vad-to-observation",
+          "pointer": "/steps/2/expect/result",
+          "sha256": "6a1e2e13fce1a27d2afcb09353c8f79e332a3a64b30d0bf240ae88a89c856d0d",
+          "scenario_sha256": "6c122095c00e714c3af16ad6f1b6d55d9be3e24b7f2e265cface5be06b08309d",
+          "proves": "The duplex connection keeps server endpointing."
+        },
+        {
+          "scenario": "realtime/a-full-duplex-provider-keeps-the-pipeline-vad-to-observation",
+          "pointer": "/expect/hooks",
+          "sha256": "95e82aa283c72b4e1e88c7f46343628f2a6f7be8386909e5db92d5b10ba148cb",
+          "scenario_sha256": "6c122095c00e714c3af16ad6f1b6d55d9be3e24b7f2e265cface5be06b08309d",
+          "proves": "Both rooms report speech and only the turn-based session reports an interruption."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "capture-processed-input",
+      "requirement": "RK-12.4-127",
+      "clause_sha256": "d0f8b94d399219f0343b75ad120cfed087955a8ee33a5a5f2bfd1d12fd7758ff",
+      "scope": "Processed microphone audio at the provider.",
+      "coverage": "complete",
+      "review": "Combine a byte-changing pipeline with marked replay on a worker.",
+      "assertions": [
+        {
+          "scenario": "realtime/the-pipeline-processes-the-caller-s-audio-before-the-provider-hears-it",
+          "pointer": "/steps/3/expect/result",
+          "sha256": "b5ee809c90422d35a283b65b6c3210863fe70407a39042d46006f0abcca77ef4",
+          "scenario_sha256": "f98fcc8f38f1717bafcacdf4619f5ec6734ca1b1f8e80b0e571d558a637ab422",
+          "proves": "The provider receives the final filtered bytes."
+        },
+        {
+          "scenario": "realtime/a-long-utterance-replayed-from-its-mark-crosses-the-pipeline-s-workers-whole",
+          "pointer": "/steps/6/expect/result",
+          "sha256": "a640d43e645127c168b9781b481bb25d993f34b017717e32fe9c037f0fb49abf",
+          "scenario_sha256": "b7897e617035b174cb9e571d42773a3d4df920f9fd67e079985a08cebcf51e91",
+          "proves": "Worker scheduling preserves the full capture sequence."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "capture-duplex-control",
+      "requirement": "RK-12.4.1-025",
+      "clause_sha256": "be1d892cc9ca9c01896ba4e6949123ba2de26827eb7147ccb13ef1fbe2d5e811",
+      "scope": "Local speech during a duplex response.",
+      "coverage": "partial",
+      "review": "Check the transport and provider independently.",
+      "assertions": [
+        {
+          "scenario": "realtime/a-full-duplex-session-s-pipeline-vad-only-observes",
+          "pointer": "/steps/10/expect/result",
+          "sha256": "7ca8d3251c0673ddeb3204851a4c782e186d6e05670e1c0eb8d3cd0e52bf75bb",
+          "scenario_sha256": "0930fb902a4c6ed737be52fc358fe90b51ef76eb33fb309a8341f452491cbef6",
+          "proves": "No interrupt, truncation or playback flush occurs and the second block still plays."
+        },
+        {
+          "scenario": "realtime/a-full-duplex-session-s-pipeline-vad-only-observes",
+          "pointer": "/expect/hooks",
+          "sha256": "872ebcad6a0c2c576e0bfbc55c61adeb0783d6baea0dc90f5020203b8e252274",
+          "scenario_sha256": "0930fb902a4c6ed737be52fc358fe90b51ef76eb33fb309a8341f452491cbef6",
+          "proves": "Local speech does not trigger barge-in."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "This exercise covers the pipeline VAD sensor only."
+      ]
+    },
+    {
+      "id": "capture-duplex-processing",
+      "requirement": "RK-12.4.1-028",
+      "clause_sha256": "b1077ba78f7abfb4cc165cee97ac0633acbba5d1c2a7f4e7720ae32d00e6aac2",
+      "scope": "Preprocessing in duplex mode.",
+      "coverage": "complete",
+      "review": "A denoiser replaces the caller block with a distinct value.",
+      "assertions": [
+        {
+          "scenario": "realtime/a-full-duplex-provider-hears-the-pipeline-s-audio",
+          "pointer": "/steps/3/expect/result",
+          "sha256": "b4150f514c4c3cd0ea73a8e3349c268b47b67efcb929ab18b9e95543e6f9b89b",
+          "scenario_sha256": "1603df61f7a77b7222524ca1eaf0e8080581bd7c1a5a94933ed3b72f7e781918",
+          "proves": "The model receives the denoiser output."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "capture-duplex-vad",
+      "requirement": "RK-12.4.1-029",
+      "clause_sha256": "8591dfe9367ec7b49b115db6d587d0dccfec9d5ccf0244ae99871d6a0e84e4c6",
+      "scope": "Pipeline VAD in duplex mode.",
+      "coverage": "complete",
+      "review": "Observe local speech and the absence of control signals.",
+      "assertions": [
+        {
+          "scenario": "realtime/a-full-duplex-session-s-pipeline-vad-only-observes",
+          "pointer": "/steps/10/expect/result",
+          "sha256": "7ca8d3251c0673ddeb3204851a4c782e186d6e05670e1c0eb8d3cd0e52bf75bb",
+          "scenario_sha256": "0930fb902a4c6ed737be52fc358fe90b51ef76eb33fb309a8341f452491cbef6",
+          "proves": "The server retains endpointing, with uninterrupted playback and no activity calls."
+        },
+        {
+          "scenario": "realtime/a-full-duplex-session-s-pipeline-vad-only-observes",
+          "pointer": "/expect/hooks",
+          "sha256": "872ebcad6a0c2c576e0bfbc55c61adeb0783d6baea0dc90f5020203b8e252274",
+          "scenario_sha256": "0930fb902a4c6ed737be52fc358fe90b51ef76eb33fb309a8341f452491cbef6",
+          "proves": "Speech is announced without a barge-in."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "capture-duplex-silence",
+      "requirement": "RK-12.4.1-032",
+      "clause_sha256": "4ed5c7068333862b8eb99b8e7ee4e1555adaec8a065c476a3cec0745994f07b8",
+      "scope": "Recording continuous full-duplex sound.",
+      "coverage": "complete",
+      "review": "Use a silent block between two distinct audible ones.",
+      "assertions": [
+        {
+          "scenario": "realtime/a-recorder-keeps-a-full-duplex-provider-s-silence",
+          "pointer": "/steps/3/expect/result",
+          "sha256": "dd40ae2584dd406fc1c8a261c24cf4a77f2a210afa3fb3dfc91538b290900471",
+          "scenario_sha256": "00487eb001d2873761cea76b3ce827a4eeeb5030379204b24ab1ac646b69cd1c",
+          "proves": "The recorder and transport receive the same three blocks including silence."
+        }
+      ],
+      "tests": [],
+      "missing": []
     }
   ],
   "executions": [
@@ -41354,6 +42052,41 @@
         "skipped": 312
       },
       "results_sha256": "0f3eace576264d21b481a71de483e1b3bbdc452639fbd4fee51530b6b24ab9d8"
+    },
+    {
+      "id": "python-capture-realtime-4a545b9-memory",
+      "implementation": "python",
+      "implementation_commit": "4a545b9d8d47da9ac5ed22221a16c7a091084e5a",
+      "rfc_commit": "e9a2320a2608460cf5f78df1dc7560abda11bd8b",
+      "corpus_commit": "cdb1761c31b707d36055dc5833ab8582a2fcd0c8",
+      "rfc_sha256": "080faf71943a8498da8c0b347c94e816a69c73f146fbf50e60a460113bd12dea",
+      "backend": "memory",
+      "runtime": "asyncio",
+      "command": [
+        "env",
+        "ROOMKIT_TEST_TURN_BACKEND=memory",
+        "PYTHONPATH=src",
+        "uv",
+        "run",
+        "--frozen",
+        "--no-sync",
+        "pytest",
+        "-n0",
+        "-q",
+        "tests/conformance/test_conformance.py",
+        "-k",
+        "a-mark-replays-from-its-position-before-anything-live or a-source-s-lifetime-is-its-start-and-stop-alone or a-stale-mark-replays-what-remains-and-reports-it-truncated or a-subscriber-that-leaves-takes-no-frame-from-the-others or a-subscriber-that-raises-is-caught-and-the-capture-goes-on or a-subscription-reports-the-bytes-it-replayed-whatever-its-mark or each-subscriber-receives-the-frames-raw-in-the-source-s-one-format or frames-captured-during-a-replay-reach-the-subscriber-after-it or the-backlog-keeps-the-newest-frames-within-its-byte-and-duration-bounds or a-full-duplex-provider-hears-the-pipeline-s-audio or a-full-duplex-provider-keeps-the-pipeline-vad-to-observation or a-full-duplex-session-s-pipeline-vad-only-observes or a-long-utterance-replayed-from-its-mark-crosses-the-pipeline-s-workers-whole or a-long-utterance-replayed-from-its-mark-reaches-the-provider-whole or a-pipeline-vad-takes-the-role-its-provider-sets or a-pipeline-vad-that-endpoints-takes-the-speech-edges-from-the-provider or a-recorder-keeps-a-full-duplex-provider-s-silence or an-endpointing-pipeline-vad-signals-each-turn-to-the-provider or an-utterance-replayed-from-its-mark-is-discarded-when-the-handshake-fails or an-utterance-replayed-from-its-mark-reaches-the-provider-ahead-of-the-live-audio or the-pipeline-processes-the-caller-s-audio-before-the-provider-hears-it",
+        "--junitxml=capture.xml"
+      ],
+      "artifact": {
+        "path": "conformance/executions/python-capture-realtime-4a545b9.xml",
+        "format": "pytest_junit",
+        "sha256": "369f2487a91f1b64459162433b15df88b56d2c1ed2f4f74c6f5efc4f7224ed64"
+      },
+      "counts": {
+        "passed": 21
+      },
+      "results_sha256": "76ca4e31805b33aed697648cb4a5503fa01af58d5b8d2c4ab3cd03a50a2e5c2c"
     }
   ]
 }
