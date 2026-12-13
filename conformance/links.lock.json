@@ -6303,6 +6303,7 @@
       "voice/a-pipeline-reset-reports-its-recording-once": "96e7170776597a032ffc07b9f177b94a9d37ea9c0419b94f3fa914bb7c2f38e1"
     },
     "RK-12.3.8-001": {
+      "realtime/a-local-vad-reports-silence-and-levels": "9d32c972fb5debfc2c74513e9cb4f9a5ea5946900e99801817262f9990de6a47",
       "voice/speech-edges-bracket-an-utterance": "9d32c972fb5debfc2c74513e9cb4f9a5ea5946900e99801817262f9990de6a47",
       "voice/vad-reports-a-silence": "9d32c972fb5debfc2c74513e9cb4f9a5ea5946900e99801817262f9990de6a47",
       "voice/vad-reports-its-measured-level": "9d32c972fb5debfc2c74513e9cb4f9a5ea5946900e99801817262f9990de6a47"
@@ -6593,6 +6594,7 @@
     },
     "RK-12.4-122": {
       "realtime/a-pipeline-vad-that-endpoints-takes-the-speech-edges-from-the-provider": "8686b84f8f64b8cb1d98fb7bc53bbbd1a5429641a283bc0fe1a21e1ba9be8ccd",
+      "realtime/a-reconnect-preserves-the-local-vad": "8686b84f8f64b8cb1d98fb7bc53bbbd1a5429641a283bc0fe1a21e1ba9be8ccd",
       "realtime/an-endpointing-pipeline-vad-signals-each-turn-to-the-provider": "8686b84f8f64b8cb1d98fb7bc53bbbd1a5429641a283bc0fe1a21e1ba9be8ccd"
     },
     "RK-12.4-123": {
