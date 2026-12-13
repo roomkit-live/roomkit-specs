@@ -28724,6 +28724,772 @@
       "missing": [
         "The hook is the only processor in this forwarding path."
       ]
+    },
+    {
+      "id": "room-recording-before-write",
+      "requirement": "RK-12.11-013",
+      "clause_sha256": "bb0990f7689ad06a1ca0d2593d152ba6b612d3d9c402c1d7a305ff470e5e3c53",
+      "scope": "Creating a room with multiple enabled recorders.",
+      "coverage": "complete",
+      "review": "The store is held before insertion while both providers are observed. Refusal of the second leaves no partial start.",
+      "assertions": [
+        {
+          "scenario": "recording/a-room-s-recorders-start-before-it-is-written-and-are-announced-once-it-exists",
+          "pointer": "/steps/3/expect/result",
+          "sha256": "51fdc9c5d3cfd1ca07cc8628874242687bc3b27186d861234066e5fd485e780a",
+          "scenario_sha256": "1a5260e535dbe4e1fb8429d864e3ae457461958058fb3f64de2e747511219ee4",
+          "proves": "The first provider has opened its handle."
+        },
+        {
+          "scenario": "recording/a-room-s-recorders-start-before-it-is-written-and-are-announced-once-it-exists",
+          "pointer": "/steps/4/expect/result",
+          "sha256": "3977427b8c66e8785f8e1561a63e975225c9d8032bb355ddf6c5c643ab08fa48",
+          "scenario_sha256": "1a5260e535dbe4e1fb8429d864e3ae457461958058fb3f64de2e747511219ee4",
+          "proves": "The second provider has also opened its handle."
+        },
+        {
+          "scenario": "recording/a-room-s-recorders-start-before-it-is-written-and-are-announced-once-it-exists",
+          "pointer": "/steps/5/expect/result",
+          "sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "scenario_sha256": "1a5260e535dbe4e1fb8429d864e3ae457461958058fb3f64de2e747511219ee4",
+          "proves": "The room is still absent at that point."
+        },
+        {
+          "scenario": "recording/a-room-whose-recorder-refuses-its-start-is-not-created",
+          "pointer": "/steps/1/expect/result",
+          "sha256": "59cda7973e53460c457cbd80cb9837628cc0502d6a02ab1bcc44b8caf621954e",
+          "scenario_sha256": "605c64fdda7e249a1d6f49fff49073330abc27b9ac022210eeae7f70d3982cd3",
+          "proves": "Refusal unwinds the already open handle."
+        },
+        {
+          "scenario": "recording/a-room-whose-recorder-refuses-its-start-is-not-created",
+          "pointer": "/steps/4/expect/result",
+          "sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "scenario_sha256": "605c64fdda7e249a1d6f49fff49073330abc27b9ac022210eeae7f70d3982cd3",
+          "proves": "No room appears on refusal."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "room-recording-rollback",
+      "requirement": "RK-12.11-014",
+      "clause_sha256": "9ff8518ed326baf4bc9bcf087174867d6e7fb2319ca1b7d2032c515002df7d15",
+      "scope": "One recorder refuses to open during creation.",
+      "coverage": "complete",
+      "review": "The provider traces distinguish the handle that opened from the attempt that failed.",
+      "assertions": [
+        {
+          "scenario": "recording/a-room-whose-recorder-refuses-its-start-is-not-created",
+          "pointer": "/steps/2/expect/result",
+          "sha256": "53bf32325e3797d3c6fa4251420f365b199b65b90f18192560715d3c46d273a8",
+          "scenario_sha256": "605c64fdda7e249a1d6f49fff49073330abc27b9ac022210eeae7f70d3982cd3",
+          "proves": "The refusing provider produced no handle."
+        },
+        {
+          "scenario": "recording/a-room-whose-recorder-refuses-its-start-is-not-created",
+          "pointer": "/steps/1/expect/result",
+          "sha256": "59cda7973e53460c457cbd80cb9837628cc0502d6a02ab1bcc44b8caf621954e",
+          "scenario_sha256": "605c64fdda7e249a1d6f49fff49073330abc27b9ac022210eeae7f70d3982cd3",
+          "proves": "The other handle was stopped exactly once."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "room-recording-refused",
+      "requirement": "RK-12.11-015",
+      "clause_sha256": "7444513c82c9b5e98efdb0a1bcefda8eaf7477a0999a8ac8cfda14cc5d19e6d0",
+      "scope": "A recorder refuses room creation.",
+      "coverage": "complete",
+      "review": "The failure reaches the caller and no room is visible even to a store read.",
+      "assertions": [
+        {
+          "scenario": "recording/a-room-whose-recorder-refuses-its-start-is-not-created",
+          "pointer": "/steps/0/expect/error",
+          "sha256": "68cb5dea6a97bb67eb6807d3ef7abe6cebc3a232a9acf7ee2298ddada7e28b17",
+          "scenario_sha256": "605c64fdda7e249a1d6f49fff49073330abc27b9ac022210eeae7f70d3982cd3",
+          "proves": "Creation reports the provider failure."
+        },
+        {
+          "scenario": "recording/a-room-whose-recorder-refuses-its-start-is-not-created",
+          "pointer": "/steps/4/expect/result",
+          "sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "scenario_sha256": "605c64fdda7e249a1d6f49fff49073330abc27b9ac022210eeae7f70d3982cd3",
+          "proves": "The store has no row."
+        },
+        {
+          "scenario": "recording/a-room-whose-recorder-refuses-its-start-is-not-created",
+          "pointer": "/expect/hooks/created",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "scenario_sha256": "605c64fdda7e249a1d6f49fff49073330abc27b9ac022210eeae7f70d3982cd3",
+          "proves": "No creation was announced."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "room-recording-write-failure",
+      "requirement": "RK-12.11-016",
+      "clause_sha256": "69b73143f9ba7363ade9b2dbb462b3bbf58ad7559c3c25a7202d2c2c92431a4d",
+      "scope": "The room write fails after opening a recording.",
+      "coverage": "complete",
+      "review": "The store error leaves no room and the trace reaches finalization.",
+      "assertions": [
+        {
+          "scenario": "recording/a-room-whose-write-fails-stops-the-recordings-started-for-it",
+          "pointer": "/steps/1/expect/error",
+          "sha256": "b633b20411056c7543edf592f738367aeaba326064904eb485536aaddf28eb3d",
+          "scenario_sha256": "da0de0b0afd69236940d22d9967796bf629fa521ae1272f1f45c7bea4875848b",
+          "proves": "The write fails."
+        },
+        {
+          "scenario": "recording/a-room-whose-write-fails-stops-the-recordings-started-for-it",
+          "pointer": "/steps/2/expect/result",
+          "sha256": "d4c2fb3b3b94f9e2bffca9b24f089d19c8dbf70d8799b65ef1d63e1533a79aef",
+          "scenario_sha256": "da0de0b0afd69236940d22d9967796bf629fa521ae1272f1f45c7bea4875848b",
+          "proves": "The provider stops the handle opened for this attempt."
+        },
+        {
+          "scenario": "recording/a-room-whose-write-fails-stops-the-recordings-started-for-it",
+          "pointer": "/steps/3/expect/result",
+          "sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "scenario_sha256": "da0de0b0afd69236940d22d9967796bf629fa521ae1272f1f45c7bea4875848b",
+          "proves": "The insert did not succeed."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "room-recording-old-handle",
+      "requirement": "RK-12.11-017",
+      "clause_sha256": "04436c36b4eb8e81cd1f0cf666036788dcc7a16ea62422bb342c8673b48c7111",
+      "scope": "A failed write uses an existing room identifier.",
+      "coverage": "complete",
+      "review": "The original handle stays live and receives the next frame while only the failed attempt is unwound.",
+      "assertions": [
+        {
+          "scenario": "recording/a-failed-creation-leaves-the-recordings-of-the-room-holding-its-id-running",
+          "pointer": "/steps/3/expect/error",
+          "sha256": "b633b20411056c7543edf592f738367aeaba326064904eb485536aaddf28eb3d",
+          "scenario_sha256": "0adc66411487cc281615ced7e380fbc3ee625254417421842d645ba45ef208c7",
+          "proves": "The second creation fails."
+        },
+        {
+          "scenario": "recording/a-failed-creation-leaves-the-recordings-of-the-room-holding-its-id-running",
+          "pointer": "/steps/4/expect/result",
+          "sha256": "78fbc13159c241e3b2cd8ae6b792b946427fab8cc62e9a68b61880dce00fc984",
+          "scenario_sha256": "0adc66411487cc281615ced7e380fbc3ee625254417421842d645ba45ef208c7",
+          "proves": "Only the new handle is rolled back."
+        },
+        {
+          "scenario": "recording/a-failed-creation-leaves-the-recordings-of-the-room-holding-its-id-running",
+          "pointer": "/steps/6/expect/result",
+          "sha256": "d25c565181309d88a9299a7664b7e4b5ec46d945e39bd7e8f6b8fcd44ee5ad70",
+          "scenario_sha256": "0adc66411487cc281615ced7e380fbc3ee625254417421842d645ba45ef208c7",
+          "proves": "The original handle is still listed."
+        },
+        {
+          "scenario": "recording/a-failed-creation-leaves-the-recordings-of-the-room-holding-its-id-running",
+          "pointer": "/steps/7/expect/result",
+          "sha256": "0d31adf7373851f7815a728c3a5b5eb05d66f894baea41177427226313c3b733",
+          "scenario_sha256": "0adc66411487cc281615ced7e380fbc3ee625254417421842d645ba45ef208c7",
+          "proves": "The original recorder still accepts a frame."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "room-recording-creation-hooks",
+      "requirement": "RK-12.11-018",
+      "clause_sha256": "a02d92bb05579400eabf8a96e981466e29e7e9b8ba6caec3002074b90d6ae53e",
+      "scope": "Start announcements during creation.",
+      "coverage": "complete",
+      "review": "Both observers see the stored room. The provider trace starts with the open call alone and later includes the declaration before the first frame.",
+      "assertions": [
+        {
+          "scenario": "recording/a-room-s-recorders-start-before-it-is-written-and-are-announced-once-it-exists",
+          "pointer": "/expect/hooks/started",
+          "sha256": "295263a7e1043ac3e45a1da6414b04bf3c464afe1b320b2efda19bdd7c60e6e5",
+          "scenario_sha256": "1a5260e535dbe4e1fb8429d864e3ae457461958058fb3f64de2e747511219ee4",
+          "proves": "Both handles are announced in the context of the created room."
+        },
+        {
+          "scenario": "recording/a-room-s-recorders-start-before-it-is-written-and-are-announced-once-it-exists",
+          "pointer": "/steps/9/expect/result",
+          "sha256": "51fdc9c5d3cfd1ca07cc8628874242687bc3b27186d861234066e5fd485e780a",
+          "scenario_sha256": "1a5260e535dbe4e1fb8429d864e3ae457461958058fb3f64de2e747511219ee4",
+          "proves": "The provider has not received any media yet."
+        },
+        {
+          "scenario": "recording/a-room-s-recorders-start-before-it-is-written-and-are-announced-once-it-exists",
+          "pointer": "/steps/12/expect/result",
+          "sha256": "0d31adf7373851f7815a728c3a5b5eb05d66f894baea41177427226313c3b733",
+          "scenario_sha256": "1a5260e535dbe4e1fb8429d864e3ae457461958058fb3f64de2e747511219ee4",
+          "proves": "Data follows the track declaration."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "room-recording-invalid-start",
+      "requirement": "RK-12.11-019",
+      "clause_sha256": "87b8b00f9e6e328ebde49aacb10d937911d23227a0f200ddad9b4c9e59d6891a",
+      "scope": "Starting on an absent or closed room.",
+      "coverage": "partial",
+      "review": "Both starts are refused without a start announcement.",
+      "assertions": [
+        {
+          "scenario": "recording/a-recording-on-a-missing-or-closed-room-is-refused",
+          "pointer": "/steps/0/expect/error",
+          "sha256": "9f1976db0a13ea9e0ea9f31a2c5a89368c3d9fcdea79f7b5f63522195a84bd7d",
+          "scenario_sha256": "6016b8c8fd9df703e01bd4487335e59eaa8b18e70d145c61d104597ceadc4561",
+          "proves": "The missing room is refused."
+        },
+        {
+          "scenario": "recording/a-recording-on-a-missing-or-closed-room-is-refused",
+          "pointer": "/steps/2/expect/error",
+          "sha256": "a58f79ac91e50a8ee5a727d0a2d3831ad6775a0bfb35f7cfb58a39976d7ae22f",
+          "scenario_sha256": "6016b8c8fd9df703e01bd4487335e59eaa8b18e70d145c61d104597ceadc4561",
+          "proves": "The closed room is refused."
+        },
+        {
+          "scenario": "recording/a-recording-on-a-missing-or-closed-room-is-refused",
+          "pointer": "/expect/hooks/started",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "scenario_sha256": "6016b8c8fd9df703e01bd4487335e59eaa8b18e70d145c61d104597ceadc4561",
+          "proves": "Neither attempt announces a recording."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "This scenario does not inspect provider calls or a start in another organization."
+      ]
+    },
+    {
+      "id": "room-recording-locked-batch",
+      "requirement": "RK-12.11-020",
+      "clause_sha256": "599b504a45de09d668677f39eb3fcd19262eb5bd2f2e16f04f0afefd84596f66",
+      "scope": "An existing room serializes a recording start with other room operations.",
+      "coverage": "complete",
+      "review": "The provider remains untouched while the lock is held. A failed second start unwinds the group.",
+      "assertions": [
+        {
+          "scenario": "recording/a-start-on-an-existing-room-waits-for-the-room-lock",
+          "pointer": "/steps/4/expect/result",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "scenario_sha256": "7ea120eab6503573251c867ae99a6cd846754f7126fcab552268fda0c0f94db5",
+          "proves": "The blocked call has not opened a recording."
+        },
+        {
+          "scenario": "recording/a-start-on-an-existing-room-waits-for-the-room-lock",
+          "pointer": "/steps/8/expect/result",
+          "sha256": "a05a7653d7b39857092ecf6d4840492b9b5550a81a130def8a6a10d3da6347cf",
+          "scenario_sha256": "7ea120eab6503573251c867ae99a6cd846754f7126fcab552268fda0c0f94db5",
+          "proves": "The provider starts after release."
+        },
+        {
+          "scenario": "recording/recorders-started-on-an-existing-room-start-all-or-nothing",
+          "pointer": "/steps/1/expect/result",
+          "sha256": "59cda7973e53460c457cbd80cb9837628cc0502d6a02ab1bcc44b8caf621954e",
+          "scenario_sha256": "747128e06a718c497987d07f40363aa7c68af22cbfdc39f3841f9afab8354d80",
+          "proves": "The first success is unwound on refusal."
+        },
+        {
+          "scenario": "recording/recorders-started-on-an-existing-room-start-all-or-nothing",
+          "pointer": "/steps/2/expect/result",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "scenario_sha256": "747128e06a718c497987d07f40363aa7c68af22cbfdc39f3841f9afab8354d80",
+          "proves": "No partial group is visible."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "room-recording-consent",
+      "requirement": "RK-12.11-021",
+      "clause_sha256": "aaf543dd04a03870fc2083caa63bc44c528100ce4c7084855377c41bf762556d",
+      "scope": "An additional recording starts on a live track.",
+      "coverage": "complete",
+      "review": "A held consent hook lets the test distinguish frames arriving before and after the announcement.",
+      "assertions": [
+        {
+          "scenario": "recording/a-recorder-joins-the-live-feed-after-consent",
+          "pointer": "/expect/hooks/consent",
+          "sha256": "bc074885b406f224586d13759ed90bc5e75df514455da3b42cb74f40c77e96e7",
+          "scenario_sha256": "b1ca271d6df4aba211ee33fba9732a1218e53762fdfcc0577e0401c069be363a",
+          "proves": "Each recording has a consent hook."
+        },
+        {
+          "scenario": "recording/a-recorder-joins-the-live-feed-after-consent",
+          "pointer": "/steps/5/expect/result",
+          "sha256": "19211fe73de9894a61913424dbba234084cd39c4be3d9eda8f1ff2e4b41333f0",
+          "scenario_sha256": "b1ca271d6df4aba211ee33fba9732a1218e53762fdfcc0577e0401c069be363a",
+          "proves": "The earlier recorder receives the frame during consent."
+        },
+        {
+          "scenario": "recording/a-recorder-joins-the-live-feed-after-consent",
+          "pointer": "/steps/6/expect/result",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "scenario_sha256": "b1ca271d6df4aba211ee33fba9732a1218e53762fdfcc0577e0401c069be363a",
+          "proves": "The pending recorder receives none."
+        },
+        {
+          "scenario": "recording/a-recorder-joins-the-live-feed-after-consent",
+          "pointer": "/steps/10/expect/result",
+          "sha256": "988b21f8a98ffec8298f6aed234ea9ae0183c6efe606e5a82e7d22d150623b1b",
+          "scenario_sha256": "b1ca271d6df4aba211ee33fba9732a1218e53762fdfcc0577e0401c069be363a",
+          "proves": "Only the next frame reaches the new recorder."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "room-recording-admission",
+      "requirement": "RK-12.11-022",
+      "clause_sha256": "7ba6dd7a3dec301acdc1221f32f1185fcae25aa6e101eada8e3c6ad9bc8b1698",
+      "scope": "Consent during an active feed.",
+      "coverage": "partial",
+      "review": "The second handle has no early bytes and receives a frame on the open track after consent.",
+      "assertions": [
+        {
+          "scenario": "recording/a-recorder-joins-the-live-feed-after-consent",
+          "pointer": "/steps/6/expect/result",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "scenario_sha256": "b1ca271d6df4aba211ee33fba9732a1218e53762fdfcc0577e0401c069be363a",
+          "proves": "No bytes reached the pending handle."
+        },
+        {
+          "scenario": "recording/a-recorder-joins-the-live-feed-after-consent",
+          "pointer": "/steps/10/expect/result",
+          "sha256": "988b21f8a98ffec8298f6aed234ea9ae0183c6efe606e5a82e7d22d150623b1b",
+          "scenario_sha256": "b1ca271d6df4aba211ee33fba9732a1218e53762fdfcc0577e0401c069be363a",
+          "proves": "The new handle receives the later frame."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "The read observes bytes without the declaration order or media format."
+      ]
+    },
+    {
+      "id": "room-recording-existing-track",
+      "requirement": "RK-12.11-023",
+      "clause_sha256": "dff7d51a483501be258848929b5aa04ccc6d90a6195b32e9fd1afb3753cc2c25",
+      "scope": "Media declared before a second recorder starts.",
+      "coverage": "partial",
+      "review": "The old feed still works after the new start, with no new track declaration by the caller.",
+      "assertions": [
+        {
+          "scenario": "recording/a-recorder-joins-the-live-feed-after-consent",
+          "pointer": "/steps/5/expect/result",
+          "sha256": "19211fe73de9894a61913424dbba234084cd39c4be3d9eda8f1ff2e4b41333f0",
+          "scenario_sha256": "b1ca271d6df4aba211ee33fba9732a1218e53762fdfcc0577e0401c069be363a",
+          "proves": "A live feed already supplies the first handle."
+        },
+        {
+          "scenario": "recording/a-recorder-joins-the-live-feed-after-consent",
+          "pointer": "/steps/10/expect/result",
+          "sha256": "988b21f8a98ffec8298f6aed234ea9ae0183c6efe606e5a82e7d22d150623b1b",
+          "scenario_sha256": "b1ca271d6df4aba211ee33fba9732a1218e53762fdfcc0577e0401c069be363a",
+          "proves": "The same feed supplies the second handle after consent."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "The scenario does not add another track after the second recorder starts."
+      ]
+    },
+    {
+      "id": "room-recording-join",
+      "requirement": "RK-12.11-024",
+      "clause_sha256": "cc687984ba25a0cd2e7d727a5dce33fed0e2989f4a50f1244772ad8d82a649bf",
+      "scope": "A classic voice session joins while recording.",
+      "coverage": "partial",
+      "review": "Only the voice session admitted while a recorder is present contributes media.",
+      "assertions": [
+        {
+          "scenario": "recording/only-a-voice-session-that-joined-while-the-room-records-is-recorded",
+          "pointer": "/steps/7/expect/result",
+          "sha256": "988b21f8a98ffec8298f6aed234ea9ae0183c6efe606e5a82e7d22d150623b1b",
+          "scenario_sha256": "c2505ceeba3ec493300a4fa8e545c8305b2258b245091f44ebcd8b8fb66bc4b6",
+          "proves": "The recorder receives only the later participant’s bytes."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "The observation covers media, not the time of the scoped room read or the track declaration."
+      ]
+    },
+    {
+      "id": "room-recording-prior-session",
+      "requirement": "RK-12.11-025",
+      "clause_sha256": "6aad7f150b8ab78079ff0da48cb939906f33c3df9bb4d8a939cf4e829b4251b1",
+      "scope": "A session is already present when recording begins.",
+      "coverage": "partial",
+      "review": "Both sessions deliver a block but only the new session appears on the recorder.",
+      "assertions": [
+        {
+          "scenario": "recording/only-a-voice-session-that-joined-while-the-room-records-is-recorded",
+          "pointer": "/steps/7/expect/result",
+          "sha256": "988b21f8a98ffec8298f6aed234ea9ae0183c6efe606e5a82e7d22d150623b1b",
+          "scenario_sha256": "c2505ceeba3ec493300a4fa8e545c8305b2258b245091f44ebcd8b8fb66bc4b6",
+          "proves": "No audio from the earlier session appears after the start."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "The trace does not include a leave and rejoin by the earlier session."
+      ]
+    },
+    {
+      "id": "room-recording-restart",
+      "requirement": "RK-12.11-026",
+      "clause_sha256": "0ca3551e26f83718bbd7c095bcbd12396a03c77cfea80e06872d29c8fac17738",
+      "scope": "A stopped recording resumes after restart.",
+      "coverage": "complete",
+      "review": "The repeated handle identifier appears in two distinct start notifications.",
+      "assertions": [
+        {
+          "scenario": "recording/a-recording-resumed-after-a-restart-is-announced-again",
+          "pointer": "/expect/hooks/started",
+          "sha256": "976fc8e48de6ac2e7ecfd64cbf3c418077286fa80867b1a910ff6d9b7e9ce709",
+          "scenario_sha256": "5abf0388681dae8b7740dd34c63895fbf9ea7acbdaf87f3b29a644f8c0dd8238",
+          "proves": "Consent is announced again for the resumed recording."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "room-recording-explicit-stop",
+      "requirement": "RK-12.11-028",
+      "clause_sha256": "3863212fb691eb5835b14b631351259be7788a69864d717a63eb15982eed2068",
+      "scope": "An explicit stop returns and announces the final result.",
+      "coverage": "partial",
+      "review": "The stop result and the asynchronous hook name the same handle and output.",
+      "assertions": [
+        {
+          "scenario": "recording/a-stopped-recorder-announces-its-file",
+          "pointer": "/steps/1/expect/result",
+          "sha256": "e315e2b5769188057e8ad07983b872043f754dc3cf6ede8833deed0325e2ed1f",
+          "scenario_sha256": "fde5ad5561729f06b5606779352a89493576e4ab62c6c9436c98462713fac7a2",
+          "proves": "The stop returns the recorder URL."
+        },
+        {
+          "scenario": "recording/a-stopped-recorder-announces-its-file",
+          "pointer": "/expect/hooks/review",
+          "sha256": "2c022f94917e07fdb29ecf03a0904523ad32a7c2aecf73b01a2a5ab3a77d37d2",
+          "scenario_sha256": "fde5ad5561729f06b5606779352a89493576e4ab62c6c9436c98462713fac7a2",
+          "proves": "The observer receives that URL and recording identifier."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "Automatic finalization on room close, archive and framework shutdown is outside this scenario."
+      ]
+    },
+    {
+      "id": "room-recording-room-identity",
+      "requirement": "RK-12.11-029",
+      "clause_sha256": "c301ec17cc04f9c65291cdf6e5329e8884bc6c2d7a1c46528b5fb3960f411644",
+      "scope": "A room recording ends without a voice session.",
+      "coverage": "complete",
+      "review": "The stop hook identifies the room that owned the recording.",
+      "assertions": [
+        {
+          "scenario": "recording/a-stopped-recorder-announces-its-file",
+          "pointer": "/expect/hooks/review/0/recording/room_id",
+          "sha256": "aee3d30407ccfb32dbb15266aaf45f0c534ab53070ff6124d195cca995fe4894",
+          "scenario_sha256": "fde5ad5561729f06b5606779352a89493576e4ab62c6c9436c98462713fac7a2",
+          "proves": "The room identifier is present on the stop notification."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "room-recording-scoped-stop",
+      "requirement": "RK-12.11-030",
+      "clause_sha256": "c307639499536983c91c55725ae422d41d604b5e5619354e943939a06a487b61",
+      "scope": "A caller tries to stop a recording in another organization.",
+      "coverage": "complete",
+      "review": "The wrong scope is refused while media and the active handle remain intact.",
+      "assertions": [
+        {
+          "scenario": "recording/a-stop-naming-another-organization-is-refused-and-stops-nothing",
+          "pointer": "/steps/2/expect/error",
+          "sha256": "9f1976db0a13ea9e0ea9f31a2c5a89368c3d9fcdea79f7b5f63522195a84bd7d",
+          "scenario_sha256": "93a641b47def37e9ec8087cc59f5ffd8200338706d939eda197a848fd421da31",
+          "proves": "The foreign caller sees a missing room."
+        },
+        {
+          "scenario": "recording/a-stop-naming-another-organization-is-refused-and-stops-nothing",
+          "pointer": "/steps/4/expect/result",
+          "sha256": "19211fe73de9894a61913424dbba234084cd39c4be3d9eda8f1ff2e4b41333f0",
+          "scenario_sha256": "93a641b47def37e9ec8087cc59f5ffd8200338706d939eda197a848fd421da31",
+          "proves": "Media continues to reach the recorder."
+        },
+        {
+          "scenario": "recording/a-stop-naming-another-organization-is-refused-and-stops-nothing",
+          "pointer": "/steps/5/expect/result",
+          "sha256": "e7cf23fe2422ffe22d651b3268ec1c34667807855dec34b453eaae61f725ca7f",
+          "scenario_sha256": "93a641b47def37e9ec8087cc59f5ffd8200338706d939eda197a848fd421da31",
+          "proves": "The owner still sees the active handle."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "room-recording-deleted-stop",
+      "requirement": "RK-12.11-031",
+      "clause_sha256": "3f896fe1890cc72600041272258124e79732ebd84c554b991e6a0b2eba3521df",
+      "scope": "A room is deleted while its recording is live.",
+      "coverage": "complete",
+      "review": "A stop under the original scope can still retrieve the finalized output.",
+      "assertions": [
+        {
+          "scenario": "recording/a-gone-room-s-running-recordings-stop-on-an-explicit-stop",
+          "pointer": "/steps/1/expect/result",
+          "sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "scenario_sha256": "69ebe0c8d21c8c227d37f87163d5a4a531bb2ff60e36f359114edc28874075bc",
+          "proves": "The room row has been removed."
+        },
+        {
+          "scenario": "recording/a-gone-room-s-running-recordings-stop-on-an-explicit-stop",
+          "pointer": "/steps/2/expect/result",
+          "sha256": "b218f23014ad0468e71643bae9f91d881e5b9b34d4a4ed438e0d89ec3135e3d3",
+          "scenario_sha256": "69ebe0c8d21c8c227d37f87163d5a4a531bb2ff60e36f359114edc28874075bc",
+          "proves": "The recording still finalizes and returns its URL."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "room-recording-refuse-foreign",
+      "requirement": "RK-12.11-032",
+      "clause_sha256": "4543bde488fa6c7c9b9e3a64b86a728e592796cdbc2452caf388d1918bf2fa99",
+      "scope": "A stop names another organization.",
+      "coverage": "complete",
+      "review": "The original owner can still stop the recording after the refusal.",
+      "assertions": [
+        {
+          "scenario": "recording/a-stop-naming-another-organization-is-refused-and-stops-nothing",
+          "pointer": "/steps/2/expect/error",
+          "sha256": "9f1976db0a13ea9e0ea9f31a2c5a89368c3d9fcdea79f7b5f63522195a84bd7d",
+          "scenario_sha256": "93a641b47def37e9ec8087cc59f5ffd8200338706d939eda197a848fd421da31",
+          "proves": "Foreign access is refused."
+        },
+        {
+          "scenario": "recording/a-stop-naming-another-organization-is-refused-and-stops-nothing",
+          "pointer": "/steps/6/expect/result",
+          "sha256": "b218f23014ad0468e71643bae9f91d881e5b9b34d4a4ed438e0d89ec3135e3d3",
+          "scenario_sha256": "93a641b47def37e9ec8087cc59f5ffd8200338706d939eda197a848fd421da31",
+          "proves": "The owner receives the original recording result."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "room-recording-absent",
+      "requirement": "RK-12.11-033",
+      "clause_sha256": "3cdba3826d56b1976773eb63caaa767d5d317be338fbd556139318804255cfbb",
+      "scope": "A missing room has no active recording.",
+      "coverage": "complete",
+      "review": "Never created and already deleted rooms give the same refusal.",
+      "assertions": [
+        {
+          "scenario": "recording/stopping-a-gone-room-that-records-nothing-is-not-found",
+          "pointer": "/steps/0/expect/error",
+          "sha256": "9f1976db0a13ea9e0ea9f31a2c5a89368c3d9fcdea79f7b5f63522195a84bd7d",
+          "scenario_sha256": "6dcf58647eb79bc5b47799a565884636a032843194d06cb5cfb69e3947d49479",
+          "proves": "An absent room cannot be stopped."
+        },
+        {
+          "scenario": "recording/stopping-a-gone-room-that-records-nothing-is-not-found",
+          "pointer": "/steps/1/expect/result",
+          "sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "scenario_sha256": "6dcf58647eb79bc5b47799a565884636a032843194d06cb5cfb69e3947d49479",
+          "proves": "The other room was deleted."
+        },
+        {
+          "scenario": "recording/stopping-a-gone-room-that-records-nothing-is-not-found",
+          "pointer": "/steps/2/expect/error",
+          "sha256": "9f1976db0a13ea9e0ea9f31a2c5a89368c3d9fcdea79f7b5f63522195a84bd7d",
+          "scenario_sha256": "6dcf58647eb79bc5b47799a565884636a032843194d06cb5cfb69e3947d49479",
+          "proves": "Deleting an idle room leaves nothing to stop."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "room-recording-retained-scope",
+      "requirement": "RK-12.11-034",
+      "clause_sha256": "8673e4de75dc8ef73eb4560041b43fcbd8f372145e0bf0f3d70f4638cab10c9c",
+      "scope": "The owner of a running recording survives loss of the room row.",
+      "coverage": "complete",
+      "review": "A scoped stop still separates the owner from other organizations after deletion.",
+      "assertions": [
+        {
+          "scenario": "recording/a-gone-room-s-recordings-are-refused-to-another-organization",
+          "pointer": "/steps/2/expect/result",
+          "sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "scenario_sha256": "37dcfd4fff46d8ab292cefac776cac62193e17654fc2030df1d75c8fca9b2ae3",
+          "proves": "The room has been deleted."
+        },
+        {
+          "scenario": "recording/a-gone-room-s-recordings-are-refused-to-another-organization",
+          "pointer": "/steps/3/expect/error",
+          "sha256": "9f1976db0a13ea9e0ea9f31a2c5a89368c3d9fcdea79f7b5f63522195a84bd7d",
+          "scenario_sha256": "37dcfd4fff46d8ab292cefac776cac62193e17654fc2030df1d75c8fca9b2ae3",
+          "proves": "A foreign caller is refused."
+        },
+        {
+          "scenario": "recording/a-gone-room-s-recordings-are-refused-to-another-organization",
+          "pointer": "/steps/5/expect/result",
+          "sha256": "19211fe73de9894a61913424dbba234084cd39c4be3d9eda8f1ff2e4b41333f0",
+          "scenario_sha256": "37dcfd4fff46d8ab292cefac776cac62193e17654fc2030df1d75c8fca9b2ae3",
+          "proves": "The recording continues."
+        },
+        {
+          "scenario": "recording/a-gone-room-s-recordings-are-refused-to-another-organization",
+          "pointer": "/steps/6/expect/result",
+          "sha256": "b218f23014ad0468e71643bae9f91d881e5b9b34d4a4ed438e0d89ec3135e3d3",
+          "scenario_sha256": "37dcfd4fff46d8ab292cefac776cac62193e17654fc2030df1d75c8fca9b2ae3",
+          "proves": "The owner can stop the handle."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "room-recording-scoped-access",
+      "requirement": "RK-12.11-036",
+      "clause_sha256": "b034cf9cb92d5f6d1bfb57a2d20d675678113c1885f06cde29159725665ba2a1",
+      "scope": "Listing recordings and declaring tracks with and without a stored room.",
+      "coverage": "complete",
+      "review": "For both store states, another organization can neither list handles nor add tracks. The owner can still use both verbs.",
+      "assertions": [
+        {
+          "scenario": "recording/listing-or-feeding-a-room-s-recordings-for-another-organization-is-refused",
+          "pointer": "/steps/1/expect/error",
+          "sha256": "9f1976db0a13ea9e0ea9f31a2c5a89368c3d9fcdea79f7b5f63522195a84bd7d",
+          "scenario_sha256": "6ebb2afc800995b0e618dbab67e6b30167a953f3586bd5f0a4a6174662f51fa7",
+          "proves": "A foreign listing is refused."
+        },
+        {
+          "scenario": "recording/listing-or-feeding-a-room-s-recordings-for-another-organization-is-refused",
+          "pointer": "/steps/2/expect/error",
+          "sha256": "9f1976db0a13ea9e0ea9f31a2c5a89368c3d9fcdea79f7b5f63522195a84bd7d",
+          "scenario_sha256": "6ebb2afc800995b0e618dbab67e6b30167a953f3586bd5f0a4a6174662f51fa7",
+          "proves": "A foreign track is refused."
+        },
+        {
+          "scenario": "recording/listing-or-feeding-a-room-s-recordings-for-another-organization-is-refused",
+          "pointer": "/steps/3/expect/result",
+          "sha256": "e7cf23fe2422ffe22d651b3268ec1c34667807855dec34b453eaae61f725ca7f",
+          "scenario_sha256": "6ebb2afc800995b0e618dbab67e6b30167a953f3586bd5f0a4a6174662f51fa7",
+          "proves": "The owner sees the handle."
+        },
+        {
+          "scenario": "recording/listing-or-feeding-a-room-s-recordings-for-another-organization-is-refused",
+          "pointer": "/steps/5/expect/result",
+          "sha256": "c0aba25b0b225dafc7253eeb7651b2b144ffdf6b6fdd13c67963190eb62207d6",
+          "scenario_sha256": "6ebb2afc800995b0e618dbab67e6b30167a953f3586bd5f0a4a6174662f51fa7",
+          "proves": "Only the authorized declaration reaches the recorder."
+        },
+        {
+          "scenario": "recording/a-gone-room-s-recordings-are-listed-and-fed-for-their-own-organization-alone",
+          "pointer": "/steps/2/expect/error",
+          "sha256": "9f1976db0a13ea9e0ea9f31a2c5a89368c3d9fcdea79f7b5f63522195a84bd7d",
+          "scenario_sha256": "a4bebb9950a00744f655eb68672cc353f34122dcff2630b2cb73631b516d27fd",
+          "proves": "Foreign listing stays unavailable after deletion."
+        },
+        {
+          "scenario": "recording/a-gone-room-s-recordings-are-listed-and-fed-for-their-own-organization-alone",
+          "pointer": "/steps/3/expect/error",
+          "sha256": "9f1976db0a13ea9e0ea9f31a2c5a89368c3d9fcdea79f7b5f63522195a84bd7d",
+          "scenario_sha256": "a4bebb9950a00744f655eb68672cc353f34122dcff2630b2cb73631b516d27fd",
+          "proves": "A foreign declaration is still refused."
+        },
+        {
+          "scenario": "recording/a-gone-room-s-recordings-are-listed-and-fed-for-their-own-organization-alone",
+          "pointer": "/steps/4/expect/result",
+          "sha256": "e7cf23fe2422ffe22d651b3268ec1c34667807855dec34b453eaae61f725ca7f",
+          "scenario_sha256": "a4bebb9950a00744f655eb68672cc353f34122dcff2630b2cb73631b516d27fd",
+          "proves": "The original owner sees the handle after deletion."
+        },
+        {
+          "scenario": "recording/a-gone-room-s-recordings-are-listed-and-fed-for-their-own-organization-alone",
+          "pointer": "/steps/7/expect/result",
+          "sha256": "68f570c6f04e0f341ba1cccd7d8906a69f26eb3aafb97a87122e0e9e855a21f3",
+          "scenario_sha256": "a4bebb9950a00744f655eb68672cc353f34122dcff2630b2cb73631b516d27fd",
+          "proves": "The original owner can still send media."
+        }
+      ],
+      "tests": [],
+      "missing": []
+    },
+    {
+      "id": "room-recording-publisher",
+      "requirement": "RK-12.11-038",
+      "clause_sha256": "b9cd161e03b4d8bce9d73c9d796d7f9d0defef3fc84a60f9b82f204f622300c5",
+      "scope": "Voice and realtime audio track declarations.",
+      "coverage": "partial",
+      "review": "Each channel identifies the participant in the declaration observed at the recorder boundary.",
+      "assertions": [
+        {
+          "scenario": "recording/a-realtime-session-s-recorded-track-names-its-participant",
+          "pointer": "/steps/2/expect/result/0/track/participant_id",
+          "sha256": "0a50500b2a3435fe7472877eb22d48d47a228e946b0b991ab7402a8d00f6b32d",
+          "scenario_sha256": "23da67fd53d48bb1ee5a1b1be7879e27b1b1f9acba8f718e65dd7d2ead693b33",
+          "proves": "The realtime track identifies Alice."
+        },
+        {
+          "scenario": "recording/a-voice-session-s-recorded-track-names-its-participant",
+          "pointer": "/steps/2/expect/result/0/track/participant_id",
+          "sha256": "1b0ed536deb39ddcf8e689b39c38e8a50a03892208f26af2a87d11c273f7b786",
+          "scenario_sha256": "3f9efc60b30984dbc9476287e0c0444f1ee4129640b4d36b380abdfb63efe5e6",
+          "proves": "The classic voice track identifies Bob."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "Other publishers, including video, are outside these voice scenarios."
+      ]
+    },
+    {
+      "id": "room-recording-order",
+      "requirement": "RK-12.11-051",
+      "clause_sha256": "3dacba414c3fe83cfec83c57eebf86edfeaec17ce4413e37104e72895144509e",
+      "scope": "Delivery order within one recording.",
+      "coverage": "partial",
+      "review": "The recorder returns the three distinct frames in input order.",
+      "assertions": [
+        {
+          "scenario": "recording/one-recording-s-media-arrives-in-the-order-it-was-fed",
+          "pointer": "/steps/5/expect/result",
+          "sha256": "7c0dc2c6d39cd1b3de9c99ee38bdf5edc9730440ef32e0cb43da48563c5537c3",
+          "scenario_sha256": "7ce644c34fb0f91017b52b542cb6ac055f7b343769e3f51c5741c82521593c3b",
+          "proves": "The observed sequence matches the sequence sent by the caller."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "A sequential feed cannot demonstrate exclusion of concurrent calls or behavior across handles."
+      ]
     }
   ],
   "executions": [
@@ -40493,6 +41259,41 @@
         "skipped": 335
       },
       "results_sha256": "f065fa6be64a01caef82d95caf14d2304bbe4783d596cd79eff5d0da917745dc"
+    },
+    {
+      "id": "python-room-recording-4a545b9-memory",
+      "implementation": "python",
+      "implementation_commit": "4a545b9d8d47da9ac5ed22221a16c7a091084e5a",
+      "rfc_commit": "e9a2320a2608460cf5f78df1dc7560abda11bd8b",
+      "corpus_commit": "cdb1761c31b707d36055dc5833ab8582a2fcd0c8",
+      "rfc_sha256": "080faf71943a8498da8c0b347c94e816a69c73f146fbf50e60a460113bd12dea",
+      "backend": "memory",
+      "runtime": "asyncio",
+      "command": [
+        "env",
+        "ROOMKIT_TEST_TURN_BACKEND=memory",
+        "PYTHONPATH=src",
+        "uv",
+        "run",
+        "--frozen",
+        "--no-sync",
+        "pytest",
+        "-n0",
+        "-q",
+        "tests/conformance/test_conformance.py",
+        "-k",
+        "recording/ or voice/a-bridged-call-s-room-recordings-are-announced-and-capture-the-speaker or realtime/a-session-start-for-another-organization-s-room-tells-its-recordings-nothing",
+        "--junitxml=recording.xml"
+      ],
+      "artifact": {
+        "path": "conformance/executions/python-room-recording-4a545b9.xml",
+        "format": "pytest_junit",
+        "sha256": "d9bf81f0c7c9215de44e2596009c33971a2d54d0bd7d3246c1604b7d907ae89d"
+      },
+      "counts": {
+        "passed": 23
+      },
+      "results_sha256": "5f0924d6346a778baa814c0ca0705703e155f307bb4e75f63d403ee547018f38"
     }
   ]
 }
