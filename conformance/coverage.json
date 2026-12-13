@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "080faf71943a8498da8c0b347c94e816a69c73f146fbf50e60a460113bd12dea",
-  "corpus_sha256": "4151a384b62183dc0fb068234f24ac85f4bd4c495593826b7092b5ac8c9a6818",
+  "corpus_sha256": "2a503c8b9b07f812b46aaa2120f6d16b2c17cb02acde80d1179fcd8d5a9357aa",
   "python_commit": "4a545b9d8d47da9ac5ed22221a16c7a091084e5a",
-  "scenario_count": 4923,
+  "scenario_count": 4925,
   "sections": [
     {
       "section": "0",
@@ -7443,6 +7443,7 @@
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
+        "realtime/a-local-vad-reports-silence-and-levels",
         "voice/each-batch-keeps-its-processed-pcm-format",
         "voice/speech-edges-bracket-an-utterance",
         "voice/vad-reports-a-silence",
@@ -7761,6 +7762,7 @@
         "realtime/a-realtime-session-carries-no-task-notes",
         "realtime/a-realtime-tool-call-is-as-deep-as-the-model-s-answer-and-so-is-what-its-hooks-post",
         "realtime/a-realtime-tool-call-s-depth-is-its-session-s-answer-s",
+        "realtime/a-reconnect-preserves-the-local-vad",
         "realtime/a-recovered-call-s-header-is-no-mark-and-a-participant-s-copy-stays-quoted",
         "realtime/a-replaced-catalogue-keeps-no-called-tool-and-an-old-call-retains-nothing",
         "realtime/a-report-an-ending-catches-keeps-the-outcome-already-decided",
