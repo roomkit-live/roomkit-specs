@@ -28171,6 +28171,559 @@
       "missing": [
         "Other interruption strategies and transports without interruption support are outside this scenario."
       ]
+    },
+    {
+      "id": "voice-language-stream-boundary",
+      "requirement": "RK-12.2-061",
+      "clause_sha256": "b46c5be05ae61542d44d037eea92655bc7595786fdbd82ab397f7cbaa5695140",
+      "scope": "Switch a live session from recognition without a language hint to French.",
+      "coverage": "partial",
+      "review": "The selection happens after the first stream opens. Both transcripts reach the room in order.",
+      "assertions": [
+        {
+          "scenario": "voice/a-session-s-stt-language-applies-from-its-next-stream",
+          "pointer": "/steps/9/expect/result/stt_streams",
+          "sha256": "136c712dc20a423e0e2d5c2db9a4d99e5dcb04fc2f9d44e43037f03c8a152e85",
+          "scenario_sha256": "a11e064ee1caaf7b16f0281769cab7a79277c495e32745f10f28dd90ff556965",
+          "proves": "Only the second stream receives fr."
+        },
+        {
+          "scenario": "voice/a-session-s-stt-language-applies-from-its-next-stream",
+          "pointer": "/expect/timeline/r1",
+          "sha256": "edbca1451d7ca386f124bf330db0e74ea1c439c6edd45b8e705f78009991da50",
+          "scenario_sha256": "a11e064ee1caaf7b16f0281769cab7a79277c495e32745f10f28dd90ff556965",
+          "proves": "Both turns survive the change."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "A provider that keeps a single stream across turns is outside this case."
+      ]
+    },
+    {
+      "id": "voice-pin-detected-language",
+      "requirement": "RK-12.2-066",
+      "clause_sha256": "8064d9340f55adcf21e5a1e2ea44ec2d3db93c1311706c710296d36dee853030",
+      "scope": "A transcript callback sets the next language.",
+      "coverage": "partial",
+      "review": "The recognizer reports Spanish before the application selects it.",
+      "assertions": [
+        {
+          "scenario": "voice/a-transcription-hook-can-pin-the-language-a-stream-reported",
+          "pointer": "/expect/hooks/pin/0/voice/language",
+          "sha256": "14ba00619711fab581c110c61f07619a6df0d8c35da91f7ce7c4436d3c3531b5",
+          "scenario_sha256": "77685a03e0b7fe54a88c294352b4c338e3a92db7d651728f92eebc73691aeed8",
+          "proves": "The hook receives es."
+        },
+        {
+          "scenario": "voice/a-transcription-hook-can-pin-the-language-a-stream-reported",
+          "pointer": "/steps/5/expect/result/stt_streams",
+          "sha256": "66a194cc3050519a956501763270db38b6ec017423bf6b8ef53a43003d6f5d37",
+          "scenario_sha256": "77685a03e0b7fe54a88c294352b4c338e3a92db7d651728f92eebc73691aeed8",
+          "proves": "The second stream opens with es."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "A later language change is outside this case."
+      ]
+    },
+    {
+      "id": "voice-sentence-approval",
+      "requirement": "RK-12.2-028",
+      "clause_sha256": "701f75282a37beffaffaabb4fae5ac6f7f4c9a1d407aff42c5dff641f3d618a4",
+      "scope": "A hook withholds the middle sentence of a streamed answer.",
+      "coverage": "partial",
+      "review": "Compare the three checks with the two calls to speech synthesis.",
+      "assertions": [
+        {
+          "scenario": "voice/a-streamed-reply-checks-each-sentence-before-synthesis",
+          "pointer": "/expect/hooks/redact",
+          "sha256": "1e07d75189fb8052a56ec06cec9ac012e625b08c4a6235fac1edc910d18e91a9",
+          "scenario_sha256": "53286291285b1e3f3dc7c258d57732aec311d1f18dca78f99904d3d0dbe22bae",
+          "proves": "The hook sees each sentence separately."
+        },
+        {
+          "scenario": "voice/a-streamed-reply-checks-each-sentence-before-synthesis",
+          "pointer": "/steps/2/expect/result/synthesized",
+          "sha256": "d193d846d57cd35d1984f86c97ae73e509d27e8fc950243a307256e19056cc93",
+          "scenario_sha256": "53286291285b1e3f3dc7c258d57732aec311d1f18dca78f99904d3d0dbe22bae",
+          "proves": "Only the two public sentences reach speech synthesis."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "This case does not rewrite a sentence or attach multiple listeners."
+      ]
+    },
+    {
+      "id": "voice-sentence-cutoff",
+      "requirement": "RK-12.2-031",
+      "clause_sha256": "e41998ad5fa56d0ccc85180f6eb319dd053a9ced7251cc3dc6aa3956013d4d76",
+      "scope": "An answer exceeds the two-sentence voice budget.",
+      "coverage": "partial",
+      "review": "The transcript marks the cut while the synthesizer receives the two allowed sentences.",
+      "assertions": [
+        {
+          "scenario": "voice/a-streamed-reply-stops-once-its-sentence-budget-is-said",
+          "pointer": "/steps/5/expect/result/synthesized",
+          "sha256": "a74a6720863e8e5478175b937a17a034e806a3ac19dc2cd21ddaca5f1c7a7945",
+          "scenario_sha256": "0c634fbf451b04696a07aeb0f9245db43868f21914bbc25338175061b1565d00",
+          "proves": "The third sentence is absent."
+        },
+        {
+          "scenario": "voice/a-streamed-reply-stops-once-its-sentence-budget-is-said",
+          "pointer": "/expect/timeline/r1/1/metadata/cancelled",
+          "sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "scenario_sha256": "0c634fbf451b04696a07aeb0f9245db43868f21914bbc25338175061b1565d00",
+          "proves": "The room records the cancellation."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "An exact match with the limit is a separate case."
+      ]
+    },
+    {
+      "id": "voice-goodbye-grace",
+      "requirement": "RK-12.2-098",
+      "clause_sha256": "e25b6e68a084440671f4934f5ee07466933aff938d07d36741a37c0c6dec4fe1",
+      "scope": "An explicit hang-up waits for the goodbye grace period.",
+      "coverage": "partial",
+      "review": "Advance the virtual clock and inspect the same participant on either side of the delay.",
+      "assertions": [
+        {
+          "scenario": "voice/hanging-up-a-voice-session-waits-for-the-goodbye",
+          "pointer": "/steps/4/expect/result/sessions/alice",
+          "sha256": "8ee2e3f86c814572e2566e884d4cb22882749495a8ea679f5b02d3a54e639362",
+          "scenario_sha256": "d6ac983956c137fdc72682369fc358d9a6fce3a56e5ff04a51575ff48162038e",
+          "proves": "The call is active after 900 ms."
+        },
+        {
+          "scenario": "voice/hanging-up-a-voice-session-waits-for-the-goodbye",
+          "pointer": "/steps/7/expect/result/sessions/alice",
+          "sha256": "185b0e44b78f0c0ebbc07bb14ea5ad2b2f1ba0599d1352618154d11706ee2fab",
+          "scenario_sha256": "d6ac983956c137fdc72682369fc358d9a6fce3a56e5ff04a51575ff48162038e",
+          "proves": "The call ends after the grace period."
+        },
+        {
+          "scenario": "voice/hanging-up-a-voice-session-waits-for-the-goodbye",
+          "pointer": "/expect/media_events/r1/1/reason",
+          "sha256": "574ed50960dc54adfdb4397136d4bf0978e0116839a34bd96dbf089c5b484d6f",
+          "scenario_sha256": "d6ac983956c137fdc72682369fc358d9a6fce3a56e5ff04a51575ff48162038e",
+          "proves": "The reason is hang_up."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "A greeting or goodbye still playing at the deadline is outside this case."
+      ]
+    },
+    {
+      "id": "voice-bridge-silence",
+      "requirement": "RK-12.2-096",
+      "clause_sha256": "e47aed2a958bb70639495c7d44a3cddc16d4f0e6257c76ebef55dd5535a1d85f",
+      "scope": "One bridged participant speaks while the other listens.",
+      "coverage": "partial",
+      "review": "Repeated voice activity keeps both sessions open until the shared silence expires.",
+      "assertions": [
+        {
+          "scenario": "voice/the-speech-of-one-bridged-participant-restarts-the-delays-of-each",
+          "pointer": "/steps/18/expect/result/sessions",
+          "sha256": "d9cb251aafc135061be040f3327e0861ff782813e0698f3336b5bb8eaca0f2dc",
+          "scenario_sha256": "5d0960c146e7395ecea62d9e1d10ac8c725bb37f3e5413ce03ca79e6dcbac90f",
+          "proves": "The listener is still active alongside the speaker."
+        },
+        {
+          "scenario": "voice/the-speech-of-one-bridged-participant-restarts-the-delays-of-each",
+          "pointer": "/steps/21/expect/result/sessions",
+          "sha256": "bad5efba5e0b3f91f10b001568959992a6bd3df97b4b1b848dfec971d0fd4598",
+          "scenario_sha256": "5d0960c146e7395ecea62d9e1d10ac8c725bb37f3e5413ce03ca79e6dcbac90f",
+          "proves": "Both sessions end after speech stops."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "An unanswered timeout without a voice activity detector is outside this case."
+      ]
+    },
+    {
+      "id": "voice-handoff-voices",
+      "requirement": "RK-19.7.1-009",
+      "clause_sha256": "60fb477c4765cc7a895e36b7955c25f99ea775fc9f1a6d82ac9274097a035f58",
+      "scope": "A handoff changes the speaking agent on the same channel.",
+      "coverage": "partial",
+      "review": "The transport plays a farewell and a second agent answers the next turn.",
+      "assertions": [
+        {
+          "scenario": "voice/a-pipeline-s-voice-channel-speaks-each-agent-with-the-agent-s-voice",
+          "pointer": "/steps/8/expect/result/synthesized",
+          "sha256": "af395b5edf322efce96404ca46171741dd3c13d58642c994dc863eafbe17a82d",
+          "scenario_sha256": "73a6132da4671f7bb91f1b02b2e225db6a06293e343365225211e51e68f8aaa6",
+          "proves": "The utterances identify the agent turns."
+        },
+        {
+          "scenario": "voice/a-pipeline-s-voice-channel-speaks-each-agent-with-the-agent-s-voice",
+          "pointer": "/steps/8/expect/result/synthesized_voices",
+          "sha256": "eab9501586bd8ede3f45e9ba64fbddc311b85a4f0c3ec8d7a43e8c317020162e",
+          "scenario_sha256": "73a6132da4671f7bb91f1b02b2e225db6a06293e343365225211e51e68f8aaa6",
+          "proves": "The two agent turns use distinct configured voices."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "This scenario exercises one room."
+      ]
+    },
+    {
+      "id": "voice-handoff-greeting",
+      "requirement": "RK-19.7.1-010",
+      "clause_sha256": "5adb231f62c34768723c91b716d49612c94b1e080143ae926cef01685f8e7809",
+      "scope": "A handoff to billing in a strategy room.",
+      "coverage": "partial",
+      "review": "The recording synthesizer observes the outgoing farewell before the greeting.",
+      "assertions": [
+        {
+          "scenario": "voice/a-pipeline-s-handoff-greets-with-the-new-agent-after-the-farewell-in-its-room-alone",
+          "pointer": "/steps/10/expect/result/synthesized",
+          "sha256": "1a3de3b25887991011c2e3ce707e9e6f9eb04848a750bd1677ca7aa7d52be6a7",
+          "scenario_sha256": "a3bc6d45b40647f90bc5a5e6b5a831847d29212b3b06ee7770da513dc19b187d",
+          "proves": "The incoming agent speaks after sales says goodbye."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "No interrupted farewell is exercised."
+      ]
+    },
+    {
+      "id": "voice-bridge-capacity",
+      "requirement": "RK-12.7.2-007",
+      "clause_sha256": "58de0000962c84912efda46cf14b31410393f98b4b08554191569649e394d59d",
+      "scope": "The bridge has no remaining slots for pushed or pulled calls.",
+      "coverage": "partial",
+      "review": "Both attempts fail and the transport releases only the connection the kit opened.",
+      "assertions": [
+        {
+          "scenario": "voice/a-room-bridges-no-more-sessions-than-max-participants",
+          "pointer": "/steps/2/expect/error",
+          "sha256": "77f554b81a9ef7f2757e5a2d209ea518bc7a010a282feb5cd14225b92a2a2161",
+          "scenario_sha256": "cc4f1976f00b6819cfe109c0ede85a76fcf8ce05a087a8bbbcdf4e92d7e2566e",
+          "proves": "The pushed join is refused."
+        },
+        {
+          "scenario": "voice/a-room-bridges-no-more-sessions-than-max-participants",
+          "pointer": "/steps/3/expect/error",
+          "sha256": "77f554b81a9ef7f2757e5a2d209ea518bc7a010a282feb5cd14225b92a2a2161",
+          "scenario_sha256": "cc4f1976f00b6819cfe109c0ede85a76fcf8ce05a087a8bbbcdf4e92d7e2566e",
+          "proves": "The pulled join is refused."
+        },
+        {
+          "scenario": "voice/a-room-bridges-no-more-sessions-than-max-participants",
+          "pointer": "/steps/8/expect/result/transports",
+          "sha256": "f2f217a85cf30dd8ec0bf89fe9551a8966ade15e6df691d0ecdc36bfc933db01",
+          "scenario_sha256": "cc4f1976f00b6819cfe109c0ede85a76fcf8ce05a087a8bbbcdf4e92d7e2566e",
+          "proves": "The kit disconnects Dave and leaves Carol under caller control."
+        },
+        {
+          "scenario": "voice/a-room-bridges-no-more-sessions-than-max-participants",
+          "pointer": "/steps/8/expect/result/audio",
+          "sha256": "c4ac95fc3185f9933027d282cc76ea064bcdaff728d7d8f796e3f3befbb03d45",
+          "scenario_sha256": "cc4f1976f00b6819cfe109c0ede85a76fcf8ce05a087a8bbbcdf4e92d7e2566e",
+          "proves": "Only the original peer receives audio."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "A simultaneous race for the final slot is outside this fixture."
+      ]
+    },
+    {
+      "id": "voice-bridge-room-boundaries",
+      "requirement": "RK-12.7.2-010",
+      "clause_sha256": "891044600476f63ebd1607d36785544e04581931066888825874e0e1b129d44a",
+      "scope": "Two rooms share one voice channel.",
+      "coverage": "partial",
+      "review": "Distinct input bytes let each listener identify the origin room.",
+      "assertions": [
+        {
+          "scenario": "voice/one-voice-channel-bridges-each-of-its-rooms-apart",
+          "pointer": "/steps/8/expect/result/audio",
+          "sha256": "6178282660bbcc549eaae357c0e8ab92a9fd465b95f33d3d26699b3a7c43dc0c",
+          "scenario_sha256": "fae7de0c494d97f770e680165aa38c8af8bf44c6669607a18a2390df6672b3ed",
+          "proves": "Bob and Dave hear only the speaker in their respective room."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "The sessions here have distinct identifiers."
+      ]
+    },
+    {
+      "id": "voice-bridge-departure",
+      "requirement": "RK-12.7.3-010",
+      "clause_sha256": "13493f88d7008830d6cb4f2b05612f8c13d6ea1f10591335eac9d78fa13b3e20",
+      "scope": "A participant leaves while two others remain on the bridge.",
+      "coverage": "partial",
+      "review": "Compare the output before and after the participant leaves.",
+      "assertions": [
+        {
+          "scenario": "voice/a-participant-who-left-receives-no-more-bridged-frames",
+          "pointer": "/steps/6/expect/result/audio",
+          "sha256": "320b0af33bbcb33ee3570bc2b32748b1d36e94e76fdc90bd862579317ee991ef",
+          "scenario_sha256": "d9d964ce305c04d16683f4f12904592a5c3d4ce5e65090574e2b98d14bdb6c0d",
+          "proves": "Bob receives both frames and Carol only the first."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "This case does not reuse the released session identifier."
+      ]
+    },
+    {
+      "id": "voice-transport-listening",
+      "requirement": "RK-12.7.3-023",
+      "clause_sha256": "ea29f610c35e13a6cfa04389035ddf5803999c066c6e1fa6651f3a8ec30318ea",
+      "scope": "A second transport takes a pushed session and a pulled session.",
+      "coverage": "partial",
+      "review": "The call list distinguishes which session the kit starts listening to.",
+      "assertions": [
+        {
+          "scenario": "voice/each-session-is-served-by-its-own-transport",
+          "pointer": "/steps/10/expect/result/transports/line",
+          "sha256": "5368312ffc25d034b02f405e854e068fe7b26b18806dc42f210ee09a8dd1ee30",
+          "scenario_sha256": "5cbff7a775355e62f9ed7835e6fd23655da73428ec198f55cb4da99ff97be557",
+          "proves": "The added backend starts listening for Bob and receives the existing call without starting it again."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "An error while opening the second microphone is outside this case."
+      ]
+    },
+    {
+      "id": "voice-transport-broadcast",
+      "requirement": "RK-12.7.3-025",
+      "clause_sha256": "58bfdfc2a654cb39aec3d8398181fcb306ca4890ecd45036b3f241d3b6c83a91",
+      "scope": "One streamed response addresses both transports.",
+      "coverage": "partial",
+      "review": "Compare the explicit calls on the primary and secondary backend with the participants of the room.",
+      "assertions": [
+        {
+          "scenario": "voice/each-session-is-served-by-its-own-transport",
+          "pointer": "/steps/10/expect/result/transports",
+          "sha256": "de6dd4174622df66f9275717fff13763cf3789ce1cb28feed8ae5c1694d1743a",
+          "scenario_sha256": "5cbff7a775355e62f9ed7835e6fd23655da73428ec198f55cb4da99ff97be557",
+          "proves": "All three sessions receive audio on their own transport."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "A backend refusing playback is outside this case."
+      ]
+    },
+    {
+      "id": "voice-transport-barge-in",
+      "requirement": "RK-12.7.3-024",
+      "clause_sha256": "a90b2327aa2680fc22364eb472b8108e73710beab71b701af4583120cae0cb03",
+      "scope": "An interruption occurs on a secondary transport.",
+      "coverage": "partial",
+      "review": "The interruption hook identifies the caller and the playback cancellation reaches the same connection.",
+      "assertions": [
+        {
+          "scenario": "voice/an-added-transport-s-barge-in-cancels-the-playback-on-that-transport",
+          "pointer": "/steps/10/expect/result/transports",
+          "sha256": "f0c0c311cc870bee86ebc9ac2995c4553ab89fc3cb1bc21b881cc91b88441cf5",
+          "scenario_sha256": "c9174351e496e8efea1a073b9f7ed813aff8086985bfce1917ab33cdcc8fed86",
+          "proves": "Only the added line receives cancel_audio."
+        },
+        {
+          "scenario": "voice/an-added-transport-s-barge-in-cancels-the-playback-on-that-transport",
+          "pointer": "/expect/hooks/barged",
+          "sha256": "7433a60f283c0084372bcf482303258f624031399cc92034c5dcc9d984875385",
+          "scenario_sha256": "c9174351e496e8efea1a073b9f7ed813aff8086985bfce1917ab33cdcc8fed86",
+          "proves": "The caller is the source of the interruption."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "DTMF and explicit disconnection are outside this case."
+      ]
+    },
+    {
+      "id": "voice-transport-repeated-add",
+      "requirement": "RK-12.7.3-027",
+      "clause_sha256": "b6fff61ffb79a7b37b647e8c4ea765258e5e19455bce63602a07213ad7778d41",
+      "scope": "The same additional backend is registered twice.",
+      "coverage": "partial",
+      "review": "Count the frames observed at the detector after one transport callback.",
+      "assertions": [
+        {
+          "scenario": "voice/adding-a-transport-twice-wires-it-once",
+          "pointer": "/steps/7/expect/result/stages",
+          "sha256": "df98c5c0f34921bd4309813978e5409705b108ed3b099adf8eb942bccb56f66a",
+          "scenario_sha256": "00bac957a69226bbc31f1653c5395e222d5481f10fd698019816e97a48c7c3a7",
+          "proves": "The detector receives the frame once."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "Repeating registration during a concurrent close is outside this fixture."
+      ]
+    },
+    {
+      "id": "voice-transport-shutdown",
+      "requirement": "RK-12.7.3-028",
+      "clause_sha256": "8367544a22f0d70ddf06d9922ee7d557d168ba280c9625b9cbabfab6cc899a99",
+      "scope": "The kit closes a channel with two registered backends.",
+      "coverage": "partial",
+      "review": "Alice has left the primary backend. Both transports report close with no remaining participants.",
+      "assertions": [
+        {
+          "scenario": "voice/closing-the-kit-closes-each-transport-of-a-voice-channel",
+          "pointer": "/steps/4/expect/result/transports",
+          "sha256": "1cc0012f45fabd20cbe6ea5656f2d359c3a8ea054a6b787add93fce35a3ac74e",
+          "scenario_sha256": "982c077c1b245fdf6b4c283c068b4c8c9e1312103a83b12bf3c85a2b8074a149",
+          "proves": "The primary transport disconnects Alice and both transports close."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "This scenario has no failed disconnect."
+      ]
+    },
+    {
+      "id": "voice-bridge-target-rates",
+      "requirement": "RK-12.7.4-002",
+      "clause_sha256": "5987812b091c65fac22fb6976ff9a205e9bd17bac495419e8085e6bc4960ce5b",
+      "scope": "Listeners request two different output rates for the same source.",
+      "coverage": "partial",
+      "review": "The bridge delivers mono frames with the per-listener rates and skips the sender.",
+      "assertions": [
+        {
+          "scenario": "voice/a-bridged-frame-arrives-at-each-listener-s-own-rate",
+          "pointer": "/steps/3/expect/result/chunks",
+          "sha256": "a6a36d504fd523cc56627b1579670c0c4402d22e47c7d12d2098dd55b0be5734",
+          "scenario_sha256": "ac65e9b475054aac6b383613273de4e2c7a011b3645a3d450d30f1e161d51c1e",
+          "proves": "Bob receives 8 kHz and Carol 32 kHz."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "This check inspects frame metadata and leaves the waveform unchecked."
+      ]
+    },
+    {
+      "id": "voice-mix-minus-self",
+      "requirement": "RK-12.7.5-001",
+      "clause_sha256": "0724c48d7046302db05a6111ffaf48044724ce8d02f6d6f37b6010a033cddcbe",
+      "scope": "Compare three listener outputs in one mixing window.",
+      "coverage": "partial",
+      "review": "Each listener receives a different frame when two of the three participants speak.",
+      "assertions": [
+        {
+          "scenario": "voice/a-mix-bridge-sends-each-participant-a-mix-of-the-others",
+          "pointer": "/steps/5/expect/result/audio",
+          "sha256": "86add34ddbde3e6e7cc8dd2565b63309ff44d80a56e3606f68c34ffec6f36b15",
+          "scenario_sha256": "c0fcacf52dc75196b0e5a15e5338c7f6575aeff1d956dc740ebd336e75e097ea",
+          "proves": "The three listener frames are pairwise distinct."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "Distinct outputs alone do not establish the exact sum or the absence of every self sample."
+      ]
+    },
+    {
+      "id": "voice-mix-clipping",
+      "requirement": "RK-12.7.5-005",
+      "clause_sha256": "8cdd6c829759bc5f8e6ab222ae29454e9bcf997d26ce9d682a9debba42e432ee",
+      "scope": "The sum of two PCM16 sources crosses the available sample range.",
+      "coverage": "partial",
+      "review": "The expected listener frame encodes the two saturation limits.",
+      "assertions": [
+        {
+          "scenario": "voice/a-mix-sums-the-others-samples-and-clamps-the-sum",
+          "pointer": "/steps/5/expect/result/audio/carol",
+          "sha256": "1b58059937efb0758855fae2b96c8340fcded01f3a0068759bd300856954bfe0",
+          "scenario_sha256": "52c4d33a185cd5df5a31f25aec7a3bc14c9c8ef699d569c9e2c9b4fd5ffce0f4",
+          "proves": "The mixed samples clamp at both signed limits."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "The case uses the built-in mixer only."
+      ]
+    },
+    {
+      "id": "voice-mix-headroom",
+      "requirement": "RK-12.7.5-006",
+      "clause_sha256": "bae8bfb97a9b029e447a5cf7cca48adb2fa083b65488b9701511680a3c251a2b",
+      "scope": "Compare a two-source window with a three-source window.",
+      "coverage": "partial",
+      "review": "Dave receives different frames across the two windows. His second frame also differs from the one Bob hears.",
+      "assertions": [
+        {
+          "scenario": "voice/a-mix-of-three-sources-is-scaled-for-headroom",
+          "pointer": "/steps/10/expect/result/audio",
+          "sha256": "f44e9e67985fbdcb89fbd150ad1f07d920fc357a9b5de18e68f3d2c0be9fdb21",
+          "scenario_sha256": "a373e7edde5adb94cde68d87014db6b32d013337249fad02b46cb41008d30dc3",
+          "proves": "The three-source output differs from both named two-source frames."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "The comparison does not check the sample values or the scaling factor."
+      ]
+    },
+    {
+      "id": "voice-mix-missing-source",
+      "requirement": "RK-12.7.5-008",
+      "clause_sha256": "53694fa4ca5444f985bd846e878328f68076939727c94805620dd1f5fac3fc50",
+      "scope": "One speaker stops supplying frames during the second window.",
+      "coverage": "partial",
+      "review": "Carol hears both speakers and then only Bob.",
+      "assertions": [
+        {
+          "scenario": "voice/a-mix-hears-a-session-that-stopped-sending-as-silence",
+          "pointer": "/steps/8/expect/result/audio",
+          "sha256": "747c34e14923bd5a8d6e0e7aacb6d12f17ef9a00e28ff3cbedd092f82d8d814d",
+          "scenario_sha256": "61f0eeeb83620023c2bd4fcbc9d7e7033905955bf0550b1bd22f5288bfee2d99",
+          "proves": "Carol hears a distinct mix in the first window and the same frame as Alice in the second."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "A longer gap followed by resumed speech is outside the fixture."
+      ]
+    },
+    {
+      "id": "voice-bridge-hook-modify",
+      "requirement": "RK-12.7.6-007",
+      "clause_sha256": "912453a259d7fad345efd9fd18a2f1bdd5da1a5e3c84d3f5b6afdd4044e880ef",
+      "scope": "A bridge hook replaces the forwarded audio.",
+      "coverage": "partial",
+      "review": "The hook observes the source while the listener receives the replacement bytes.",
+      "assertions": [
+        {
+          "scenario": "voice/a-bridge-hook-s-replaced-frame-is-the-one-forwarded",
+          "pointer": "/expect/hooks/gain",
+          "sha256": "025ca7263faa2fbbc1a2b7cf4a354a2d092d6e5c1b83fb129e39a3d91a50e263",
+          "scenario_sha256": "be16bad2a79d07baf2e2daaccbea377ecea8bfcecb82f3cfc3b8876e62914956",
+          "proves": "The hook runs for Alice."
+        },
+        {
+          "scenario": "voice/a-bridge-hook-s-replaced-frame-is-the-one-forwarded",
+          "pointer": "/steps/3/expect/result/audio",
+          "sha256": "f78140998af3aa64948c225707ede0169aef615ca7b3a0b968d44ba45d927eb4",
+          "scenario_sha256": "be16bad2a79d07baf2e2daaccbea377ecea8bfcecb82f3cfc3b8876e62914956",
+          "proves": "Only Bob hears the modified frame."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "The hook is the only processor in this forwarding path."
+      ]
     }
   ],
   "executions": [
@@ -39845,6 +40398,101 @@
         "skipped": 488
       },
       "results_sha256": "dafe1de02d40e235faef6174f516d85ae19c235ec20f0cb752917b7accb46670"
+    },
+    {
+      "id": "python-voice-channel-4a545b9-memory",
+      "implementation": "python",
+      "implementation_commit": "4a545b9d8d47da9ac5ed22221a16c7a091084e5a",
+      "rfc_commit": "e9a2320a2608460cf5f78df1dc7560abda11bd8b",
+      "corpus_commit": "cdb1761c31b707d36055dc5833ab8582a2fcd0c8",
+      "rfc_sha256": "080faf71943a8498da8c0b347c94e816a69c73f146fbf50e60a460113bd12dea",
+      "backend": "memory",
+      "runtime": "asyncio",
+      "command": [
+        "env",
+        "ROOMKIT_TEST_TURN_BACKEND=memory",
+        "PYTHONPATH=src",
+        "uv",
+        "run",
+        "--frozen",
+        "--no-sync",
+        "pytest",
+        "-n0",
+        "-q",
+        "tests/conformance/test_conformance.py",
+        "-k",
+        "voice/ or kit-close/a-barge-in-s-hook-running-as-the-close-starts-gets-the-grace or kit-close/a-voice-speech-end-the-close-finds-in-its-hooks-is-cut-at-once or kit-close/a-voice-turn-waiting-for-more-speech-is-cut-at-once or kit-close/the-recordings-the-channels-closes-stop-are-reported-in-one-wait or media/a-trace-naming-only-a-session-reaches-a-room-through-a-voice-channel-alone or media/a-voice-transport-s-trace-reaches-the-room-of-its-session or media/the-media-doors-called-without-an-organization-admit-to-an-organization-s-room or recording/a-voice-session-s-recorded-track-names-its-participant or recording/only-a-voice-session-that-joined-while-the-room-records-is-recorded or reports/a-voice-transport-never-speaks-a-report or speaking/a-listening-room-resumes-no-cut-answer or speaking/a-speak-policy-reads-the-agent-s-cut-answer-until-it-answers-again or speaking/after-a-cut-the-classifier-policy-resumes-when-the-turn-leaves-the-agent-free-to-go-on or video/a-call-s-video-going-live-after-its-join-is-reported-started-then or video/a-call-s-video-live-before-its-join-is-reported-once-bound-and-ended-once or video/a-video-an-audio-video-and-a-conference-channel-bind-as-transports-of-their-media or video/an-audio-video-channel-feeds-its-avatar-the-speech-it-sends or video/an-avatar-s-frames-are-encoded-and-sent-through-the-video-of-the-call or video/the-video-of-a-call-creates-no-session-and-its-disconnect-ends-the-call",
+        "--junitxml=voice-channel.xml"
+      ],
+      "artifact": {
+        "path": "conformance/executions/python-voice-channel-4a545b9.xml",
+        "format": "pytest_junit",
+        "sha256": "0c7e54de61528a7e789d52719bbcac4e28bd22a4042ed8aa1a640f4fc1a68f86"
+      },
+      "counts": {
+        "passed": 296
+      },
+      "results_sha256": "98e8ce51124060ada4331b538f012a6412d0589410aec14712a8a8b3259dca1a"
+    },
+    {
+      "id": "rust-ad81b25-memory-current-thread",
+      "implementation": "rust",
+      "implementation_commit": "ad81b2598fe0eaa0024676faaa854b53f4202d36",
+      "rfc_commit": "e9a2320a2608460cf5f78df1dc7560abda11bd8b",
+      "corpus_commit": "cdb1761c31b707d36055dc5833ab8582a2fcd0c8",
+      "rfc_sha256": "080faf71943a8498da8c0b347c94e816a69c73f146fbf50e60a460113bd12dea",
+      "backend": "memory",
+      "runtime": "current_thread",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/conformance",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-ad81b25-memory-current-thread.xml",
+        "format": "cargo_junit",
+        "sha256": "3ced4d1771963b4cdf40a65d4f656c91e36c6a30a61bbc1e3ecfc0d92fa66f72"
+      },
+      "counts": {
+        "failed": 19,
+        "passed": 4569,
+        "skipped": 335
+      },
+      "results_sha256": "92d5149c44158d181a5878625a07ddcbf1bff547b804310a69d967295b662e40"
+    },
+    {
+      "id": "rust-ad81b25-memory-multi-thread-4",
+      "implementation": "rust",
+      "implementation_commit": "ad81b2598fe0eaa0024676faaa854b53f4202d36",
+      "rfc_commit": "e9a2320a2608460cf5f78df1dc7560abda11bd8b",
+      "corpus_commit": "cdb1761c31b707d36055dc5833ab8582a2fcd0c8",
+      "rfc_sha256": "080faf71943a8498da8c0b347c94e816a69c73f146fbf50e60a460113bd12dea",
+      "backend": "memory",
+      "runtime": "multi_thread_4",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/conformance",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-ad81b25-memory-multi-thread-4.xml",
+        "format": "cargo_junit",
+        "sha256": "056170e45c44f23a845af7dfff30eceb7c1446f664a34634dc539f1e7469aed7"
+      },
+      "counts": {
+        "failed": 20,
+        "passed": 4568,
+        "skipped": 335
+      },
+      "results_sha256": "f065fa6be64a01caef82d95caf14d2304bbe4783d596cd79eff5d0da917745dc"
     }
   ]
 }
