@@ -3297,11 +3297,13 @@ case on this wire observation; values, duplicate occurrences and their order
 are preserved. Only names supplied by the scenario are selected, excluding
 client-generated headers. This records the actual endpoint path and query,
 including initialized notifications, rather than inferring them from MCP calls.
-They also return `messages`: each JSON-RPC message the client posted to its
-announced endpoint, in the order the peer received them, as sent (its `id`,
-`method` and `params` where present), notifications included. A
-`notifications/cancelled` is seen there only: `requests` holds what the peer
-answers.
+
+Every MCP session, legacy SSE or Streamable HTTP, also returns `messages`:
+each JSON-RPC message the client posted (to the announced endpoint on legacy
+SSE, to the peer's URL on Streamable HTTP), in the order the peer received
+them, as sent (its `id`, `method` and `params` where present), notifications
+included. A `notifications/cancelled` is seen there only: `requests` holds
+what the peer answers.
 
 ### Direct text prompts
 
