@@ -12805,6 +12805,7 @@
       "mcp-host/raw-results-json": "16fe0a08325fdc245537fec9b1e81728752abbe7911b2f081b80b86490d23b60",
       "mcp-host/raw-results-sse": "16fe0a08325fdc245537fec9b1e81728752abbe7911b2f081b80b86490d23b60",
       "mcp-host/requests-given-no-time-send-nothing": "16fe0a08325fdc245537fec9b1e81728752abbe7911b2f081b80b86490d23b60",
+      "mcp-host/requests-given-up-are-cancelled": "16fe0a08325fdc245537fec9b1e81728752abbe7911b2f081b80b86490d23b60",
       "mcp-host/resource-results-json": "16fe0a08325fdc245537fec9b1e81728752abbe7911b2f081b80b86490d23b60",
       "mcp-host/resource-results-sse": "16fe0a08325fdc245537fec9b1e81728752abbe7911b2f081b80b86490d23b60",
       "mcp-host/tool-dictionaries-json": "16fe0a08325fdc245537fec9b1e81728752abbe7911b2f081b80b86490d23b60",
@@ -13044,6 +13045,7 @@
       "mcp-host/request-metadata-validation": "5b67c6c559b203a3bec023f1f3227e8953f5993a7af3722e2343c5fa37ff6e36",
       "mcp-host/request-timeout": "5b67c6c559b203a3bec023f1f3227e8953f5993a7af3722e2343c5fa37ff6e36",
       "mcp-host/requests-given-no-time-send-nothing": "5b67c6c559b203a3bec023f1f3227e8953f5993a7af3722e2343c5fa37ff6e36",
+      "mcp-host/requests-given-up-are-cancelled": "5b67c6c559b203a3bec023f1f3227e8953f5993a7af3722e2343c5fa37ff6e36",
       "mcp-host/resource-results-json": "5b67c6c559b203a3bec023f1f3227e8953f5993a7af3722e2343c5fa37ff6e36",
       "mcp-host/resource-results-sse": "5b67c6c559b203a3bec023f1f3227e8953f5993a7af3722e2343c5fa37ff6e36",
       "mcp-host/resource-uri-normalization": "5b67c6c559b203a3bec023f1f3227e8953f5993a7af3722e2343c5fa37ff6e36",
@@ -13069,6 +13071,10 @@
     },
     "RK-21.2-051": {
       "mcp-host/a-content-the-model-is-not-shown-reads-as-a-note-of-its-kind-and-type": "dbdad2c21669687939588ac7b9034de58fb52a73ebf5c3f3fdcfea8465623e9c"
+    },
+    "RK-21.2-052": {
+      "mcp/a-result-the-model-sees-an-image-of-holds-its-texts-within-100000-characters": "f22c19c8ce9220f4cd3fd759d41d7e3d58d66dac469a8a7c879e33813c98c1ef",
+      "mcp/a-result-the-model-sees-no-image-of-reaches-it-whole": "f22c19c8ce9220f4cd3fd759d41d7e3d58d66dac469a8a7c879e33813c98c1ef"
     },
     "RK-21.2-053": {
       "mcp/a-result-the-model-sees-an-image-of-holds-its-texts-within-100000-characters": "be9a7af919770a7ea4bf6c982535842aa35cb196a22a94510939eeaad8fac2af"
@@ -13137,11 +13143,11 @@
       "mcp/an-output-schema-whose-references-engines-would-resolve-apart-fails-the-call": "5db4ae69fe3621c52eb2c5c6d90b05013c2d064c1862a8d1751ce4b15c45aabf"
     },
     "RK-21.2-063": {
-      "mcp/an-output-schema-check-past-its-cost-fails-the-call": "82a4e6b2c6650102c4acfa86ddd200831ddeae1c62d931659fbaa6cc3ed6a82c",
-      "mcp/an-output-schema-dynamic-reference-naming-a-document-compiles-what-it-names": "82a4e6b2c6650102c4acfa86ddd200831ddeae1c62d931659fbaa6cc3ed6a82c",
-      "mcp/an-output-schema-empty-or-recursive-reference-counts-what-it-compiles": "82a4e6b2c6650102c4acfa86ddd200831ddeae1c62d931659fbaa6cc3ed6a82c",
-      "mcp/an-output-schema-nested-gatherings-fail-the-call-past-what-they-apply-again": "82a4e6b2c6650102c4acfa86ddd200831ddeae1c62d931659fbaa6cc3ed6a82c",
-      "mcp/an-output-schema-of-a-recursive-closed-model-checks-a-nested-result": "82a4e6b2c6650102c4acfa86ddd200831ddeae1c62d931659fbaa6cc3ed6a82c"
+      "mcp/an-output-schema-check-past-its-cost-fails-the-call": "283c4f7643f86209a1dd1fff181e5dffdd35574ac8b0a470081607a8bc26ad5c",
+      "mcp/an-output-schema-dynamic-reference-naming-a-document-compiles-what-it-names": "283c4f7643f86209a1dd1fff181e5dffdd35574ac8b0a470081607a8bc26ad5c",
+      "mcp/an-output-schema-empty-or-recursive-reference-counts-what-it-compiles": "283c4f7643f86209a1dd1fff181e5dffdd35574ac8b0a470081607a8bc26ad5c",
+      "mcp/an-output-schema-nested-gatherings-fail-the-call-past-what-they-apply-again": "283c4f7643f86209a1dd1fff181e5dffdd35574ac8b0a470081607a8bc26ad5c",
+      "mcp/an-output-schema-of-a-recursive-closed-model-checks-a-nested-result": "283c4f7643f86209a1dd1fff181e5dffdd35574ac8b0a470081607a8bc26ad5c"
     },
     "RK-21.2-064": {
       "mcp-host/a-form-a-server-asks-is-answered-by-the-host": "ca786ae427fdbb3f68b97ce1b95a64d3309e1c1fbca8dfa3c313e526e81109ea",
@@ -13194,6 +13200,12 @@
       "mcp-host/a-task-that-asks-without-end-fails-the-call": "fd507c8ad4fe756f87e992e6d999a0ca4b4368c692683810854e4db379d8810a",
       "mcp-host/a-task-that-ends-without-a-result-fails-the-call": "fd507c8ad4fe756f87e992e6d999a0ca4b4368c692683810854e4db379d8810a",
       "mcp-host/what-a-task-asks-is-answered-by-the-host": "fd507c8ad4fe756f87e992e6d999a0ca4b4368c692683810854e4db379d8810a"
+    },
+    "RK-21.2-080": {
+      "mcp-construction/from-url-sse-requests-given-no-time-send-nothing": "c1d06cf4018bc00aaafa328b6be06d61191779790729190823b77dd1c76b7dfa",
+      "mcp-construction/from-url-sse-requests-given-up-are-cancelled": "c1d06cf4018bc00aaafa328b6be06d61191779790729190823b77dd1c76b7dfa",
+      "mcp-host/requests-given-no-time-send-nothing": "c1d06cf4018bc00aaafa328b6be06d61191779790729190823b77dd1c76b7dfa",
+      "mcp-host/requests-given-up-are-cancelled": "c1d06cf4018bc00aaafa328b6be06d61191779790729190823b77dd1c76b7dfa"
     },
     "RK-21.3-004": {
       "steering/a-cancel-aborts-a-generation-its-provider-holds": "d945d22457d5d6f02dfd0ec6ba46c83f2baa8f94e24f0400ed35c9ce5833b173"

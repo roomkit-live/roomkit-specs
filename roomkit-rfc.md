@@ -24241,7 +24241,7 @@ a schema is invalid for more than one reason, which one the host names is the
 implementation's, and so are the words naming how a schema breaks its
 dialect's meta-schema.
 <!-- /rfc -->
-<!-- rfc: {"id": "RK-21.2-063", "kind": "behavior", "applies": "An output schema's cost: as it is read, what its unevaluatedProperties and unevaluatedItems reach in place, path by path, plus what compiling it again costs where a reference's target compiles once per dynamic scope and per name (an empty reference naming its resource's root as # does; a $recursiveRef written neither # nor empty, or a $dynamicRef written neither empty nor starting with #, also compiling what it names as a $ref written there with the same value would, a gathering counting it once, as the reference written), each compile weighing what its subschema holds and its locations, bounded by 10 000 plus 10 per subschema of it read, a gathering that reaches a cycle in place invalid; and what each gathering applies again at one value, before it looks into a subschema of allOf, anyOf, oneOf or if that gathers in its turn, bounded by 1 000 plus as much; as a result is checked, the host's engine's own budget, a recursive model closed at each level by an allOf of one reference beside unevaluatedProperties: false not doubling in cost with each level the result nests, how deep a result may nest left to the engine.", "level": "must"} -->
+<!-- rfc: {"id": "RK-21.2-063", "kind": "behavior", "applies": "An output schema's cost: as it is read, what its unevaluatedProperties and unevaluatedItems reach in place, path by path, plus what compiling it again costs where a reference's target compiles once per dynamic scope and per name (an empty reference naming its resource's root as # does; a $recursiveRef written neither # nor empty, or a $dynamicRef written neither empty nor starting with #, also compiling what it names as a $ref written there with the same value would, a gathering counting it once, as the reference written), each compile weighing what its subschema holds and its locations, bounded by 10 000 plus 10 per subschema of it read, a gathering that reaches a cycle in place invalid; and what each gathering applies again at one value, before it looks into a subschema of allOf, anyOf, oneOf or if that gathers in its turn, bounded by 1 000 plus as much; as a result is checked, the host's engine's own budget, a recursive model closed at each level, by unevaluatedProperties: false beside an allOf, an anyOf, a oneOf or an if reaching its base, or a list by unevaluatedItems: false beside an allOf, not doubling in cost with each level the result nests, how deep a result may nest left to the engine.", "level": "must"} -->
 Checking a result against an output schema has a cost, bounded twice: as the
 schema is read, the same way in every implementation; as a result is checked,
 by the host's engine.
@@ -24346,9 +24346,11 @@ properties, and are refused when there are seven.
 As a result is checked, the host's engine counts its own work and
 stops past a budget linear in the values the result holds: the result fails,
 the schema invalid for it. Where a recursive model is closed at each level (a
-level extends its base by an `allOf` of one reference beside
-`unevaluatedProperties: false`, and the base holds the next levels), the cost
-of a check MUST NOT double with each level the result nests. How deep a result
+level reaches its base through an `allOf` of one reference, an `anyOf` or a
+`oneOf` branch, or an `if`, beside `unevaluatedProperties: false`, or a list
+through an `allOf` of one reference beside `unevaluatedItems: false`, and the
+base holds the next levels), the cost of a check MUST NOT double with each
+level the result nests. How deep a result
 may nest, the budget, its unit, and how one pattern's search counts in it, are
 otherwise left to the engine, so implementations agree on a check far from
 them, not near them.
@@ -24561,6 +24563,18 @@ content verified are the registry's, so a transport without a session
 serves them alike.
 
 <!-- /rfc -->
+<!-- rfc: {"id": "RK-21.2-080", "kind": "behavior", "applies": "A request, resource read or tool call given up once sent tells the server it is cancelled; one given no time is not sent.", "level": "must"} -->
+A `request`, `read_resource` or `call` its caller gives up on once it is sent,
+past its timeout or cancelled, MUST tell the server with
+`notifications/cancelled` naming the request, the reason `caller cancelled`,
+so that the server does not go on working for a result nobody reads: over
+stdio, over legacy SSE, and over Streamable HTTP agreed on a revision before
+2026-07-28. Over Streamable HTTP agreed on 2026-07-28, which carries no
+notification from the client, the request's stream closed is that revision's
+cancellation. The cancellation SHOULD reach the server before the next
+request the provider sends on the connection. One given no time at all, a
+timeout of 0, is not sent, nor is a cancellation. <!-- /rfc -->
+
 <!-- rfc: {"id": "RK-21.2-048", "kind": "behavior", "applies": "Rendering direct MCP call results as text, resource text or a short binary/resource note.", "level": "must"} -->
 `call` returns a string whatever the server sent: a text as itself, a text
 resource as its text, and what is not text (an image, audio, a blob
@@ -24581,9 +24595,11 @@ for a resource, `unknown` for a link and for a kind of content it does not
 know (`[other content (unknown) not shown to the model]`).
 
 <!-- /rfc -->
-<!-- rfc: {"id": "RK-21.2-052", "kind": "behavior", "applies": "Bounding a model-visible MCP tool result that contains images.", "level": "should"} -->
+<!-- rfc: {"id": "RK-21.2-052", "kind": "behavior", "applies": "Bounding a model-visible MCP tool result the model sees an image of, and only such a result.", "level": "should"} -->
 A result the model sees an image of SHOULD be bounded, so that a server
-cannot fill the model's request with it. <!-- /rfc --><!-- rfc: {"id": "RK-21.2-053", "kind": "behavior", "applies": "Reference text truncation and omission notes in a model-visible result with images.", "level": "must"} -->The reference implementation holds
+cannot fill the model's request with it. Only such a result is bounded:
+this bound cuts nothing of one the model sees no image of, a failure's words
+among them. <!-- /rfc --><!-- rfc: {"id": "RK-21.2-053", "kind": "behavior", "applies": "Reference text truncation and omission notes in a model-visible result with images.", "level": "must"} -->The reference implementation holds
 its texts within 100,000 characters in all, the text past the bound cut,
 with a note saying how long it was when the note fits, and the texts after
 it left out, <!-- /rfc --><!-- rfc: {"id": "RK-21.2-054", "kind": "behavior", "applies": "Reference image count and aggregate data URL budget, with an omission note charged as text.", "level": "must"} -->and shows the model at most four of its images within 5 MiB of

@@ -61,11 +61,6 @@
       "card": "RMK-1918",
       "note": "Supply binary MCP handler content and inspect the short model-visible replacement for an unsupported or undecodable part."
     },
-    "RK-21.2-052": {
-      "class": "step",
-      "card": "RMK-1918",
-      "note": "Supply MCP handler image results to a model and inspect the bounded result for that call."
-    },
     "RK-22.1-103": {
       "class": "phase6",
       "card": "RMK-1917",
