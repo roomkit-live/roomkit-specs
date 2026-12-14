@@ -7178,8 +7178,8 @@
       "video/a-frame-filter-reports-its-detection": "fb46c7a69f9f0c954ba6471f5da17eb06d2e3338fb74971d16902777cba029f0"
     },
     "RK-12.8.4-005": {
-      "video/a-frame-inside-the-vision-interval-is-not-analysed": "67761f2569ffc0d1b38500c258e93e9e0fc86dd5c8240914712a20176e3addc1",
-      "video/a-frame-past-the-vision-interval-is-analysed": "67761f2569ffc0d1b38500c258e93e9e0fc86dd5c8240914712a20176e3addc1"
+      "video/a-frame-inside-the-vision-interval-is-not-analysed": "aad6a7532b090ed9c7016a26cedf3a536a117387db39239d644aec883001a124",
+      "video/a-frame-past-the-vision-interval-is-analysed": "aad6a7532b090ed9c7016a26cedf3a536a117387db39239d644aec883001a124"
     },
     "RK-12.8.4-006": {
       "video/a-frame-filter-reports-its-detection": "898728c828e89783e3f0fee7e36b8a55f0c738ee0dceda7898b6aec050235fb0"
@@ -26374,7 +26374,7 @@
       "video/a-published-vision-result-is-a-framework-event-carrying-its-analysis": "d0dc34e5042e4492b892ec8aaaa2824ef27182bc62fa1b96c94ce8025bf0054b"
     },
     "RK-A.12-013": {
-      "video/a-vision-result-rides-the-turn-of-the-room-s-agent": "51b6fd9324c6db57664f5906d32b7a1bfb4b414960c3aa4322ee2ec1549cd07c"
+      "video/a-vision-result-rides-the-turn-of-the-room-s-agent": "71e0ded1922fa75952b734ae78bfd1e13a75d4dea18cf24492c6d1c182d70e49"
     },
     "RK-A.13-002": {
       "transports/a-platform-channel-declares-its-type-category-direction-and-media-types": "4ce088c39b0eb066e08776ece966c65a0e0ca8d3157f47baef2c0802af31075a",

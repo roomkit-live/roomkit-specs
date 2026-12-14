@@ -16075,7 +16075,7 @@ VideoSession
 
 #### 12.8.3 VideoBackend Interface
 
-<!-- rfc: {"id": "RK-12.8.3-001", "kind": "structural", "applies": "§12.8.3 VideoBackend Interface, the video feature: the VideoBackend interface, its name, the session lifecycle (connect, accept of a connection that arrived from outside to a session, refused by a backend that takes none, disconnect, get_session and its alias get_video_session, list_sessions), the video transport (send_video of bytes or a stream of VideoChunk, send_video_sync for callbacks, request_keyframe for keyframe recovery, set_video_passthrough for bridge mode), the callbacks on_video_received, add_video_tap (an additional frame consumer beside on_video_received, taps adding up where a backend offers them, a no-op elsewhere), on_session_ready and on_client_disconnected, set_trace_emitter(), its capabilities and close(). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+<!-- rfc: {"id": "RK-12.8.3-001", "kind": "structural", "applies": "§12.8.3 VideoBackend Interface, the video feature: the VideoBackend interface, its name, the session lifecycle (connect, accept of a connection that arrived from outside to a session, refused by a backend that takes none, disconnect, get_session and its alias get_video_session, list_sessions), the video transport (send_video of bytes or a stream of VideoChunk, send_video_sync for callbacks, request_keyframe for keyframe recovery, set_video_passthrough for bridge mode), the callbacks on_video_received, add_video_tap (an additional frame consumer beside on_video_received, taps adding up where a backend offers them, a no-op elsewhere), on_session_ready and on_client_disconnected, set_trace_emitter(), its capabilities and close(). A standalone video backend passes the original session to callbacks. A reused ID cannot redirect late frames or disconnect a replacement. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 ```
 VideoBackend (interface)
 ├── name: string (property)                 # Backend identifier
@@ -16097,6 +16097,9 @@ VideoBackend (interface)
 ├── set_video_passthrough(session_id, enabled) → void  # Bridge mode toggle
 │
 │   # Callbacks:
+│   # A standalone backend passes the original session to callbacks.
+│   # Reusing an ID creates a distinct session. Ignore frames and
+│   # disconnects from the previous connection.
 ├── on_video_received(callback) → void      # Raw inbound video frames
 ├── add_video_tap(callback) → void          # Additional frame consumer (recording)
 │                                           # beside on_video_received; taps add up
@@ -16191,10 +16194,12 @@ VideoPipeline
 │
 ```
 <!-- /rfc -->
-<!-- rfc: {"id": "RK-12.8.4-005", "kind": "behavior", "applies": "§12.8.4 VideoPipeline, the video feature: process_vision() runs the vision analysis asynchronously, throttled by vision_interval_ms, and returns its VisionResult or null. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+<!-- rfc: {"id": "RK-12.8.4-005", "kind": "behavior", "applies": "§12.8.4 VideoPipeline, the video feature: The channel samples frames at vision_interval_ms. Each direct process_vision() call analyzes the given frame asynchronously and returns its VisionResult or null. Reset invalidates pending analysis even if a new session reuses the identifier. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 ```
 ├── process_vision(session_id, frame) → VisionResult | null
-│       # Async vision analysis (throttled by vision_interval_ms)
+│       # The channel applies vision_interval_ms before scheduling.
+│       # Each direct call analyzes its frame. A result that arrives
+│       # after reset is discarded, even if the identifier is reused.
 │
 ```
 <!-- /rfc -->
@@ -16488,10 +16493,7 @@ produced it: once that session ends, no turn reads it. <!-- /rfc --><!-- rfc: {"
 provider returns with an empty description, which is not published (Section
 12.8.4), ends that session's view too: no turn reads what the session showed
 before. <!-- /rfc --><!-- rfc: {"id": "RK-12.8.7-016", "kind": "behavior", "applies": "§12.8.7 AI integration, the video feature with the realtime feature: a realtime session given what the camera sees takes the same <vision> block, as a silent injection. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A realtime session that
-is given what the camera sees takes the same block as a silent injection.<!-- /rfc --><!-- rfc: {"id": "RK-12.8.7-017", "kind": "behavior", "applies": "§12.8.7 AI integration, the video feature: setup_video_vision, which wrote the result into one AI channel's system prompt, is deprecated and writes nothing. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
-`setup_video_vision`, which wrote the result into one AI channel's system
-prompt, is deprecated and writes nothing.
-<!-- /rfc -->
+is given what the camera sees takes the same block as a silent injection.<!-- /rfc -->
 
 #### 12.8.8 AvatarProvider (Lip-Sync Video Generation)
 
@@ -21435,8 +21437,8 @@ should live in the integration surface layer.
   - a strategy's `install()` called directly, which claims the room (through
     `claim_room_strategy()`, unscoped) and sets up its hooks with no
     organization: the kit's `install_strategy()` reads the room with the
-    caller's organization first;<!-- /rfc --><!-- rfc: {"id": "RK-17.2-028", "kind": "behavior", "applies": "§17.2 Multi-Tenant Isolation: where an implementation offers voice or video (media): by design, the deprecated connect_voice(), connect_video() and bind_voice_session() name no organization; join() replaces them with its organization.", "level": "must"} -->
-  - the deprecated `connect_voice()`, `connect_video()` and
+    caller's organization first;<!-- /rfc --><!-- rfc: {"id": "RK-17.2-028", "kind": "behavior", "applies": "§17.2 Multi-Tenant Isolation: where an implementation offers voice or video (media): by design, the deprecated connect_voice() and bind_voice_session() name no organization; join() replaces them with its organization.", "level": "must"} -->
+  - the deprecated `connect_voice()` and
     `bind_voice_session()`, which `join()` replaces with its organization.
 <!-- /rfc -->
 
@@ -26971,7 +26973,7 @@ package built on its provider interface.
 
 ### 26.4 Level 3: Real-Time Media (OPTIONAL)
 
-<!-- rfc: {"id": "RK-26.4-001", "kind": "behavior", "applies": "§26.4 Level 3: Real-Time Media (OPTIONAL); the source unit and enclosing sections retain their capability conditions, defaults, exceptions and planned status. Conformance levels are declared in §26."} -->
+<!-- rfc: {"id": "RK-26.4-001", "kind": "behavior", "applies": "§26.4 Level 3: Real-Time Media (OPTIONAL); the source unit and enclosing sections retain their capability conditions, defaults, exceptions and planned status. Conformance levels are declared in §26.", "level": "may"} -->
 A Level 3 implementation MAY additionally support audio and/or video real-time media:
 
 #### Audio (Voice)
@@ -27029,7 +27031,7 @@ A Level 3 implementation MAY additionally support audio and/or video real-time m
   - analyze_frame(frame, prompt, response_schema) → VisionResult (description, labels, confidence, faces, OCR text)
   - analyze_stream(frames, interval_ms, assumed_fps) for streaming analysis (Section 12.8.7)
 - VideoRecorder interface (OPTIONAL — Section 12.8.10)
-- AI integration: vision results reach the AI channels' turns as a `<vision>` block (Section 12.8.7); `setup_video_vision()` is deprecated and wires nothing
+- AI integration: vision results reach the AI channels' turns as a `<vision>` block (Section 12.8.7)
 - Video and voice channels operate independently in the same room, enabling combined audio+video sessions where the AI can both hear (via STT) and see (via VisionProvider)
 
 #### Room media recording
@@ -28087,13 +28089,14 @@ VideoChannel
 │   └── vision_interval_ms: int           # default 2000
 ```
 <!-- /rfc -->
-<!-- rfc: {"id": "RK-A.12-005", "kind": "structural", "applies": "§A.12 Video Channel (media feature video; Level 3, §26.4): the session lifecycle: connect_video(), bind_session(), unbind_session() and disconnect_video(). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+<!-- rfc: {"id": "RK-A.12-005", "kind": "structural", "applies": "§A.12 Video Channel (media feature video; Level 3, §26.4): the session lifecycle: join(), bind_session(), unbind_session() and leave(). A join accepts an existing session or connects a participant. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 ```
 ├── session_lifecycle:
-│   ├── connect_video(room_id, participant_id, channel_id)
+│   ├── join(room_id, channel_id, *, session=null, participant_id=null,
+│   │        metadata=null, organization_id=null)
 │   ├── bind_session(session, room_id, binding)
 │   ├── unbind_session(session)
-│   └── disconnect_video(session)
+│   └── leave(session)
 ```
 <!-- /rfc -->
 <!-- rfc: {"id": "RK-A.12-006", "kind": "behavior", "applies": "§A.12 Video Channel (media feature video; Level 3, §26.4): ON_VIDEO_SESSION_STARTED, with a SessionStartedEvent. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
@@ -28133,11 +28136,11 @@ VideoChannel
 │   └── video_vision_result (description, labels, confidence, text, faces)
 ```
 <!-- /rfc -->
-<!-- rfc: {"id": "RK-A.12-013", "kind": "behavior", "applies": "§A.12 Video Channel (media feature video; Level 3, §26.4): vision results reach the AI turns as a <vision> block (Section 12.8.7); setup_video_vision() is deprecated and wires nothing. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+<!-- rfc: {"id": "RK-A.12-013", "kind": "behavior", "applies": "§A.12 Video Channel (media feature video; Level 3, §26.4): vision results reach the AI turns as a <vision> block (Section 12.8.7). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 ```
 ├── ai_integration:
 │   └── vision results reach the AI turns as a `<vision>` block
-│       (Section 12.8.7); setup_video_vision() is deprecated, wires nothing
+│       (Section 12.8.7)
 ```
 <!-- /rfc -->
 <!-- rfc: {"id": "RK-A.12-014", "kind": "structural", "applies": "§A.12 Video Channel (media feature video; Level 3, §26.4): the backend MockVideoBackend (unit testing with call tracking). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
