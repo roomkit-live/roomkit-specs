@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "60cc324424b7c2b5c0ca35a13e8d01de484b01f3c93d740360d84e579989c045",
-  "corpus_sha256": "6cc83979acf82add71f12e43b758a5b9d7493559797663520872e82a5cc77f6c",
+  "corpus_sha256": "50f60ee3f9098e96e55e858793a881e6bfb6bc4fa1c3338f64d3517e01324da9",
   "python_commit": "83deb043b4647bdb85b0243c15f81407c97f34c6",
-  "scenario_count": 4931,
+  "scenario_count": 4933,
   "sections": [
     {
       "section": "0",
@@ -4175,6 +4175,8 @@
         "mcp/an-output-schema-nested-gatherings-fail-the-call-past-what-they-apply-again",
         "mcp/an-output-schema-of-a-recursive-closed-model-checks-a-nested-result",
         "mcp/an-output-schema-pattern-is-read-as-ecma-262",
+        "mcp/an-output-schema-pattern-nothing-applies-is-not-read-in-draft-4-to-7",
+        "mcp/an-output-schema-pattern-with-an-empty-class-or-a-surrogate-escape-is-read",
         "mcp/an-output-schema-recursive-reference-lands-on-the-outermost-anchored-resource",
         "mcp/an-output-schema-recursive-reference-reaches-its-resource-s-root-too",
         "mcp/an-output-schema-ref-to-a-dynamic-anchor-resolves-where-it-is-written",
@@ -11556,6 +11558,8 @@
         "mcp/an-output-schema-nested-gatherings-fail-the-call-past-what-they-apply-again",
         "mcp/an-output-schema-of-a-recursive-closed-model-checks-a-nested-result",
         "mcp/an-output-schema-pattern-is-read-as-ecma-262",
+        "mcp/an-output-schema-pattern-nothing-applies-is-not-read-in-draft-4-to-7",
+        "mcp/an-output-schema-pattern-with-an-empty-class-or-a-surrogate-escape-is-read",
         "mcp/an-output-schema-recursive-reference-lands-on-the-outermost-anchored-resource",
         "mcp/an-output-schema-recursive-reference-reaches-its-resource-s-root-too",
         "mcp/an-output-schema-ref-to-a-dynamic-anchor-resolves-where-it-is-written",
