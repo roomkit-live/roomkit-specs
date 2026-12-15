@@ -7146,7 +7146,8 @@
       "video/a-recording-its-recorder-refuses-fails-the-join-before-the-session-is-bound": "3e3c2a960c730663503f56aa6e9e98d6008fef953998257ce3b3a5c79c98ec99"
     },
     "RK-12.8.11-002": {
-      "video/a-video-session-announces-its-start-and-end": "59c79af19203eabdc51797d53b2baa460d9b058463f2352ef98c1ff026b8994b"
+      "video/a-retired-camera-cannot-displace-its-replacements-ready-signal": "573f3dc85c68fdaef9aacff941d4f59cb0c4db48e3591ae5a2a1aa3e897d4505",
+      "video/a-video-session-announces-its-start-and-end": "573f3dc85c68fdaef9aacff941d4f59cb0c4db48e3591ae5a2a1aa3e897d4505"
     },
     "RK-12.8.11-003": {
       "video/a-video-session-announces-its-start-and-end": "64dfa20da77ba17081be8d613df295c4d3ec25039be6d28649549184518b8647"
@@ -7168,11 +7169,15 @@
       "video/the-bridge-obeys-the-frame-hook": "4631d08c08ec8f0aa754aefd1b6954bc553d611889fc65ccab30cd5672a49e23"
     },
     "RK-12.8.3-013": {
+      "video/a-call-track-leaves-through-its-admitted-video-channel": "6af9deaa34e4bd6d654684fc856f74bdbd87ca333053f5babbc9a5f8d8b74a18",
       "video/the-video-of-a-call-creates-no-session-and-its-disconnect-ends-the-call": "6af9deaa34e4bd6d654684fc856f74bdbd87ca333053f5babbc9a5f8d8b74a18"
     },
     "RK-12.8.3-014": {
       "video/a-call-s-video-going-live-after-its-join-is-reported-started-then": "a6205a77bb29a053063f001ec9cbae5d92ca3bd91e59c422f56794353d2babf3",
       "video/a-call-s-video-live-before-its-join-is-reported-once-bound-and-ended-once": "a6205a77bb29a053063f001ec9cbae5d92ca3bd91e59c422f56794353d2babf3"
+    },
+    "RK-12.8.3-015": {
+      "video/a-call-track-leaves-through-its-admitted-video-channel": "21273461c2c52b0de10a7510926efa568be8843905ad7eba8811860071779f4c"
     },
     "RK-12.8.4-004": {
       "video/a-frame-filter-reports-its-detection": "fb46c7a69f9f0c954ba6471f5da17eb06d2e3338fb74971d16902777cba029f0"

@@ -16153,6 +16153,13 @@ audio-only call. <!-- /rfc --><!-- rfc: {"id": "RK-12.8.3-013", "kind": "behavio
 calls come from the transport), and its `disconnect` ends the call.
 <!-- /rfc -->
 
+<!-- rfc: {"id": "RK-12.8.3-015", "kind": "behavior", "applies": "§12.8.3 Combined audio/video backends, the video feature with the voice feature, when an application joins the call's video session to a standalone VideoChannel. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+A standalone video channel can admit the existing video session of a call.
+The admitted binding governs frame delivery and release even when the
+transport answered in a different room or on a different channel. Leaving
+the track releases that session through its video facet.
+<!-- /rfc -->
+
 <!-- rfc: {"id": "RK-12.8.3-014", "kind": "behavior", "applies": "§12.8.3 Combined audio/video backends, the video feature with the voice feature: AudioVideoChannel reports ON_SESSION_STARTED for the call, and ON_VIDEO_SESSION_STARTED and ON_VIDEO_SESSION_ENDED for its video, each once and the video ones only for a call with video, ON_VIDEO_SESSION_STARTED once the session is both bound and its video path live, whichever comes last, and ON_VIDEO_SESSION_ENDED only after it. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 An audio/video channel (AudioVideoChannel) reports `ON_SESSION_STARTED`
 for the call, and `ON_VIDEO_SESSION_STARTED` and `ON_VIDEO_SESSION_ENDED`
@@ -16685,7 +16692,7 @@ and records them through Section 12.11 instead (Section 12.10.8).
 <!-- rfc: {"id": "RK-12.8.11-002", "kind": "behavior", "applies": "§12.8.11 Video Hooks table, the video feature, the ON_VIDEO_SESSION_STARTED row: the hook fires, ASYNC, when a video session becomes active. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 | Hook | Execution | When |
 |---|---|---|
-| ON_VIDEO_SESSION_STARTED | ASYNC | Video session became active |
+| ON_VIDEO_SESSION_STARTED | ASYNC | Once when the session is both bound and live, in either order. Each readiness signal belongs to the session object that reported it, even when a transport ID is reused. |
 | <!-- /rfc --><!-- rfc: {"id": "RK-12.8.11-003", "kind": "behavior", "applies": "§12.8.11 Video Hooks table, the video feature, the ON_VIDEO_SESSION_ENDED row: the hook fires, ASYNC, when a video session ends. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->ON_VIDEO_SESSION_ENDED | ASYNC | Video session ended |
 | <!-- /rfc --><!-- rfc: {"id": "RK-12.8.11-004", "kind": "behavior", "applies": "§12.8.11 Video Hooks table, the video feature, the ON_VIDEO_TRACK_ADDED row: the hook fires, ASYNC, when a video track is added to a session; Planned (§9.2): normative intent for an implementation that provides the capability, which no implementation emits yet. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->ON_VIDEO_TRACK_ADDED | ASYNC | Video track added to session (Planned, Section 9.2) |
 | <!-- /rfc --><!-- rfc: {"id": "RK-12.8.11-005", "kind": "behavior", "applies": "§12.8.11 Video Hooks table, the video feature, the ON_VIDEO_TRACK_REMOVED row: the hook fires, ASYNC, when a video track is removed from a session; Planned (§9.2): normative intent for an implementation that provides the capability, which no implementation emits yet. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->ON_VIDEO_TRACK_REMOVED | ASYNC | Video track removed from session (Planned, Section 9.2) |

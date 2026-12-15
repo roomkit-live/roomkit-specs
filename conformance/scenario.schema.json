@@ -4111,9 +4111,11 @@
             "conference.close",
             "video.open",
             "video.frame",
+            "video.replace",
             "video.disconnect",
             "video.read",
             "video.join",
+            "av.incoming_video",
             "av.open",
             "av.video_live",
             "av.video_connect",
@@ -5947,6 +5949,36 @@
           "if": {
             "properties": {
               "call": {
+                "const": "video.replace"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "channel_id",
+              "participant_id",
+              "replaces"
+            ],
+            "properties": {
+              "channel_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "participant_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "replaces": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
                 "const": "video.disconnect"
               }
             }
@@ -6007,6 +6039,46 @@
                 "minLength": 1
               },
               "participant_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "av.incoming_video"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "channel_id",
+              "room_id",
+              "participant_id",
+              "voice_channel_id",
+              "origin_room_id"
+            ],
+            "properties": {
+              "channel_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "room_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "participant_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "voice_channel_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "origin_room_id": {
                 "type": "string",
                 "minLength": 1
               }

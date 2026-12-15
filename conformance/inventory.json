@@ -825,9 +825,9 @@
     },
     {
       "section": "12.8.3",
-      "sha256": "1a170f7ae3481164c40b935a3dab8c7ff462983ed0b61ff6a209e38671daaa9b",
+      "sha256": "321fc272ef0cb4d6d65cc238eb56aa025eaa80c69dc86559bccfbfb9d6fc726f",
       "classification": "normative",
-      "review": "Source inventory: VideoBackend Interface, split to one obligation per unit, each with its level (RMK-2057): RK-12.8.3-001 kept, the VideoBackend interface (structural); RK-12.8.3-005 and 006, the required LocalVideoBackend and ScreenCaptureBackend, retired: the RFC requires no backend by name (decision D8, RMK-2080); RK-12.8.3-003 kept, backends for any transport as a may, a local camera and a screen capture among its examples; RK-12.8.3-007 to 014, combined audio/video backends (a voice backend whose calls may carry video, no object implementing both interfaces, the AudioVideoBackend interface, the call's lifecycle, the video facet's sessions and callbacks, video never starting on its own, the facet creating no session, the audio/video channel's hooks). Every unit carries its level. Amended on the probes of lot P6-S3 (RMK-2093), to what Python does: VideoBackend's accept(session, connection) binding an outside connection to a session the channel created, get_video_session, add_video_tap and set_trace_emitter (RMK-2061). Review fixes of lot P6-S3 (RMK-2093): accept is refused by a backend that takes no outside connection; add_video_tap a no-op on a backend that offers no taps; send_video takes bytes or a stream of VideoChunk. Light review of lot P6-S3 (RMK-2093): add_video_tap's taps add up where a backend offers them, a no-op elsewhere. RMK-2671. Standalone callbacks retain the session object so a reused ID cannot receive stale frames or disconnects."
+      "review": "Source inventory: VideoBackend Interface, split to one obligation per unit, each with its level (RMK-2057): RK-12.8.3-001 kept, the VideoBackend interface (structural); RK-12.8.3-005 and 006, the required LocalVideoBackend and ScreenCaptureBackend, retired: the RFC requires no backend by name (decision D8, RMK-2080); RK-12.8.3-003 kept, backends for any transport as a may, a local camera and a screen capture among its examples; RK-12.8.3-007 to 014, combined audio/video backends (a voice backend whose calls may carry video, no object implementing both interfaces, the AudioVideoBackend interface, the call's lifecycle, the video facet's sessions and callbacks, video never starting on its own, the facet creating no session, the audio/video channel's hooks). Every unit carries its level. Amended on the probes of lot P6-S3 (RMK-2093), to what Python does: VideoBackend's accept(session, connection) binding an outside connection to a session the channel created, get_video_session, add_video_tap and set_trace_emitter (RMK-2061). Review fixes of lot P6-S3 (RMK-2093): accept is refused by a backend that takes no outside connection; add_video_tap a no-op on a backend that offers no taps; send_video takes bytes or a stream of VideoChunk. Light review of lot P6-S3 (RMK-2093): add_video_tap's taps add up where a backend offers them, a no-op elsewhere. RMK-2671. Standalone callbacks retain the session object so a reused ID cannot receive stale frames or disconnects. RK-12.8.3-015 covers admitting and releasing a call track on a standalone video channel (RMK-2690)."
     },
     {
       "section": "12.8.4",
@@ -873,9 +873,9 @@
     },
     {
       "section": "12.8.11",
-      "sha256": "e7885c11aa8aa826293880c00f531a22d44d2635add629d6daa20449918057da",
+      "sha256": "fb1aa4508bd5bc8254a45a78b8cdf5d8d995c5c11d7ef2f2cb492e31f2141494",
       "classification": "normative",
-      "review": "Source inventory: Video Hooks, split to one obligation per unit, each with its level (RMK-2057): RK-12.8.11-002 to 010, one unit per row of the hooks table, the two Planned track rows included. Every unit carries its level. Amended on the probes of lot P6-S3 (RMK-2093), to what Python does: ON_VISION_RESULT runs for a result with a description (RMK-2063)."
+      "review": "Source inventory: Video Hooks, split to one obligation per unit, each with its level (RMK-2057): RK-12.8.11-002 to 010, one unit per row of the hooks table, the two Planned track rows included. Every unit carries its level. Amended on the probes of lot P6-S3 (RMK-2093), to what Python does: ON_VISION_RESULT runs for a result with a description (RMK-2063). RK-12.8.11-002 ties readiness to the bound session across transport ID reuse (RMK-2691)."
     },
     {
       "section": "12.9",
