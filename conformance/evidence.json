@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "python_commit": "e08e080842f587e6279ad340cf961a7e0281bd02",
+  "python_commit": "c2f42580183fda15bb5086e7ca00ceb102310be4",
   "retired": [
     "RK-1.4-001",
     "RK-10.1-002",
@@ -42528,6 +42528,101 @@
         "skipped": 41
       },
       "results_sha256": "98a8495451b274d8049c9fa278d05f1f6880869ce0a69292f986c9331e1574ee"
+    },
+    {
+      "id": "python-core-voice-video-c2f4258-memory",
+      "implementation": "python",
+      "implementation_commit": "c2f42580183fda15bb5086e7ca00ceb102310be4",
+      "rfc_commit": "24c0314bac8ab70f2c328b17615f46df598a6a68",
+      "corpus_commit": "74088a15014096144af7274730acc97aff9d965e",
+      "rfc_sha256": "1b5ec4fbd18ab7301dabce1d26a92a3c986214c381f09f146b156ff75135f402",
+      "backend": "memory",
+      "runtime": "asyncio",
+      "command": [
+        "env",
+        "ROOMKIT_TEST_TURN_BACKEND=memory",
+        "PYTHONPATH=src",
+        "uv",
+        "run",
+        "--frozen",
+        "--no-sync",
+        "pytest",
+        "-n0",
+        "-q",
+        "tests/conformance/test_conformance.py",
+        "-k",
+        "video/ or history-omits-only-responses-marked-superseded or a-backchannel-heard-only-with-its-final-leaves-the-reply-playing or a-backchannel-leaves-the-reply-playing or a-channel-keeps-the-last-pcm16-frame-without-an-output-converter or a-channel-requires-pcm16-at-the-transport-output or a-contract-hands-every-inbound-stage-the-internal-format or a-cut-answer-s-record-names-the-answer-not-the-listener or a-cut-drops-the-unplayed-audio-unless-flush-partial-tts-is-off or a-cut-reply-is-stored-as-interrupted-with-how-far-it-played or a-debug-tap-keeps-the-first-wav-when-takes-share-a-path or a-detected-tone-reaches-the-dtmf-hook or a-file-played-whole-counts-toward-the-echo-guard or a-final-adding-a-word-after-the-reply-ended-is-the-turn or a-final-adding-its-own-word-to-the-echo-cuts-and-is-the-turn or a-final-after-a-pending-partial-that-is-no-backchannel-cuts-and-is-the-turn or a-final-ending-on-part-of-the-reply-s-word-is-no-echo or a-global-canceller-stays-active-until-the-final-playing-stream-stops or a-local-final-acknowledgement-can-end-on-part-of-the-reply-s-word or a-lone-partial-word-starting-the-reply-s-first-word-cuts or a-native-canceller-owns-the-playback-activity or a-new-voice-repeating-the-reply-it-spoke-over-is-no-turn or a-new-voice-s-first-words-cut-the-reply-and-its-echo-final-does-not-undo-it or a-partial-ending-on-the-start-of-the-reply-s-next-word-is-echo or a-pending-verdict-leaves-the-reply-playing-until-the-next-words or a-pending-verdict-on-a-final-is-no-reason-to-wait or a-pipeline-reset-keeps-start-before-stop or a-pipeline-reset-releases-all-streams-and-reuses-the-same-stages or a-pipeline-reset-reports-its-recording-once or a-recording-mode-records-one-direction-only or a-redacted-tone-keeps-the-digit-in-the-hook-and-masks-the-frame or a-reopened-session-drops-the-outstanding-listeners-for-its-old-frame or a-reopened-session-reports-its-first-speaker-again or a-reply-cut-after-part-of-its-audio-records-what-was-heard or a-reply-walks-the-outbound-stages-in-their-order or a-resumption-ending-during-judgment-starts-the-silence-wait or a-reused-session-key-starts-its-stages-afresh or a-session-captures-speech-before-and-after-output-gain or a-session-ending-during-its-start-hook-reports-recording-start-before-stop or a-session-observes-changes-of-speaker or a-session-observes-each-processed-frame-and-a-lane-receives-its-own or a-session-observes-vad-and-its-speech-frames-in-capture-order or a-session-records-the-microphone-and-its-echo-reference or a-session-records-the-reply-handed-to-the-transport-before-playback-ends or a-session-s-frame-stages-are-reset-at-its-start-and-at-its-end or a-session-s-recording-starts-and-stops-with-its-hooks or a-session-writes-each-completed-speech-segment-to-its-own-wav or a-stage-result-naming-nobody-changes-no-speaker or a-stall-after-a-transport-barge-in-is-no-speech or a-standalone-pipeline-preserves-samples-in-all-three-pcm-widths or a-standalone-pipeline-reports-a-recording-at-session-end or a-stream-aware-canceller-follows-the-first-and-last-playback-sources or a-streamed-answer-cut-while-synthesized-keeps-what-was-handed-to-the-tts or a-transport-barge-in-cancels-active-playback or a-transport-barge-in-is-judged-on-the-words-heard-so-far or a-transport-feeding-its-own-canceller-gets-no-reference-from-the-pipeline or a-transport-report-can-reclassify-a-continuous-partial or a-transport-s-own-canceller-and-gain-replace-the-pipeline-s or a-transport-without-dtmf-signalling-refuses-a-sent-digit or a-turn-held-for-speech-that-resumed-is-routed-once-its-wait-ends-in-silence or a-turn-judged-complete-while-the-user-speaks-again-is-held-and-joined-by-the-new-speech or a-turn-s-wait-takes-in-the-transcript-of-speech-that-ended or a-turn-waits-for-its-last-fragment or a-voice-channel-bypasses-the-canceller-between-replies-whatever-the-transport-marks or a-voice-heard-alone-is-nobody-on-the-next-stream or a-voice-the-stage-attributed-to-nobody-heard-the-longest-is-unknown or a-word-heard-only-with-its-final-that-is-no-backchannel-cuts-the-reply or a-worker-delivers-processed-frames-on-the-session-runtime-in-stream-order or a-worker-delivers-the-speech-listeners-in-capture-order or a-worker-notifies-speaker-changes-before-the-processed-frame or an-acknowledged-stretch-is-cut-only-by-words-that-are-no-backchannel or an-acknowledged-stretch-is-not-cut-on-its-duration or an-aec-hears-a-stream-s-capture-and-reference-under-one-key or an-echo-is-heard-without-case-punctuation-or-accents or an-echo-of-the-reply-s-opening-is-no-turn or an-echo-verdict-ends-with-its-utterance-s-final or an-echo-verdict-ends-with-the-stream-that-heard-its-words or an-echo-verdict-lapses-ten-seconds-after-the-reply-ended or an-echo-verdict-outlives-the-reply-until-its-final or an-echo-verdict-s-words-decide-no-barge-in-on-the-reply-that-cut-it-short-or-the-next or an-echo-verdict-still-holds-just-under-ten-seconds-after-the-reply-ended or an-echo-verdict-that-lapses-with-its-utterance-open-takes-its-words-with-it or an-empty-standalone-recording-finishes-its-start-announcement-before-its-stop or an-inbound-frame-walks-the-stages-in-their-order or an-incomplete-turn-is-routed-once-its-wait-passes-in-silence or blocked-speech-before-the-reply-is-heard-releases-it or closing-a-standalone-pipeline-reports-its-open-recording or confirmed-speech-shorter-than-min-speech-ms-leaves-the-reply-playing or confirmed-speech-that-lasts-min-speech-ms-cuts-the-reply or diagnostic-wavs-preserve-signed-pcm-samples or diarization-reports-a-new-speaker or disabled-speech-during-playback-waits-for-the-reply-to-end or each-batch-keeps-its-processed-pcm-format or each-dtmf-digit-is-sent-with-its-duration-or-160-ms or each-joined-session-reports-its-start-once or each-participant-s-stream-walks-its-own-detector or each-played-block-feeds-the-canceller-once-as-it-plays or immediate-with-a-vad-cuts-before-words-can-tell-an-echo or implicit-streams-reset-the-canceller-before-the-first-reference-or-capture or loud-audio-with-no-words-waits-transcript-wait-ms-before-it-cuts-on-its-duration or past-echo-guard-ms-of-played-audio-the-reply-s-own-words-cut-it or speech-edges-bracket-an-utterance or speech-held-for-the-detector-s-verdict-reaches-no-room-before-it or speech-that-cuts-the-reply-is-the-user-s-turn or speech-that-resumes-past-min-speech-ms-supersedes-the-unheard-reply or speech-that-starts-before-the-reply-is-heard-holds-it-as-a-user-turn or speech-that-starts-while-a-turn-is-judged-keeps-it-open or speech-the-recognizer-starts-once-nothing-plays-is-nobody-s-echo or stages-close-with-the-channel-never-with-a-session or the-canceller-is-bypassed-between-replies-and-keeps-its-filter or the-canceller-s-reference-arrives-in-its-capture-s-format or the-channel-refuses-a-digit-a-duration-or-a-session-it-cannot-send or the-detector-is-told-a-partial-from-the-final-and-never-asked-at-an-empty-onset or the-pipeline-hands-its-vad-config-to-the-vad or the-recorder-taps-the-resampled-capture-and-the-processed-reply or the-transcription-hook-replaces-the-routed-words or two-voice-channels-of-a-room-keep-their-own-pipelines or vad-reports-a-silence or vad-reports-its-measured-level or with-a-streaming-stt-semantic-waits-past-min-speech-ms-for-the-first-words or with-a-streaming-stt-wordless-speech-is-judged-once-transcript-wait-ms-passed or with-the-echo-guard-off-the-reply-s-own-words-cut-it or without-a-resampler-each-stage-gets-the-transport-s-frame or without-a-streaming-stt-semantic-speech-is-judged-once-min-speech-ms-passed or without-a-vad-the-recognizer-or-a-flush-ends-the-speech or without-words-the-detector-judges-the-speech-on-its-duration-alone or voice/ or kit-close/a-barge-in-s-hook-running-as-the-close-starts-gets-the-grace or kit-close/a-voice-speech-end-the-close-finds-in-its-hooks-is-cut-at-once or kit-close/a-voice-turn-waiting-for-more-speech-is-cut-at-once or kit-close/the-recordings-the-channels-closes-stop-are-reported-in-one-wait or media/a-trace-naming-only-a-session-reaches-a-room-through-a-voice-channel-alone or media/a-voice-transport-s-trace-reaches-the-room-of-its-session or media/the-media-doors-called-without-an-organization-admit-to-an-organization-s-room or recording/a-voice-session-s-recorded-track-names-its-participant or recording/only-a-voice-session-that-joined-while-the-room-records-is-recorded or reports/a-voice-transport-never-speaks-a-report or speaking/a-listening-room-resumes-no-cut-answer or speaking/a-speak-policy-reads-the-agent-s-cut-answer-until-it-answers-again or speaking/after-a-cut-the-classifier-policy-resumes-when-the-turn-leaves-the-agent-free-to-go-on or video/a-call-s-video-going-live-after-its-join-is-reported-started-then or video/a-call-s-video-live-before-its-join-is-reported-once-bound-and-ended-once or video/a-video-an-audio-video-and-a-conference-channel-bind-as-transports-of-their-media or video/an-audio-video-channel-feeds-its-avatar-the-speech-it-sends or video/an-avatar-s-frames-are-encoded-and-sent-through-the-video-of-the-call or video/the-video-of-a-call-creates-no-session-and-its-disconnect-ends-the-call or recording/ or voice/a-bridged-call-s-room-recordings-are-announced-and-capture-the-speaker or realtime/a-session-start-for-another-organization-s-room-tells-its-recordings-nothing or a-mark-replays-from-its-position-before-anything-live or a-source-s-lifetime-is-its-start-and-stop-alone or a-stale-mark-replays-what-remains-and-reports-it-truncated or a-subscriber-that-leaves-takes-no-frame-from-the-others or a-subscriber-that-raises-is-caught-and-the-capture-goes-on or a-subscription-reports-the-bytes-it-replayed-whatever-its-mark or each-subscriber-receives-the-frames-raw-in-the-source-s-one-format or frames-captured-during-a-replay-reach-the-subscriber-after-it or the-backlog-keeps-the-newest-frames-within-its-byte-and-duration-bounds or a-full-duplex-provider-hears-the-pipeline-s-audio or a-full-duplex-provider-keeps-the-pipeline-vad-to-observation or a-full-duplex-session-s-pipeline-vad-only-observes or a-long-utterance-replayed-from-its-mark-crosses-the-pipeline-s-workers-whole or a-long-utterance-replayed-from-its-mark-reaches-the-provider-whole or a-pipeline-vad-takes-the-role-its-provider-sets or a-pipeline-vad-that-endpoints-takes-the-speech-edges-from-the-provider or a-recorder-keeps-a-full-duplex-provider-s-silence or an-endpointing-pipeline-vad-signals-each-turn-to-the-provider or an-utterance-replayed-from-its-mark-is-discarded-when-the-handshake-fails or an-utterance-replayed-from-its-mark-reaches-the-provider-ahead-of-the-live-audio or the-pipeline-processes-the-caller-s-audio-before-the-provider-hears-it or discussion/a-kept-result-whose-message-was-deleted-for-good-is-posted-again or discussion/a-posted-result-is-the-agent-s-message-without-a-generation-and-asks-no-one or discussion/a-posted-result-queued-when-the-discussion-ends-is-posted-once-no-turn-runs or discussion/a-result-a-closing-process-did-not-post-is-posted-by-the-next-uninstall-after-later-messages or discussion/a-result-s-post-that-comes-second-is-a-replay-and-stores-nothing or discussion/a-result-to-post-is-kept-with-the-room-s-private-state-until-it-is-committed or discussion/an-uninstall-in-another-process-posts-the-result-another-holds-before-the-agents-leave or discussion/an-uninstall-under-the-room-lock-posts-the-waiting-result-itself or memory/a-turn-a-memory-s-summary-joins-keeps-its-label-out-of-the-compaction-s-quote or streaming/a-streamed-row-s-hooks-run-without-the-room-lock or verification/a-deferred-code-reply-from-a-locked-hook-is-answered-after-the-hook-s-work or status/a-task-the-close-cuts-reaches-the-status-hooks-before-the-store-is-sealed or streaming/a-room-closed-mid-stream-ends-its-target-s-stream or a-local-vad-reports-silence-and-levels or a-reconnect-preserves-the-local-vad",
+        "--junitxml=av-completion.xml"
+      ],
+      "artifact": {
+        "path": "conformance/executions/python-core-voice-video-c2f4258.xml",
+        "format": "pytest_junit",
+        "sha256": "8ee02d4ecefabb8144d02ee81496e2d5662f73ee2ff38f884aca67ede32762cc"
+      },
+      "counts": {
+        "passed": 390
+      },
+      "results_sha256": "0574fe521668abf0dafbe8b9a2010415db05523eb410acabcf1f31f1cb1f4a36"
+    },
+    {
+      "id": "rust-74e4560-memory-current-thread",
+      "implementation": "rust",
+      "implementation_commit": "74e45604591cb5f9f961ce0c6e6bbeec1f3b4e80",
+      "rfc_commit": "24c0314bac8ab70f2c328b17615f46df598a6a68",
+      "corpus_commit": "74088a15014096144af7274730acc97aff9d965e",
+      "rfc_sha256": "1b5ec4fbd18ab7301dabce1d26a92a3c986214c381f09f146b156ff75135f402",
+      "backend": "memory",
+      "runtime": "current_thread",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/conformance",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-74e4560-memory-current-thread.xml",
+        "format": "cargo_junit",
+        "sha256": "9253977b5beab11dd7b00d1ddfd8783143c5281619117a93a66490d6b4433e1b"
+      },
+      "counts": {
+        "failed": 10,
+        "passed": 4887,
+        "skipped": 37
+      },
+      "results_sha256": "0dcb7774d1ee66c37d5cbf86e19a7f4fa918d74d4a44d72c9678701828443772"
+    },
+    {
+      "id": "rust-74e4560-memory-multi-thread-4",
+      "implementation": "rust",
+      "implementation_commit": "74e45604591cb5f9f961ce0c6e6bbeec1f3b4e80",
+      "rfc_commit": "24c0314bac8ab70f2c328b17615f46df598a6a68",
+      "corpus_commit": "74088a15014096144af7274730acc97aff9d965e",
+      "rfc_sha256": "1b5ec4fbd18ab7301dabce1d26a92a3c986214c381f09f146b156ff75135f402",
+      "backend": "memory",
+      "runtime": "multi_thread_4",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/conformance",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-74e4560-memory-multi-thread-4.xml",
+        "format": "cargo_junit",
+        "sha256": "f2fc2848bd97a3382a998fc06bbed5f862513b27581c20e771b222d637406873"
+      },
+      "counts": {
+        "failed": 10,
+        "passed": 4887,
+        "skipped": 37
+      },
+      "results_sha256": "0dcb7774d1ee66c37d5cbf86e19a7f4fa918d74d4a44d72c9678701828443772"
     }
   ]
 }
