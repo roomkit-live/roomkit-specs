@@ -7250,6 +7250,9 @@
       "video/an-asynchronous-avatar-stays-with-its-first-video-call": "1de2ea369a9452be4e0b813ec85f61036b548756b80886ad0e13ab3082c8f8ed",
       "video/an-avatar-s-frames-are-encoded-and-sent-through-the-video-of-the-call": "1de2ea369a9452be4e0b813ec85f61036b548756b80886ad0e13ab3082c8f8ed"
     },
+    "RK-12.8.8-007": {
+      "video/an-asynchronous-avatar-stays-with-its-first-video-call": "eb1537f1e1dd608cadc434a51364c402e970a001327ea01650fd7be05b071d64"
+    },
     "RK-12.8.9-003": {
       "video/the-bridge-obeys-the-frame-hook": "22e4d10c114a9a61b4cc1618844ba350b1b124628c90481d9a2bc65a7b605a75"
     },

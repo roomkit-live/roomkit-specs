@@ -7,7 +7,8 @@
   ],
   "requirements": [
     "RK-12.8.8-004",
-    "RK-12.8.8-006"
+    "RK-12.8.8-006",
+    "RK-12.8.8-007"
   ],
   "requires_features": [
     "video",

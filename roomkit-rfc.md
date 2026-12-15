@@ -16536,6 +16536,16 @@ TTS audio chunks are fed to the avatar, and the resulting video frames are
 encoded and sent via the video backend.
 <!-- /rfc -->
 
+<!-- rfc: {"id": "RK-12.8.8-007", "kind": "behavior", "applies": "§12.8.8 Two delivery modes, the video feature with the voice feature: each asynchronous avatar instance serves only its first video call, even across channels and after hangup. Other calls retain audio. Synchronous avatars may serve multiple calls. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+An asynchronous avatar's callback carries no call identifier. With an encoder
+configured, the first call that binds a video track reserves the instance for
+its lifetime. Only that call feeds the avatar and receives its frames. After
+that call ends, the channel discards late frames. A later call requires a
+fresh instance, even in another room or on another channel. Calls without an
+avatar retain their audio. A synchronous instance can serve several calls,
+each receiving the frames returned for its own audio.
+<!-- /rfc -->
+
 #### 12.8.9 VideoBridge
 
 <!-- rfc: {"id": "RK-12.8.9-003", "kind": "behavior", "applies": "§12.8.9 VideoBridge, the video feature: the bridge forwards the video frames of a session to the other sessions of the same room (as the AudioBridge does audio, informative). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
