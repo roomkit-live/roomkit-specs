@@ -7240,10 +7240,14 @@
     "RK-12.8.7-018": {
       "video/an-empty-vision-result-ends-the-session-s-view": "1fc0332eadb69f0908e1934b12fc20fc7257cc6fbf55fe7ac41072f5110bb313"
     },
+    "RK-12.8.8-004": {
+      "video/an-asynchronous-avatar-stays-with-its-first-video-call": "48423aa9563278bd8e5ee2e375e34b549c7e7a91eeb6056d00bbbbfdfeb4f10a"
+    },
     "RK-12.8.8-005": {
       "video/an-audio-video-channel-feeds-its-avatar-the-speech-it-sends": "d45d2fa122a4575f6f2dd96311a574d46e4865cca4b88f6789c5031f84ea734e"
     },
     "RK-12.8.8-006": {
+      "video/an-asynchronous-avatar-stays-with-its-first-video-call": "1de2ea369a9452be4e0b813ec85f61036b548756b80886ad0e13ab3082c8f8ed",
       "video/an-avatar-s-frames-are-encoded-and-sent-through-the-video-of-the-call": "1de2ea369a9452be4e0b813ec85f61036b548756b80886ad0e13ab3082c8f8ed"
     },
     "RK-12.8.9-003": {

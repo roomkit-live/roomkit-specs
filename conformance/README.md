@@ -2041,8 +2041,11 @@ transport reports its video ended, then its client gone. `avatar: true`
 gives the channel a scripted avatar, started, whose first `feed_audio`
 returns one 1×1 frame of the bytes `BwcH` in base64, every later one none,
 and which has no idle frame, and a scripted encoder that encodes a frame as
-its bytes. `av.read` waits until the avatar was fed every byte of audio the
-calls were sent and the frames it made were sent, or until a bound of the
+its bytes. With `avatar: "async"` the same avatar returns no frames and
+delivers its first frame through the registered callback. The first call
+with video owns it. Other calls still receive their speech.
+`av.read` waits until the avatar was fed every byte of its calls' audio
+and the frames it made were sent, or until a bound of the
 runner's passes (two seconds in roomkit's), and reads then. `tts` scripts the channel's TTS as `voice.open`'s does. The voice
 steps take the channel's id: `voice.say`, `voice.connect`, `voice.join`,
 `voice.client_disconnected` and `voice.read`, whose `transports` are the

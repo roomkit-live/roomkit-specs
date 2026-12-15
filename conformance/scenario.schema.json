@@ -6062,7 +6062,7 @@
                 "uniqueItems": true
               },
               "avatar": {
-                "type": "boolean"
+                "enum": [true, false, "async"]
               },
               "tts": {
                 "type": [
