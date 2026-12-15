@@ -855,9 +855,9 @@
     },
     {
       "section": "12.8.8",
-      "sha256": "89f19558400b4c922f4285ccb08fdf2b2ad74e3372c90affd3d47e9556a292d0",
+      "sha256": "43916e9dc0eb5e285d986711ad4b610df352913159dd0cfda9eb6a53ac8a17dd",
       "classification": "normative",
-      "review": "Source inventory: AvatarProvider (Lip-Sync Video Generation), split to one obligation per unit, each with its level (RMK-2057): RK-12.8.8-001 kept, the AvatarProvider interface (structural); RK-12.8.8-003 and 004, the synchronous and asynchronous delivery modes; RK-12.8.8-005 and 006, the avatar wired as an outbound audio tap of AudioVideoChannel, its frames encoded and sent through the video backend. Every unit carries its level. Amended on the probes of lot P6-S3 (RMK-2093), to what Python does: AvatarProvider's is_started (RMK-2061). Review fixes of lot P6-S3 (RMK-2093): AvatarProvider's fps is an int."
+      "review": "Source inventory: AvatarProvider (Lip-Sync Video Generation), split to one obligation per unit, each with its level (RMK-2057): RK-12.8.8-001 kept, the AvatarProvider interface (structural); RK-12.8.8-003 and 004, the synchronous and asynchronous delivery modes; RK-12.8.8-005 and 006, the avatar wired as an outbound audio tap of AudioVideoChannel, its frames encoded and sent through the video backend. Every unit carries its level. Amended on the probes of lot P6-S3 (RMK-2093), to what Python does: AvatarProvider's is_started (RMK-2061). Review fixes of lot P6-S3 (RMK-2093): AvatarProvider's fps is an int. RK-12.8.8-007 reserves untagged asynchronous callbacks for the first video call and keeps synchronous delivery per call (RMK-2675)."
     },
     {
       "section": "12.8.9",
