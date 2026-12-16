@@ -583,6 +583,17 @@ class SchemaTests(unittest.TestCase):
         del scenario["steps"][0]["detections"][0]["frame_sequence"]
         self.assertFalse(validator.is_valid(scenario))
 
+    def test_recognition_mode_and_provider_capabilities_are_independent(self) -> None:
+        validator = Draft202012Validator(json.loads((ROOT / "scenario.schema.json").read_text()))
+        fixture = ROOT / "scenarios/voice/stt-mode-automatic-previews.json"
+        for mode in ("auto", "native", "batch", "adapted"):
+            with self.subTest(mode=mode):
+                scenario = json.loads(fixture.read_text())
+                step = scenario["steps"][0]
+                step["stt_mode"] = mode
+                step["stt"].update(supports_streaming=mode == "native", supports_batch_previews=False)
+                self.assertTrue(validator.is_valid(scenario))
+
     def test_a_scripted_recognizer_replaces_the_transcripts_and_scripts_its_streams(
         self,
     ) -> None:
@@ -599,7 +610,10 @@ class SchemaTests(unittest.TestCase):
             lambda step: step["stt"]["streams"][0]["results"][0].update(
                 segments=[{"text": "who"}]
             ),
-            lambda step: step["stt"].update(supports_streaming=True),
+            lambda step: step["stt"].update(supports_streaming="true"),
+            lambda step: step["stt"].update(supports_batch_previews=1),
+            lambda step: step["stt"].update(unrecognized_capability=True),
+            lambda step: step.update(stt_mode="streaming"),
             lambda step: step.update(turns=[True], turn_decisions=[{"is_complete": True}]),
             lambda step: step.update(turn_decisions=[{"suggested_wait_ms": 10}]),
         )
