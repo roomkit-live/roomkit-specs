@@ -11938,6 +11938,51 @@ DialogueTurn
 ```
 <!-- /rfc -->
 
+<!-- rfc: {"id": "RK-12.2-104", "kind": "behavior", "applies": "§12.2 Voice Channel, the voice feature: automatic speech synthesis. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+**Speech synthesis modes**
+
+The Voice Channel selects how a streamed reply reaches its TTSProvider.
+In the default `tts_mode` of `auto` the channel MUST prefer the supplied
+provider's `supports_streaming_input` stream. Otherwise it MUST adapt a
+provider declaring `supports_sentence_synthesis` (false by default) and
+deliver the complete reply once to all other providers. This capability
+permits a separate synthesis request per approved sentence, which may
+incur a charge. It does not imply that a provider accepts a token stream.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.2-105", "kind": "behavior", "applies": "§12.2 Voice Channel, the voice feature: explicit speech synthesis. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+A channel MUST accept `batch` to request the complete reply even with
+a streaming provider, `native` to require the supplied text stream, and
+`adapted` to authorize separate sentence requests from a provider without
+streaming text input. It MUST reject forced modes without a TTSProvider,
+`native` without streaming input and `adapted` with streaming input.
+Selection is local to the channel. It MUST NOT change a shared provider,
+disable the backend requirement for streaming delivery (Appendix A.10),
+or split complete text passed to `say`. A complete reply may still
+produce incremental audio.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.2-106", "kind": "behavior", "applies": "§12.2 Voice Channel, the voice feature: sentence synthesis. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+The adapted input stream MUST use the approved sentences of step 12s in
+order, once each, skipping empty text. It passes the selected voice and
+the turn's context snapshot to each `synthesize_stream` call. The adapter
+MUST forward available PCM without waiting for the next sentence, keep
+the audio on a sentence's final chunk, and signal the end only once for
+a nonempty reply. The sample rate and channel count must stay constant.
+Cancellation or failure stops synthesis without replay or a second
+request for the same text. Native providers keep their own stream.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.2-107", "kind": "behavior", "applies": "§12.2 Voice Channel, the voice feature: inline speech clips. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+An opted-in provider that implements only `synthesize` for complete text
+can use the default `synthesize_stream` with no conversation context.
+The default MUST accept a base64 `data:audio/wav` clip with uncompressed
+mono PCM16 samples and return its samples and rate, without the file
+header. It MUST reject invalid or encoded audio and MUST NOT retrieve
+remote URLs. Providers without this opt-in retain the unsupported
+streaming default.
+<!-- /rfc -->
+
 <!-- rfc: {"id": "RK-12.2-072", "kind": "behavior", "applies": "§12.2 TTSProvider interface, the voice feature, a provider's contract: a TTS provider that builds a speech model's prompt around the text sets the text apart as a <transcript> block (§6.4); a line a realtime session is asked to say keeps §12.4's quote. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 A TTS provider that builds a speech model's prompt around the text to speak
 (a model with no field of its own for the text and its delivery) MUST set

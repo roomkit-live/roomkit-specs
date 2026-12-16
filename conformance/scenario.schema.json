@@ -4035,6 +4035,12 @@
           "type": "integer",
           "minimum": 0
         },
+        "supports_sentence_synthesis": {
+          "type": "boolean"
+        },
+        "inline_clip": {
+          "type": "string"
+        },
         "supports_streaming_input": {
           "type": "boolean"
         }
@@ -6707,6 +6713,9 @@
               "playback_gate": {
                 "type": "string"
               },
+                "tts_mode": {
+                  "enum": ["auto", "batch", "native", "adapted"]
+                },
                 "stt_mode": {
                   "enum": ["auto", "batch", "native", "adapted"]
                 },

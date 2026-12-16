@@ -2353,7 +2353,14 @@ real channel input. The optional inputs on `voice.open` script its providers:
   `gender` and `description`; `max_dialogue_speakers` (0 by default); and
   `supports_streaming_input` (true by default), false for a TTS that takes
   no streaming input (Appendix A.10, `supports_streaming_delivery`).
+  `supports_sentence_synthesis` (false by default) authorizes automatic
+  sentence synthesis. Each complete-text call records its own context,
+  while a streaming-input call records one context for the reply.
+  `inline_clip` supplies the audio URL of a clip-only synthesizer using
+  the default audio stream. It records its complete-text calls.
   It keeps the interface's `list_voices` and `synthesize_dialogue`.
+  `tts_mode` on `voice.open` selects `auto` (default), `native`, `batch`
+  or `adapted` independently of the recognizer.
   `tts_context` sets the channel's TTSContextConfig: `enabled`,
   `include_audio`, `max_turns` and `max_audio_seconds`, each absent member
   the RFC's default.
