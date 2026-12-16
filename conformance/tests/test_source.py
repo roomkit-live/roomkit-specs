@@ -124,6 +124,19 @@ class SourceTests(unittest.TestCase):
             "retirement removed", check_history(after, after, [], ["RK-9.3-001"])[0]
         )
 
+    def test_adjacent_annotations_preserve_the_text_and_original_line_numbers(self) -> None:
+        first = marked("écoute").replace("\n", "")
+        second = marked("parle", "RK-9.3-002").replace("\n", "")
+        text = "### 9.3 Hooks\n" + first + " " + second + "\n"
+        text += marked("Confirm.", "RK-9.3-003") + "More MUST follow."
+        self.assertEqual(
+            strip_annotations(text), "### 9.3 Hooks\nécoute parle\nConfirm.\nMore MUST follow."
+        )
+        registry = extract(text)
+        self.assertEqual([r["line"] for r in registry["requirements"]], [2, 2, 3])
+        self.assertEqual(registry["sections"][0]["unannotated_keyword_lines"], [6])
+        self.assertEqual(registry["sections"][0]["unannotated_content_lines"], [6])
+
     def test_annotations_do_not_change_the_normative_text(self) -> None:
         self.assertEqual(
             strip_annotations("## 9. Hooks\n" + marked("Keep it.")),

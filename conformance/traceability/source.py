@@ -126,7 +126,10 @@ def annotation(metadata: Any) -> dict[str, str]:
 
 def strip_annotations(text: str) -> str:
     """Remove annotation lines or inline comments, preserving the original RFC."""
-    ranges = []
+    # Marker spans arrive in order. Copy each retained slice just once,
+    # including whitespace between adjacent inline annotations.
+    kept = []
+    cursor = 0
     for marker in MARKER.finditer(prose(text)):
         start = text.rfind("\n", 0, marker.start()) + 1
         end = text.find("\n", marker.end())
@@ -135,18 +138,22 @@ def strip_annotations(text: str) -> str:
             not text[start : marker.start()].strip()
             and not text[marker.end() : end].strip()
         ):
-            ranges.append((start, end))
+            kept.append(text[cursor:start])
+            cursor = end
         else:
-            ranges.append((marker.start(), marker.end()))
-    for start, end in reversed(ranges):
-        text = text[:start] + text[end:]
-    return text
+            kept.append(text[cursor : marker.start()])
+            cursor = marker.end()
+    kept.append(text[cursor:])
+    return "".join(kept)
 
 
 def extract(text: str) -> dict[str, Any]:
     """Extract reviewed source units; unannotated keywords remain candidates."""
     sections = section_spans(text)
     starts = [section["start"] for section in sections]
+    # Each receipt re-reads its RFC. Index newlines once per document so
+    # locating every clause does not scan all preceding sections again.
+    line_starts = [0, *(m.end() for m in re.finditer("\n", text))]
     masked = prose(text)
     requirements = []
     seen = set()
@@ -180,7 +187,7 @@ def extract(text: str) -> dict[str, Any]:
             {
                 **metadata,
                 "section": sections[at]["section"],
-                "line": text.count("\n", 0, begin.start()) + 1,
+                "line": bisect_right(line_starts, begin.start()),
                 "text": body,
                 "sha256": fingerprint,
             }
@@ -208,12 +215,12 @@ def extract(text: str) -> dict[str, Any]:
         body = text[start:end].strip()
         candidates = sorted(
             {
-                text.count("\n", 0, match.start() + start) + 1
+                bisect_right(line_starts, match.start() + start)
                 for match in KEYWORD.finditer(unmarked[start:end])
             }
         )
         content_lines = [
-            text.count("\n", 0, start) + offset + 1
+            bisect_right(line_starts, start) + offset
             for offset, line in enumerate(uncovered[start:end].splitlines())
             if line.strip()
             and line.strip() not in {"---", "-", "*", "+"}
