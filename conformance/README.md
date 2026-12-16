@@ -170,16 +170,16 @@ which a scenario reaches by giving such a frontmatter (Local skills in a
 registry session). `transport_provider` requires the
 implementation's own channels of the platform types (§6.3, Appendix A),
 built by their factories over the implementation's public mock providers
-(Setup, `platform`): roomkit's; roomkit-rs's for the email, SMS, RCS,
-Messenger, Telegram, Teams, webhook, Discord and Buzz channels only
-(Appendix A.2, A.1, A.7, A.5, A.13, A.6, A.16, A.17, A.18), its runner
-listing the scenarios of the other platform types as known failures.
+(Setup, `platform`). Both SDKs cover the provider contracts, including
+WhatsApp Business and Personal. The terminal (Appendix A.14) names its own
+participant and has no provider. Only the Python runner currently binds
+the terminal. The Rust runner lists scenarios that need it as known failures.
 `websocket_channel` requires the
 implementation's WebSocket channel and its connection registry (Appendix
 A.8, §17.2), which a setup's `websocket` channel is, and the calls that
 register, subscribe, unsubscribe and unregister its connections (Calls,
-`websocket.register_connection`...): roomkit's; roomkit-rs has no WebSocket
-channel yet. The corpus never drives a vendor's
+`websocket.register_connection` and related calls). Both SDKs expose these
+operations through `WebSocketChannel`. The corpus never drives a vendor's
 provider, and no feature names one: what a provider reads and writes on its
 vendor's wire is proven by that provider's own tests, outside roomkit's
 conformance. `untested.json` names none of them: for each unit it says what
@@ -2894,7 +2894,7 @@ failure.
 | `channel_close_failed` | The kit's close once one or more of its channels failed to close, raised once the rest of its shutdown ran, and the same failure answered to every later close (§12.10.4) | `ExceptionGroup` from `RoomKit.close` | `RoomKitError::ExceptionGroup` |
 | `language_override_unsupported` | A session's STT language chosen on a voice channel whose recognizer reports `supports_language_override = false`, refused so that no language reaches it (§12.2) | `RuntimeError` from `VoiceChannel.set_stt_language` | — (no voice) |
 | `not_supported` | A method the voice transport, the TTS or the video of a combined transport does not support, or an operation a store lacks: a digit sent through a transport that does not declare `dtmf_signaling` (§12.3.6), a dialogue asked of a TTS whose `max_dialogue_speakers` is 0 (§12.2), a session asked of the `video` facet, which creates none (§12.8.3); a voice delivery operation of a store without that capability (§14.1) | `NotImplementedError` from `VoiceChannel.send_dtmf`, `TTSProvider.synthesize_dialogue`, `CallVideoBackend.connect` or a store's `get_voice_delivery`, `claim_voice_delivery` or `complete_voice_delivery` | — (no voice) |
-| `connection_not_found` | A connection registry's call acting for an organization (§17.2, Appendix A.8) on a connection not registered for it, another organization's, one registered for none or one that does not exist, refused alike, nothing changed: a subscription, an unsubscription, an unregistration, or a registration again of an id held for another organization or for none | `ValueError` from `WebSocketChannel`'s `register_connection`, `subscribe`, `unsubscribe` or `unregister_connection`, or from the kit's `connect_websocket` or `disconnect_websocket`, `No connection … for organization …` | — (no WebSocket channel) |
+| `connection_not_found` | A connection registry's call acting for an organization (§17.2, Appendix A.8) on a connection not registered for it, another organization's, one registered for none or one that does not exist, refused alike, nothing changed: a subscription, an unsubscription, an unregistration, or a registration again of an id held for another organization or for none | `ValueError` from `WebSocketChannel`'s `register_connection`, `subscribe`, `unsubscribe` or `unregister_connection`, or from the kit's `connect_websocket` or `disconnect_websocket`, `No connection … for organization …` | `RoomKitError::Value` from the corresponding WebSocket operation, `No connection … for organization …` |
 | `capability_missing` | A conference operation that needs a capability the backend, or the channel's configuration, lacks: an end-to-end encrypted room asked of a backend without the E2EE capability (§12.10.2), a bot asked of a channel configured with nothing to consume or say (§12.10.4) | `ConferenceCapabilityError` | — (no conference) |
 | `session_ended` | A digit sent on a voice session that ended (§12.3.6); a state set on a session that ended, which only its renegotiation leaves (§12.2) | `RuntimeError` from `VoiceChannel.send_dtmf`, `Cannot send DTMF on ended session …`; `VoiceSessionEndedError` | — (no voice) |
 | `bridge_full` | A join to a room whose bridge holds `max_participants` sessions already: a voice join, refused before the session is bound (§12.7.2), a video join (§12.8.9) | `RuntimeError` from `RoomKit.join`, `Room … has reached max bridge participants (…)` | — (no voice or video) |
