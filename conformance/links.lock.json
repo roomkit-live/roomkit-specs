@@ -5448,7 +5448,8 @@
       "streaming/the-stream-goes-to-the-first-streaming-transport-bound": "1eb058c1797a31640832b9580f0b46bd89e43465a92cd4710551208f1a656bac"
     },
     "RK-12.2-027": {
-      "voice/a-streamed-reply-checks-each-sentence-before-synthesis": "e84955e2de8c6ace6705cb36637c7bc37ecb69cea7c665c99eb11581738f7af0"
+      "voice/a-streamed-reply-checks-each-sentence-before-synthesis": "e84955e2de8c6ace6705cb36637c7bc37ecb69cea7c665c99eb11581738f7af0",
+      "voice/tts-mode-fragments": "e84955e2de8c6ace6705cb36637c7bc37ecb69cea7c665c99eb11581738f7af0"
     },
     "RK-12.2-028": {
       "voice/a-streamed-reply-checks-each-sentence-before-synthesis": "701f75282a37beffaffaabb4fae5ac6f7f4c9a1d407aff42c5dff641f3d618a4"
@@ -5707,6 +5708,7 @@
     "RK-12.2-106": {
       "voice/tts-mode-automatic": "d60f6f776feda6b11a5af6e560be66353b55d3cae5e436fe1e50bd6caee76e67",
       "voice/tts-mode-explicit": "d60f6f776feda6b11a5af6e560be66353b55d3cae5e436fe1e50bd6caee76e67",
+      "voice/tts-mode-fragments": "d60f6f776feda6b11a5af6e560be66353b55d3cae5e436fe1e50bd6caee76e67",
       "voice/tts-mode-gated": "d60f6f776feda6b11a5af6e560be66353b55d3cae5e436fe1e50bd6caee76e67"
     },
     "RK-12.2-107": {

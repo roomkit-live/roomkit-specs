@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "df3a53ed9410e45fb94996081adaed2818184721f9757a6e1ac67eb6693e1726",
-  "corpus_sha256": "e183bb41d4a9c6ef4e2e7d8601364dcf6a1ce51a047f01ef8b3be3578e42daf3",
+  "corpus_sha256": "3d0ba034c766bf61e6391c2cd4784439ee7867bbd182a616ab4a17d58b0bc6f3",
   "python_commit": "b284fc196cb32c34955a014e4e593a52dd277c21",
-  "scenario_count": 4950,
+  "scenario_count": 4951,
   "sections": [
     {
       "section": "0",
@@ -7168,6 +7168,7 @@
         "voice/tts-mode-automatic",
         "voice/tts-mode-batch",
         "voice/tts-mode-explicit",
+        "voice/tts-mode-fragments",
         "voice/tts-mode-gated",
         "voice/tts-mode-inline-clip",
         "voice/tts-mode-invalid",
