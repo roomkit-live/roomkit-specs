@@ -583,6 +583,28 @@ class SchemaTests(unittest.TestCase):
         del scenario["steps"][0]["detections"][0]["frame_sequence"]
         self.assertFalse(validator.is_valid(scenario))
 
+    def test_voice_synthesis_mode_and_capabilities_are_independent(self) -> None:
+        validator = Draft202012Validator(json.loads((ROOT / "scenario.schema.json").read_text()))
+        fixture = ROOT / "scenarios/voice/tts-mode-automatic.json"
+        for mode in ("auto", "batch", "native", "adapted"):
+            with self.subTest(mode=mode):
+                scenario = json.loads(fixture.read_text())
+                step = scenario["steps"][0]
+                step.update(stt_mode="auto", tts_mode=mode)
+                step["tts"].update(supports_streaming_input=mode == "native")
+                self.assertTrue(validator.is_valid(scenario))
+        for field, value in (
+            ("tts_mode", "streaming"),
+            ("supports_sentence_synthesis", "yes"),
+            ("inline_clip", 123),
+        ):
+            with self.subTest(field=field):
+                scenario = json.loads(fixture.read_text())
+                step = scenario["steps"][0]
+                target = step if field == "tts_mode" else step["tts"]
+                target[field] = value
+                self.assertFalse(validator.is_valid(scenario))
+
     def test_recognition_mode_and_provider_capabilities_are_independent(self) -> None:
         validator = Draft202012Validator(json.loads((ROOT / "scenario.schema.json").read_text()))
         fixture = ROOT / "scenarios/voice/stt-mode-automatic-previews.json"
