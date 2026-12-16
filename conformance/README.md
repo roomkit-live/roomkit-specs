@@ -2285,7 +2285,13 @@ real channel input. The optional inputs on `voice.open` script its providers:
 - `transcripts` supplies final STT text by utterance. With `partials`, the
   recognizer streams these partial words on the first audio of the segment and
   returns its final at the end of the segment.
-- `stt`, in place of `transcripts`, scripts a streaming recognizer: its
+- `stt_mode` selects automatic recognition (the default), `native`, `batch`
+  or `adapted` in `voice.open` (§12.2). The channel under test makes the selection.
+- `stt`, in place of `transcripts`, scripts a recognizer. On `voice.open`,
+  `supports_streaming` defaults to true for this fixture and
+  `supports_batch_previews` to false. A batch pass on a prefix or on
+  complete audio consumes one entry of `streams` and records the supplied
+  PCM just like a flush. Other capabilities are
   `supports_speech_end`, `supports_diarization`, `supports_segmented_diarization`, `keeps_stream_across_turns` and
   `supports_language_override` (all false by default), and in `streams` one
   entry per stream the channel opens, in order (a stream past them hears and

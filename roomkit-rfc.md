@@ -11789,6 +11789,50 @@ SpeakerSegment
 ```
 <!-- /rfc -->
 
+**Speech recognition modes**
+
+<!-- rfc: {"id": "RK-12.2-100", "kind": "behavior", "applies": "§12.2 Voice Channel, the voice feature: automatic recognition. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+The Voice Channel's `stt_mode` defaults to `auto` independently of streaming
+reply delivery. `supports_streaming`, `supports_batch_previews` and
+`requires_stream_end` are STTProvider capabilities, each false by default.
+With a local VAD, automatic recognition MUST prefer a provider's own
+stream when `supports_streaming` is true. For a plain batch recognizer it
+MUST request previews only when `supports_batch_previews` is true, otherwise
+make one complete pass at speech end. Declaring this capability authorizes
+repeated calls with growing PCM16 prefixes, which can cost time and money.
+Session-scoped speaker attribution (§12.2.3) keeps its passage recognizer.
+A channel MUST NOT add previews to continuous input or a manual batch flush.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.2-101", "kind": "behavior", "applies": "§12.2 Voice Channel, the voice feature: explicit recognition. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+A channel with a local VAD MUST also accept `stt_mode` of `batch` for one
+complete pass per utterance, `native` for the supplied recognizer's own
+stream, or `adapted` to request previews from a plain batch recognizer
+even without its automatic opt-in. This choice applies to the channel
+and MUST NOT change the provider's capabilities for other users.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.2-102", "kind": "behavior", "applies": "§12.2 Voice Channel, the voice feature: incompatible recognition. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+The channel MUST refuse a non-automatic mode without an STT provider,
+`native` without a usable stream, `adapted` without a local VAD or with a
+streaming or speaker-labelling provider, and `batch` without either a local
+VAD or manual flush. Manual batch mode permits only `auto` or `batch`.
+A recognizer requiring stream end needs local segmentation or manual flush.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.2-103", "kind": "behavior", "applies": "§12.2 Voice Channel, the voice feature: provisional recognition. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+An adapted stream requires stream end. By default, after each 600 ms of
+new speech audio the recognizer reads the growing recording. A slow
+preview can skip superseded prefixes. A separately supplied streaming
+recognizer may provide the previews instead. Even its final words are
+provisional. On speech end the channel MUST use a complete recognition
+of the utterance for the turn. Only those confirmed words may reach
+the room, even if a preview failed, or confirmation failed or timed out.
+An empty confirmation withdraws the preview and produces no turn.
+The recording is bounded to 30 seconds by default. The preview interval
+and recording limit are configurable independently of VAD silence.
+<!-- /rfc -->
+
 <!-- rfc: {"id": "RK-12.2-057", "kind": "behavior", "applies": "§12.2 STTProvider interface, the voice feature, a provider's contract: a language passed on a call overrides the provider's configured language for that call only. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 `language` on a call overrides the provider's configured language for that
 call only. <!-- /rfc --><!-- rfc: {"id": "RK-12.2-058", "kind": "behavior", "applies": "§12.2 STTProvider interface, the voice feature: a provider that cannot honour a per-call language reports supports_language_override = false, and a Voice Channel passes no language to such a provider, refusing a session language chosen for it. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A provider that cannot honour it MUST report

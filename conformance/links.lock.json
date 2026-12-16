@@ -5678,6 +5678,22 @@
       "voice/a-voice-session-nobody-speaks-in-ends-for-its-silence": "ba06526d032bdaf68afbf04c45fa44e860396bda984ee09a61f7ea0f9a2ed588",
       "voice/hanging-up-a-voice-session-waits-for-the-goodbye": "ba06526d032bdaf68afbf04c45fa44e860396bda984ee09a61f7ea0f9a2ed588"
     },
+    "RK-12.2-100": {
+      "voice/stt-mode-automatic-previews": "a86fc3a8d25d3d7c1fa72b0eca5617e1707ee664c6b2a2f6a571a3ba410780e4",
+      "voice/stt-mode-batch-by-default": "a86fc3a8d25d3d7c1fa72b0eca5617e1707ee664c6b2a2f6a571a3ba410780e4",
+      "voice/stt-mode-prefers-native": "a86fc3a8d25d3d7c1fa72b0eca5617e1707ee664c6b2a2f6a571a3ba410780e4"
+    },
+    "RK-12.2-101": {
+      "voice/stt-mode-explicit-previews": "072e589d8a8dc13a8a6e7b460165eefe973c3bb2d543c96794e84113420f50f6",
+      "voice/stt-mode-forced-batch": "072e589d8a8dc13a8a6e7b460165eefe973c3bb2d543c96794e84113420f50f6"
+    },
+    "RK-12.2-102": {
+      "voice/stt-mode-incompatible-inputs": "150dfaa5b3dc69fd08160a84afa68f6ac63eb6230403a73b19aed7d63c3c9eba"
+    },
+    "RK-12.2-103": {
+      "voice/stt-mode-automatic-previews": "0bfcb9a848e594ecc2dfab536d535f17b8c7e19789ef5ad1f58ca3d79b10c818",
+      "voice/stt-mode-explicit-previews": "0bfcb9a848e594ecc2dfab536d535f17b8c7e19789ef5ad1f58ca3d79b10c818"
+    },
     "RK-12.2.2-008": {
       "conference/a-conference-passes-no-context-to-its-tts": "2a0f4f67aacc20dfb7c9ae00e0d7c50cf928c6322f693dc955ddbdb1437b57e8"
     },

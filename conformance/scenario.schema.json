@@ -6707,9 +6707,18 @@
               "playback_gate": {
                 "type": "string"
               },
+                "stt_mode": {
+                  "enum": ["auto", "batch", "native", "adapted"]
+                },
                 "stt": {
                   "type": "object",
                   "properties": {
+                    "supports_streaming": {
+                      "type": "boolean"
+                    },
+                    "supports_batch_previews": {
+                      "type": "boolean"
+                    },
                     "supports_diarization": {
                       "type": "boolean"
                     },
