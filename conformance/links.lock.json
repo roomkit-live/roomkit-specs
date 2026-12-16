@@ -5679,9 +5679,9 @@
       "voice/hanging-up-a-voice-session-waits-for-the-goodbye": "ba06526d032bdaf68afbf04c45fa44e860396bda984ee09a61f7ea0f9a2ed588"
     },
     "RK-12.2-100": {
-      "voice/stt-mode-automatic-previews": "a86fc3a8d25d3d7c1fa72b0eca5617e1707ee664c6b2a2f6a571a3ba410780e4",
-      "voice/stt-mode-batch-by-default": "a86fc3a8d25d3d7c1fa72b0eca5617e1707ee664c6b2a2f6a571a3ba410780e4",
-      "voice/stt-mode-prefers-native": "a86fc3a8d25d3d7c1fa72b0eca5617e1707ee664c6b2a2f6a571a3ba410780e4"
+      "voice/stt-mode-automatic-previews": "c5e47c8f5aa52cb4e4ecb4230470b1a0c10f32eeaed6a0bb5cd064b9beef613c",
+      "voice/stt-mode-batch-by-default": "c5e47c8f5aa52cb4e4ecb4230470b1a0c10f32eeaed6a0bb5cd064b9beef613c",
+      "voice/stt-mode-prefers-native": "c5e47c8f5aa52cb4e4ecb4230470b1a0c10f32eeaed6a0bb5cd064b9beef613c"
     },
     "RK-12.2-101": {
       "voice/stt-mode-explicit-previews": "072e589d8a8dc13a8a6e7b460165eefe973c3bb2d543c96794e84113420f50f6",

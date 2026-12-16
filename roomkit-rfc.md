@@ -11789,9 +11789,9 @@ SpeakerSegment
 ```
 <!-- /rfc -->
 
+<!-- rfc: {"id": "RK-12.2-100", "kind": "behavior", "applies": "§12.2 Voice Channel, the voice feature: automatic recognition. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 **Speech recognition modes**
 
-<!-- rfc: {"id": "RK-12.2-100", "kind": "behavior", "applies": "§12.2 Voice Channel, the voice feature: automatic recognition. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 The Voice Channel's `stt_mode` defaults to `auto` independently of streaming
 reply delivery. `supports_streaming`, `supports_batch_previews` and
 `requires_stream_end` are STTProvider capabilities, each false by default.

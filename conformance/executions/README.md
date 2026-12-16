@@ -1192,3 +1192,19 @@ These receipts give no credit to a store or a turn backend other than the
 in-memory defaults, to specialized tests, to a scenario a runner skips or to
 a known failure; the cases of another store the Python report also holds are
 not recorded. The 229 earlier execution receipts are unchanged.
+
+## Voice recognition modes, 2026-12-16
+
+The three in-memory runs at RFC and corpus commit
+`2668f67c46fe635cdd8d736c5847c427903326ef` include all six
+`voice/stt-mode-*` scenarios. Each passes in Python at `7cfbb1b` and in
+Rust at `076f2ed` on both the current-thread runtime and four workers.
+The partial-transcription hook holds the two preview cases until the
+recognizer has produced a provisional result. The room then sees either
+one confirmed turn or none when the final is empty.
+
+Python passed all 4,942 scenarios. Each Rust pass reports 4,938 passes,
+three known failures and one skip. The same two MCP schema failures, one
+regeneration event ordering failure and missing `serving_arguments` feature
+appear in the preceding Rust reports at `3d98b4a`. The recorded runs use
+scripted recognizers. They do not measure inference latency or audio playback.

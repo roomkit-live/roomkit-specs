@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "python_commit": "e9fd671f14891d10490d7bacf9ec5916557b58f8",
+  "python_commit": "7cfbb1b1dcaa6a4e1ac02f7c153647dc671cab62",
   "retired": [
     "RK-1.4-001",
     "RK-10.1-002",
@@ -30189,6 +30189,160 @@
       ],
       "tests": [],
       "missing": []
+    },
+    {
+      "id": "voice-stt-automatic-recognition",
+      "requirement": "RK-12.2-100",
+      "clause_sha256": "c5e47c8f5aa52cb4e4ecb4230470b1a0c10f32eeaed6a0bb5cd064b9beef613c",
+      "scope": "Selection with a local VAD and the default recognition mode.",
+      "coverage": "partial",
+      "review": "The same length of speech crosses the preview threshold in all three cases. The native recognizer advertises both capabilities.",
+      "assertions": [
+        {
+          "scenario": "voice/stt-mode-prefers-native",
+          "pointer": "/steps/6/expect/result",
+          "sha256": "3e6f2f80f9ae8ae97f16fbf2d449ab23cf5b96d43af360f64134578e351bee08",
+          "scenario_sha256": "dd4c593643b247e91017e9470e2dd733ba75c01d71ec55f38144f0b331db5d10",
+          "proves": "One native stream opens and no complete pass is requested."
+        },
+        {
+          "scenario": "voice/stt-mode-batch-by-default",
+          "pointer": "/steps/5/expect/result",
+          "sha256": "fad15b17eb9c0980c02f069b0fa62f74528dde3c3aa02496dc292dce34fbaccf",
+          "scenario_sha256": "c4a54bf236917c9e221d7c76cb1fc7fb7c13ef8404263ee3170cb08baf52926a",
+          "proves": "A batch recognizer without preview permission gets one complete PCM input."
+        },
+        {
+          "scenario": "voice/stt-mode-automatic-previews",
+          "pointer": "/steps/8/expect/result/stt_streams",
+          "sha256": "94482e3076fb17b0aaf057ed1c09c9eb93feba9a0d4bea70b1115b9326a6865a",
+          "scenario_sha256": "96b9fb086b8b94d8adcc756129aad6b69798d7f9e3f1060b39cfb6ceb7f0fcdd",
+          "proves": "The partial hook fires before speech ends. The opted-in recognizer runs twice."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "Continuous input, manual flush, speaker attribution and independent reply delivery are outside these cases."
+      ]
+    },
+    {
+      "id": "voice-stt-forced-recognition",
+      "requirement": "RK-12.2-101",
+      "clause_sha256": "072e589d8a8dc13a8a6e7b460165eefe973c3bb2d543c96794e84113420f50f6",
+      "scope": "Explicit adapted and batch recognition with a local VAD.",
+      "coverage": "partial",
+      "review": "One test forces previews on a batch provider without automatic opt-in. The other requests one complete call from a streaming provider.",
+      "assertions": [
+        {
+          "scenario": "voice/stt-mode-explicit-previews",
+          "pointer": "/steps/8/expect/result/stt_streams",
+          "sha256": "94482e3076fb17b0aaf057ed1c09c9eb93feba9a0d4bea70b1115b9326a6865a",
+          "scenario_sha256": "89f1fa7df2931cf634495ec9fb92be2553c27b5dbb5f0c4293441905d39287f8",
+          "proves": "The hook releases after the preview, then speech end causes a second call."
+        },
+        {
+          "scenario": "voice/stt-mode-forced-batch",
+          "pointer": "/steps/5/expect/result",
+          "sha256": "fad15b17eb9c0980c02f069b0fa62f74528dde3c3aa02496dc292dce34fbaccf",
+          "scenario_sha256": "e53aa0b8566386213d091bf695c55b45f8a10de7b075928d85f18e7ba592cc81",
+          "proves": "The provider receives a single batch input despite advertising native streaming."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "These assertions do not exercise a successful forced native stream or sharing a provider across channels."
+      ]
+    },
+    {
+      "id": "voice-stt-reject-incompatible-inputs",
+      "requirement": "RK-12.2-102",
+      "clause_sha256": "150dfaa5b3dc69fd08160a84afa68f6ac63eb6230403a73b19aed7d63c3c9eba",
+      "scope": "Refusal of conflicting mode, provider and input settings at channel creation.",
+      "coverage": "partial",
+      "review": "Each attempt uses a fresh channel identifier and must fail before audio is sent.",
+      "assertions": [
+        {
+          "scenario": "voice/stt-mode-incompatible-inputs",
+          "pointer": "/steps/0/expect/error",
+          "sha256": "ad1178c68f284945f11e5c9b420e65568290954840a93094b04337e7eae548e9",
+          "scenario_sha256": "67c81bd60c37a2df5858d83a59eb5f49e193cb5b6b2888ba5fc18f549bcb2794",
+          "proves": "Native mode refuses a batch-only recognizer."
+        },
+        {
+          "scenario": "voice/stt-mode-incompatible-inputs",
+          "pointer": "/steps/1/expect/error",
+          "sha256": "ad1178c68f284945f11e5c9b420e65568290954840a93094b04337e7eae548e9",
+          "scenario_sha256": "67c81bd60c37a2df5858d83a59eb5f49e193cb5b6b2888ba5fc18f549bcb2794",
+          "proves": "Adapted mode refuses an existing stream."
+        },
+        {
+          "scenario": "voice/stt-mode-incompatible-inputs",
+          "pointer": "/steps/2/expect/error",
+          "sha256": "ad1178c68f284945f11e5c9b420e65568290954840a93094b04337e7eae548e9",
+          "scenario_sha256": "67c81bd60c37a2df5858d83a59eb5f49e193cb5b6b2888ba5fc18f549bcb2794",
+          "proves": "Adapted mode needs a local VAD."
+        },
+        {
+          "scenario": "voice/stt-mode-incompatible-inputs",
+          "pointer": "/steps/3/expect/error",
+          "sha256": "ad1178c68f284945f11e5c9b420e65568290954840a93094b04337e7eae548e9",
+          "scenario_sha256": "67c81bd60c37a2df5858d83a59eb5f49e193cb5b6b2888ba5fc18f549bcb2794",
+          "proves": "Adapted mode refuses a speaker-labelling recognizer."
+        },
+        {
+          "scenario": "voice/stt-mode-incompatible-inputs",
+          "pointer": "/steps/4/expect/error",
+          "sha256": "ad1178c68f284945f11e5c9b420e65568290954840a93094b04337e7eae548e9",
+          "scenario_sha256": "67c81bd60c37a2df5858d83a59eb5f49e193cb5b6b2888ba5fc18f549bcb2794",
+          "proves": "Batch mode needs a VAD or manual flush."
+        },
+        {
+          "scenario": "voice/stt-mode-incompatible-inputs",
+          "pointer": "/steps/5/expect/error",
+          "sha256": "ad1178c68f284945f11e5c9b420e65568290954840a93094b04337e7eae548e9",
+          "scenario_sha256": "67c81bd60c37a2df5858d83a59eb5f49e193cb5b6b2888ba5fc18f549bcb2794",
+          "proves": "Manual flush refuses native mode."
+        },
+        {
+          "scenario": "voice/stt-mode-incompatible-inputs",
+          "pointer": "/steps/6/expect/error",
+          "sha256": "ad1178c68f284945f11e5c9b420e65568290954840a93094b04337e7eae548e9",
+          "scenario_sha256": "67c81bd60c37a2df5858d83a59eb5f49e193cb5b6b2888ba5fc18f549bcb2794",
+          "proves": "Adapted mode requires a recognizer."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "An already adapted provider without a local VAD and other permutations of missing recognizers or manual flush are outside this scenario."
+      ]
+    },
+    {
+      "id": "voice-stt-confirmed-utterance",
+      "requirement": "RK-12.2-103",
+      "clause_sha256": "0bfcb9a848e594ecc2dfab536d535f17b8c7e19789ef5ad1f58ca3d79b10c818",
+      "scope": "Room history after a provisional result followed by a different or empty final.",
+      "coverage": "partial",
+      "review": "Both scenarios wait until a partial hook has fired before ending the utterance. The final result differs from the provisional text in both cases.",
+      "assertions": [
+        {
+          "scenario": "voice/stt-mode-automatic-previews",
+          "pointer": "/expect/timeline/r1",
+          "sha256": "e6af2b7ad4b28fb2b817e5524e01833f3bc4300ac63b79dce4c3bff5760d6fa1",
+          "scenario_sha256": "96b9fb086b8b94d8adcc756129aad6b69798d7f9e3f1060b39cfb6ceb7f0fcdd",
+          "proves": "The only stored turn contains the confirmed transcript."
+        },
+        {
+          "scenario": "voice/stt-mode-explicit-previews",
+          "pointer": "/expect/timeline/r1",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "scenario_sha256": "89f1fa7df2931cf634495ec9fb92be2553c27b5dbb5f0c4293441905d39287f8",
+          "proves": "An empty confirmation leaves the room history empty."
+        }
+      ],
+      "tests": [],
+      "missing": [
+        "The room timeline cannot establish preview timing, buffering limits, failure recovery, a separate preview engine, or withdrawal in a rendering client."
+      ]
     }
   ],
   "executions": [
@@ -43003,6 +43157,104 @@
         "skipped": 1
       },
       "results_sha256": "7cf797a774764dfd67b21a25999381e8f972d44eadf02bd8ab86062490d4bd3b"
+    },
+    {
+      "id": "python-core-stt-7cfbb1b-memory",
+      "implementation": "python",
+      "implementation_commit": "7cfbb1b1dcaa6a4e1ac02f7c153647dc671cab62",
+      "rfc_commit": "2668f67c46fe635cdd8d736c5847c427903326ef",
+      "corpus_commit": "2668f67c46fe635cdd8d736c5847c427903326ef",
+      "rfc_sha256": "361a873becd6639d7d728abd09e389e35073cb05d0695daf73318a4e6e10a3d0",
+      "backend": "memory",
+      "runtime": "asyncio",
+      "command": [
+        "env",
+        "ROOMKIT_TEST_TURN_BACKEND=memory",
+        "UV_NO_SYNC=1",
+        "uv",
+        "run",
+        "pytest",
+        "tests/conformance",
+        "-q",
+        "-n",
+        "4",
+        "--dist",
+        "worksteal",
+        "--junitxml=python-conformance.xml"
+      ],
+      "artifact": {
+        "path": "conformance/executions/python-core-stt-7cfbb1b.xml",
+        "format": "pytest_junit",
+        "sha256": "8dbc9b173c9b10db1cb9b03c52bfc46eae492bfb4beb2665018e07c8535d678e"
+      },
+      "counts": {
+        "passed": 4942
+      },
+      "results_sha256": "b651348c1290d74c1a668cb0951519f23f71c601310e381206905ecba63e2332"
+    },
+    {
+      "id": "rust-076f2ed-memory-current-thread",
+      "implementation": "rust",
+      "implementation_commit": "076f2ed429a69bca574b3ae055d547f52b82a07b",
+      "rfc_commit": "2668f67c46fe635cdd8d736c5847c427903326ef",
+      "corpus_commit": "2668f67c46fe635cdd8d736c5847c427903326ef",
+      "rfc_sha256": "361a873becd6639d7d728abd09e389e35073cb05d0695daf73318a4e6e10a3d0",
+      "backend": "memory",
+      "runtime": "current_thread",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/conformance",
+        "cargo",
+        "test",
+        "-p",
+        "roomkit",
+        "--test",
+        "conformance",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-076f2ed-memory-current-thread.xml",
+        "format": "cargo_junit",
+        "sha256": "c04b68ad3d573da6b684325c35144387b860802955462f1e90b63dc4b0c1f1ba"
+      },
+      "counts": {
+        "failed": 3,
+        "passed": 4938,
+        "skipped": 1
+      },
+      "results_sha256": "ae471c0ede1208eddf599165a4922dfb7224ad59066d7cb481b00b6c42f84bfe"
+    },
+    {
+      "id": "rust-076f2ed-memory-multi-thread-4",
+      "implementation": "rust",
+      "implementation_commit": "076f2ed429a69bca574b3ae055d547f52b82a07b",
+      "rfc_commit": "2668f67c46fe635cdd8d736c5847c427903326ef",
+      "corpus_commit": "2668f67c46fe635cdd8d736c5847c427903326ef",
+      "rfc_sha256": "361a873becd6639d7d728abd09e389e35073cb05d0695daf73318a4e6e10a3d0",
+      "backend": "memory",
+      "runtime": "multi_thread_4",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/conformance",
+        "cargo",
+        "test",
+        "-p",
+        "roomkit",
+        "--test",
+        "conformance",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-076f2ed-memory-multi-thread-4.xml",
+        "format": "cargo_junit",
+        "sha256": "ccbdff99ce4e57fdc6d91ec9ae370b97fefbdccdc0ffce11488327fe28c4ae12"
+      },
+      "counts": {
+        "failed": 3,
+        "passed": 4938,
+        "skipped": 1
+      },
+      "results_sha256": "ae471c0ede1208eddf599165a4922dfb7224ad59066d7cb481b00b6c42f84bfe"
     }
   ]
 }
