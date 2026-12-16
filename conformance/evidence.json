@@ -42943,6 +42943,66 @@
         "skipped": 1
       },
       "results_sha256": "a451410a38b8308aeb03efa14ee470f6a94fe46e3466535e344d93d4a78826bd"
+    },
+    {
+      "id": "rust-3d98b4a-memory-current-thread",
+      "implementation": "rust",
+      "implementation_commit": "3d98b4a02b696dffe31de37b948f4201ebd0397b",
+      "rfc_commit": "d8c75620649409de6d8d1ca9bf0b6d9b8197d96e",
+      "corpus_commit": "e6488b0fcefb2de1fff82917e23e9f05273ad53c",
+      "rfc_sha256": "ba36b377c75cda99f9aeb8d7fd379a61b72961303932ea0155f6f377f72f0276",
+      "backend": "memory",
+      "runtime": "current_thread",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/conformance",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-3d98b4a-memory-current-thread.xml",
+        "format": "cargo_junit",
+        "sha256": "8435f4c7204fbee987a4c4adb471e852fcfc95e642707c83d1bae8362550a812"
+      },
+      "counts": {
+        "failed": 3,
+        "passed": 4932,
+        "skipped": 1
+      },
+      "results_sha256": "7cf797a774764dfd67b21a25999381e8f972d44eadf02bd8ab86062490d4bd3b"
+    },
+    {
+      "id": "rust-3d98b4a-memory-multi-thread-4",
+      "implementation": "rust",
+      "implementation_commit": "3d98b4a02b696dffe31de37b948f4201ebd0397b",
+      "rfc_commit": "d8c75620649409de6d8d1ca9bf0b6d9b8197d96e",
+      "corpus_commit": "e6488b0fcefb2de1fff82917e23e9f05273ad53c",
+      "rfc_sha256": "ba36b377c75cda99f9aeb8d7fd379a61b72961303932ea0155f6f377f72f0276",
+      "backend": "memory",
+      "runtime": "multi_thread_4",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/conformance",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-3d98b4a-memory-multi-thread-4.xml",
+        "format": "cargo_junit",
+        "sha256": "4cfcc58448a01f893f93cde61e19d13c975b5a8f0c7dbe374e36de1b64c1f991"
+      },
+      "counts": {
+        "failed": 3,
+        "passed": 4932,
+        "skipped": 1
+      },
+      "results_sha256": "7cf797a774764dfd67b21a25999381e8f972d44eadf02bd8ab86062490d4bd3b"
     }
   ]
 }

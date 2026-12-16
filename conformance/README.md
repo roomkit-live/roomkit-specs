@@ -171,9 +171,11 @@ registry session). `transport_provider` requires the
 implementation's own channels of the platform types (§6.3, Appendix A),
 built by their factories over the implementation's public mock providers
 (Setup, `platform`). Both SDKs cover the provider contracts, including
-WhatsApp Business and Personal. The terminal (Appendix A.14) names its own
-participant and has no provider. Only the Python runner currently binds
-the terminal. The Rust runner lists scenarios that need it as known failures.
+WhatsApp Business and Personal. Both runners bind the terminal (Appendix
+A.14), which names its own participant and has no provider. The shared
+scenarios check its identity and capabilities. Each SDK tests the classic
+loop with a terminal shared by two rooms and checks that filtering terminal
+controls during display leaves the room event unchanged.
 `websocket_channel` requires the
 implementation's WebSocket channel and its connection registry (Appendix
 A.8, §17.2), which a setup's `websocket` channel is, and the calls that
