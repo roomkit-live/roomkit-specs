@@ -5692,8 +5692,10 @@
       "voice/stt-mode-incompatible-inputs": "150dfaa5b3dc69fd08160a84afa68f6ac63eb6230403a73b19aed7d63c3c9eba"
     },
     "RK-12.2-103": {
-      "voice/stt-mode-automatic-previews": "0bfcb9a848e594ecc2dfab536d535f17b8c7e19789ef5ad1f58ca3d79b10c818",
-      "voice/stt-mode-explicit-previews": "0bfcb9a848e594ecc2dfab536d535f17b8c7e19789ef5ad1f58ca3d79b10c818"
+      "voice/stt-mode-automatic-previews": "314e31b3f25652d1c51e84e08baf700c4457959dda36d36742f5771c2ba96896",
+      "voice/stt-mode-confirms-the-vad-segment": "314e31b3f25652d1c51e84e08baf700c4457959dda36d36742f5771c2ba96896",
+      "voice/stt-mode-explicit-previews": "314e31b3f25652d1c51e84e08baf700c4457959dda36d36742f5771c2ba96896",
+      "voice/stt-mode-slow-confirmation-is-decoded-once": "314e31b3f25652d1c51e84e08baf700c4457959dda36d36742f5771c2ba96896"
     },
     "RK-12.2-104": {
       "voice/tts-mode-automatic": "db44d2c0f7d9b990edce51dd0292903e14f5ce95e39dd14fc1aedb7f8d8da86d",

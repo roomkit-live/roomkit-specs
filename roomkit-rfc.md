@@ -11821,16 +11821,23 @@ A recognizer requiring stream end needs local segmentation or manual flush.
 <!-- /rfc -->
 
 <!-- rfc: {"id": "RK-12.2-103", "kind": "behavior", "applies": "§12.2 Voice Channel, the voice feature: provisional recognition. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
-An adapted stream requires stream end. By default, after each 600 ms of
-new speech audio the recognizer reads the growing recording. A slow
-preview can skip superseded prefixes. A separately supplied streaming
-recognizer may provide the previews instead. Even its final words are
-provisional. On speech end the channel MUST use a complete recognition
-of the utterance for the turn. Only those confirmed words may reach
-the room, even if a preview failed, or confirmation failed or timed out.
-An empty confirmation withdraws the preview and produces no turn.
-The recording is bounded to 30 seconds by default. The preview interval
-and recording limit are configurable independently of VAD silence.
+An adapted stream requires stream end: it only previews. By default,
+after each 600 ms of new speech audio the recognizer reads the growing
+recording. A slow preview can skip superseded prefixes. A separately
+supplied streaming recognizer may provide the previews instead. Even its
+final words are provisional. On speech end the channel MUST stop the
+previews and confirm the turn with one complete recognition of the
+segment its VAD cut. A preview recognition of that stream still under
+way MUST end before the confirmation starts, never beside it; a stream
+that is cancelled instead, as when its channel closes, cuts it. No
+deadline cuts the confirmation, and the utterance is not recognized a
+second time. A segment held during playback (§12.3.13) is judged on that
+same recognition. Only the confirmed words may reach the room, even if a
+preview failed, or confirmation failed. An empty confirmation withdraws
+the preview and produces no turn. The previews read at most 30 seconds
+of recording by default; past it they stop, and the utterance is still
+confirmed whole. The preview interval and recording limit are
+configurable independently of VAD silence.
 <!-- /rfc -->
 
 <!-- rfc: {"id": "RK-12.2-057", "kind": "behavior", "applies": "§12.2 STTProvider interface, the voice feature, a provider's contract: a language passed on a call overrides the provider's configured language for that call only. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->

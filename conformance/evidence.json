@@ -30319,10 +30319,10 @@
     {
       "id": "voice-stt-confirmed-utterance",
       "requirement": "RK-12.2-103",
-      "clause_sha256": "0bfcb9a848e594ecc2dfab536d535f17b8c7e19789ef5ad1f58ca3d79b10c818",
+      "clause_sha256": "314e31b3f25652d1c51e84e08baf700c4457959dda36d36742f5771c2ba96896",
       "scope": "Room history after a provisional result followed by a different or empty final.",
       "coverage": "partial",
-      "review": "Both scenarios wait until a partial hook has fired before ending the utterance. The final result differs from the provisional text in both cases.",
+      "review": "Both previews scenarios wait until a partial hook has fired before ending the utterance; the final result differs from the provisional text in both. The two confirmation scenarios read the recognizer's calls: the confirmation reads the VAD's segment, once, however long it holds. The scenario clock does not drive Python's stream deadline, which Python's own test covers.",
       "assertions": [
         {
           "scenario": "voice/stt-mode-automatic-previews",
@@ -30337,6 +30337,20 @@
           "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
           "scenario_sha256": "89f1fa7df2931cf634495ec9fb92be2553c27b5dbb5f0c4293441905d39287f8",
           "proves": "An empty confirmation leaves the room history empty."
+        },
+        {
+          "scenario": "voice/stt-mode-confirms-the-vad-segment",
+          "pointer": "/steps/8/expect/result/stt_streams",
+          "sha256": "754a89d396e83f6572bf41f9e5c3e9300915c5e0dc7865d116789eb46aed005e",
+          "scenario_sha256": "73f60894bb21521ff9d60b9b8122bf00e5267c5f383e99c6ee15d59760104c34",
+          "proves": "The confirming recognition reads the 10 ms segment the VAD cut, not the audio the previews were made from, and is the second and last recognition."
+        },
+        {
+          "scenario": "voice/stt-mode-slow-confirmation-is-decoded-once",
+          "pointer": "/steps/12/expect/result/stt_streams",
+          "sha256": "754a89d396e83f6572bf41f9e5c3e9300915c5e0dc7865d116789eb46aed005e",
+          "scenario_sha256": "50c705b2e44ac6117d8702af9eea408035394be833c4dd43bf527ef7505f6bf6",
+          "proves": "A confirmation held past twelve seconds of the scenario clock is made once: the preview and the confirmation are the only recognitions."
         }
       ],
       "tests": [],
