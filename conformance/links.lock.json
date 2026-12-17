@@ -5716,6 +5716,9 @@
     "RK-12.2-107": {
       "voice/tts-mode-inline-clip": "ab0c67ac85c2d14dd5a241695e7614b4b6c199d314f589ee36527458b562d88f"
     },
+    "RK-12.2-108": {
+      "voice/dialogue-streaming-is-an-independent-capability": "7274829f2ee105e1355585d1473abdfae1bd85c750161440bb50b82d596ee797"
+    },
     "RK-12.2.2-008": {
       "conference/a-conference-passes-no-context-to-its-tts": "2a0f4f67aacc20dfb7c9ae00e0d7c50cf928c6322f693dc955ddbdb1437b57e8"
     },

@@ -12035,6 +12035,11 @@ TTSProvider (interface)
 ├── synthesize_dialogue(turns: list<DialogueTurn>,
 │                       voices: map<string, string>) → AudioContent
 │       # One clip of several speakers (requires max_dialogue_speakers > 0)
+├── supports_dialogue_streaming: bool (default false)
+├── synthesize_dialogue_stream(turns: list<DialogueTurn>,
+│                             voices: map<string, string>) → async_iterator<AudioChunk>
+├── synthesize_dialogue_stream_input(turns: async_iterator<DialogueTurn>,
+│                                   voices: map<string, string>) → async_iterator<AudioChunk>
 └── release_context(context_id: string) → void
         # Drop any state held for this context (default: no-op; Section 12.2.2)
 
@@ -12175,6 +12180,26 @@ direct a single turn MUST raise rather than drop it. <!-- /rfc --><!-- rfc: {"id
 line, as its `transcript`. <!-- /rfc --><!-- rfc: {"id": "RK-12.2-089", "kind": "behavior", "applies": "§12.2 Dialogue, the voice feature: a Voice Channel speaks with one voice and never calls synthesize_dialogue(); dialogue enters a room as any other audio. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A Voice Channel speaks with one voice and never
 calls `synthesize_dialogue()`: dialogue is produced by the integrator, and
 enters a room as any other audio.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.2-108", "kind": "behavior", "applies": "§12.2 Optional dialogue streaming, default refusal by a TTS provider.", "level": "must"} -->
+**Streaming a dialogue.** Unless a provider declares
+`supports_dialogue_streaming`, both dialogue stream methods MUST raise
+`not_supported` on iteration, even when the provider supports dialogue clips
+or single-voice streaming. Neither falls back to separate synthesis calls.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.2-109", "kind": "behavior", "applies": "§12.2 A TTS provider that opts into dialogue streaming.", "level": "must"} -->
+A provider offering dialogue streaming MUST support both methods.
+`synthesize_dialogue_stream` validates the complete script as for a clip before
+contacting the service. `synthesize_dialogue_stream_input` takes complete
+lines as they become available. Its voices map declares the whole cast up
+front. The provider MUST validate the cast before connecting and each line
+before sending it, failing the stream on an unknown speaker or unsupported
+style. A speaker keeps the same voice throughout. Both methods yield a
+single mix in playback order, with exactly one final chunk after successful
+completion. Closing the output cancels outstanding work and releases the
+input. The application drives these methods independently of Voice Channel.
 <!-- /rfc -->
 
 <!-- rfc: {"id": "RK-12.2-017", "kind": "behavior", "applies": "§12.2 Audio processing flow, the voice feature, steps 1 to 3: a client's audio reaches the VoiceBackend, whose raw frames go through the audio pipeline in the stage order §12.3 states, DTMF detection in parallel from the resampled stream and the recorder after the resampler. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->

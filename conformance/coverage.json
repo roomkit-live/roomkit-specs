@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "78187f1f8b2fe40a949dc607abd0a212cff3891ac4c8220f6acdec38c9fa6873",
-  "corpus_sha256": "698e0ad6a7236abf200e447b7ef81a8f107e66a148c0870b82050077c168eede",
+  "rfc_sha256": "809fc0875ec00434770498b1b39bb984590a21456eb5aba1e14a03a5907f657d",
+  "corpus_sha256": "14f1cf04253fcd415a9991fbf882a7af3f1b03663d47a0ef671c2b4e6cf7e407",
   "python_commit": "b284fc196cb32c34955a014e4e593a52dd277c21",
-  "scenario_count": 4959,
+  "scenario_count": 4960,
   "sections": [
     {
       "section": "0",
@@ -6959,10 +6959,10 @@
       "section": "12.2",
       "title": "Voice Channel (STT/TTS Pipeline)",
       "review": "normative",
-      "requirements": 93,
+      "requirements": 95,
       "mapping": {
         "mapped_partial": 14,
-        "unmapped": 79
+        "unmapped": 81
       },
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
@@ -7154,6 +7154,7 @@
         "voice/an-inbound-frame-walks-the-stages-in-their-order",
         "voice/an-utterance-the-recognizer-fails-to-transcribe-is-announced-with-its-session-and-error",
         "voice/audio-carried-between-streams-is-bounded-to-the-newest",
+        "voice/dialogue-streaming-is-an-independent-capability",
         "voice/each-played-block-feeds-the-canceller-once-as-it-plays",
         "voice/each-session-s-context-holds-its-own-dialogue",
         "voice/frames-between-two-streams-reach-the-next-one",
@@ -29592,6 +29593,18 @@
     },
     {
       "id": "RK-12.2-089",
+      "section": "12.2",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-12.2-108",
+      "section": "12.2",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-12.2-109",
       "section": "12.2",
       "mapping": "unmapped",
       "links": []
