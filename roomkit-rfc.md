@@ -3157,6 +3157,30 @@ The loop does not retry the call. Stored events, per-call hooks and
 ordinary prose, the room's history or an external cache.
 <!-- /rfc -->
 
+<!-- rfc: {"id": "RK-6.4-567", "kind": "behavior", "applies": "§6.4 Dynamic observation at a model generation.", "level": "must"} -->
+**Dynamic observations.** An agent MAY opt into one host observation stream
+(`observations`, off by default). Before each model generation, including
+the first, the loop MUST sample that stream once for this room and channel.
+The request carries the last accepted sequence in this turn, if any, and
+the names in call order of served local tools since the last generation.
+The host may await a fresh sample. A supplied observation carries an unsigned
+sequence, a description and/or one image. Source, time and metadata are local.
+Only the description followed by the image, whichever are present, go in a
+single trailing user message on the provider request. Treat these as observed
+data. Retries of that generation reuse the same sample. The message MUST NOT
+enter history, compaction, steering, tool events or a later request by replay.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-6.4-568", "kind": "behavior", "applies": "§6.4 Dynamic observation freshness.", "level": "must"} -->
+A served local tool named in the observation policy invalidates the last
+accepted sequence for the rest of this turn. Until a strictly newer sample
+arrives the loop MUST omit the invalidated view, including after a missing
+sample. Otherwise an equal sequence is still current. An older sequence,
+no sample or a timeout MUST leave the request without an observation.
+A failed or provider-served call cannot invalidate a view. This policy is
+independent of `tool_invalidation` and never rewrites a tool result.
+<!-- /rfc -->
+
 <!-- rfc: {"id": "RK-6.4-256", "kind": "behavior", "applies": "§6.4 AFTER_TOOL_ROUND: after which rounds it fires, and when. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 **Between two rounds.** `AFTER_TOOL_ROUND` fires after each round in which the
 channel ran at least one call, once that round's results are in and before the

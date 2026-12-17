@@ -21404,6 +21404,12 @@
     "RK-6.4-566": {
       "tools/writes-invalidate-earlier-and-concurrent-reads": "ca9b4b2e6a14b07212ec4c630ed20cec2ab2d0091516c523e5c64382769c6f08"
     },
+    "RK-6.4-567": {
+      "tools/dynamic-observations": "3c7b835541600f571236d6eb86dd656d11950cfb5ed87f346b4b63365b23e931"
+    },
+    "RK-6.4-568": {
+      "tools/dynamic-observations": "cb107914babf314e4adf9fca349ea5fadbdb784c59900a8ffbe9db1731731e39"
+    },
     "RK-6.5-005": {
       "sources/a-message-a-source-emits-goes-through-the-inbound-pipeline": "5fcf69b93713b0b1c3d75cb8eefc67f4ad1e3fea0377b3079497afd502d9225e"
     },

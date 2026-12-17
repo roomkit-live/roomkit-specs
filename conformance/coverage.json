@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "961cd432892e95a2b4473e7c933db2dc4793a0914afa6c519767dde6df23e5b7",
-  "corpus_sha256": "a94143f78ff30f5db0e325194b9628cec99af5bf241251c9c1d5d85bf72299df",
+  "rfc_sha256": "78187f1f8b2fe40a949dc607abd0a212cff3891ac4c8220f6acdec38c9fa6873",
+  "corpus_sha256": "698e0ad6a7236abf200e447b7ef81a8f107e66a148c0870b82050077c168eede",
   "python_commit": "b284fc196cb32c34955a014e4e593a52dd277c21",
-  "scenario_count": 4958,
+  "scenario_count": 4959,
   "sections": [
     {
       "section": "0",
@@ -1092,10 +1092,10 @@
       "section": "6.4",
       "title": "Intelligence Channels",
       "review": "normative",
-      "requirements": 518,
+      "requirements": 520,
       "mapping": {
         "mapped_partial": 22,
-        "unmapped": 496
+        "unmapped": 498
       },
       "decided_gaps": {
         "step": 1
@@ -2494,6 +2494,7 @@
         "tools/continuation-zero-retry-bound-non-streaming",
         "tools/continuation-zero-retry-bound-streaming",
         "tools/different-arguments-are-not-guarded",
+        "tools/dynamic-observations",
         "tools/each-generation-is-priced-as-one-response",
         "tools/each-schema-a-request-declares-asks-for-an-intent",
         "tools/early-reads-overlap-the-stream",
@@ -17107,6 +17108,18 @@
     },
     {
       "id": "RK-6.4-566",
+      "section": "6.4",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-6.4-567",
+      "section": "6.4",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-6.4-568",
       "section": "6.4",
       "mapping": "unmapped",
       "links": []

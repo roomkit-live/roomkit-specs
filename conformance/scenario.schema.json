@@ -2515,6 +2515,27 @@
           ],
           "minimum": 1
         },
+        "observations": {
+          "description": "A per-generation scripted source for an AI channel.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["invalidate_after", "samples"],
+          "properties": {
+            "invalidate_after": {"type": "array", "items": {"type": "string"}},
+            "samples": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["sequence", "description"],
+                "properties": {
+                  "sequence": {"type": "integer", "minimum": 0},
+                  "description": {"type": "string", "minLength": 1}
+                }
+              }
+            }
+          }
+        },
         "tool_invalidation": {
           "description": "Each served local writer invalidates these read tool names in this turn.",
           "type": "object",

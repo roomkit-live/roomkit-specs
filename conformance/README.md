@@ -1329,6 +1329,9 @@ scripted.
   `tool_loop_timeout_seconds`, in milliseconds): a loop past it ends with
   the reason `timeout`; `null` bounding nothing, the implementation's
   default (300 s) when absent.
+- `observations` (§6.4) supplies one entry of `samples` per generation in
+  order (no sample once exhausted). Each has a `sequence` and a
+  `description`. The `invalidate_after` list names local writers.
 - `tool_invalidation` (§6.4) maps each local writer to the read names it
   invalidates on success for subsequent requests in this turn. Earlier and
   unordered observations become stale. The round hook keeps the real results.
