@@ -21389,6 +21389,15 @@
     "RK-6.4-563": {
       "tools/early-reads-overlap-the-stream": "b7c3c15c58aee628ffae021bbee3cfde0020292dfa47932a2f71839082befc4e"
     },
+    "RK-6.4-564": {
+      "tools/writes-invalidate-earlier-and-concurrent-reads": "397c1909dc55de596aa180757c70344d4850d5f73df65a8520b66d00335565c7"
+    },
+    "RK-6.4-565": {
+      "tools/writes-invalidate-earlier-and-concurrent-reads": "31b7a2d3b82ac63dd22ae152368320e0b1e6e7bdebed6dd295cd59d17c381eb6"
+    },
+    "RK-6.4-566": {
+      "tools/writes-invalidate-earlier-and-concurrent-reads": "ca9b4b2e6a14b07212ec4c630ed20cec2ab2d0091516c523e5c64382769c6f08"
+    },
     "RK-6.5-005": {
       "sources/a-message-a-source-emits-goes-through-the-inbound-pipeline": "5fcf69b93713b0b1c3d75cb8eefc67f4ad1e3fea0377b3079497afd502d9225e"
     },

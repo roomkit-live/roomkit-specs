@@ -2509,6 +2509,16 @@
           ],
           "minimum": 1
         },
+        "tool_invalidation": {
+          "description": "Each served local writer invalidates these read tool names in this turn.",
+          "type": "object",
+          "propertyNames": { "minLength": 1 },
+          "additionalProperties": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "type": "string", "minLength": 1 }
+          }
+        },
         "early_tools": {
           "description": "Names of read-only tools the host admits during structured generation.",
           "type": "array",

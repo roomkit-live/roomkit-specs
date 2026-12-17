@@ -3128,6 +3128,35 @@ calls. A finished call keeps its outcome. A cut generation sends no
 results to a new model request.
 <!-- /rfc -->
 
+<!-- rfc: {"id": "RK-6.4-564", "kind": "behavior", "applies": "§6.4 Explicit invalidation of local reads. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+**Invalidating observations.** The optional `tool_invalidation` mapping names
+local writers and the read tool names each invalidates. It defaults to empty.
+A configured writer with targets MUST wait for the ordinary boundary even
+if listed in `early_tools`. Only a served local writer invalidates, independently
+of the repeat guard's `changes_state`. A failed, refused, unserved, blocked or
+cancelled writer leaves reads alone. A provider-served call neither invalidates
+nor has its result invalidated.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-6.4-565", "kind": "behavior", "applies": "§6.4 Ordering and scope of invalidation. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+For later requests of this turn the loop MUST invalidate each successful
+target read from an earlier round, earlier in this round or in the writer's
+concurrent batch. Completion order cannot prove freshness. A read ordered
+after the writer by a sequential barrier or by their common exclusive group
+stays fresh until another applicable writer. A later round can read afresh,
+including under a reused call id. The mapping has no effect on another turn.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-6.4-566", "kind": "behavior", "applies": "§6.4 Model replay and records for obsolete reads. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+For an invalidated read the model-facing result MUST replace the payload,
+including any images and structured value, with the text
+`[stale_tool_result] State changed. Read again before relying on this observation.`
+while retaining its position, call id, name, references and success status.
+The loop does not retry the call. Stored events, per-call hooks and
+`AFTER_TOOL_ROUND` keep the actual outcomes. Invalidation does not edit
+ordinary prose, the room's history or an external cache.
+<!-- /rfc -->
+
 <!-- rfc: {"id": "RK-6.4-256", "kind": "behavior", "applies": "§6.4 AFTER_TOOL_ROUND: after which rounds it fires, and when. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 **Between two rounds.** `AFTER_TOOL_ROUND` fires after each round in which the
 channel ran at least one call, once that round's results are in and before the

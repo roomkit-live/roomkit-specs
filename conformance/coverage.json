@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "85930e37069700f5407ecd22650a5b1e754aeec2f7d372c87b37ce1b08ab0d94",
-  "corpus_sha256": "0bcde5f8ab70fc7f71686e43d2a590269a241ee590e42a26f21f2cab03f35acb",
+  "rfc_sha256": "840fd81726e05c1c9a8e70208384d1f572f1dcb9982ac22322d151c93b98a29d",
+  "corpus_sha256": "769da00a2aba12eb8398b3481b7f95762fa3b75d688ce90691278a5d5aa6312d",
   "python_commit": "b284fc196cb32c34955a014e4e593a52dd277c21",
-  "scenario_count": 4956,
+  "scenario_count": 4957,
   "sections": [
     {
       "section": "0",
@@ -1092,10 +1092,10 @@
       "section": "6.4",
       "title": "Intelligence Channels",
       "review": "normative",
-      "requirements": 515,
+      "requirements": 518,
       "mapping": {
         "mapped_partial": 22,
-        "unmapped": 493
+        "unmapped": 496
       },
       "decided_gaps": {
         "step": 1
@@ -2539,6 +2539,7 @@
         "tools/two-calls-under-one-id-in-a-round-keep-their-own-intents",
         "tools/two-changes-made-in-turn-start-each-other-s-counts-again",
         "tools/with-no-retry-left-an-empty-answer-ends-the-turn",
+        "tools/writes-invalidate-earlier-and-concurrent-reads",
         "turn-config/a-turn-config-s-prompt-and-tools-replace-the-binding-s",
         "turn-config/a-turn-config-s-token-budget-sits-between-the-binding-s-and-the-agent-s",
         "turn-config/a-turn-config-sets-what-the-binding-leaves-unset",
@@ -17085,6 +17086,24 @@
     },
     {
       "id": "RK-6.4-563",
+      "section": "6.4",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-6.4-564",
+      "section": "6.4",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-6.4-565",
+      "section": "6.4",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-6.4-566",
       "section": "6.4",
       "mapping": "unmapped",
       "links": []

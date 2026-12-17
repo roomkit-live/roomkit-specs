@@ -1324,6 +1324,9 @@ scripted.
   `tool_loop_timeout_seconds`, in milliseconds): a loop past it ends with
   the reason `timeout`; `null` bounding nothing, the implementation's
   default (300 s) when absent.
+- `tool_invalidation` (§6.4) maps each local writer to the read names it
+  invalidates on success for subsequent requests in this turn. Earlier and
+  unordered observations become stale. The round hook keeps the real results.
 - `early_tools` (§6.4) lists the names of read-only tools the host permits
   to start on complete calls during structured generation. Empty by default.
 - `tool_concurrency` (§6.4) maps local tool names to `"parallel"` (the
