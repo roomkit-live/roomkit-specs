@@ -13287,11 +13287,11 @@
       "steering/a-steer-reaches-the-room-it-names-alone": "8dc3f04c7a89e420730dc6e8d537fff80a3dc4a7392036ff41d6acc358fa8fa6"
     },
     "RK-21.3-007": {
-      "tools/a-cancel-while-the-calls-are-announced-counts-no-round": "43e74b1b7e44807c5e78e21a83513a6fda04b345fa1c69c791d2dc235f1ec85d"
+      "tools/a-cancel-while-the-calls-are-announced-counts-no-round": "0cd456014ca3d1ab97fecdeacf1c66064640b907844dc26da2ce84439175fd41"
     },
     "RK-21.3-008": {
-      "tools/a-cancel-while-several-calls-are-announced-ends-each-of-them-failed-non-streaming": "48213788ede2f1b314c05e4d1f7c08345e7f540eb84a65978bd77ada85f3b5d1",
-      "tools/a-cancel-while-several-calls-are-announced-ends-each-of-them-failed-streaming": "48213788ede2f1b314c05e4d1f7c08345e7f540eb84a65978bd77ada85f3b5d1"
+      "tools/a-cancel-while-several-calls-are-announced-ends-each-of-them-failed-non-streaming": "a058436515c3f38be5521bb463a654f8d7880ea5070faa151a8ecbf2ea81bbed",
+      "tools/a-cancel-while-several-calls-are-announced-ends-each-of-them-failed-streaming": "a058436515c3f38be5521bb463a654f8d7880ea5070faa151a8ecbf2ea81bbed"
     },
     "RK-21.3-009": {
       "reasoning/a-steered-answer-keeps-its-blocks-in-place": "f30d47c1b2f3137d364383745b75b8e9909e7cd672efb6907f4127aa056721d1",
@@ -21379,6 +21379,15 @@
     },
     "RK-6.4-560": {
       "tools/concurrency-within-a-round": "3e65ed675e8576bb2dbe5ba2230f7771e5f7e027c353a7676448c0cb2b01b9e8"
+    },
+    "RK-6.4-561": {
+      "tools/early-reads-overlap-the-stream": "245f02d13d3f62bdd4075898c5f08f191b3fba0988ed70cb52a5884be9170a86"
+    },
+    "RK-6.4-562": {
+      "tools/early-reads-overlap-the-stream": "29aed90557e586515c3a7a54602c6790a93070db418027a89c8b1d7c61b16ee4"
+    },
+    "RK-6.4-563": {
+      "tools/early-reads-overlap-the-stream": "b7c3c15c58aee628ffae021bbee3cfde0020292dfa47932a2f71839082befc4e"
     },
     "RK-6.5-005": {
       "sources/a-message-a-source-emits-goes-through-the-inbound-pipeline": "5fcf69b93713b0b1c3d75cb8eefc67f4ad1e3fea0377b3079497afd502d9225e"

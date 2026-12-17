@@ -1142,7 +1142,9 @@ scripted.
   Absent or null means no mark; `{}` is a present mark. Both regular calls
   and explicit stream calls accept it; unknown members and wrong types are refused.
   `gate` holds the round at that gate, before it writes anything, until a
-  step opens it. `model.vision`: whether the model sees images (§6.4, a
+  step opens it. On a structured stream, `before_done_gate` holds the round
+  after its preceding events and immediately before its done event.
+  `model.vision`: whether the model sees images (§6.4, a
   provider's `supports_vision`), false by default. `model.refuses_images`:
   true makes the model's provider one that cannot send an author's image:
   a request carrying an image is refused before it is made, and no request
@@ -1322,6 +1324,8 @@ scripted.
   `tool_loop_timeout_seconds`, in milliseconds): a loop past it ends with
   the reason `timeout`; `null` bounding nothing, the implementation's
   default (300 s) when absent.
+- `early_tools` (§6.4) lists the names of read-only tools the host permits
+  to start on complete calls during structured generation. Empty by default.
 - `tool_concurrency` (§6.4) maps local tool names to `"parallel"` (the
   default), `"sequential"` (a barrier within the round), or
   `{"exclusive": "desktop"}`. All tools with the same exclusive group name

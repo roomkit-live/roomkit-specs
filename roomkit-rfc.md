@@ -3099,6 +3099,35 @@ preserve the round's announcement boundary (Section 21.3), each call's
 ordinary checks and reporting, and the order of results in the round.
 <!-- /rfc -->
 
+<!-- rfc: {"id": "RK-6.4-561", "kind": "behavior", "applies": "§6.4 Local reads during structured generation. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+**Early reads.** The host can name read-only tools in `early_tools`, empty
+by default. In a structured stream the loop MUST allow the leading eligible
+local calls to run while it continues reading the provider. Only a complete
+call can start, never an argument fragment. The host vouches for each
+named handler being safe to run even if the generation later fails.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-6.4-562", "kind": "behavior", "applies": "§6.4 Eligibility and limits of early reads. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+A call must be named, declared in this request, parallel, within the
+round's call cap, and free of `changes_state`, partial or garbled arguments
+and duplicate ids. At the first ineligible local call, that call and all
+later local calls MUST wait for the ordinary announcement boundary.
+Provider-served calls stay on their own path. A whole-response adapter,
+a turn with a token or cost budget, a forced final answer, a round at its
+limit or a loop past its deadline starts no early read.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-6.4-563", "kind": "behavior", "applies": "§6.4 Lifecycle and results of early reads. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+Each early read MUST be announced before its ordinary gate and run at most
+once. Its hooks, timeout and reporting are those of the ordinary call.
+The loop joins pending reads with the other calls of their concurrent
+batch. It returns results in model order and runs the ordinary round hook
+once for the whole round. If the stream fails, the turn is cut or the
+reader closes, the loop cancels outstanding reads and closes announced
+calls. A finished call keeps its outcome. A cut generation sends no
+results to a new model request.
+<!-- /rfc -->
+
 <!-- rfc: {"id": "RK-6.4-256", "kind": "behavior", "applies": "§6.4 AFTER_TOOL_ROUND: after which rounds it fires, and when. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 **Between two rounds.** `AFTER_TOOL_ROUND` fires after each round in which the
 channel ran at least one call, once that round's results are in and before the
@@ -24799,11 +24828,13 @@ They are injected into the AI generation context:
 | <!-- /rfc --><!-- rfc: {"id": "RK-21.3-006", "kind": "behavior", "applies": "An injected user or assistant message enters history with copied runtime marks replaced.", "level": "must"} -->InjectMessage | Add a synthetic user or assistant message to the conversation history, a copy of the turn's notes' header or of another runtime mark it holds replaced (Section 6.4) |
 
 <!-- /rfc -->
-<!-- rfc: {"id": "RK-21.3-007", "kind": "behavior", "applies": "Cancelling at the tool announcement boundary prevents any announced handler from running.", "level": "must"} -->
+<!-- rfc: {"id": "RK-21.3-007", "kind": "behavior", "applies": "Cancelling at the ordinary tool announcement boundary stops calls still to run.", "level": "must"} -->
 A Cancel ends the turn at the first point the loop reaches, and a round's
-tools are one such point: a Cancel that arrives after the model's last event
-of a round, while its calls are announced but before they run, MUST stop them.<!-- /rfc --><!-- rfc: {"id": "RK-21.3-008", "kind": "behavior", "applies": "Closing every announced tool row as failed on a boundary cancellation, for every provider.", "level": "must"} -->
-None of them runs, and each announced call ends with `status = failed`, so no
+ordinary tool announcements are one such point. A Cancel that arrives after
+the model's last event, while the remaining calls are announced but before
+they run, MUST stop them. Each early read (Section 6.4) has its own such
+point after its announcement and before its gate.<!-- /rfc --><!-- rfc: {"id": "RK-21.3-008", "kind": "behavior", "applies": "Closing every announced tool row as failed on a boundary cancellation, for every provider.", "level": "must"} -->
+Each call stopped before it runs ends with `status = failed`, so no
 start row stays pending. The loop honours the same points for every provider.
 <!-- /rfc -->
 

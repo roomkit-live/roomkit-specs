@@ -2509,6 +2509,15 @@
           ],
           "minimum": 1
         },
+        "early_tools": {
+          "description": "Names of read-only tools the host admits during structured generation.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
         "tool_concurrency": {
           "description": "Local call policy by tool name. Equal exclusive names share one group on this agent.",
           "type": "object",
@@ -14893,6 +14902,11 @@
         "done": {
           "description": "Whether the round's response stream ends with its done event (default true): false ends it after its text and its calls, without one.",
           "type": "boolean"
+        },
+        "before_done_gate": {
+          "description": "Hold a structured model round immediately before delivering its done event.",
+          "type": "string",
+          "minLength": 1
         },
         "gate": {
           "description": "The model holds the round at this gate, before it writes anything, until a step opens it.",
