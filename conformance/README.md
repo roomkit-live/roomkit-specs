@@ -817,6 +817,11 @@ them. A
 raises with that message. On `realtime.tool_call`, an empty `call_id` is a
 call that came without an id, and an empty `name` a call that named no tool.
 
+A realtime channel also accepts `tool_concurrency` and `tool_invalidation`
+as written for an agent. Scheduling follows session admission order.
+Invalidation covers outstanding reads at a successful writer's completion
+(§12.4). A scripted handler's gate can hold a read through a write.
+
 The channel's other settings, each the implementation's default when absent
 (§12.4, §21): `tool_policy`, its ToolPolicy, written as an agent's
 (`allow`, `deny`, `role_overrides`, §21.1); `skills`, its skill registry,

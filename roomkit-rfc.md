@@ -14833,6 +14833,32 @@ RealtimeVoiceProvider (interface)
 ```
 <!-- /rfc -->
 
+<!-- rfc: {"id": "RK-12.4-138", "kind": "behavior", "applies": "§12.4 Local tool admission in a realtime session, the realtime feature. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+**Scheduling session tools.** The optional `tool_concurrency` of Section 6.4
+also applies to the session's local calls, including calls recovered from
+speech and calls handed to the session by a backend. By default calls may
+overlap. A sequential call MUST wait for earlier calls of the session to
+finish execution and hold later calls until it finishes. Order is the order
+in which the session accepted the calls. A shared exclusive group admits
+one call at a time, across channels too. Admission precedes the gate and
+does not consume the handler's timeout. A queued call cut before admission
+runs no handler. Neither a cut nor a failure strands later calls. The
+session's existing response, cancellation and reporting rules still apply.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.4-139", "kind": "behavior", "applies": "§12.4 Outstanding local observations in a realtime session, the realtime feature. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+The optional `tool_invalidation` of Section 6.4 defaults to empty. When a
+local writer finishes served, the session MUST mark its target reads still
+executing in that session as obsolete. A successful obsolete read returns
+the stale notice of Section 6.4 in place of its payload, images included,
+under the ordinary result bound. Its hooks keep the actual answer. The
+decision is made when execution finishes, before delivery. It cannot recall
+a result already submitted, affect a different session, or invalidate a
+read admitted later. Failed writes and failed reads keep their ordinary
+semantics. A direct provider call needs no early-read option. An agent
+driving a delegated round retains Section 6.4's rules for its own replay.
+<!-- /rfc -->
+
 <!-- rfc: {"id": "RK-12.4-054", "kind": "behavior", "applies": "§12.4 What a provider owes its tool calls, the realtime feature's provider contract, what any realtime provider must do: a call whose arguments read as an object reaches on_tool_call as that mapping; one whose arguments do not (invalid JSON, an array, a fragment) reaches it as the text the model wrote, never as a mapping. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 **What a provider owes its tool calls (normative).** A call whose arguments
 read as an object reaches `on_tool_call` as that mapping; a call whose

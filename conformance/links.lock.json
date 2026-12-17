@@ -6660,6 +6660,12 @@
     "RK-12.4-137": {
       "realtime/a-delivered-report-enters-the-session-as-an-event-and-a-silent-one-not-at-all": "1836488195ac8abe7e081876a6751726d12abb6f96ab498fefd17bc337e69657"
     },
+    "RK-12.4-138": {
+      "realtime/a-session-invalidates-an-outstanding-read": "99671ad26f46db7c3edbfd128c288e3c5b2ff4da9f8d314c456b03ef41173eba"
+    },
+    "RK-12.4-139": {
+      "realtime/a-session-invalidates-an-outstanding-read": "b8b09bba4826d4120f3d654080260d6d42daaf8e2e26d9fd252d75f1c43d3567"
+    },
     "RK-12.4.1-011": {
       "realtime/a-full-duplex-call-can-use-audio-alone": "e1d6d197499588ca3d760c63f525b5bc8dfee1141fdb46e5ad998413697cdc5b"
     },

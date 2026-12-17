@@ -920,6 +920,12 @@
           "minItems": 1,
           "items": {"type": "object", "minProperties": 1, "not": {"required": ["name"]}}
         },
+        "tool_concurrency": {
+          "$ref": "#/$defs/channel/properties/tool_concurrency"
+        },
+        "tool_invalidation": {
+          "$ref": "#/$defs/channel/properties/tool_invalidation"
+        },
         "tool_timeout_ms": {
           "description": "The bound on each call of the channel's tools (§21.6), null bounding nothing, the implementation's default when absent.",
           "$ref": "#/$defs/channel/properties/tool_timeout_ms"

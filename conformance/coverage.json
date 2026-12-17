@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "840fd81726e05c1c9a8e70208384d1f572f1dcb9982ac22322d151c93b98a29d",
-  "corpus_sha256": "769da00a2aba12eb8398b3481b7f95762fa3b75d688ce90691278a5d5aa6312d",
+  "rfc_sha256": "961cd432892e95a2b4473e7c933db2dc4793a0914afa6c519767dde6df23e5b7",
+  "corpus_sha256": "a94143f78ff30f5db0e325194b9628cec99af5bf241251c9c1d5d85bf72299df",
   "python_commit": "b284fc196cb32c34955a014e4e593a52dd277c21",
-  "scenario_count": 4957,
+  "scenario_count": 4958,
   "sections": [
     {
       "section": "0",
@@ -1823,6 +1823,7 @@
         "realtime/a-replaced-catalogue-keeps-no-called-tool-and-an-old-call-retains-nothing",
         "realtime/a-search-judged-across-a-new-catalogue-declares-nothing",
         "realtime/a-search-s-matches-are-declared-once-its-result-went-out",
+        "realtime/a-session-invalidates-an-outstanding-read",
         "realtime/a-session-s-delegations-run-one-at-a-time-each-reading-the-last",
         "realtime/an-agent-backend-asking-for-intents-takes-the-property-out-of-its-calls",
         "realtime/an-agent-backend-asks-again-after-a-call-its-provider-could-not-parse",
@@ -4294,6 +4295,7 @@
         "realtime/a-provider-whose-model-reads-no-image-reads-a-tool-s-parts-as-text",
         "realtime/a-realtime-pipeline-refuses-the-agents-human-input",
         "realtime/a-report-an-ending-catches-keeps-the-outcome-already-decided",
+        "realtime/a-session-invalidates-an-outstanding-read",
         "realtime/a-spared-handler-past-the-close-s-bound-is-cut-and-reported-once",
         "realtime/a-spared-handler-still-working-at-the-close-is-waited-for",
         "realtime/a-tool-s-parts-reach-a-provider-that-reads-images-bounded-in-their-text-alone",
@@ -7676,11 +7678,11 @@
       "section": "12.4",
       "title": "Realtime Voice Channel (Speech-to-Speech)",
       "review": "normative",
-      "requirements": 111,
+      "requirements": 113,
       "mapping": {
         "mapped_complete": 5,
         "mapped_partial": 4,
-        "unmapped": 102
+        "unmapped": 104
       },
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
@@ -7797,6 +7799,7 @@
         "realtime/a-search-judged-across-a-new-catalogue-declares-nothing",
         "realtime/a-search-s-matches-are-declared-once-its-result-went-out",
         "realtime/a-session-auditor-records-each-final-words-of-the-user-and-the-model-as-speech",
+        "realtime/a-session-invalidates-an-outstanding-read",
         "realtime/a-session-start-for-another-organization-s-room-tells-its-recordings-nothing",
         "realtime/a-session-starts-with-its-own-configuration-else-its-room-s-else-the-channel-s",
         "realtime/a-skill-activation-declares-no-denied-tool",
@@ -32052,6 +32055,18 @@
     },
     {
       "id": "RK-12.4-053",
+      "section": "12.4",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-12.4-138",
+      "section": "12.4",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-12.4-139",
       "section": "12.4",
       "mapping": "unmapped",
       "links": []
