@@ -1322,6 +1322,10 @@ scripted.
   `tool_loop_timeout_seconds`, in milliseconds): a loop past it ends with
   the reason `timeout`; `null` bounding nothing, the implementation's
   default (300 s) when absent.
+- `tool_concurrency` (§6.4) maps local tool names to `"parallel"` (the
+  default), `"sequential"` (a barrier within the round), or
+  `{"exclusive": "desktop"}`. All tools with the same exclusive group name
+  on this agent share one group across rooms.
 - `tool_timeout_ms`: the bound on each call of its tools (§21.6), `null`
   bounding nothing, the implementation's default when absent;
   `tool_timeouts_ms`: a bound per tool name, above that default and above a

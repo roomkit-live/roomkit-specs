@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "550ba69947d1e8ce143e24cbc0660c6ba5238c46977eef46b2b150a0f96deced",
-  "corpus_sha256": "238a672703b1c3334ba31536b2aece26746198ae0da3cf00d19a1635748b06dc",
+  "rfc_sha256": "1182bd891f0018cdd5074d293a478432f2fbe521c844354fb630fb360bded966",
+  "corpus_sha256": "60725cdf715b3d50edba4b184b6257a43be2d06db2b0ef90e9af36174ca128a5",
   "python_commit": "b284fc196cb32c34955a014e4e593a52dd277c21",
-  "scenario_count": 4954,
+  "scenario_count": 4955,
   "sections": [
     {
       "section": "0",
@@ -1092,10 +1092,10 @@
       "section": "6.4",
       "title": "Intelligence Channels",
       "review": "normative",
-      "requirements": 508,
+      "requirements": 512,
       "mapping": {
         "mapped_partial": 22,
-        "unmapped": 486
+        "unmapped": 490
       },
       "decided_gaps": {
         "step": 1
@@ -2447,6 +2447,7 @@
         "tools/both-hub-forms-at-once-are-refused",
         "tools/calls-a-hook-rewrites-apart-run-apart",
         "tools/calls-a-hook-rewrites-to-one-count-as-one",
+        "tools/concurrency-within-a-round",
         "tools/continuation-cancelled-generation-is-not-consulted-non-streaming",
         "tools/continuation-cancelled-generation-is-not-consulted-streaming",
         "tools/continuation-empty-nudge-is-a-real-retry-non-streaming",
@@ -17041,6 +17042,30 @@
     },
     {
       "id": "RK-6.4-255",
+      "section": "6.4",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-6.4-557",
+      "section": "6.4",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-6.4-558",
+      "section": "6.4",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-6.4-559",
+      "section": "6.4",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-6.4-560",
       "section": "6.4",
       "mapping": "unmapped",
       "links": []

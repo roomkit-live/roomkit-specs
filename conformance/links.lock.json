@@ -19360,13 +19360,13 @@
       "tools/after-tool-round-reads-the-round-whole": "bc363259ed1cd35abd9ca2daa54c5716b5ab7304d5f61781bf6bc07e73d82a8a"
     },
     "RK-6.4-257": {
-      "provider-served/mixed-round-hook": "4d861779dec81be8675b77d4b38da96fec8b87960ee6898f0cb88a4e8a26da0d",
-      "reasoning/a-cut-call-goes-back-with-the-round": "4d861779dec81be8675b77d4b38da96fec8b87960ee6898f0cb88a4e8a26da0d",
-      "reasoning/a-plain-round-s-call-keeps-its-metadata": "4d861779dec81be8675b77d4b38da96fec8b87960ee6898f0cb88a4e8a26da0d",
-      "skill-gating/activation-opens-the-next-round-and-its-hook-catalogue-non-streaming": "4d861779dec81be8675b77d4b38da96fec8b87960ee6898f0cb88a4e8a26da0d",
-      "skill-gating/activation-opens-the-next-round-and-its-hook-catalogue-streaming": "4d861779dec81be8675b77d4b38da96fec8b87960ee6898f0cb88a4e8a26da0d",
-      "tool-search/after-tool-round-names-the-whole-catalogue": "4d861779dec81be8675b77d4b38da96fec8b87960ee6898f0cb88a4e8a26da0d",
-      "tools/after-tool-round-reads-the-round-whole": "4d861779dec81be8675b77d4b38da96fec8b87960ee6898f0cb88a4e8a26da0d"
+      "provider-served/mixed-round-hook": "7abbb32fcd475e5cf43443f4795302ccafe5704fb90fa1c19eb6a39e952912b2",
+      "reasoning/a-cut-call-goes-back-with-the-round": "7abbb32fcd475e5cf43443f4795302ccafe5704fb90fa1c19eb6a39e952912b2",
+      "reasoning/a-plain-round-s-call-keeps-its-metadata": "7abbb32fcd475e5cf43443f4795302ccafe5704fb90fa1c19eb6a39e952912b2",
+      "skill-gating/activation-opens-the-next-round-and-its-hook-catalogue-non-streaming": "7abbb32fcd475e5cf43443f4795302ccafe5704fb90fa1c19eb6a39e952912b2",
+      "skill-gating/activation-opens-the-next-round-and-its-hook-catalogue-streaming": "7abbb32fcd475e5cf43443f4795302ccafe5704fb90fa1c19eb6a39e952912b2",
+      "tool-search/after-tool-round-names-the-whole-catalogue": "7abbb32fcd475e5cf43443f4795302ccafe5704fb90fa1c19eb6a39e952912b2",
+      "tools/after-tool-round-reads-the-round-whole": "7abbb32fcd475e5cf43443f4795302ccafe5704fb90fa1c19eb6a39e952912b2"
     },
     "RK-6.4-258": {
       "reasoning/the-rounds-keep-their-place-past-a-nudge-and-a-hook": "3c012193f742da406ddc90f8e3be60eea295c3b8f23115f41c00fcdab9aa8bbb",
@@ -21367,6 +21367,18 @@
     },
     "RK-6.4-556": {
       "tool-search/past-the-provider-s-maximum-what-tool-search-cannot-hide-fails-the-turn-before-any-request": "5da4bb45c83ad120cdb8b0f83b3f82260bc685686f45644e00d9d1b98147cfd9"
+    },
+    "RK-6.4-557": {
+      "tools/concurrency-within-a-round": "9ee8936a9bd7063c1c6d7449c45b3eb5062b69bfd10e0cfc076f71920a5233f2"
+    },
+    "RK-6.4-558": {
+      "tools/concurrency-within-a-round": "b37daa425e13c2b873de3c7703dd066b2e6c251e2fdeac92be943f0eff843bb7"
+    },
+    "RK-6.4-559": {
+      "tools/concurrency-within-a-round": "79ef4d00e63073ce507f916df831e2c7978a54f67baa79a004eb4bbc78ad76bd"
+    },
+    "RK-6.4-560": {
+      "tools/concurrency-within-a-round": "3e65ed675e8576bb2dbe5ba2230f7771e5f7e027c353a7676448c0cb2b01b9e8"
     },
     "RK-6.5-005": {
       "sources/a-message-a-source-emits-goes-through-the-inbound-pipeline": "5fcf69b93713b0b1c3d75cb8eefc67f4ad1e3fea0377b3079497afd502d9225e"

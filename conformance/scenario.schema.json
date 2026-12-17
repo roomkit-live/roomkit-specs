@@ -2509,6 +2509,33 @@
           ],
           "minimum": 1
         },
+        "tool_concurrency": {
+          "description": "Local call policy by tool name. Equal exclusive names share one group on this agent.",
+          "type": "object",
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "enum": [
+                  "parallel",
+                  "sequential"
+                ]
+              },
+              {
+                "type": "object",
+                "required": [
+                  "exclusive"
+                ],
+                "properties": {
+                  "exclusive": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
         "tool_timeouts_ms": {
           "description": "A scripted agent's bound per tool name (\u00a721.6), in milliseconds, above its default and above a tool's own bound; null leaves that tool unbounded.",
           "type": "object",

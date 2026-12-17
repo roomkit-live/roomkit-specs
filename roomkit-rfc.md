@@ -3071,6 +3071,34 @@ its answer without the note, what a gate refused is never noted, nor is the guar
 own refusal, and a result of parts a model that sees reads is not compared.
 <!-- /rfc -->
 
+<!-- rfc: {"id": "RK-6.4-557", "kind": "behavior", "applies": "§6.4 Local tool calls in a model round. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+**Tool concurrency.** The host can set `tool_concurrency` by tool name for
+calls the channel serves. The default is `parallel`. Independent calls in
+one round MUST be allowed to overlap. The policy stays local to the host
+and is independent of the repeat guard's `changes_state`.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-6.4-558", "kind": "behavior", "applies": "§6.4 A sequential call in a model round. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+A `sequential` call MUST wait for all earlier local calls in its round to
+end. Every later local call of that round MUST wait for it to end. The
+order is the model's call order. This barrier applies only to that round.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-6.4-559", "kind": "behavior", "applies": "§6.4 Local calls sharing an exclusive group. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+An `exclusive` group admits one call at a time across all turns sharing
+that group, including turns in different rooms. Calls of one round sharing
+the group MUST enter in call order. Other groups and parallel calls can
+proceed independently, subject to sequential barriers.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-6.4-560", "kind": "behavior", "applies": "§6.4 Scheduling local calls, including waits and cancellation. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+Waiting precedes the call's gate and consumes none of its execution timeout
+(Section 21.6). The loop's own bound still applies. A call releases its
+place on every exit, including failure and cancellation. Scheduling MUST
+preserve the round's announcement boundary (Section 21.3), each call's
+ordinary checks and reporting, and the order of results in the round.
+<!-- /rfc -->
+
 <!-- rfc: {"id": "RK-6.4-256", "kind": "behavior", "applies": "§6.4 AFTER_TOOL_ROUND: after which rounds it fires, and when. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 **Between two rounds.** `AFTER_TOOL_ROUND` fires after each round in which the
 channel ran at least one call, once that round's results are in and before the
@@ -3081,7 +3109,7 @@ provider served, each in the order of the calls, and the names of the turn's
 toolset as `BEFORE_AI_GENERATION` is shown it: what the tool policy and skill
 gating let the turn reach, Tool Search's whole catalogue included, nothing
 withdrawn. A hook reads the round whole and names what it withdraws: the
-calls of one round run concurrently, and a rule about them (one success among
+calls of one round run concurrently by default, and a rule about them (one success among
 failures, say) is a rule about the round. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-258", "kind": "behavior", "applies": "§6.4 AFTER_TOOL_ROUND: a hook's withdrawals, with every guarantee of a generation hook's, and the messages it adds after the round's results. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A hook MAY withdraw tools for the
 rest of the turn, any name whether the event lists it or not, with every
 guarantee of a withdrawal by `BEFORE_AI_GENERATION` above (never declared
