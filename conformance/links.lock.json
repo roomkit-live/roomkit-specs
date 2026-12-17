@@ -7195,7 +7195,8 @@
       "video/a-vision-result-with-no-description-is-not-published": "dc07fed3a491d4c338bdfb12efca1a6a04d5cd1d808b353664e642d6c7030dbd"
     },
     "RK-12.8.11-007": {
-      "video/a-frame-filter-reports-its-detection": "5a2c363ccf204555853efe43895ebeb85fb4f147ff517b68cdd57ec3715270e0"
+      "video/a-frame-filter-reports-its-detection": "5a2c363ccf204555853efe43895ebeb85fb4f147ff517b68cdd57ec3715270e0",
+      "video/an-object-category-appears-only-once-until-absent": "5a2c363ccf204555853efe43895ebeb85fb4f147ff517b68cdd57ec3715270e0"
     },
     "RK-12.8.11-008": {
       "conference/a-screen-track-announces-the-start-and-end-of-sharing": "a6d5310747b4bb1d8ce4654d5f6b340d109e574f4e393b06c050c48b4395fd8a"
@@ -7260,6 +7261,9 @@
     },
     "RK-12.8.5-013": {
       "video/a-filter-reads-the-latest-vision-result-on-the-frames-that-follow": "096b10d55f1792423d3f68c37fed721ec1af54bb6079cd9dcf95f8a062ba1521"
+    },
+    "RK-12.8.5-014": {
+      "video/an-object-category-appears-only-once-until-absent": "2f7f544e75023ddf1cf35714ecc85d2daec8a96cf22cbbb02e71505f474f3cbe"
     },
     "RK-12.8.7-011": {
       "video/a-vision-result-rides-the-turn-of-the-room-s-agent": "612de6fc5197a8c15c6491a19fe9a9a7f140e952253cba113799eb2e1da4b8b9"

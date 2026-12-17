@@ -837,9 +837,9 @@
     },
     {
       "section": "12.8.5",
-      "sha256": "4c76ac773c8e66e4a79f20c06005967792f518c59987d2355eb63b79bef55e3c",
+      "sha256": "24d68a31280f48aa07dc18d6edc5cfd3179c5cc8efe98cd534a5d5b59dffd5bf",
       "classification": "normative",
-      "review": "Source inventory: Pipeline Stage Providers, split to one obligation per unit, each with its level (RMK-2057): RK-12.8.5-001 to 003 kept, the decoder, resizer and encoder interfaces (structural); RK-12.8.5-008 to 010, the transform interface, pixels changed and dimensions kept, transforms chained in order; RK-12.8.5-011 to 013, the filter interface, a filter that may replace a frame, the FilterContext it receives; RK-12.8.5-006 kept, FilterContext (structural). Every unit carries its level. Amended on the probes of lot P6-S3 (RMK-2093), to what Python does: VideoDecoderProvider's decode_for_session and reset_session, VideoFilterProvider's reset_session (RMK-2061)."
+      "review": "Source inventory: Pipeline Stage Providers, split to one obligation per unit, each with its level (RMK-2057): RK-12.8.5-001 to 003 kept, the decoder, resizer and encoder interfaces (structural); RK-12.8.5-008 to 010, the transform interface, pixels changed and dimensions kept, transforms chained in order; RK-12.8.5-011 to 013, the filter interface, a filter that may replace a frame, the FilterContext it receives; RK-12.8.5-006 kept, FilterContext (structural). Every unit carries its level. Amended on the probes of lot P6-S3 (RMK-2093), to what Python does: VideoDecoderProvider's decode_for_session and reset_session, VideoFilterProvider's reset_session (RMK-2061). RK-12.8.5-014 covers object appearances per category and session, independently of the model."
     },
     {
       "section": "12.8.6",

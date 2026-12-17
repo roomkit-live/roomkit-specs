@@ -16476,6 +16476,20 @@ FilterContext
 ```
 <!-- /rfc -->
 
+<!-- rfc: {"id": "RK-12.8.5-014", "kind": "behavior", "applies": "§12.8.5, when a video filter reports object observations through FilterContext. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+`FilterContext.report_objects(frame_sequence, detections, previous_labels)`
+MUST queue one `object` detection for each category in the observation absent
+from this detector's previous successful observation in the same session.
+The first observation starts with no previous labels. An empty observation
+rearms every category. A skipped or failed analysis is not an observation.
+For each new category the event carries the frame sequence, the single
+label, the highest confidence for that label and the corresponding pixel
+box in `metadata.box` (left, top, right, bottom). The first box wins a tie.
+The context retains all current detections in `metadata.detections` and
+their distinct labels in `labels_detected`. A detector passes those labels
+as `previous_labels` on its next successful observation.
+<!-- /rfc -->
+
 #### 12.8.6 Overlay System
 
 <!-- rfc: {"id": "RK-12.8.6-001", "kind": "structural", "applies": "§12.8.6 Overlay System, the video feature: an Overlay rendered over the frames and its fields, id, content (text or markup, or the image's PNG or JPEG bytes), overlay_type (text, image or rich; text by default), position (BOTTOM_CENTER by default), x and y (0 by default, for CUSTOM), z_order (0 by default, higher on top), opacity (1.0 by default, 0.0 to 1.0), style and version (0 by default, for cache invalidation). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->

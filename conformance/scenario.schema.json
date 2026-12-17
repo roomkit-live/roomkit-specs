@@ -5874,6 +5874,28 @@
                   }
                 }
               },
+              "object_frames": {
+                "type": "object",
+                "propertyNames": {"pattern": "^(0|[1-9][0-9]*)$"},
+                "additionalProperties": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["label", "confidence", "box"],
+                    "properties": {
+                      "label": {"type": "string", "minLength": 1},
+                      "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+                      "box": {
+                        "type": "array",
+                        "minItems": 4,
+                        "maxItems": 4,
+                        "items": {"type": "integer", "minimum": 0, "maximum": 4294967295}
+                      }
+                    }
+                  }
+                }
+              },
               "detections": {
                 "type": "array",
                 "items": {

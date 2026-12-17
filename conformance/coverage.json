@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "3491dff2a4e6f2a8cbf42b37586db249fb9424136d5544433ac70d880be552a4",
-  "corpus_sha256": "2097c440d7f40b443594e22147f7d0bc90909bdf7a0cb13b402760072ede05d3",
+  "rfc_sha256": "550ba69947d1e8ce143e24cbc0660c6ba5238c46977eef46b2b150a0f96deced",
+  "corpus_sha256": "238a672703b1c3334ba31536b2aece26746198ae0da3cf00d19a1635748b06dc",
   "python_commit": "b284fc196cb32c34955a014e4e593a52dd277c21",
-  "scenario_count": 4953,
+  "scenario_count": 4954,
   "sections": [
     {
       "section": "0",
@@ -3872,6 +3872,7 @@
         "video/a-video-session-announces-its-start-and-end",
         "video/a-vision-hook-controls-the-result-that-is-published",
         "video/a-vision-result-with-no-description-is-not-published",
+        "video/an-object-category-appears-only-once-until-absent",
         "video/the-bridge-obeys-the-frame-hook",
         "voice/a-backchannel-leaves-the-reply-playing",
         "voice/a-blocked-transcription-leaves-the-bridged-frames-forwarded",
@@ -8183,6 +8184,7 @@
         "video/a-video-session-announces-its-start-and-end",
         "video/a-vision-hook-controls-the-result-that-is-published",
         "video/a-vision-result-with-no-description-is-not-published",
+        "video/an-object-category-appears-only-once-until-absent",
         "video/the-bridge-obeys-the-frame-hook"
       ]
     },
@@ -8255,9 +8257,9 @@
       "section": "12.8.5",
       "title": "Pipeline Stage Providers",
       "review": "normative",
-      "requirements": 10,
+      "requirements": 11,
       "mapping": {
-        "unmapped": 10
+        "unmapped": 11
       },
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
@@ -34453,6 +34455,12 @@
     },
     {
       "id": "RK-12.8.5-006",
+      "section": "12.8.5",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-12.8.5-014",
       "section": "12.8.5",
       "mapping": "unmapped",
       "links": []

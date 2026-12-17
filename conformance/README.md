@@ -1797,7 +1797,7 @@ run's own kit when absent.
 | `conference.fault` | `channel_id`, `method` (a call `conference.read` lists), and `fail` (a message), `gate`, or both; optional `after` (0 by default) and `ignores_cancel` (false by default) | arms a fault on the scripted SFU, as Scripted conference faults says: the call of `method` it takes holds at `gate` once received, then, with `fail`, fails as the backend's own failure (`backend_failed`) |
 | `conference.mint` | `channel_id`, `room_id`, `participant_id`, optional `grants` (a grant set, each member it omits at ConferenceGrants' default), `attributes` (a map of strings) and `organization_id` | the channel's `mint_access()` (§12.10.4 Admitting participants): the ConferenceAccess the scripted SFU minted, serialized (§12.10.2): `url`, `token`, `expires_at` and `provider_data` |
 | `conference.close` | `channel_id` | the channel's own `close()` (§12.10.4 Closing and shared state): null once its one shutdown ended clean; `conference_close_failed` once it failed |
-| `video.open` | `room_id`, `channel_id`, `participants`, optional `bridge`, `vision`, `detections`, and the scripted stages of Video sessions and room recording: `vision_labels`, `vision_interval_ms`, `transforms`, `filters` and `recorder` | attach the video channel and join the participants to it |
+| `video.open` | `room_id`, `channel_id`, `participants`, optional `bridge`, `vision`, `detections`, `object_frames`, and the scripted stages of Video sessions and room recording: `vision_labels`, `vision_interval_ms`, `transforms`, `filters` and `recorder` | attach the video channel and join the participants to it |
 | `video.frame` | `channel_id`, `participant_id`, `sequence`, `data`, optional `keyframe` (default true) | the transport delivers one 1×1 RGB24 frame (three bytes in base64) of the participant's session: a keyframe, or with `keyframe: false` a delta frame |
 | `video.join` | `channel_id`, `participant_id` | the kit's `join` of the participant to the channel's room, the transport making its session; the session is the participant's for `video.frame` and `video.read` even when the join is refused |
 | `video.replace` | `channel_id`, `participant_id`, `replaces` | Leave the replaced participant's session, reuse its transport ID for the new participant and signal the new session ready twice followed by the old one once before joining the new session. |
@@ -1999,8 +1999,13 @@ A video scenario requires `video`. The optional `vision` array on `video.open`
 supplies the vision provider's descriptions in order, one per frame, an empty
 string a result with no description. An optional
 `detections` array scripts the filter: each event names its `frame_sequence`
-and `kind`, with optional `labels`, `confidence` and `metadata`. The video
-steps await the work the channel scheduled for the input before returning.
+and `kind`, with optional `labels`, `confidence` and `metadata`. The optional
+`object_frames` maps frame sequence numbers (decimal keys) to raw objects
+with `label`, `confidence` and pixel `box` (left, top, right, bottom). The
+filter passes them to `FilterContext.report_objects` with the previous
+labels for that session. An empty array means no object was found. An
+omitted key skips the observation. The video steps await the work the
+channel scheduled for the input before returning.
 Under `expect.hooks`, `video` names the `participant_id` and carries the
 bridge frame's `sequence`, the filter's detection fields or the provider's
 `description` and `labels`. A bridge hook can replace the frame bytes in
