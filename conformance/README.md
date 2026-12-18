@@ -374,7 +374,7 @@ room callbacks of the setup are not compared.
     neither a host channel, a scripted agent nor an ACP channel;
   - with `platform`, it is no scripted channel but the implementation's
     own channel of its type, a platform type (§6.3, Appendix A): `sms`,
-    `email`, `whatsapp`, `whatsapp_personal`, `messenger`, `teams`, `rcs`,
+    `email`, `whatsapp`, `whatsapp_personal`, `imessage`, `messenger`, `teams`, `rcs`,
     `telegram`, `webhook`, `discord`, `buzz` or `cli`, built by that
     type's factory with the factory's options `platform` names, each the
     factory's default when absent: `from_number` (`sms`), `from_address`

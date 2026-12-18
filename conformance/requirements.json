@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "rfc_sha256": "92dc56e1a5c6af446ccd587b046c80bde16526519671242d9f720be02081a105",
+  "rfc_sha256": "14c3f6731d272740a3bf7fe1a0658cd7b5301bc8548f0a074d4d119c227117a2",
   "sections": [
     {
       "section": "0",
@@ -2270,43 +2270,32 @@
       "unannotated_content_lines": []
     },
     {
+      "section": "A.19",
+      "title": "iMessage Channel",
+      "line": 29015,
+      "sha256": "0a690a976ee85c65df23a79b092c0b0bc4673a40aea41374aa347efc7058006a",
+      "unannotated_keyword_lines": [],
+      "unannotated_content_lines": []
+    },
+    {
       "section": "B",
       "title": "Complete Event Flow Examples",
-      "line": 29015,
+      "line": 29034,
       "sha256": "960b4e386cbdc5a3b262f44af32a4aa737bf50fb310b85ec193865b5d092893d",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": [
-        29017,
-        29018,
-        29019
+        29036,
+        29037,
+        29038
       ]
     },
     {
       "section": "B.1",
       "title": "Customer (SMS) + AI — Basic Conversation",
-      "line": 29021,
+      "line": 29040,
       "sha256": "02ecdfd46777ce12b34f1960cb1ce3a918c028ca09ddf82b2faa2a5d6663c409",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": [
-        29023,
-        29024,
-        29025,
-        29026,
-        29027,
-        29028,
-        29029,
-        29030,
-        29031,
-        29032,
-        29033,
-        29034,
-        29035,
-        29036,
-        29037,
-        29038,
-        29039,
-        29040,
-        29041,
         29042,
         29043,
         29044,
@@ -2334,16 +2323,10 @@
         29066,
         29067,
         29068,
-        29069
-      ]
-    },
-    {
-      "section": "B.2",
-      "title": "Sensitivity Scanning — Block and Inject",
-      "line": 29071,
-      "sha256": "a2bc38a8165812aaed634fd9835fd45f5f058c416e1c71a12fa5f7eef234870b",
-      "unannotated_keyword_lines": [],
-      "unannotated_content_lines": [
+        29069,
+        29070,
+        29071,
+        29072,
         29073,
         29074,
         29075,
@@ -2359,10 +2342,16 @@
         29085,
         29086,
         29087,
-        29088,
-        29089,
-        29090,
-        29091,
+        29088
+      ]
+    },
+    {
+      "section": "B.2",
+      "title": "Sensitivity Scanning — Block and Inject",
+      "line": 29090,
+      "sha256": "a2bc38a8165812aaed634fd9835fd45f5f058c416e1c71a12fa5f7eef234870b",
+      "unannotated_keyword_lines": [],
+      "unannotated_content_lines": [
         29092,
         29093,
         29094,
@@ -2385,16 +2374,10 @@
         29111,
         29112,
         29113,
-        29114
-      ]
-    },
-    {
-      "section": "B.3",
-      "title": "Ambiguous Identity — Shared Family Phone",
-      "line": 29116,
-      "sha256": "0d59e7eb1f548fe986df21c6c9ddc1a9f39b4f732c770bcce8f7a967b05a23b5",
-      "unannotated_keyword_lines": [],
-      "unannotated_content_lines": [
+        29114,
+        29115,
+        29116,
+        29117,
         29118,
         29119,
         29120,
@@ -2410,10 +2393,16 @@
         29130,
         29131,
         29132,
-        29133,
-        29134,
-        29135,
-        29136,
+        29133
+      ]
+    },
+    {
+      "section": "B.3",
+      "title": "Ambiguous Identity — Shared Family Phone",
+      "line": 29135,
+      "sha256": "0d59e7eb1f548fe986df21c6c9ddc1a9f39b4f732c770bcce8f7a967b05a23b5",
+      "unannotated_keyword_lines": [],
+      "unannotated_content_lines": [
         29137,
         29138,
         29139,
@@ -2434,20 +2423,15 @@
         29154,
         29155,
         29156,
-        29157
-      ]
-    },
-    {
-      "section": "B.4",
-      "title": "AI ↔ AI Multi-Agent with Chain Depth",
-      "line": 29159,
-      "sha256": "3551b6c238cd6e3ff199387d186e07ca38081929ee8bf69e96573a0e35fd0779",
-      "unannotated_keyword_lines": [],
-      "unannotated_content_lines": [
+        29157,
+        29158,
+        29159,
+        29160,
         29161,
         29162,
         29163,
         29164,
+        29165,
         29166,
         29167,
         29168,
@@ -2458,15 +2442,20 @@
         29173,
         29174,
         29175,
-        29176,
-        29177,
-        29178,
-        29179,
+        29176
+      ]
+    },
+    {
+      "section": "B.4",
+      "title": "AI ↔ AI Multi-Agent with Chain Depth",
+      "line": 29178,
+      "sha256": "3551b6c238cd6e3ff199387d186e07ca38081929ee8bf69e96573a0e35fd0779",
+      "unannotated_keyword_lines": [],
+      "unannotated_content_lines": [
         29180,
         29181,
         29182,
         29183,
-        29184,
         29185,
         29186,
         29187,
@@ -2483,75 +2472,75 @@
         29198,
         29199,
         29200,
+        29201,
         29202,
         29203,
-        29204
+        29204,
+        29205,
+        29206,
+        29207,
+        29208,
+        29209,
+        29210,
+        29211,
+        29212,
+        29213,
+        29214,
+        29215,
+        29216,
+        29217,
+        29218,
+        29219,
+        29221,
+        29222,
+        29223
       ]
     },
     {
       "section": "B.5",
       "title": "Dynamic Channel Management — Advisor Joins",
-      "line": 29206,
+      "line": 29225,
       "sha256": "3b58db7e25ebb1a9686e376d182c1b216afc1de4e34e47ec373313f20534a2eb",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": [
-        29208,
-        29209,
-        29211,
-        29212,
-        29213,
-        29214,
-        29216,
-        29217,
-        29219,
-        29220,
-        29221,
-        29222,
-        29224,
-        29225,
-        29226,
         29227,
         29228,
-        29229,
+        29230,
         29231,
         29232,
-        29234,
+        29233,
         29235,
         29236,
-        29237,
+        29238,
         29239,
         29240,
         29241,
-        29242,
-        29243
+        29243,
+        29244,
+        29245,
+        29246,
+        29247,
+        29248,
+        29250,
+        29251,
+        29253,
+        29254,
+        29255,
+        29256,
+        29258,
+        29259,
+        29260,
+        29261,
+        29262
       ]
     },
     {
       "section": "B.6",
       "title": "Message Edit — Cross-Channel with Fallback",
-      "line": 29245,
+      "line": 29264,
       "sha256": "c285aa712a940319cfc73f788b0246ba8e1c3c4810204d8b4585f1d7399be864",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": [
-        29247,
-        29248,
-        29249,
-        29250,
-        29251,
-        29252,
-        29253,
-        29254,
-        29255,
-        29256,
-        29257,
-        29258,
-        29259,
-        29260,
-        29261,
-        29262,
-        29263,
-        29264,
-        29265,
         29266,
         29267,
         29268,
@@ -2583,16 +2572,10 @@
         29294,
         29295,
         29296,
-        29297
-      ]
-    },
-    {
-      "section": "B.7",
-      "title": "Message Delete — Cross-Channel with Fallback",
-      "line": 29299,
-      "sha256": "0bf21f50cc9bcb67459dfc304dbcf9c61f768420d7a3e9216f54537a1f5fbc88",
-      "unannotated_keyword_lines": [],
-      "unannotated_content_lines": [
+        29297,
+        29298,
+        29299,
+        29300,
         29301,
         29302,
         29303,
@@ -2608,10 +2591,16 @@
         29313,
         29314,
         29315,
-        29316,
-        29317,
-        29318,
-        29319,
+        29316
+      ]
+    },
+    {
+      "section": "B.7",
+      "title": "Message Delete — Cross-Channel with Fallback",
+      "line": 29318,
+      "sha256": "0bf21f50cc9bcb67459dfc304dbcf9c61f768420d7a3e9216f54537a1f5fbc88",
+      "unannotated_keyword_lines": [],
+      "unannotated_content_lines": [
         29320,
         29321,
         29322,
@@ -2643,16 +2632,10 @@
         29348,
         29349,
         29350,
-        29351
-      ]
-    },
-    {
-      "section": "B.8",
-      "title": "SIP Call → Unified process_inbound with Protocol Traces",
-      "line": 29353,
-      "sha256": "0062d2b2955038a52fb827fe4ed92fb1f30128890d0b10c76f055e65f031d0d9",
-      "unannotated_keyword_lines": [],
-      "unannotated_content_lines": [
+        29351,
+        29352,
+        29353,
+        29354,
         29355,
         29356,
         29357,
@@ -2668,10 +2651,16 @@
         29367,
         29368,
         29369,
-        29370,
-        29371,
-        29372,
-        29373,
+        29370
+      ]
+    },
+    {
+      "section": "B.8",
+      "title": "SIP Call → Unified process_inbound with Protocol Traces",
+      "line": 29372,
+      "sha256": "0062d2b2955038a52fb827fe4ed92fb1f30128890d0b10c76f055e65f031d0d9",
+      "unannotated_keyword_lines": [],
+      "unannotated_content_lines": [
         29374,
         29375,
         29376,
@@ -2735,16 +2724,10 @@
         29434,
         29435,
         29436,
-        29437
-      ]
-    },
-    {
-      "section": "B.9",
-      "title": "Multi-Agent Pipeline — Triage → Specialist → Resolution",
-      "line": 29439,
-      "sha256": "c701ba4a3f44cad2dc4cb3cde35f84865d7d9a25f5bc8d92bb07a3f8b35389d8",
-      "unannotated_keyword_lines": [],
-      "unannotated_content_lines": [
+        29437,
+        29438,
+        29439,
+        29440,
         29441,
         29442,
         29443,
@@ -2760,10 +2743,16 @@
         29453,
         29454,
         29455,
-        29456,
-        29457,
-        29458,
-        29459,
+        29456
+      ]
+    },
+    {
+      "section": "B.9",
+      "title": "Multi-Agent Pipeline — Triage → Specialist → Resolution",
+      "line": 29458,
+      "sha256": "c701ba4a3f44cad2dc4cb3cde35f84865d7d9a25f5bc8d92bb07a3f8b35389d8",
+      "unannotated_keyword_lines": [],
+      "unannotated_content_lines": [
         29460,
         29461,
         29462,
@@ -2823,7 +2812,26 @@
         29516,
         29517,
         29518,
-        29522
+        29519,
+        29520,
+        29521,
+        29522,
+        29523,
+        29524,
+        29525,
+        29526,
+        29527,
+        29528,
+        29529,
+        29530,
+        29531,
+        29532,
+        29533,
+        29534,
+        29535,
+        29536,
+        29537,
+        29541
       ]
     }
   ],
@@ -60603,6 +60611,26 @@
       "line": 29006,
       "text": "```\n└── replies out: the provider sends an event whose channel_data.thread_id\n    is a relay event id (64 ASCII hexadecimal digits, of any case) as a\n    reply to that event, in the thread it roots, and any other event it\n    sends as a message of its own\n```",
       "sha256": "01a7a71379a00bb2388ff2e3ce0bb35ae951543458aa272f19c3d7e08720da57"
+    },
+    {
+      "id": "RK-A.19-001",
+      "kind": "structural",
+      "applies": "Appendix A.19, implementations offering iMessage (Level 2, §26.3). Transport declaration and provider interface.",
+      "level": "must",
+      "section": "A.19",
+      "line": 29017,
+      "text": "An `IMessageChannel` uses the open type `imessage` (§6.2). It is a\nbidirectional transport with TEXT as its baseline media type. Its\n`IMessageProvider` accepts `send(event, to) → ProviderResult` (§5.13)\nand `close()`. Success records acceptance. Delivery or a change of service\nrequires separate evidence from the provider.",
+      "sha256": "356cdde4f3aeee076d78edc7bd60b054f0df3a39491ee8e9d8403737880dff5f"
+    },
+    {
+      "id": "RK-A.19-002",
+      "kind": "behavior",
+      "applies": "Appendix A.19, implementations offering iMessage (Level 2, §26.3). Chat addressing and sender identity.",
+      "level": "must",
+      "section": "A.19",
+      "line": 29025,
+      "text": "The conversation address (§5.7) is the opaque chat identifier under\n`chat_id` in inbound metadata. The binding records it as\n`imessage_chat_id` and supplies it as `to` on every reply. The inbound\n`sender_id` identifies the author by phone number, Apple account email\nor a stable contact alias when the provider masks the number. A missing\nchat identifier never redirects a reply to the author.",
+      "sha256": "97d9b9b312bbaa82710344d233f5035a4df784e96626e7cec6dd41076e983190"
     }
   ]
 }

@@ -26675,6 +26675,13 @@
     "RK-A.18-007": {
       "transports/a-buzz-channel-keeps-the-message-a-reply-answers-as-its-thread": "6fdcd1d00615ab4b1d156cf312c015a0b17231d89986225ae8b49877d63c48d6"
     },
+    "RK-A.19-001": {
+      "transports/an-imessage-channel-declares-a-text-transport-and-sends-to-the-bound-chat": "356cdde4f3aeee076d78edc7bd60b054f0df3a39491ee8e9d8403737880dff5f"
+    },
+    "RK-A.19-002": {
+      "transports/an-imessage-channel-declares-a-text-transport-and-sends-to-the-bound-chat": "97d9b9b312bbaa82710344d233f5035a4df784e96626e7cec6dd41076e983190",
+      "transports/an-imessage-channel-routes-by-chat-and-preserves-the-author": "97d9b9b312bbaa82710344d233f5035a4df784e96626e7cec6dd41076e983190"
+    },
     "RK-A.2-002": {
       "transports/a-platform-channel-declares-its-type-category-direction-and-media-types": "f77ba77ef1a06c5a41b35a77f0508ec3b10d2af6917a80706d82502c82935c47",
       "transports/an-email-channel-declares-its-type-media-types-and-capabilities": "f77ba77ef1a06c5a41b35a77f0508ec3b10d2af6917a80706d82502c82935c47"

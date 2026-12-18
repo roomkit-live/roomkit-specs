@@ -29012,6 +29012,25 @@ BuzzChannel
 ```
 <!-- /rfc -->
 
+### A.19 iMessage Channel
+
+<!-- rfc: {"id": "RK-A.19-001", "kind": "structural", "applies": "Appendix A.19, implementations offering iMessage (Level 2, §26.3). Transport declaration and provider interface.", "level": "must"} -->
+An `IMessageChannel` uses the open type `imessage` (§6.2). It is a
+bidirectional transport with TEXT as its baseline media type. Its
+`IMessageProvider` accepts `send(event, to) → ProviderResult` (§5.13)
+and `close()`. Success records acceptance. Delivery or a change of service
+requires separate evidence from the provider.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-A.19-002", "kind": "behavior", "applies": "Appendix A.19, implementations offering iMessage (Level 2, §26.3). Chat addressing and sender identity.", "level": "must"} -->
+The conversation address (§5.7) is the opaque chat identifier under
+`chat_id` in inbound metadata. The binding records it as
+`imessage_chat_id` and supplies it as `to` on every reply. The inbound
+`sender_id` identifies the author by phone number, Apple account email
+or a stable contact alias when the provider masks the number. A missing
+chat identifier never redirects a reply to the author.
+<!-- /rfc -->
+
 ## Appendix B: Complete Event Flow Examples
 
 The indexes of these examples assume an implementation that writes no

@@ -1688,6 +1688,12 @@
       "review": "Source inventory: Buzz Channel, written from the scenarios of the channel on its own (RMK-2360) in the shape of A.17, one obligation per unit: the channel's type buzz (§6.2), a chat over a Nostr relay, its category, direction and media type text alone (RK-A.18-002); its default capabilities, a length limit whose figure the implementation's documentation states, threading and reactions, none of rich text, media, buttons, quick replies, read receipts, edit or delete (RK-A.18-003); the BuzzRelayProvider interface, send(event, to), send_reaction(target_event_id, emoji), remove_reaction(reaction_event_id) and close(), messages read over a persistent connection and parsed by parse_buzz_event beside it (RK-A.18-004); the recipient under buzz_channel_id, the platform's channel named by its UUID (RK-A.18-005, §5.7); the chat key buzz_channel_id, the recipient key too (RK-A.18-006, §5.7); an inbound reply's thread, the relay event that roots it, kept as channel_data.thread_id (RK-A.18-007, §5.12, §5.4); the provider replying to an event whose thread is a relay event id and sending any other event as a message of its own (RK-A.18-008). All must where an implementation offers the channel, Level 2 (§26.3). Every unit carries its level."
     },
     {
+      "section": "A.19",
+      "sha256": "0a690a976ee85c65df23a79b092c0b0bc4673a40aea41374aa347efc7058006a",
+      "classification": "normative",
+      "review": "The optional iMessage transport declares bidirectional text and the provider contract in RK-A.19-001. RK-A.19-002 addresses replies by chat and preserves the author, including a stable alias when the provider masks a number."
+    },
+    {
       "section": "B",
       "sha256": "960b4e386cbdc5a3b262f44af32a4aa737bf50fb310b85ec193865b5d092893d",
       "classification": "informative",

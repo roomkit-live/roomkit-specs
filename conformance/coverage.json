@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "92dc56e1a5c6af446ccd587b046c80bde16526519671242d9f720be02081a105",
-  "corpus_sha256": "bf320f392ef7aa03ef23ef3bf2bc9db325a8a3d4d1979c1a11347bb31061ac80",
+  "rfc_sha256": "14c3f6731d272740a3bf7fe1a0658cd7b5301bc8548f0a074d4d119c227117a2",
+  "corpus_sha256": "8a92865943c67bea361be96d4efe927f73235f1f47a63b01a3f59dbf82a69fee",
   "python_commit": "b284fc196cb32c34955a014e4e593a52dd277c21",
-  "scenario_count": 4969,
+  "scenario_count": 4971,
   "sections": [
     {
       "section": "0",
@@ -761,7 +761,9 @@
         "transports/a-discord-channel-routes-a-message-by-its-discord-channel",
         "transports/a-teams-channel-hands-its-provider-the-event-and-the-conversation",
         "transports/a-telegram-channel-hands-its-provider-the-event-and-the-chat",
-        "transports/a-webhook-channel-hands-its-provider-the-event-and-the-recipient"
+        "transports/a-webhook-channel-hands-its-provider-the-event-and-the-recipient",
+        "transports/an-imessage-channel-declares-a-text-transport-and-sends-to-the-bound-chat",
+        "transports/an-imessage-channel-routes-by-chat-and-preserves-the-author"
       ]
     },
     {
@@ -1061,6 +1063,8 @@
         "permissions/a-channel-claiming-the-system-type-is-refused",
         "transports/a-buzz-channel-declares-its-type-media-types-and-capabilities",
         "transports/a-discord-channel-declares-its-type-media-types-and-capabilities",
+        "transports/an-imessage-channel-declares-a-text-transport-and-sends-to-the-bound-chat",
+        "transports/an-imessage-channel-routes-by-chat-and-preserves-the-author",
         "video/a-video-an-audio-video-and-a-conference-channel-bind-as-transports-of-their-media",
         "voice/a-voice-and-a-realtime-channel-bind-as-transports-of-audio-and-text"
       ]
@@ -2795,6 +2799,8 @@
         "transports/a-webhook-channel-hands-its-provider-the-event-and-the-recipient",
         "transports/an-email-channel-hands-its-provider-the-event-the-recipient-the-sender-and-the-subject",
         "transports/an-email-channel-with-no-sender-or-subject-hands-its-provider-none",
+        "transports/an-imessage-channel-declares-a-text-transport-and-sends-to-the-bound-chat",
+        "transports/an-imessage-channel-routes-by-chat-and-preserves-the-author",
         "transports/an-rcs-channel-hands-its-provider-its-fallback-setting",
         "transports/an-sms-channel-hands-its-provider-the-event-the-recipient-and-the-sender",
         "transports/an-sms-channel-with-no-sender-hands-its-provider-none",
@@ -13895,6 +13901,18 @@
         "transports/a-buzz-channel-keeps-the-message-a-reply-answers-as-its-thread",
         "transports/a-buzz-channel-routes-a-message-by-its-buzz-channel"
       ]
+    },
+    {
+      "section": "A.19",
+      "title": "iMessage Channel",
+      "review": "normative",
+      "requirements": 2,
+      "mapping": {
+        "unmapped": 2
+      },
+      "decided_gaps": {},
+      "unannotated_keyword_lines": [],
+      "candidate_scenarios": []
     },
     {
       "section": "B",
@@ -51682,6 +51700,18 @@
     {
       "id": "RK-A.18-008",
       "section": "A.18",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-A.19-001",
+      "section": "A.19",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-A.19-002",
+      "section": "A.19",
       "mapping": "unmapped",
       "links": []
     }
