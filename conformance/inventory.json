@@ -933,9 +933,9 @@
     },
     {
       "section": "12.10.8",
-      "sha256": "2dfaa0d8efebdd03803bbc0e179f0e167ad9753da2bd846c4ef4b88ebd399a17",
+      "sha256": "88890e5ec6a05bed0344766966dbf060d4550380e8e06eada28279910e006bd1",
       "classification": "normative",
-      "review": "Source inventory: Recording, split to one obligation per unit, each with its level (RMK-2075): RK-12.10.8-006, ConferenceRecordingConfig (structural, no mode since RMK-2080); RK-12.10.8-007 and 008, the framework's recording and no added subscription; 009 to 011 (egress as OPTIONAL, its configuration error, documenting the switch) and 036 (egress firing neither hook) retired with the egress mode, the maintainer's decision of 2026-11-23 (RMK-2080), 038 saying why a composed recording stays the SFU's; RK-12.10.8-012 to 018, the recorder mapping and the six framework-mode duties; RK-12.10.8-019 to 021, a frame in another format; RK-12.10.8-022 to 029, writing off the callback, the bound, documented and exposed, the flush within a budget and its loss; RK-12.10.8-030 to 038, the result, its report as a should, per track, the attribution, ASYNC hooks, silence, file layout as a may, video tracks where recorded. Every unit carries its level."
+      "review": "Source inventory: Recording, split to one obligation per unit, each with its level (RMK-2075): RK-12.10.8-006, ConferenceRecordingConfig (structural, no mode since RMK-2080); RK-12.10.8-007 and 008, the framework's recording and no added subscription; 009 to 011 (egress as OPTIONAL, its configuration error, documenting the switch) and 036 (egress firing neither hook) retired with the egress mode, the maintainer's decision of 2026-11-23 (RMK-2080), 038 saying why a composed recording stays the SFU's; RK-12.10.8-012 to 018, the recorder mapping and the six framework-mode duties; RK-12.10.8-019 to 021, a frame in another format; RK-12.10.8-022 to 029, writing off the callback, the bound, documented and exposed, the flush within a budget and its loss; RK-12.10.8-030 to 038, the result, its report as a should, per track, the attribution, ASYNC hooks, silence, file layout as a may, video tracks where recorded. Every unit carries its level. RK-12.10.8-015 distinguishes the source track format from the PCM16 codec requested for WAV output."
     },
     {
       "section": "12.10.9",

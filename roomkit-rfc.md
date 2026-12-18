@@ -18851,13 +18851,16 @@ An implementation recording a conference in framework mode MUST:
   property of the output rather than of a mixing decision.<!-- /rfc --><!-- rfc: {"id": "RK-12.10.8-014", "kind": "behavior", "applies": "§12.10.8 Recording, the conference feature with the recording feature, framework mode: every track is attributed: RecordingTrack.participant_id the publishing participant as Section 12.10.2 resolved it, channel_id the conference channel. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 - Attribute every track: `RecordingTrack.participant_id` carries the
   publishing participant as Section 12.10.2 resolved it, and `channel_id`
-  the conference channel.<!-- /rfc --><!-- rfc: {"id": "RK-12.10.8-015", "kind": "behavior", "applies": "§12.10.8 Recording, the conference feature with the recording feature, framework mode: each recording declares the format its track actually carries (codec, sample_rate, channels of the delivered frames). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+  the conference channel.<!-- /rfc --><!-- rfc: {"id": "RK-12.10.8-015", "kind": "behavior", "applies": "§12.10.8 Recording, the conference feature with the recording feature, framework mode: each recording declares the format its track actually carries (codec, sample_rate, channels of the delivered frames). WAV output requests pcm_s16le. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 - Declare the format that track actually carries — `codec`, `sample_rate` and
   `channels` describing the frames the backend delivered, not the format the
   framework normalizes to elsewhere. Section 12.10.3 obliges a backend to
   deliver decoded PCM with a declared sample rate; it obliges no two
   participants to agree, so a conference of three may carry three formats,
-  and the first frame of a track is where its own is known.<!-- /rfc --><!-- rfc: {"id": "RK-12.10.8-016", "kind": "behavior", "applies": "§12.10.8 Recording, the conference feature with the recording feature, framework mode: the bot's published track is recorded as its own attributed track, never mixed into a participant's. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+  and the first frame of a track is where its own is known. For WAV output
+  the framework requests signed 16-bit little-endian PCM by setting
+  `MediaRecordingConfig.audio_codec` to `pcm_s16le`. This output setting
+  leaves the input format declared on `RecordingTrack` unchanged.<!-- /rfc --><!-- rfc: {"id": "RK-12.10.8-016", "kind": "behavior", "applies": "§12.10.8 Recording, the conference feature with the recording feature, framework mode: the bot's published track is recorded as its own attributed track, never mixed into a participant's. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 - Record the bot's published track as **its own attributed track**, never
   mixed into a participant's. The bot track is the only one that resembles
   an outbound direction, and treating it as one would make the framework mix
