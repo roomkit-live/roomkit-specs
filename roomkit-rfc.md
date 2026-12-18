@@ -17021,7 +17021,8 @@ written and `metadata["encryption"]` is `"storage"`. <!-- /rfc --><!-- rfc: {"id
 `..` is a configuration error (Section 12.3.7), and a recorder that
 refuses to start fails admission before the session is bound. This applies to
 VideoChannel, AudioVideoChannel and RealtimeAudioVideoChannel. A failed
-admission releases any resources reserved for the call.
+admission releases any resources reserved for the call. A combined call
+without a video source skips the video recorder and admits audio normally.
 <!-- /rfc -->
 
 <!-- rfc: {"id": "RK-12.8.10-011", "kind": "structural", "applies": "§12.8.10 Video Recording, the video feature: the VideoRecorder interface, name, start() of a session's recording with its config, stop() returning a VideoRecordingResult, tap_frame() feeding it a frame, reset() and close(). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->

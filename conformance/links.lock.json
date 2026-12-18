@@ -7205,9 +7205,11 @@
       "voice/a-bridged-speaker-is-heard-detected-and-transcribed": "24ececb69e9c964797954618f3bb28eae93928f06cc18b3b3ae6591458781940"
     },
     "RK-12.8.10-010": {
-      "video/a-recording-its-recorder-refuses-fails-the-join-before-the-session-is-bound": "2c53a4f364ac24c5283e2864c5f4354fac1775363f06c8c3fabfea59eef8d823",
-      "video/classic-call-refuses-a-failed-recording": "2c53a4f364ac24c5283e2864c5f4354fac1775363f06c8c3fabfea59eef8d823",
-      "video/realtime-call-refuses-a-failed-recording": "2c53a4f364ac24c5283e2864c5f4354fac1775363f06c8c3fabfea59eef8d823"
+      "video/a-recording-its-recorder-refuses-fails-the-join-before-the-session-is-bound": "a805ad5f73157f230a898913102830d4b9c2676b1dcba2ff04ff89844239a0ab",
+      "video/classic-call-refuses-a-failed-recording": "a805ad5f73157f230a898913102830d4b9c2676b1dcba2ff04ff89844239a0ab",
+      "video/classic-voice-only-call-never-starts-a-video-recorder": "a805ad5f73157f230a898913102830d4b9c2676b1dcba2ff04ff89844239a0ab",
+      "video/realtime-call-refuses-a-failed-recording": "a805ad5f73157f230a898913102830d4b9c2676b1dcba2ff04ff89844239a0ab",
+      "video/realtime-voice-only-call-never-starts-a-video-recorder": "a805ad5f73157f230a898913102830d4b9c2676b1dcba2ff04ff89844239a0ab"
     },
     "RK-12.8.11-002": {
       "video/a-retired-camera-cannot-displace-its-replacements-ready-signal": "573f3dc85c68fdaef9aacff941d4f59cb0c4db48e3591ae5a2a1aa3e897d4505",

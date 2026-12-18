@@ -1,9 +1,9 @@
 {
   "version": 1,
   "rfc_sha256": "2fa4a3f9cd4c569022439060ec78efc800464e236dfc029680ac4007fb25b288",
-  "corpus_sha256": "b6846464723f14386b42924e42bcd28f6d03dd36022cd59d31912e67cc46aa62",
+  "corpus_sha256": "99eee29f69d4119e7f707af8ab647c235d940ce519e610ba49d0482e417648ca",
   "python_commit": "b284fc196cb32c34955a014e4e593a52dd277c21",
-  "scenario_count": 4975,
+  "scenario_count": 4977,
   "sections": [
     {
       "section": "0",
@@ -8273,9 +8273,11 @@
         "video/an-empty-vision-result-ends-the-session-s-view",
         "video/classic-call-records-its-video-until-hangup",
         "video/classic-call-refuses-a-failed-recording",
+        "video/classic-voice-only-call-never-starts-a-video-recorder",
         "video/every-frame-of-a-recorded-session-reaches-its-recorder",
         "video/realtime-call-records-its-video-until-hangup",
         "video/realtime-call-refuses-a-failed-recording",
+        "video/realtime-voice-only-call-never-starts-a-video-recorder",
         "video/transforms-run-chained-in-their-configured-order"
       ]
     },
@@ -8385,9 +8387,11 @@
         "video/a-recording-its-recorder-refuses-fails-the-join-before-the-session-is-bound",
         "video/classic-call-records-its-video-until-hangup",
         "video/classic-call-refuses-a-failed-recording",
+        "video/classic-voice-only-call-never-starts-a-video-recorder",
         "video/every-frame-of-a-recorded-session-reaches-its-recorder",
         "video/realtime-call-records-its-video-until-hangup",
-        "video/realtime-call-refuses-a-failed-recording"
+        "video/realtime-call-refuses-a-failed-recording",
+        "video/realtime-voice-only-call-never-starts-a-video-recorder"
       ]
     },
     {
