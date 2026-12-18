@@ -131,7 +131,7 @@ scenario. `notes` says in prose what the scenario relies on when the RFC's text
 alone does not make it plain.
 
 A scenario can list the features it needs in `requires_features`. The defined
-names are `message_session`, `protocol_trace`, `voice`, `voice_session_recording`, `voice_pipeline_format`, `voice_pipeline_aec`, `voice_pipeline_dtmf`, `voice_pipeline_vad_config`, `voice_channel_speech_start`, `voice_channel_vad_hooks`, `voice_channel_turn_detection`, `voice_channel_batch_stt`, `voice_channel_caller_interruption`, `voice_channel_transport_interruption`, `voice_session_stages`, `realtime`, `realtime_pipeline`,
+names are `message_session`, `protocol_trace`, `voice`, `voice_session_recording`, `voice_pipeline_format`, `voice_pipeline_aec`, `voice_pipeline_playback`, `voice_pipeline_dtmf`, `voice_pipeline_vad_config`, `voice_channel_speech_start`, `voice_channel_vad_hooks`, `voice_channel_turn_detection`, `voice_channel_batch_stt`, `voice_channel_caller_interruption`, `voice_channel_transport_interruption`, `voice_session_stages`, `realtime`, `realtime_pipeline`,
 `conference`, `video`, `recording`, `executor_media`, `scoring`,
 `source_provider`, `call_recovery`, `capture_source`, `audio_focus`, `classifier_dispatch`,
 `serving_arguments`, `frontmatter_lines`, `transport_provider`,
@@ -2295,6 +2295,26 @@ its notes, the window it takes, one 20 ms frame of those it feeds. A
 scripted by its optional `realtime`. `conference.open`'s `default_grants` are the
 channel's (§12.10.4 Admitting participants), a grant set as
 `conference.set_bot_grants` writes one.
+
+### Local playback and detection copies
+
+The optional `voice_pipeline_playback` profile uses 320 samples per mono
+capture block at 16 kHz. In `voice.playback`, each input block repeats
+`sample` (default zero). The reference is missing, silent stereo or invalid
+mono. Report the first output sample after checking the entire block is
+constant. A release resets the stream with no output.
+
+An `echo` action plays 60 stereo blocks. Starting at 1, step the unsigned
+32-bit generator `x = 1664525*x + 1013904223` once per interleaved
+sample and take `(x >> 18) - 8192`. Capture the right channel delayed by
+960 samples, initially silent. Replace the final three capture blocks by
+constants 1200, 1201 and 1202. Report whether output energy in blocks
+45–54 (zero based) is below one tenth of microphone energy there.
+
+In `voice.detection_audio` the five samples each fill one block. The copy
+denoiser returns silence. A scripted detector on that copy emits an onset
+with one block on the fourth input and an end with two blocks on the fifth.
+Report the recognition payloads as runs of [sample, count].
 
 ### Scripted voice sessions
 

@@ -639,9 +639,9 @@
     },
     {
       "section": "12.3.2",
-      "sha256": "91456764467e2deb45583bb0f2f0f75ca6284717d000d82fe4a86b8267508b0a",
+      "sha256": "8d32b7c6d410e84d3dd23df5b068141c983d221f37ec49137c49f654bfea065d",
       "classification": "normative",
-      "review": "Source inventory: Denoiser Provider, split to one obligation per unit, each with its level (RMK-2027): RK-12.3.2-002, the DenoiserProvider interface (its purpose folded in), and RK-12.3.2-003, the SHOULD of providing a denoiser. Vendor cleanup (RMK-1991, decision D6): the built-in denoiser counts whether it ships with the implementation or as a separate package built on the interface. Every unit carries its level."
+      "review": "Source inventory: Denoiser Provider, split to one obligation per unit, each with its level (RMK-2027): RK-12.3.2-002, the DenoiserProvider interface (its purpose folded in), and RK-12.3.2-003, the SHOULD of providing a denoiser. Vendor cleanup (RMK-1991, decision D6): the built-in denoiser counts whether it ships with the implementation or as a separate package built on the interface. Every unit carries its level. RK-12.3.2-004 through 007 cover optional paired playback, continuity, and detection-only denoising."
     },
     {
       "section": "12.3.3",

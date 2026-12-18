@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "369c59d4e495a2aa3e269809ccc8d9e006fd5b9e0d5547fb78bf4da0526bd925",
-  "corpus_sha256": "22e6c5775a4f359783fb4fa52d52e709c5ae1217176e193464f378cd1255b46c",
+  "rfc_sha256": "8d8981caebb39c7c31066a55b65649ed4278ec95241ebc3ff9b5296228ba7b1f",
+  "corpus_sha256": "5a0f2eda28499c08d27b1053d232c181129242913c46ac88e906f55921b10409",
   "python_commit": "b284fc196cb32c34955a014e4e593a52dd277c21",
-  "scenario_count": 4964,
+  "scenario_count": 4967,
   "sections": [
     {
       "section": "0",
@@ -7344,13 +7344,17 @@
       "section": "12.3.2",
       "title": "Denoiser Provider",
       "review": "normative",
-      "requirements": 2,
+      "requirements": 6,
       "mapping": {
-        "unmapped": 2
+        "unmapped": 6
       },
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
-      "candidate_scenarios": []
+      "candidate_scenarios": [
+        "voice/detection-copy-preserves-recognition-audio",
+        "voice/playback-keeps-capture-through-reference-loss",
+        "voice/playback-suppresses-a-delayed-stereo-echo"
+      ]
     },
     {
       "section": "12.3.3",
@@ -30617,6 +30621,30 @@
     },
     {
       "id": "RK-12.3.2-003",
+      "section": "12.3.2",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-12.3.2-004",
+      "section": "12.3.2",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-12.3.2-005",
+      "section": "12.3.2",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-12.3.2-006",
+      "section": "12.3.2",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-12.3.2-007",
       "section": "12.3.2",
       "mapping": "unmapped",
       "links": []

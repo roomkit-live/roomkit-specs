@@ -13302,6 +13302,50 @@ implementation or as a separate package built on this interface (e.g.,
 sherpa-onnx).
 <!-- /rfc -->
 
+<!-- rfc: {"id": "RK-12.3.2-004", "kind": "behavior", "applies": "§12.3.2, optional local playback suppression and detection copy, reference ownership.", "level": "must"} -->
+When explicitly selected, a playback denoiser MUST use only the application's
+paired reference for the same stream and capture interval. The application
+supplies authorized local playback, for example music from another application.
+The stage MUST NOT open a device, record or forward the reference, attach it
+to frame metadata or feed it into the outbound AEC. The transport's echo
+cancellation and the stage order in §12.3 remain unchanged. A host using
+both paths excludes the assistant's own playback from the extra reference.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.3.2-005", "kind": "behavior", "applies": "§12.3.2, optional local playback suppression and detection copy, streaming profile.", "level": "must"} -->
+In the 16 kHz profile the denoiser MUST accept one 20 ms mono PCM16LE
+capture block and an optional 20 ms interleaved stereo PCM16LE reference per
+call. It MUST produce one mono block with the input format, timestamp and
+annotations, with a fixed three-block signal delay (initially silence).
+It MUST estimate the acoustic delay and suppress correlated playback from
+either channel before applying bounded gain (default 12 dB, range 0–24 dB).
+The algorithm is implementation specific. This profile assumes that the
+host has already paired blocks by capture time.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.3.2-006", "kind": "behavior", "applies": "§12.3.2, optional local playback suppression and detection copy, loss and stream lifetime.", "level": "must"} -->
+Without a usable reference or a reliable alignment the stage MUST pass
+microphone samples at unity gain on the same delayed timeline. A missing
+or malformed reference MUST invalidate the acoustic fit without dropping
+the buffered microphone samples, replaying old reference audio or inserting
+another startup silence. State MUST be isolated by stream. Reset discards
+that stream's pending samples and estimate, and close releases all streams.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.3.2-007", "kind": "behavior", "applies": "§12.3.2, optional local playback suppression and detection copy, speech boundaries.", "level": "must"} -->
+A detector using a separately denoised copy MUST leave the recognition
+frames unchanged. It MUST take the decisions and measurements from the
+detector and replace its speech audio with the corresponding samples from
+the recognition stream. For a detector whose buffers end at the current
+block, a completed segment of N samples ends at the current boundary minus
+the configured copy delay. Onset pre-roll starts at that same offset for
+its own N and extends through the triggering block for continuous streaming.
+Missing history before stream start is silence. A missing audio payload stays
+absent. The adapter MUST bound the history per stream, discard it and reset
+both children on stream reset, and release them on close. A segment exceeding
+the retained history is reported without audio, never with detection audio.
+<!-- /rfc -->
+
 #### 12.3.3 Resampler
 
 <!-- rfc: {"id": "RK-12.3.3-001", "kind": "structural", "applies": "§12.3.3 ResamplerProvider, the voice feature: the interface, name, resample, flush, reset of one stream or of every stream, close; the internal format is the contract's, 16000 Hz, mono, 2 bytes per sample and pcm_s16le by default (the sentence on what the resampler is for, informative, folded in). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->

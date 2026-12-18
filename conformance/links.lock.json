@@ -6210,6 +6210,21 @@
     "RK-12.3.15-026": {
       "voice/diagnostic-wavs-preserve-signed-pcm-samples": "33aee41921dff0974ed317a5e5ab120526c189e88ee8c55fe5db3dd1433e2f92"
     },
+    "RK-12.3.2-004": {
+      "voice/playback-keeps-capture-through-reference-loss": "259e7048c4f5f8c6f5d0f60c081bd49ee5442546a77058f00ce950de70536350",
+      "voice/playback-suppresses-a-delayed-stereo-echo": "259e7048c4f5f8c6f5d0f60c081bd49ee5442546a77058f00ce950de70536350"
+    },
+    "RK-12.3.2-005": {
+      "voice/playback-keeps-capture-through-reference-loss": "7aa38bbd32f3c08f1d9fb31fe47ac10222b884405885ceb8e0d804fa347ebbb7",
+      "voice/playback-suppresses-a-delayed-stereo-echo": "7aa38bbd32f3c08f1d9fb31fe47ac10222b884405885ceb8e0d804fa347ebbb7"
+    },
+    "RK-12.3.2-006": {
+      "voice/playback-keeps-capture-through-reference-loss": "7410c1576d6e2081f6561c5c286f382547e2132d5e94039ad0e730b63349ffd5",
+      "voice/playback-suppresses-a-delayed-stereo-echo": "7410c1576d6e2081f6561c5c286f382547e2132d5e94039ad0e730b63349ffd5"
+    },
+    "RK-12.3.2-007": {
+      "voice/detection-copy-preserves-recognition-audio": "f02fdedbcea29a1fc7b5f9d7cdec7a26af67d60312bd558ac53210c1bd05124c"
+    },
     "RK-12.3.3-003": {
       "voice/a-contract-hands-every-inbound-stage-the-internal-format": "487f9ca8d30be93c78ccbfc8dd9499fe9be0c55b9eb6ee957f1c365d08397509"
     },
