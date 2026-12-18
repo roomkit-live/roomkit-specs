@@ -15034,9 +15034,9 @@ observers record a success the model never read.<!-- /rfc --> <!-- rfc: {"id": "
 (its receive loop, its keepalive) MUST run in a context of their own: a
 connection opened inside a tool handler (a handoff reconnecting the session)
 would otherwise carry that call's context into every event of the new
-connection.<!-- /rfc --> <!-- rfc: {"id": "RK-12.4-059", "kind": "behavior", "applies": "§12.4 What a provider owes its tool calls, the realtime feature: a provider whose model cannot call tools declares supports_tools false; the channel then declares no tool to it and warns once. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A provider whose model cannot call tools says so
-(`supports_tools` false); the channel then declares none to it and warns
-once, rather than leave every call unanswerable.<!-- /rfc --> <!-- rfc: {"id": "RK-12.4-060", "kind": "behavior", "applies": "§12.4 What a provider owes its tool calls, the realtime feature's provider contract, a provider whose service ends a turn on a function call it could not parse: it tells the model that the call did not run, once until the user speaks again. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A provider whose service
+connection.<!-- /rfc --> <!-- rfc: {"id": "RK-12.4-059", "kind": "behavior", "applies": "§12.4 Realtime providers without direct tool calls. The channel declares no tools to the provider and warns only for tools unavailable through an active integrator backend (§12.4.1). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A provider whose model cannot call tools sets
+`supports_tools` to false. The channel declares no tools to it and warns once
+for each kind of tool that no active integrator backend can use (§12.4.1).<!-- /rfc --> <!-- rfc: {"id": "RK-12.4-060", "kind": "behavior", "applies": "§12.4 What a provider owes its tool calls, the realtime feature's provider contract, a provider whose service ends a turn on a function call it could not parse: it tells the model that the call did not run, once until the user speaks again. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A provider whose service
 ends a turn on a function call it could not parse MUST tell the model that the call did not run,
 since nothing else will, once until the user speaks again, so a model that
 keeps failing does not loop on the reminder.

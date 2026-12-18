@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "rfc_sha256": "ddc390e2b294eec93398299213a83a15cb8f5561433a64542c0f8211a258b729",
+  "rfc_sha256": "92dc56e1a5c6af446ccd587b046c80bde16526519671242d9f720be02081a105",
   "sections": [
     {
       "section": "0",
@@ -978,7 +978,7 @@
       "section": "12.4",
       "title": "Realtime Voice Channel (Speech-to-Speech)",
       "line": 14871,
-      "sha256": "0b47ef6027bbe3f226059ad2111a6b62eb12a71205c1eff8648b868a9604d831",
+      "sha256": "68ed8a7614fa6633cefef01a9a0c192b852dd51fcbdf634a7e6dfdef0ad022b9",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": []
     },
@@ -30399,12 +30399,12 @@
     {
       "id": "RK-12.4-059",
       "kind": "behavior",
-      "applies": "§12.4 What a provider owes its tool calls, the realtime feature: a provider whose model cannot call tools declares supports_tools false; the channel then declares no tool to it and warns once. Enclosing capability conditions and §26 levels still apply.",
+      "applies": "§12.4 Realtime providers without direct tool calls. The channel declares no tools to the provider and warns only for tools unavailable through an active integrator backend (§12.4.1). Enclosing capability conditions and §26 levels still apply.",
       "level": "must",
       "section": "12.4",
       "line": 15037,
-      "text": "A provider whose model cannot call tools says so\n(`supports_tools` false); the channel then declares none to it and warns\nonce, rather than leave every call unanswerable.",
-      "sha256": "0cd8c47d9a0a15fbb46d176dc62305961c84e2f8eb95338c4a95d7c83d9e6adf"
+      "text": "A provider whose model cannot call tools sets\n`supports_tools` to false. The channel declares no tools to it and warns once\nfor each kind of tool that no active integrator backend can use (§12.4.1).",
+      "sha256": "9d5a0c59761924cdcfbdf31c1f2a70b90e447dc7e7b2e666ffcc61064b1a9359"
     },
     {
       "id": "RK-12.4-060",

@@ -6514,7 +6514,7 @@
       "realtime/a-late-cancellation-leaves-the-served-call-alone": "aa647c8d63a78b02622ac0138b0cc198ac817ea7b4a94d9b5d69d1c4d4665927"
     },
     "RK-12.4-059": {
-      "realtime/a-provider-that-cannot-call-tools-is-declared-none": "0cd8c47d9a0a15fbb46d176dc62305961c84e2f8eb95338c4a95d7c83d9e6adf"
+      "realtime/a-provider-that-cannot-call-tools-is-declared-none": "9d5a0c59761924cdcfbdf31c1f2a70b90e447dc7e7b2e666ffcc61064b1a9359"
     },
     "RK-12.4-061": {
       "realtime/the-caller-s-audio-reaches-the-provider-and-the-provider-s-reaches-the-transport": "3b63953d706477952e88573e7646ebbf07edb9b577bfdd0337f2314149826922"
