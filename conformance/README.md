@@ -1337,6 +1337,14 @@ scripted.
   unordered observations become stale. The round hook keeps the real results.
 - `early_tools` (§6.4) lists the names of read-only tools the host permits
   to start on complete calls during structured generation. Empty by default.
+- `tool_barriers` (§6.4) lists tools whose predicate checks for the boolean
+  argument `barrier: true`. Other arguments leave the static policy intact.
+- `tool_repeat_policy` selects `per_call` (default) or `consecutive_rounds`
+  (§6.4). Scripted rounds use no wait exemption.
+- A tool with `wait_for_steering: true` (§21.3) waits after its optional gate
+  and before returning its answer. The next request shows the directive.
+- The response hook projection `generation_within_turn` is true when
+  `generation_ms` is present and lies between zero and `latency_ms` inclusive.
 - `tool_concurrency` (§6.4) maps local tool names to `"parallel"` (the
   default), `"sequential"` (a barrier within the round), or
   `{"exclusive": "desktop"}`. All tools with the same exclusive group name

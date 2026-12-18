@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "809fc0875ec00434770498b1b39bb984590a21456eb5aba1e14a03a5907f657d",
-  "corpus_sha256": "14f1cf04253fcd415a9991fbf882a7af3f1b03663d47a0ef671c2b4e6cf7e407",
+  "rfc_sha256": "09d9ebe2a9c24c1770e602941d3eedd3bf75b8943434b50bf95b606f2cf8eeed",
+  "corpus_sha256": "14ea3ac4572965ed022e9e68f0008e7a334940aa4c01907f886b846a468eda13",
   "python_commit": "b284fc196cb32c34955a014e4e593a52dd277c21",
-  "scenario_count": 4960,
+  "scenario_count": 4964,
   "sections": [
     {
       "section": "0",
@@ -1092,10 +1092,10 @@
       "section": "6.4",
       "title": "Intelligence Channels",
       "review": "normative",
-      "requirements": 520,
+      "requirements": 524,
       "mapping": {
         "mapped_partial": 22,
-        "unmapped": 498
+        "unmapped": 502
       },
       "decided_gaps": {
         "step": 1
@@ -2443,12 +2443,15 @@
         "tools/an-on-tool-call-hook-s-structured-copy-reaches-the-end-row",
         "tools/an-unexpected-call-is-told-and-tried-again-on-the-first-round",
         "tools/another-turn-among-a-round-s-starts-leaves-its-results-paired",
+        "tools/argument-barriers",
         "tools/attempts-that-repair-to-one-call-share-the-budget",
         "tools/before-ai-generation-sees-the-turn-s-context",
         "tools/both-hub-forms-at-once-are-refused",
         "tools/calls-a-hook-rewrites-apart-run-apart",
         "tools/calls-a-hook-rewrites-to-one-count-as-one",
         "tools/concurrency-within-a-round",
+        "tools/consecutive-changes",
+        "tools/consecutive-tool-rounds",
         "tools/continuation-cancelled-generation-is-not-consulted-non-streaming",
         "tools/continuation-cancelled-generation-is-not-consulted-streaming",
         "tools/continuation-empty-nudge-is-a-real-retry-non-streaming",
@@ -2531,6 +2534,7 @@
         "tools/refused-attempts-share-the-budget-and-reset-next-turn",
         "tools/rewritten-arguments-are-not-repaired",
         "tools/served-call-rows",
+        "tools/steering-wakes-tools",
         "tools/the-generation-reads-the-context-the-hooks-left",
         "tools/the-generation-reads-the-effort-a-hook-left",
         "tools/the-generation-reads-the-reasoning-settings-a-hook-left",
@@ -11629,9 +11633,9 @@
       "section": "21.3",
       "title": "AI Steering Directives",
       "review": "normative",
-      "requirements": 15,
+      "requirements": 16,
       "mapping": {
-        "unmapped": 15
+        "unmapped": 16
       },
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
@@ -11669,6 +11673,7 @@
         "tools/a-cancel-while-several-calls-are-announced-ends-each-of-them-failed-streaming",
         "tools/a-cancel-while-the-calls-are-announced-counts-no-round",
         "tools/a-round-a-cancel-keeps-from-running-publishes-no-tool-call-event",
+        "tools/steering-wakes-tools",
         "turn-record/a-cancel-during-a-generation-counts-the-input-it-told",
         "turn-record/a-generation-a-cancel-stopped-leaves-the-record-incomplete"
       ]
@@ -16994,6 +16999,18 @@
       "links": []
     },
     {
+      "id": "RK-6.4-569",
+      "section": "6.4",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-6.4-570",
+      "section": "6.4",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
       "id": "RK-6.4-246",
       "section": "6.4",
       "mapping": "unmapped",
@@ -17073,6 +17090,12 @@
     },
     {
       "id": "RK-6.4-560",
+      "section": "6.4",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-6.4-571",
       "section": "6.4",
       "mapping": "unmapped",
       "links": []
@@ -18289,6 +18312,12 @@
     },
     {
       "id": "RK-6.4-419",
+      "section": "6.4",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-6.4-572",
       "section": "6.4",
       "mapping": "unmapped",
       "links": []
@@ -45819,6 +45848,12 @@
     },
     {
       "id": "RK-21.3-006",
+      "section": "21.3",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-21.3-019",
       "section": "21.3",
       "mapping": "unmapped",
       "links": []

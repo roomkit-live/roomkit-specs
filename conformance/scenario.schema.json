@@ -2546,6 +2546,22 @@
             "items": { "type": "string", "minLength": 1 }
           }
         },
+        "tool_barriers": {
+          "description": "Each named local tool runs alone when its barrier argument is true.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "tool_repeat_policy": {
+          "description": "Select the local loop repeat guard.",
+          "enum": [
+            "per_call",
+            "consecutive_rounds"
+          ]
+        },
         "early_tools": {
           "description": "Names of read-only tools the host admits during structured generation.",
           "type": "array",
@@ -15542,6 +15558,10 @@
           "items": {
             "type": "string"
           }
+        },
+        "wait_for_steering": {
+          "description": "After the optional gate, wait for steering before returning the scripted answer.",
+          "type": "boolean"
         },
         "changes_state": {
           "description": "Whether the tool's definition declares that a call it answers may change what later calls read (\u00a76.4, the anti-loop guard): false by default.",

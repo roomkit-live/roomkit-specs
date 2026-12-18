@@ -13358,6 +13358,9 @@
     "RK-21.3-018": {
       "executors/owners-steer-only-the-turns-they-submitted": "7bbc0952ccbfdbf7a718a0e5911b535e05b6940947d4eff53f4b6751859e64b0"
     },
+    "RK-21.3-019": {
+      "tools/steering-wakes-tools": "ea614c37df4b56435479b3d0305b70393c4a7bb115ba10e927d1f3a700bb6643"
+    },
     "RK-21.4-002": {
       "eviction/a-result-of-parts-keeps-its-images": "a9faf4afcead228dfae1c155d69d1f95d87b0a7136e436c3d704096800f1719e",
       "orchestration/an-audited-answer-reaches-the-model-unchanged": "a9faf4afcead228dfae1c155d69d1f95d87b0a7136e436c3d704096800f1719e",
@@ -21412,6 +21415,18 @@
     },
     "RK-6.4-568": {
       "tools/dynamic-observations": "cb107914babf314e4adf9fca349ea5fadbdb784c59900a8ffbe9db1731731e39"
+    },
+    "RK-6.4-569": {
+      "tools/consecutive-tool-rounds": "9ad841bb10c861ed0d43b81d1c68ce51f0adbf757681790bf595f69eb591076b"
+    },
+    "RK-6.4-570": {
+      "tools/consecutive-changes": "3543a78abc6aa45b000dc2c6bb963f71c3601c7b76242a2a922808853ac1b18a"
+    },
+    "RK-6.4-571": {
+      "tools/argument-barriers": "9fe81437f17a0b081983887a0f0c86fb71acd494c3a3e648ab7e814b1d3debf6"
+    },
+    "RK-6.4-572": {
+      "tools/steering-wakes-tools": "7bac223ef57cc69ff4ed85aa536ebd4ae2e1f375cd8ea7b234780347eb3a0e0e"
     },
     "RK-6.5-005": {
       "sources/a-message-a-source-emits-goes-through-the-inbound-pipeline": "5fcf69b93713b0b1c3d75cb8eefc67f4ad1e3fea0377b3079497afd502d9225e"

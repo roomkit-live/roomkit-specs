@@ -3038,6 +3038,30 @@ request rather than on the vendor's refusal, and so does a later request that
 the tools a turn opened push past it.
 <!-- /rfc -->
 
+<!-- rfc: {"id": "RK-6.4-569", "kind": "behavior", "applies": "§6.4 Comparing complete tool rounds.", "level": "must"} -->
+**Choosing a repeat guard.** The following per-call guard and settled-answer
+note apply by default. A host MAY select consecutive rounds instead through
+`tool_repeat_policy` (`ToolRepeatPolicy`). In this mode the loop MUST compare
+complete local rounds in declaration order after execution. Compare tool
+names, effective arguments (ignoring object key order), outcomes and result
+values including parts. Ignore call ids, timing and the guard's own note.
+A different round starts a new run at one. On the third identical round
+append a warning once to the last plain text result for the model, if any.
+Preserve structured values, images and the original per-call reports.
+After eight identical rounds the loop MUST request the forced answer above.
+The ordinary turn limits and cancellation still apply.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-6.4-570", "kind": "behavior", "applies": "§6.4 Progress and repeated state changes in consecutive rounds.", "level": "must"} -->
+A message from `AFTER_TOOL_ROUND`, steering that changes the conversation
+or a served call the host classifies as a wait MUST reset this guard,
+including any pending forced answer. The wait predicate receives the tool
+name, effective arguments and elapsed call time. A failed wait counts as
+ordinary activity. A tool marked `changes_state` retains a pre-execution
+safeguard. Refuse the third identical change and later attempts while it
+keeps recurring. Forget its count after a round without that change.
+<!-- /rfc -->
+
 <!-- rfc: {"id": "RK-6.4-246", "kind": "behavior", "applies": "§6.4 Anti-loop guard: the third identical call of a turn refused before it runs, in words that say so, its outcome a refusal. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 **The anti-loop guard.** A small model can re-issue one call round after round and
 burn the whole turn without answering. Within one turn, an implementation counts
@@ -3097,6 +3121,16 @@ Waiting precedes the call's gate and consumes none of its execution timeout
 place on every exit, including failure and cancellation. Scheduling MUST
 preserve the round's announcement boundary (Section 21.3), each call's
 ordinary checks and reporting, and the order of results in the round.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-6.4-571", "kind": "behavior", "applies": "§6.4 Dynamic barriers on local calls.", "level": "must"} -->
+**Argument-dependent barriers.** An AI channel MAY accept `tool_barriers`,
+an empty-by-default map of tool names to pure predicates of the original
+arguments. A true result MUST impose the same ordering as a sequential call,
+including for observation invalidation. All static constraints still apply.
+A tool with a predicate MUST wait for the ordinary announcement boundary
+even when its arguments would allow overlap. If repair or a hook introduces
+a barrier where none was scheduled, refuse the call before execution.
 <!-- /rfc -->
 
 <!-- rfc: {"id": "RK-6.4-561", "kind": "behavior", "applies": "§6.4 Local reads during structured generation. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
@@ -4048,6 +4082,15 @@ channel budget and by the turn that reads it otherwise; a channel with a router
 checks the price on the provider it names for each turn. <!-- /rfc --><!-- rfc: {"id": "RK-6.4-419", "kind": "behavior", "applies": "§6.4 A turn's budget: every generation of a turn is priced at the rate of the provider the turn started on, one a router hands over included. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->Every generation of a
 turn is priced at the rate of the provider the turn started on, one a router
 hands to another provider included.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-6.4-572", "kind": "behavior", "applies": "§6.4 Measuring model generations within a turn.", "level": "must"} -->
+**Generation time.** Alongside total turn latency (`latency_ms`), a local
+AI loop MUST report `generation_ms` on `ON_AI_RESPONSE`. Sum the elapsed
+time reading all model generations, including retries and streaming, in
+milliseconds. Exclude time between generations such as ordinary tool rounds.
+An early read can overlap generation. External executors with no measurement
+may leave this field null.
 <!-- /rfc -->
 
 <!-- rfc: {"id": "RK-6.4-420", "kind": "behavior", "applies": "§6.4 A turn that did not complete: ON_AI_RESPONSE reports a turn whose loop reached its end, cancelled between rounds or error for an interruption after a round. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
@@ -24932,6 +24975,15 @@ They are injected into the AI generation context:
 | <!-- /rfc --><!-- rfc: {"id": "RK-21.3-006", "kind": "behavior", "applies": "An injected user or assistant message enters history with copied runtime marks replaced.", "level": "must"} -->InjectMessage | Add a synthetic user or assistant message to the conversation history, a copy of the turn's notes' header or of another runtime mark it holds replaced (Section 6.4) |
 
 <!-- /rfc -->
+<!-- rfc: {"id": "RK-21.3-019", "kind": "behavior", "applies": "§21.3 Observing steering while a tool waits.", "level": "must"} -->
+**Waiting inside a tool.** During ordinary local tool execution,
+`wait_for_steering()` MUST wake all waiters of the addressed loop when a
+directive is pending, including one already queued when the wait starts.
+It MUST leave the directive for the ordinary drain point. Outside this
+scope the wait remains pending. A tool can race it with an external event
+and its deadline and cancel the losing waits.
+<!-- /rfc -->
+
 <!-- rfc: {"id": "RK-21.3-007", "kind": "behavior", "applies": "Cancelling at the ordinary tool announcement boundary stops calls still to run.", "level": "must"} -->
 A Cancel ends the turn at the first point the loop reaches, and a round's
 ordinary tool announcements are one such point. A Cancel that arrives after
