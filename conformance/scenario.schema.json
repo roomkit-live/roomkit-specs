@@ -4212,6 +4212,7 @@
             "video.disconnect",
             "video.read",
             "video.join",
+            "av.record_session",
             "av.incoming_video",
             "av.open",
             "av.video_live",
@@ -6189,6 +6190,44 @@
               "participant_id": {
                 "type": "string",
                 "minLength": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "av.record_session"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "channel_id",
+              "room_id",
+              "participant_id",
+              "realtime",
+              "refuse"
+            ],
+            "properties": {
+              "channel_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "room_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "participant_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "realtime": {
+                "type": "boolean"
+              },
+              "refuse": {
+                "type": "boolean"
               }
             }
           }
