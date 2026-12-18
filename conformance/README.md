@@ -2039,6 +2039,13 @@ bridge frame's `sequence`, the filter's detection fields or the provider's
 `event.frame.data` (base64). A vision hook can patch the analysis fields.
 `video.read.vision` reports the number of faces in each published result.
 
+For §12.8.6, `video.open` accepts `overlays` (each with `id`, `content` and
+`z_order`) and `subtitles: true` to follow transcriptions in its room. Both
+use the SDK overlay filter. A deterministic text renderer logs each string
+in `video.read.rendered` and sets the red channel of the first pixel to
+the first UTF-8 byte of nonempty text. This makes stacking and recording
+observable without relying on a particular font.
+
 The scripted stages of `video.open` (§12.8.4, §12.8.5, §12.8.9, §12.8.10):
 
 - `vision_labels` gives each vision result its labels, in the order of

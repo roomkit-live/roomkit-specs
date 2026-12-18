@@ -16779,9 +16779,15 @@ OverlayRenderer (interface)
 <!-- rfc: {"id": "RK-12.8.6-005", "kind": "structural", "applies": "§12.8.6 OverlayRenderer, the video feature: the renderers TextOverlayRenderer, ImageOverlayRenderer and RichOverlayRenderer. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 Implementations: TextOverlayRenderer, ImageOverlayRenderer,
 RichOverlayRenderer. <!-- /rfc --><!-- rfc: {"id": "RK-12.8.6-006", "kind": "behavior", "applies": "§12.8.6 OverlayRenderer, the video feature: the OverlayFilter, a VideoFilterProvider, applies the overlays to the frames as a filter stage of the pipeline. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->The `OverlayFilter`, a
-VideoFilterProvider, applies overlays to frames as a pipeline filter stage.<!-- /rfc --><!-- rfc: {"id": "RK-12.8.6-007", "kind": "behavior", "applies": "§12.8.6 OverlayRenderer, the video feature: live subtitles are a text overlay that SubtitleManager keeps updated from ON_TRANSCRIPTION. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+VideoFilterProvider, draws overlays on raw RGB24 frames in ascending
+`z_order`. Equal values preserve insertion order. Replacing a layer with the
+same identifier refreshes its pixels even when the version is unchanged.<!-- /rfc --><!-- rfc: {"id": "RK-12.8.6-007", "kind": "behavior", "applies": "§12.8.6 OverlayRenderer, the video feature: live subtitles are a text overlay that SubtitleManager keeps updated from ON_TRANSCRIPTION. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 Live subtitles are a text overlay that `SubtitleManager` keeps updated from
-`ON_TRANSCRIPTION`.
+`ON_TRANSCRIPTION`. An optional `room_id` restricts the source of these
+transcriptions. Without it, all rooms contribute. Applications use a
+dedicated filter per room to isolate the output. After a filter reset, the
+next subtitle starts a fresh window without earlier lines or pending
+translations from before the reset.
 <!-- /rfc -->
 
 #### 12.8.7 VisionProvider

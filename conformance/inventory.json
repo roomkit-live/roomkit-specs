@@ -843,9 +843,9 @@
     },
     {
       "section": "12.8.6",
-      "sha256": "0d27d5164c9e17bf9cd81dccf02147b311c0fc74100190aa6d85552ec7d042f1",
+      "sha256": "4212946614dee665e4880bb23e640111a02304299481040a3e809a4a066c5051",
       "classification": "normative",
-      "review": "Source inventory: Overlay System, split to one obligation per unit, each with its level (RMK-2057): RK-12.8.6-001 and 002 kept, Overlay and OverlayPosition (structural); RK-12.8.6-004 to 006, the OverlayRenderer interface, the four renderers, the overlay filter stage. Every unit carries its level. Amended on the probes of lot P6-S3 (RMK-2093), to what Python does: Overlay's types text, image and rich, text and BOTTOM_CENTER by default; the three renderers; the OverlayFilter, a VideoFilterProvider; RK-12.8.6-007 (new): live subtitles a text overlay SubtitleManager keeps updated from ON_TRANSCRIPTION (RMK-2060). Review fixes of lot P6-S3 (RMK-2093): Overlay's content is text or markup, or an image's PNG or JPEG bytes."
+      "review": "Source inventory: Overlay System, split to one obligation per unit, each with its level (RMK-2057): RK-12.8.6-001 and 002 kept, Overlay and OverlayPosition (structural); RK-12.8.6-004 to 006, the OverlayRenderer interface, the four renderers, the overlay filter stage. Every unit carries its level. Amended on the probes of lot P6-S3 (RMK-2093), to what Python does: Overlay's types text, image and rich, text and BOTTOM_CENTER by default; the three renderers; the OverlayFilter, a VideoFilterProvider; RK-12.8.6-007 (new): live subtitles a text overlay SubtitleManager keeps updated from ON_TRANSCRIPTION (RMK-2060). Review fixes of lot P6-S3 (RMK-2093): Overlay's content is text or markup, or an image's PNG or JPEG bytes. Verified stack order and replacement, room-scoped transcription and clean recovery after reset against the SDK tests and recorded pixels."
     },
     {
       "section": "12.8.7",

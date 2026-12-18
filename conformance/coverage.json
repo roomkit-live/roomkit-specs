@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "8d8981caebb39c7c31066a55b65649ed4278ec95241ebc3ff9b5296228ba7b1f",
-  "corpus_sha256": "5a0f2eda28499c08d27b1053d232c181129242913c46ac88e906f55921b10409",
+  "rfc_sha256": "ddc390e2b294eec93398299213a83a15cb8f5561433a64542c0f8211a258b729",
+  "corpus_sha256": "bf320f392ef7aa03ef23ef3bf2bc9db325a8a3d4d1979c1a11347bb31061ac80",
   "python_commit": "b284fc196cb32c34955a014e4e593a52dd277c21",
-  "scenario_count": 4967,
+  "scenario_count": 4969,
   "sections": [
     {
       "section": "0",
@@ -8295,7 +8295,10 @@
       },
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
-      "candidate_scenarios": []
+      "candidate_scenarios": [
+        "video/overlay-stacking-reaches-the-recorder",
+        "video/subtitles-follow-conference-transcriptions"
+      ]
     },
     {
       "section": "12.8.7",

@@ -5860,6 +5860,33 @@
                 "minItems": 1,
                 "uniqueItems": true
               },
+              "overlays": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "content": {
+                      "type": "string"
+                    },
+                    "z_order": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "content",
+                    "z_order"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "subtitles": {
+                "type": "boolean"
+              },
               "bridge": {
                 "oneOf": [
                   {
