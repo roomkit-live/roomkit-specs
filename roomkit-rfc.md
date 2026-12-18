@@ -16514,7 +16514,7 @@ path live, whichever comes last, and `ON_VIDEO_SESSION_ENDED` only after it.
 
 #### 12.8.4 Video Processing Pipeline
 
-<!-- rfc: {"id": "RK-12.8.4-001", "kind": "structural", "applies": "§12.8.4 Video Processing Pipeline, the video feature: VideoPipelineConfig and its ordered stages, an optional decoder (encoded to raw_rgb24), an optional resizer, the chained transforms and filters, an optional vision provider for periodic analysis, an optional recorder and its optional recording_config, VideoChannel starting the recorder for a session it binds only with both. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+<!-- rfc: {"id": "RK-12.8.4-001", "kind": "structural", "applies": "§12.8.4 Video Processing Pipeline, the video feature: VideoPipelineConfig and its ordered stages, an optional decoder (encoded to raw_rgb24), an optional resizer, the chained transforms and filters, an optional vision provider for periodic analysis, an optional recorder and its optional recording_config, VideoChannel, AudioVideoChannel and RealtimeAudioVideoChannel starting a session recorder only with both options and a video track. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 The video pipeline processes inbound frames through ordered stages:
 
 ```
@@ -16525,9 +16525,14 @@ VideoPipelineConfig
 ├── filters: list<VideoFilterProvider>       # Inspect/replace frames (chained)
 ├── vision: VisionProvider | null            # Periodic frame analysis
 ├── recorder: VideoRecorder | null           # Save to file
-└── recording_config: VideoRecordingConfig | null  # Recording parameters; VideoChannel
-                                             # starts the recorder only with both
+└── recording_config: VideoRecordingConfig | null  # Recording parameters
 ```
+
+VideoChannel, AudioVideoChannel and RealtimeAudioVideoChannel start one
+recording per video session only when both recorder and recording_config
+are configured. A voice-only call has no video to record. The recorder
+receives processed frames and stops once when the track or call ends,
+including on channel close. This is independent of room recording.
 <!-- /rfc -->
 
 <!-- rfc: {"id": "RK-12.8.4-004", "kind": "behavior", "applies": "§12.8.4 VideoPipeline, the video feature: process_inbound() processes a frame synchronously, decoding it if it is encoded, resizing it if it is raw and a resizer is configured, then running the chained transforms and the chained filters with their FilterContext, and returns the processed frame, or null for a dropped one. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
@@ -17012,10 +17017,11 @@ file failed, and `stop()` reports the path it returns as `url`, with
 `metadata["encryption"]` naming the cipher; <!-- /rfc --><!-- rfc: {"id": "RK-12.8.10-008", "kind": "behavior", "applies": "§12.8.10 Video Recording, the video feature, with encryption: a file the cipher cannot encrypt is deleted rather than kept in the clear. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->a file the cipher cannot encrypt
 MUST be deleted rather than kept in the clear. <!-- /rfc --><!-- rfc: {"id": "RK-12.8.10-009", "kind": "behavior", "applies": "§12.8.10 Video Recording, the video feature: with storage_encrypted_at_rest true and no encryption, the file stays as written and metadata[\"encryption\"] is \"storage\". Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->With
 `storage_encrypted_at_rest = true` and no `encryption`, the file stays as
-written and `metadata["encryption"]` is `"storage"`. <!-- /rfc --><!-- rfc: {"id": "RK-12.8.10-010", "kind": "behavior", "applies": "§12.8.10 Video Recording, the video feature: a storage containing .. is a configuration error (§12.3.7), and in VideoChannel a recording the recorder refuses to start fails the session's join before the session is bound. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A `storage` containing
-`..` is a configuration error (Section 12.3.7), and in VideoChannel a
-recording the recorder refuses to start fails the session's join before the
-session is bound.
+written and `metadata["encryption"]` is `"storage"`. <!-- /rfc --><!-- rfc: {"id": "RK-12.8.10-010", "kind": "behavior", "applies": "§12.8.10 Video Recording, the video feature: a storage containing .. is a configuration error (§12.3.7), and in VideoChannel, AudioVideoChannel and RealtimeAudioVideoChannel a recording the recorder refuses to start fails the session's join before the session is bound. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A `storage` containing
+`..` is a configuration error (Section 12.3.7), and a recorder that
+refuses to start fails admission before the session is bound. This applies to
+VideoChannel, AudioVideoChannel and RealtimeAudioVideoChannel. A failed
+admission releases any resources reserved for the call.
 <!-- /rfc -->
 
 <!-- rfc: {"id": "RK-12.8.10-011", "kind": "structural", "applies": "§12.8.10 Video Recording, the video feature: the VideoRecorder interface, name, start() of a session's recording with its config, stop() returning a VideoRecordingResult, tap_frame() feeding it a frame, reset() and close(). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->

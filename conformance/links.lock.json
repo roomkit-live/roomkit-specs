@@ -7205,7 +7205,9 @@
       "voice/a-bridged-speaker-is-heard-detected-and-transcribed": "24ececb69e9c964797954618f3bb28eae93928f06cc18b3b3ae6591458781940"
     },
     "RK-12.8.10-010": {
-      "video/a-recording-its-recorder-refuses-fails-the-join-before-the-session-is-bound": "3e3c2a960c730663503f56aa6e9e98d6008fef953998257ce3b3a5c79c98ec99"
+      "video/a-recording-its-recorder-refuses-fails-the-join-before-the-session-is-bound": "2c53a4f364ac24c5283e2864c5f4354fac1775363f06c8c3fabfea59eef8d823",
+      "video/classic-call-refuses-a-failed-recording": "2c53a4f364ac24c5283e2864c5f4354fac1775363f06c8c3fabfea59eef8d823",
+      "video/realtime-call-refuses-a-failed-recording": "2c53a4f364ac24c5283e2864c5f4354fac1775363f06c8c3fabfea59eef8d823"
     },
     "RK-12.8.11-002": {
       "video/a-retired-camera-cannot-displace-its-replacements-ready-signal": "573f3dc85c68fdaef9aacff941d4f59cb0c4db48e3591ae5a2a1aa3e897d4505",
@@ -7272,7 +7274,9 @@
       "video/a-vision-result-rides-the-turn-of-the-room-s-agent": "85fc0b2b73797b0bfc5147b00d157f957b06516c1f92ca4a8b71514184328820"
     },
     "RK-12.8.4-014": {
-      "video/every-frame-of-a-recorded-session-reaches-its-recorder": "af4e2be24371d17419a2c7a33ac109d7b90e4495dcebb35837f36e0378457bde"
+      "video/classic-call-records-its-video-until-hangup": "af4e2be24371d17419a2c7a33ac109d7b90e4495dcebb35837f36e0378457bde",
+      "video/every-frame-of-a-recorded-session-reaches-its-recorder": "af4e2be24371d17419a2c7a33ac109d7b90e4495dcebb35837f36e0378457bde",
+      "video/realtime-call-records-its-video-until-hangup": "af4e2be24371d17419a2c7a33ac109d7b90e4495dcebb35837f36e0378457bde"
     },
     "RK-12.8.4-015": {
       "video/a-vision-result-with-no-description-is-not-published": "25e7a5c0497a53c3a37d5ccb3f12a7632f368080adec1fb78af91121479abb80"

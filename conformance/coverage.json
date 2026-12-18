@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "14c3f6731d272740a3bf7fe1a0658cd7b5301bc8548f0a074d4d119c227117a2",
-  "corpus_sha256": "8a92865943c67bea361be96d4efe927f73235f1f47a63b01a3f59dbf82a69fee",
+  "rfc_sha256": "2fa4a3f9cd4c569022439060ec78efc800464e236dfc029680ac4007fb25b288",
+  "corpus_sha256": "b6846464723f14386b42924e42bcd28f6d03dd36022cd59d31912e67cc46aa62",
   "python_commit": "b284fc196cb32c34955a014e4e593a52dd277c21",
-  "scenario_count": 4971,
+  "scenario_count": 4975,
   "sections": [
     {
       "section": "0",
@@ -8271,7 +8271,11 @@
         "video/a-session-auditor-records-a-vision-result-as-a-system-entry-of-its-description",
         "video/a-vision-result-rides-the-turn-of-the-room-s-agent",
         "video/an-empty-vision-result-ends-the-session-s-view",
+        "video/classic-call-records-its-video-until-hangup",
+        "video/classic-call-refuses-a-failed-recording",
         "video/every-frame-of-a-recorded-session-reaches-its-recorder",
+        "video/realtime-call-records-its-video-until-hangup",
+        "video/realtime-call-refuses-a-failed-recording",
         "video/transforms-run-chained-in-their-configured-order"
       ]
     },
@@ -8379,7 +8383,11 @@
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "video/a-recording-its-recorder-refuses-fails-the-join-before-the-session-is-bound",
-        "video/every-frame-of-a-recorded-session-reaches-its-recorder"
+        "video/classic-call-records-its-video-until-hangup",
+        "video/classic-call-refuses-a-failed-recording",
+        "video/every-frame-of-a-recorded-session-reaches-its-recorder",
+        "video/realtime-call-records-its-video-until-hangup",
+        "video/realtime-call-refuses-a-failed-recording"
       ]
     },
     {
