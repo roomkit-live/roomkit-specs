@@ -6226,6 +6226,9 @@
               "realtime": {
                 "type": "boolean"
               },
+              "voice_only": {
+                "type": "boolean"
+              },
               "refuse": {
                 "type": "boolean"
               }
