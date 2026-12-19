@@ -6,7 +6,8 @@
     "§6.4"
   ],
   "requirements": [
-    "RK-6.4-561"
+    "RK-6.4-561",
+    "RK-6.4-563"
   ],
   "notes": "The next round answers after the first round has spoken.",
   "setup": {

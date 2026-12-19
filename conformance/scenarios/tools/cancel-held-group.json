@@ -169,7 +169,10 @@
             "type": "tool_call_end",
             "content": {
               "tool_id": "c2",
-              "status": "failed"
+              "status": "failed",
+              "outcome": "cancelled",
+              "result": "{\"error\": \"Tool call cancelled\", \"tool\": \"read\", \"hint\": \"The turn ended before its result.\"}",
+              "error": "{\"error\": \"Tool call cancelled\", \"tool\": \"read\", \"hint\": \"The turn ended before its result.\"}"
             }
           }
         ]
