@@ -5670,7 +5670,7 @@ They are NOT stored in any room timeline.
 | <!-- /rfc --><!-- rfc: {"id": "RK-8.2-051", "kind": "behavior", "applies": "§8.2 framework event table, the voice_session_ready row: when voice_session_ready is emitted and the data it carries; owed by voice (Level 3, Section 12; media) (§8.2's list of features). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->voice_session_ready | Voice session audio path is live and ready | session_id, room_id, channel_id, participant_id |
 | <!-- /rfc --><!-- rfc: {"id": "RK-8.2-052", "kind": "behavior", "applies": "§8.2 framework event table, the video_session_started row: when video_session_started is emitted and the data it carries; owed by video (Level 3, Section 12.8; media) (§8.2's list of features). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->video_session_started | Video session started | room_id, session_id, channel_id |
 | <!-- /rfc --><!-- rfc: {"id": "RK-8.2-053", "kind": "behavior", "applies": "§8.2 framework event table, the video_session_ended row: when video_session_ended is emitted and the data it carries; owed by video (Level 3, Section 12.8; media) (§8.2's list of features). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->video_session_ended | Video session ended | room_id, session_id, channel_id |
-| <!-- /rfc --><!-- rfc: {"id": "RK-8.2-054", "kind": "behavior", "applies": "§8.2 framework event table, the video_vision_result row: when video_vision_result is emitted and the data it carries; owed by video (Level 3, Section 12.8; media) (§8.2's list of features). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->video_vision_result | A vision provider analysed a video session's frame | room_id, session_id, channel_id, description, labels, confidence, text, faces (count), elapsed_ms |
+| <!-- /rfc --><!-- rfc: {"id": "RK-8.2-054", "kind": "behavior", "applies": "§8.2 framework event table, the video_vision_result row: when video_vision_result is emitted and the data it carries; owed by video (Level 3, Section 12.8; media) (§8.2's list of features). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->video_vision_result | A vision provider analysed a video session's frame | room_id, session_id, channel_id, description, labels, confidence, text, faces (count), elapsed_ms, participant_id and track_id on conference tracks |
 | <!-- /rfc --><!-- rfc: {"id": "RK-8.2-055", "kind": "behavior", "applies": "§8.2 framework event table, the conference_started row: when conference_started is emitted and the data it carries; owed by the conference (Level 3, Section 12.10; media) (§8.2's list of features). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->conference_started | Bot connection to the conference is live | room_id, channel_id, bot_session_id |
 | <!-- /rfc --><!-- rfc: {"id": "RK-8.2-056", "kind": "behavior", "applies": "§8.2 framework event table, the conference_ended row: when conference_ended is emitted and the data it carries; owed by the conference (Level 3, Section 12.10; media) (§8.2's list of features). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->conference_ended | Bot left the conference | room_id, channel_id, bot_session_id, duration_ms |
 | <!-- /rfc --><!-- rfc: {"id": "RK-8.2-057", "kind": "behavior", "applies": "§8.2 framework event table, the conference_participant_joined row: when conference_participant_joined is emitted and the data it carries; owed by the conference (Level 3, Section 12.10; media) (§8.2's list of features). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->conference_participant_joined | Participant joined the media session | room_id, channel_id, participant_id |
@@ -17640,9 +17640,9 @@ mid-meeting there may never be another of either.
 
 - `on_track_audio` MUST deliver decoded PCM as AudioFrames with a declared
   sample rate. The backend owns decoding (Opus, etc.).<!-- /rfc --><!-- rfc: {"id": "RK-12.10.3-030", "kind": "behavior", "applies": "§12.10.3 Frame delivery requirements, the conference feature: on_track_video delivers raw frames. Enclosing capability conditions and §26 levels still apply.", "level": "should"} -->
-- `on_track_video` SHOULD deliver raw frames. <!-- /rfc --><!-- rfc: {"id": "RK-12.10.3-031", "kind": "behavior", "applies": "§12.10.3 Frame delivery requirements, where a backend delivers encoded video frames (its choice) and where the channel consumes conference video (Planned, RK-12.10.4-018), the conference feature: the channel's VideoPipeline decoder stage (§12.8.4) applies to them, reusing the is_encoded mechanic. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->Backends MAY deliver encoded
-  frames; once a channel consumes conference video (Planned, Section
-  12.10.4), its VideoPipeline decoder stage (Section 12.8.4) applies to them,
+- `on_track_video` SHOULD deliver raw frames. <!-- /rfc --><!-- rfc: {"id": "RK-12.10.3-031", "kind": "behavior", "applies": "§12.10.3 Frame delivery requirements, where a backend delivers encoded video frames (its choice) and where the channel consumes conference video (RK-12.10.4-018), the conference feature: the channel's VideoPipeline decoder stage (§12.8.4) applies to them, reusing the is_encoded mechanic. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->Backends MAY deliver encoded
+  frames. When a channel consumes conference video (Section 12.10.4),
+  its VideoPipeline decoder stage (Section 12.8.4) applies to them,
   reusing the existing `is_encoded` mechanic.<!-- /rfc --><!-- rfc: {"id": "RK-12.10.3-032", "kind": "behavior", "applies": "§12.10.3 Frame delivery requirements, the conference feature: every frame is attributable, the ConferenceTrack passed with it carrying the publishing participant_id and room_id. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 - Frames MUST be attributable: the ConferenceTrack passed with each frame
   carries the publishing `participant_id` and `room_id`.
@@ -17852,7 +17852,7 @@ satisfy this interface (e.g., LiveKit, Janus, Daily — informative).
 
 #### 12.10.4 ConferenceChannel
 
-<!-- rfc: {"id": "RK-12.10.4-001", "kind": "structural", "applies": "§12.10.4 ConferenceChannel, the conference feature: the ConferenceChannel record: channel_type CONFERENCE, category TRANSPORT, direction BIDIRECTIONAL, its backend, stt, tts, realtime (excluding tts), pipeline (null for the default VAD and contract), vision (Planned), interruption, recording, recorder (required with recording, refused without it), bot_identity, bot_grants (null derived), default_grants, e2ee (requiring the E2EE capability), close_room_on_detach and speak_text_events, each false by default (the sentence on what the channel owns, folded in). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+<!-- rfc: {"id": "RK-12.10.4-001", "kind": "structural", "applies": "§12.10.4 ConferenceChannel, the conference feature: the ConferenceChannel record: channel_type CONFERENCE, category TRANSPORT, direction BIDIRECTIONAL, its backend, stt, tts, realtime (excluding tts), pipeline (null for the default VAD and contract), vision, video_pipeline, vision_kinds, vision_interval_ms, max_concurrent_analyses, interruption, recording, recorder (required with recording, refused without it), bot_identity, bot_grants (null derived), default_grants, e2ee (requiring the E2EE capability), close_room_on_detach and speak_text_events, each false by default (the sentence on what the channel owns, folded in). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 The ConferenceChannel orchestrates a conference for a room. It owns the
 ConferenceBackend, demultiplexes tracks into the existing audio and video
 pipelines, and represents the AI's voice in the conference.
@@ -17867,7 +17867,11 @@ ConferenceChannel
 ├── tts: TTSProvider | null             # AI voice via bot track
 ├── realtime: ConferenceRealtimeConfig | null   # Speech-to-speech (Section 12.10.12); excludes tts
 ├── pipeline: AudioPipelineConfig | null   # Lane stages with stt or realtime; null = default VAD and contract
-├── vision: VisionProvider | null       # Video/screen-share analysis (Planned)
+├── vision: VisionProvider | null       # Optional camera and screen analysis
+├── video_pipeline: VideoPipelineConfig | null
+├── vision_kinds: set[TrackKind]        # Default VIDEO and SCREEN_SHARE
+├── vision_interval_ms: number          # Default 2000, per track
+├── max_concurrent_analyses: integer    # Default 2, per room
 ├── interruption: ConferenceInterruptionConfig
 ├── recording: ConferenceRecordingConfig | null   # Section 12.10.8
 ├── recorder: MediaRecorder | null      # Section 12.11; required with recording, refused without it
@@ -18490,15 +18494,32 @@ how much was discarded — an integrator who cannot see the loss will read a
 damaged transcript as a bad recognizer.
 <!-- /rfc -->
 
-<!-- rfc: {"id": "RK-12.10.4-018", "kind": "behavior", "applies": "§12.10.4 ConferenceChannel, the conference feature, Per-track video lanes, where an implementation consumes conference video (Planned): VIDEO and SCREEN_SHARE tracks route through the VideoPipeline of Section 12.8.4 (decoder if needed, transforms, filters, vision analysis), and VisionResults are attributed to the publishing participant and reach the AI turns as the <vision> block of Section 12.8.7. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+<!-- rfc: {"id": "RK-12.10.4-018", "kind": "behavior", "applies": "§12.10.4 ConferenceChannel, the conference feature, Per-track video lanes, where an implementation consumes conference video: selected VIDEO and SCREEN_SHARE tracks route through the VideoPipeline of Section 12.8.4 (decoder if needed, transforms, filters, vision analysis), and VisionResults are attributed to the publishing participant and reach the AI turns as the <vision> block of Section 12.8.7. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 **Per-track video lanes:**
 
-**Planned.** No implementation analyses conference video yet: the
-reference channel consumes AUDIO tracks only. When it does, VIDEO and
-SCREEN_SHARE tracks route through the VideoPipeline (Section 12.8.4) —
-decoder (if needed), transforms, filters, vision analysis — and
-VisionResults are attributed to the publishing participant and reach the AI
-turns as the `<vision>` block of Section 12.8.7.
+Vision is opt-in. The channel takes a `VisionProvider` directly or from
+`video_pipeline`. Two different providers for the same slot are invalid.
+`vision_kinds` selects a nonempty subset of VIDEO and SCREEN_SHARE, both
+by default. The channel applies the collection rules of this section to
+each selected publication. It refuses vision in an encrypted conference
+when the bot cannot read the media (Section 12.10.2).
+
+Each publication has its own video session. Frames pass through the
+VideoPipeline (Section 12.8.4), including decoding, resizing, transforms
+and filters, before sampling. The channel skips frames that remain encoded.
+The minimum interval per track is `vision_interval_ms` (default 2000,
+zero permits every frame). At most one analysis runs per track and at most
+`max_concurrent_analyses` run per room (positive, default 2). Only the
+latest waiting frame is kept for each track.
+
+The `ON_VISION_RESULT` hook and the `video_vision_result` framework event
+carry the publishing `participant_id` and `track_id`. The hook can block
+or edit the description. The channel preserves the source identity. An
+accepted description identifies the camera or shared screen and publisher
+in the next AI turn's `<vision>` block (Section 12.8.7). A result alone
+does not start a turn. A muted, unpublished or departed source, loss of
+collection rights, unplugging vision or ending the session invalidates
+its view and discards late results.
 <!-- /rfc -->
 
 <!-- rfc: {"id": "RK-12.10.4-161", "kind": "behavior", "applies": "§12.10.4 ConferenceChannel, the conference feature, Selective subscription: the channel calls subscribe_track() only for tracks it consumes. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
@@ -18514,7 +18535,7 @@ simulcast layer for vision analysis; this is provider-internal.<!-- /rfc --><!--
 
 Subscription is re-evaluated when configuration changes at runtime: adding
 a VisionProvider to a live conference MUST subscribe the already-published
-video tracks, <!-- /rfc --><!-- rfc: {"id": "RK-12.10.4-167", "kind": "behavior", "applies": "§12.10.4 ConferenceChannel, the conference feature, Selective subscription: removing the last consumer of a track unsubscribes it. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->and removing the last consumer of a track MUST
+video tracks selected by the configuration, <!-- /rfc --><!-- rfc: {"id": "RK-12.10.4-167", "kind": "behavior", "applies": "§12.10.4 ConferenceChannel, the conference feature, Selective subscription: removing the last consumer of a track unsubscribes it. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->and removing the last consumer of a track MUST
 `unsubscribe_track()` it.
 <!-- /rfc -->
 
@@ -19104,7 +19125,7 @@ Implementations that support conferencing MUST:
   configuration on E2EE conferences (Section 12.10.2).
 - Expose bot presence, `hidden` status, and whether STT/vision/recording is
   active, so integrators can satisfy their own disclosure obligations
-  (Section 17.7). The specification mandates no disclosure policy.<!-- /rfc --><!-- rfc: {"id": "RK-12.10.11-003", "kind": "behavior", "applies": "§12.10.11 Conformance, the conference feature: an implementation supports vision analysis on VIDEO and SCREEN_SHARE tracks, a Planned feature of §12.10.4 (the remaining SHOULD, MAY and speech-to-speech checklists, which restate obligations stated, levelled and counted in §12.10.4, §12.10.5, §12.10.7, §12.10.8, §12.10.9, §12.10.12 and §12.4, folded in and not counted twice). Enclosing capability conditions and §26 levels still apply.", "level": "should"} -->
+  (Section 17.7). The specification mandates no disclosure policy.<!-- /rfc --><!-- rfc: {"id": "RK-12.10.11-003", "kind": "behavior", "applies": "§12.10.11 Conformance, the conference feature: an implementation supports vision analysis on VIDEO and SCREEN_SHARE tracks, an optional feature of §12.10.4 (the remaining SHOULD, MAY and speech-to-speech checklists, which restate obligations stated, levelled and counted in §12.10.4, §12.10.5, §12.10.7, §12.10.8, §12.10.9, §12.10.12 and §12.4, folded in and not counted twice). Enclosing capability conditions and §26 levels still apply.", "level": "should"} -->
 
 Implementations SHOULD:
 
@@ -27457,7 +27478,7 @@ A Level 3 implementation MAY additionally support audio and/or video real-time m
 - Multi-party interruption policy (ConferenceInterruptionConfig)
 - Participant lifecycle integration (conference events create/update
   Participant records)
-- Optional: vision on tracks (Planned), SIP gateway interop, bot video
+- Optional: vision on tracks, SIP gateway interop, bot video
   publication (avatar), speech-to-speech composition
 
 A provider counts whether it ships with the implementation or as a separate
@@ -28695,10 +28716,12 @@ ConferenceChannel
 │   ├── realtime: ConferenceRealtimeConfig | null  # OPTIONAL — speech-to-speech; excludes tts
 ```
 <!-- /rfc -->
-<!-- rfc: {"id": "RK-A.15-005", "kind": "behavior", "applies": "§A.15 Conference Channel (media feature conference; Level 3, §26.4): pipeline, the lane stages, null meaning the default VAD and format contract (the planned vision on video and screen tracks folded in). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+<!-- rfc: {"id": "RK-A.15-005", "kind": "behavior", "applies": "§A.15 Conference Channel (media feature conference; Level 3, §26.4): pipeline, the lane stages, null meaning the default VAD and format contract (optional vision on video and screen tracks folded in). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 ```
 │   ├── pipeline: AudioPipelineConfig | null       # Lane stages; null = default VAD and format contract
-│   ├── vision: VisionProvider | null     # Planned — video/screen tracks
+│   ├── vision: VisionProvider | null     # Camera and screen analysis
+│   ├── video_pipeline: VideoPipelineConfig | null
+│   ├── vision_kinds, vision_interval_ms, max_concurrent_analyses (Section 12.10.4)
 ```
 <!-- /rfc -->
 <!-- rfc: {"id": "RK-A.15-006", "kind": "structural", "applies": "§A.15 Conference Channel (media feature conference; Level 3, §26.4): interruption, a ConferenceInterruptionConfig, and recording, a ConferenceRecordingConfig or null. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
