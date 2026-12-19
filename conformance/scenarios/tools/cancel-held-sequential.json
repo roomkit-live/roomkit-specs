@@ -65,7 +65,8 @@
         },
         "tool_concurrency": {
           "click": "sequential"
-        }
+        },
+        "audit": "tool_auditor"
       }
     ],
     "rooms": [

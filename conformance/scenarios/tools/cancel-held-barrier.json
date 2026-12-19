@@ -65,7 +65,8 @@
         },
         "tool_barriers": [
           "read"
-        ]
+        ],
+        "audit": "tool_auditor"
       }
     ],
     "rooms": [

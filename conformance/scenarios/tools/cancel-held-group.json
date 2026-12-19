@@ -70,7 +70,8 @@
           "read": {
             "exclusive": "desktop"
           }
-        }
+        },
+        "audit": "tool_auditor"
       }
     ],
     "rooms": [

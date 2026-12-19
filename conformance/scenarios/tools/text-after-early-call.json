@@ -103,13 +103,13 @@
           "type": "tool_call_start"
         },
         {
-          "type": "tool_call_end"
-        },
-        {
           "type": "message",
           "content": {
             "body": "Checking."
           }
+        },
+        {
+          "type": "tool_call_end"
         },
         {
           "type": "message",
