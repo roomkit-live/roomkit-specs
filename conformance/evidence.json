@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "python_commit": "b284fc196cb32c34955a014e4e593a52dd277c21",
+  "python_commit": "5831ba17625fbb1e32ecbc5b702564f8a86fbf32",
   "retired": [
     "RK-1.4-001",
     "RK-10.1-002",
@@ -26589,7 +26589,7 @@
         },
         {
           "nodeid": "tests/test_openai_live.py::TestIdentity::test_capabilities",
-          "sha256": "45836e2cd5eb95a0e433a8af49fbd1766cfcfdb46218bcb382ec886959417f73",
+          "sha256": "24a1eeff663d76be0ab73b1c1c47f8299a646243ab7fced92b8cc0dcc8be06d4",
           "proves": "GPT-Live advertises integrator delegation in its default integrator mode."
         },
         {
@@ -43514,6 +43514,99 @@
         "skipped": 1
       },
       "results_sha256": "0944276fef3698d59da02e75d4fa70c7e00436fed471f5d52e5fbac47e56c63b"
+    },
+    {
+      "id": "python-core-parity-5831ba1-memory",
+      "implementation": "python",
+      "implementation_commit": "5831ba17625fbb1e32ecbc5b702564f8a86fbf32",
+      "rfc_commit": "6815380256db051d94ff05ed0281a1780af7e06d",
+      "corpus_commit": "6815380256db051d94ff05ed0281a1780af7e06d",
+      "rfc_sha256": "3a8eadd28dd4dfbf44f3e310c24cff8f383f6b65d2eb4b34eb861b6cc012837a",
+      "backend": "memory",
+      "runtime": "asyncio",
+      "command": [
+        "env",
+        "ROOMKIT_TEST_TURN_BACKEND=memory",
+        "uv",
+        "run",
+        "pytest",
+        "tests/conformance",
+        "-n",
+        "6",
+        "--dist",
+        "worksteal",
+        "-q",
+        "--junitxml=python-junit.xml"
+      ],
+      "artifact": {
+        "path": "conformance/executions/python-core-parity-5831ba1.xml",
+        "format": "pytest_junit",
+        "sha256": "ae144d112f357899334c92bd29b623a2857c93db743a929595462c8a220310c3"
+      },
+      "counts": {
+        "passed": 4998
+      },
+      "results_sha256": "d1c15b7e2b3b0e4673e79e16ee6b6bd132d2cdafb9800dd99786530f3f6f4f3a"
+    },
+    {
+      "id": "rust-68b8f2b-memory-current-thread",
+      "implementation": "rust",
+      "implementation_commit": "68b8f2bc52ca7783ebac2220aa65010740e0b57d",
+      "rfc_commit": "6815380256db051d94ff05ed0281a1780af7e06d",
+      "corpus_commit": "6815380256db051d94ff05ed0281a1780af7e06d",
+      "rfc_sha256": "3a8eadd28dd4dfbf44f3e310c24cff8f383f6b65d2eb4b34eb861b6cc012837a",
+      "backend": "memory",
+      "runtime": "current_thread",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/conformance",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-68b8f2b-memory-current-thread.xml",
+        "format": "cargo_junit",
+        "sha256": "360e1d5351e48a06f843f8a94e9b45d199f70d0c5abad6ddf12fc9bd486e77b7"
+      },
+      "counts": {
+        "failed": 2,
+        "passed": 4995,
+        "skipped": 1
+      },
+      "results_sha256": "f1f494b9e22bb87e0475edc6bc0455c6e6c9fd96a0bf05a3b1491437c910bc77"
+    },
+    {
+      "id": "rust-68b8f2b-memory-multi-thread-4",
+      "implementation": "rust",
+      "implementation_commit": "68b8f2bc52ca7783ebac2220aa65010740e0b57d",
+      "rfc_commit": "6815380256db051d94ff05ed0281a1780af7e06d",
+      "corpus_commit": "6815380256db051d94ff05ed0281a1780af7e06d",
+      "rfc_sha256": "3a8eadd28dd4dfbf44f3e310c24cff8f383f6b65d2eb4b34eb861b6cc012837a",
+      "backend": "memory",
+      "runtime": "multi_thread_4",
+      "command": [
+        "env",
+        "ROOMKIT_CONFORMANCE_JUNIT=target/conformance",
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "artifact": {
+        "path": "conformance/executions/rust-68b8f2b-memory-multi-thread-4.xml",
+        "format": "cargo_junit",
+        "sha256": "1e206a3fc314357b1d864ffd4a4c35a444546af8ffddbb02280d805009dbef65"
+      },
+      "counts": {
+        "failed": 2,
+        "passed": 4995,
+        "skipped": 1
+      },
+      "results_sha256": "f1f494b9e22bb87e0475edc6bc0455c6e6c9fd96a0bf05a3b1491437c910bc77"
     }
   ]
 }
