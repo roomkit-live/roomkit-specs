@@ -4194,6 +4194,7 @@
             "conference.connection_quality",
             "conference.tool_call",
             "conference.cancel",
+            "conference.frame",
             "conference.feed",
             "conference.settle",
             "conference.read",
@@ -4582,6 +4583,11 @@
               },
               "room_id": {
                 "type": "string"
+              },
+              "vision": {
+                "type": "array",
+                "items": {"type": "string", "minLength": 1},
+                "minItems": 1
               },
               "tools": {
                 "type": "object",
@@ -5341,6 +5347,16 @@
           }
         },
         {
+          "if": {"properties": {"call": {"const": "conference.frame"}}},
+          "then": {
+            "required": ["channel_id", "track_id"],
+            "properties": {
+              "channel_id": {"type": "string"},
+              "track_id": {"type": "string"}
+            }
+          }
+        },
+        {
           "if": {
             "properties": {
               "call": {
@@ -5512,6 +5528,7 @@
               },
               "kind": {
                 "enum": [
+                  "vision",
                   "stt",
                   "tts",
                   "recording",
@@ -5610,6 +5627,7 @@
               },
               "kind": {
                 "enum": [
+                  "vision",
                   "stt",
                   "tts",
                   "recording",
