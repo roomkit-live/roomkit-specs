@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "455bf49a1bcdf15c6a7f1e01a0fc919f1c9372f76c360eb097227dc64adeefb2",
-  "corpus_sha256": "75334c82c4cad57175bf7f0a8f1fffddcbd8a34d724e88ca58a78cf18e179537",
+  "rfc_sha256": "3a8eadd28dd4dfbf44f3e310c24cff8f383f6b65d2eb4b34eb861b6cc012837a",
+  "corpus_sha256": "7cbf69ccfb726d1e8428b3321e2aa5b8bee9c9ba5a498acce290550cc2a3d043",
   "python_commit": "b284fc196cb32c34955a014e4e593a52dd277c21",
-  "scenario_count": 4987,
+  "scenario_count": 4998,
   "sections": [
     {
       "section": "0",
@@ -1848,6 +1848,7 @@
         "realtime/an-agent-backend-turn-its-round-cap-cuts-fires-no-on-error",
         "realtime/an-unknown-name-under-tool-search-reads-that-no-such-tool-exists-on-every-entry",
         "realtime/call-tool-stays-declared-and-the-policy-judges-the-tool-it-carries",
+        "realtime/relayed-group-order",
         "realtime/tool-search-never-names-a-denied-tool",
         "realtime/tool-search-on-a-pipeline-session-lists-no-tool-either-policy-denies",
         "reasoning/a-block-cut-before-its-signature-is-not-replayed",
@@ -2458,6 +2459,9 @@
         "tools/both-hub-forms-at-once-are-refused",
         "tools/calls-a-hook-rewrites-apart-run-apart",
         "tools/calls-a-hook-rewrites-to-one-count-as-one",
+        "tools/cancel-held-barrier",
+        "tools/cancel-held-group",
+        "tools/cancel-held-sequential",
         "tools/concurrency-within-a-round",
         "tools/consecutive-changes",
         "tools/consecutive-tool-rounds",
@@ -2530,9 +2534,11 @@
         "tools/extra-tools-separate-sources-agent-whole",
         "tools/extra-tools-separate-sources-channel-stream",
         "tools/extra-tools-separate-sources-channel-whole",
+        "tools/failing-host-callbacks",
         "tools/identical-calls-of-one-round-share-the-guard",
         "tools/max-rounds",
         "tools/nothing-before-the-input-to-compact-ends-the-turn",
+        "tools/observation-runtime-marks",
         "tools/on-ai-response-names-the-rule-that-ended-the-turn",
         "tools/on-ai-response-reports-the-turn-s-transcript",
         "tools/one-answer-from-two-tools-is-counted-apart",
@@ -2542,8 +2548,11 @@
         "tools/refusal-per-cause",
         "tools/refused-attempts-share-the-budget-and-reset-next-turn",
         "tools/rewritten-arguments-are-not-repaired",
+        "tools/rewritten-barrier-refusal",
+        "tools/rounds-with-evicted-answers",
         "tools/served-call-rows",
         "tools/steering-wakes-tools",
+        "tools/text-after-early-call",
         "tools/the-generation-reads-the-context-the-hooks-left",
         "tools/the-generation-reads-the-effort-a-hook-left",
         "tools/the-generation-reads-the-reasoning-settings-a-hook-left",
@@ -7373,6 +7382,7 @@
       "unannotated_keyword_lines": [],
       "candidate_scenarios": [
         "voice/detection-copy-preserves-recognition-audio",
+        "voice/detection-history-boundary",
         "voice/playback-keeps-capture-through-reference-loss",
         "voice/playback-suppresses-a-delayed-stereo-echo"
       ]
@@ -7845,6 +7855,7 @@
         "realtime/an-ending-session-cancels-its-waiting-call-once",
         "realtime/an-endpointing-pipeline-vad-signals-each-turn-to-the-provider",
         "realtime/an-event-s-metadata-chooses-no-injection-role",
+        "realtime/an-immediate-reconnect-keeps-the-transport",
         "realtime/an-injection-reports-what-the-provider-knows-of-its-sending",
         "realtime/an-instruction-enters-the-session-as-system",
         "realtime/an-observer-s-post-at-the-limit-enters-the-session-silently-and-leaves-no-record",
@@ -7965,6 +7976,7 @@
         "realtime/an-output-that-could-not-be-sent-is-not-waited-for",
         "realtime/each-backend-output-reaches-the-provider-as-it-arrives",
         "realtime/every-entry-of-a-speech-to-speech-channel-cuts-a-handler-at-its-bound",
+        "realtime/relayed-group-order",
         "realtime/the-transcript-a-backend-reads-is-not-stored",
         "realtime/the-user-speaking-over-a-full-duplex-model-interrupts-nothing",
         "realtime/what-the-assistant-does-and-a-session-on-hold-hold-it-against-its-silence-and-the-delay-starts-again-after"
@@ -10210,7 +10222,8 @@
         "realtime/an-agent-backend-serves-with-its-settings-and-the-session-s-catalogue",
         "realtime/an-agent-backend-turn-its-round-cap-cuts-fires-no-on-error",
         "realtime/an-agent-backend-turn-that-did-not-complete-is-answered-as-a-failed-backend",
-        "realtime/an-agent-with-tools-of-its-own-is-refused-as-a-backend"
+        "realtime/an-agent-with-tools-of-its-own-is-refused-as-a-backend",
+        "realtime/relayed-group-order"
       ]
     },
     {
@@ -11738,6 +11751,9 @@
         "tools/a-cancel-while-several-calls-are-announced-ends-each-of-them-failed-streaming",
         "tools/a-cancel-while-the-calls-are-announced-counts-no-round",
         "tools/a-round-a-cancel-keeps-from-running-publishes-no-tool-call-event",
+        "tools/cancel-held-barrier",
+        "tools/cancel-held-group",
+        "tools/cancel-held-sequential",
         "tools/steering-wakes-tools",
         "turn-record/a-cancel-during-a-generation-counts-the-input-it-told",
         "turn-record/a-generation-a-cancel-stopped-leaves-the-record-incomplete"

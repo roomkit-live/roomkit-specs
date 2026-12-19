@@ -6236,7 +6236,8 @@
       "voice/playback-suppresses-a-delayed-stereo-echo": "7410c1576d6e2081f6561c5c286f382547e2132d5e94039ad0e730b63349ffd5"
     },
     "RK-12.3.2-007": {
-      "voice/detection-copy-preserves-recognition-audio": "f02fdedbcea29a1fc7b5f9d7cdec7a26af67d60312bd558ac53210c1bd05124c"
+      "voice/detection-copy-preserves-recognition-audio": "06ba6708fbea4cdc75249a058a2968150c5111687c9535aefd195612261d2a57",
+      "voice/detection-history-boundary": "06ba6708fbea4cdc75249a058a2968150c5111687c9535aefd195612261d2a57"
     },
     "RK-12.3.3-003": {
       "voice/a-contract-hands-every-inbound-stage-the-internal-format": "487f9ca8d30be93c78ccbfc8dd9499fe9be0c55b9eb6ee957f1c365d08397509"
@@ -6680,6 +6681,9 @@
     "RK-12.4-128": {
       "realtime/the-caller-s-audio-reaches-the-provider-and-the-provider-s-reaches-the-transport": "a0edacf304335864b98541381b542f48a8c0384d5a1312112469a951d67f129e"
     },
+    "RK-12.4-130": {
+      "realtime/an-immediate-reconnect-keeps-the-transport": "07393872a3c3cd4d292e643e5ee650ca3baacd903d596e37612039025f1c33b5"
+    },
     "RK-12.4-134": {
       "realtime/a-provider-whose-model-reads-images-receives-a-tool-s-parts-intact": "ed2b37bfa303123edcbb100082eb308a05758ad22bfde6cac4972939ddc1646c",
       "realtime/a-provider-whose-model-reads-no-image-reads-a-tool-s-parts-as-text": "ed2b37bfa303123edcbb100082eb308a05758ad22bfde6cac4972939ddc1646c",
@@ -6692,7 +6696,8 @@
       "realtime/a-delivered-report-enters-the-session-as-an-event-and-a-silent-one-not-at-all": "1836488195ac8abe7e081876a6751726d12abb6f96ab498fefd17bc337e69657"
     },
     "RK-12.4-138": {
-      "realtime/a-session-invalidates-an-outstanding-read": "99671ad26f46db7c3edbfd128c288e3c5b2ff4da9f8d314c456b03ef41173eba"
+      "realtime/a-session-invalidates-an-outstanding-read": "30a23d7fcc12dc78a324f5d24d57ae3b858a3ba3eecfc11715e96cc8d7212702",
+      "realtime/relayed-group-order": "30a23d7fcc12dc78a324f5d24d57ae3b858a3ba3eecfc11715e96cc8d7212702"
     },
     "RK-12.4-139": {
       "realtime/a-session-invalidates-an-outstanding-read": "b8b09bba4826d4120f3d654080260d6d42daaf8e2e26d9fd252d75f1c43d3567"
@@ -13349,11 +13354,17 @@
       "steering/a-steer-reaches-the-room-it-names-alone": "8dc3f04c7a89e420730dc6e8d537fff80a3dc4a7392036ff41d6acc358fa8fa6"
     },
     "RK-21.3-007": {
-      "tools/a-cancel-while-the-calls-are-announced-counts-no-round": "0cd456014ca3d1ab97fecdeacf1c66064640b907844dc26da2ce84439175fd41"
+      "tools/a-cancel-while-the-calls-are-announced-counts-no-round": "0cd456014ca3d1ab97fecdeacf1c66064640b907844dc26da2ce84439175fd41",
+      "tools/cancel-held-barrier": "0cd456014ca3d1ab97fecdeacf1c66064640b907844dc26da2ce84439175fd41",
+      "tools/cancel-held-group": "0cd456014ca3d1ab97fecdeacf1c66064640b907844dc26da2ce84439175fd41",
+      "tools/cancel-held-sequential": "0cd456014ca3d1ab97fecdeacf1c66064640b907844dc26da2ce84439175fd41"
     },
     "RK-21.3-008": {
       "tools/a-cancel-while-several-calls-are-announced-ends-each-of-them-failed-non-streaming": "a058436515c3f38be5521bb463a654f8d7880ea5070faa151a8ecbf2ea81bbed",
-      "tools/a-cancel-while-several-calls-are-announced-ends-each-of-them-failed-streaming": "a058436515c3f38be5521bb463a654f8d7880ea5070faa151a8ecbf2ea81bbed"
+      "tools/a-cancel-while-several-calls-are-announced-ends-each-of-them-failed-streaming": "a058436515c3f38be5521bb463a654f8d7880ea5070faa151a8ecbf2ea81bbed",
+      "tools/cancel-held-barrier": "a058436515c3f38be5521bb463a654f8d7880ea5070faa151a8ecbf2ea81bbed",
+      "tools/cancel-held-group": "a058436515c3f38be5521bb463a654f8d7880ea5070faa151a8ecbf2ea81bbed",
+      "tools/cancel-held-sequential": "a058436515c3f38be5521bb463a654f8d7880ea5070faa151a8ecbf2ea81bbed"
     },
     "RK-21.3-009": {
       "reasoning/a-steered-answer-keeps-its-blocks-in-place": "f30d47c1b2f3137d364383745b75b8e9909e7cd672efb6907f4127aa056721d1",
@@ -21451,13 +21462,15 @@
       "tools/concurrency-within-a-round": "3e65ed675e8576bb2dbe5ba2230f7771e5f7e027c353a7676448c0cb2b01b9e8"
     },
     "RK-6.4-561": {
-      "tools/early-reads-overlap-the-stream": "245f02d13d3f62bdd4075898c5f08f191b3fba0988ed70cb52a5884be9170a86"
+      "tools/early-reads-overlap-the-stream": "245f02d13d3f62bdd4075898c5f08f191b3fba0988ed70cb52a5884be9170a86",
+      "tools/text-after-early-call": "245f02d13d3f62bdd4075898c5f08f191b3fba0988ed70cb52a5884be9170a86"
     },
     "RK-6.4-562": {
       "tools/early-reads-overlap-the-stream": "29aed90557e586515c3a7a54602c6790a93070db418027a89c8b1d7c61b16ee4"
     },
     "RK-6.4-563": {
-      "tools/early-reads-overlap-the-stream": "b7c3c15c58aee628ffae021bbee3cfde0020292dfa47932a2f71839082befc4e"
+      "tools/early-reads-overlap-the-stream": "05e75626bf4014d8f7c316e819c18a85bb31c6e42dae33aac7881f57626b8746",
+      "tools/text-after-early-call": "05e75626bf4014d8f7c316e819c18a85bb31c6e42dae33aac7881f57626b8746"
     },
     "RK-6.4-564": {
       "tools/writes-invalidate-earlier-and-concurrent-reads": "397c1909dc55de596aa180757c70344d4850d5f73df65a8520b66d00335565c7"
@@ -21469,19 +21482,25 @@
       "tools/writes-invalidate-earlier-and-concurrent-reads": "ca9b4b2e6a14b07212ec4c630ed20cec2ab2d0091516c523e5c64382769c6f08"
     },
     "RK-6.4-567": {
-      "tools/dynamic-observations": "3c7b835541600f571236d6eb86dd656d11950cfb5ed87f346b4b63365b23e931"
+      "tools/dynamic-observations": "ec7f23460f4487e36d0ba9840475c90672fd63be333eecb9fea89dd661f125d9",
+      "tools/failing-host-callbacks": "ec7f23460f4487e36d0ba9840475c90672fd63be333eecb9fea89dd661f125d9",
+      "tools/observation-runtime-marks": "ec7f23460f4487e36d0ba9840475c90672fd63be333eecb9fea89dd661f125d9"
     },
     "RK-6.4-568": {
       "tools/dynamic-observations": "cb107914babf314e4adf9fca349ea5fadbdb784c59900a8ffbe9db1731731e39"
     },
     "RK-6.4-569": {
-      "tools/consecutive-tool-rounds": "9ad841bb10c861ed0d43b81d1c68ce51f0adbf757681790bf595f69eb591076b"
+      "tools/consecutive-tool-rounds": "2f210866dfdbf2edca273c561bc39e9bce1fb6d179b81dcafdf0beb8712d5b1f",
+      "tools/rounds-with-evicted-answers": "2f210866dfdbf2edca273c561bc39e9bce1fb6d179b81dcafdf0beb8712d5b1f"
     },
     "RK-6.4-570": {
-      "tools/consecutive-changes": "3543a78abc6aa45b000dc2c6bb963f71c3601c7b76242a2a922808853ac1b18a"
+      "tools/consecutive-changes": "7e6158676083869f944d015a68329faff5d3768045a70c1c803e15672e58342b",
+      "tools/failing-host-callbacks": "7e6158676083869f944d015a68329faff5d3768045a70c1c803e15672e58342b"
     },
     "RK-6.4-571": {
-      "tools/argument-barriers": "9fe81437f17a0b081983887a0f0c86fb71acd494c3a3e648ab7e814b1d3debf6"
+      "tools/argument-barriers": "9edbfba5bcc547a537b7175bdb9c18397e7e8e3759d6dcc73929ea15105c0403",
+      "tools/failing-host-callbacks": "9edbfba5bcc547a537b7175bdb9c18397e7e8e3759d6dcc73929ea15105c0403",
+      "tools/rewritten-barrier-refusal": "9edbfba5bcc547a537b7175bdb9c18397e7e8e3759d6dcc73929ea15105c0403"
     },
     "RK-6.4-572": {
       "tools/steering-wakes-tools": "7bac223ef57cc69ff4ed85aa536ebd4ae2e1f375cd8ea7b234780347eb3a0e0e"

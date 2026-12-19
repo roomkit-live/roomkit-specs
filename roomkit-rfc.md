@@ -3044,7 +3044,8 @@ note apply by default. A host MAY select consecutive rounds instead through
 `tool_repeat_policy` (`ToolRepeatPolicy`). In this mode the loop MUST compare
 complete local rounds in declaration order after execution. Compare tool
 names, effective arguments (ignoring object key order), outcomes and result
-values including parts. Ignore call ids, timing and the guard's own note.
+values including parts. Compare the complete answer even when the model
+receives a shortened copy. Ignore call ids, timing and the guard's own note.
 A different round starts a new run at one. On the third identical round
 append a warning once to the last plain text result for the model, if any.
 Preserve structured values, images and the original per-call reports.
@@ -3056,8 +3057,9 @@ The ordinary turn limits and cancellation still apply.
 A message from `AFTER_TOOL_ROUND`, steering that changes the conversation
 or a served call the host classifies as a wait MUST reset this guard,
 including any pending forced answer. The wait predicate receives the tool
-name, effective arguments and elapsed call time. A failed wait counts as
-ordinary activity. A tool marked `changes_state` retains a pre-execution
+name, effective arguments and elapsed call time. A failed wait or an
+exception from the host's `is_wait` predicate counts as ordinary activity.
+A tool marked `changes_state` retains a pre-execution
 safeguard. Refuse the third identical change and later attempts while it
 keeps recurring. Forget its count after a round without that change.
 <!-- /rfc -->
@@ -3127,7 +3129,8 @@ ordinary checks and reporting, and the order of results in the round.
 **Argument-dependent barriers.** An AI channel MAY accept `tool_barriers`,
 an empty-by-default map of tool names to pure predicates of the original
 arguments. A true result MUST impose the same ordering as a sequential call,
-including for observation invalidation. All static constraints still apply.
+including for observation invalidation. A predicate that raises imposes
+the same barrier. All static constraints still apply.
 A tool with a predicate MUST wait for the ordinary announcement boundary
 even when its arguments would allow overlap. If repair or a hook introduces
 a barrier where none was scheduled, refuse the call before execution.
@@ -3159,7 +3162,8 @@ batch. It returns results in model order and runs the ordinary round hook
 once for the whole round. If the stream fails, the turn is cut or the
 reader closes, the loop cancels outstanding reads and closes announced
 calls. A finished call keeps its outcome. A cut generation sends no
-results to a new model request.
+results to a new model request. Text after the last early call ends its
+own message before the next generation answers.
 <!-- /rfc -->
 
 <!-- rfc: {"id": "RK-6.4-564", "kind": "behavior", "applies": "§6.4 Explicit invalidation of local reads. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
@@ -3201,7 +3205,9 @@ The host may await a fresh sample. A supplied observation carries an unsigned
 sequence, a description and/or one image. Source, time and metadata are local.
 Only the description followed by the image, whichever are present, go in a
 single trailing user message on the provider request. Treat these as observed
-data. Retries of that generation reuse the same sample. The message MUST NOT
+data. Replace copies of runtime marks in the description as in user text.
+If `observe` raises, continue without a sample. Retries of that generation
+reuse the same sample. The message MUST NOT
 enter history, compaction, steering, tool events or a later request by replay.
 <!-- /rfc -->
 
@@ -13342,8 +13348,10 @@ the configured copy delay. Onset pre-roll starts at that same offset for
 its own N and extends through the triggering block for continuous streaming.
 Missing history before stream start is silence. A missing audio payload stays
 absent. The adapter MUST bound the history per stream, discard it and reset
-both children on stream reset, and release them on close. A segment exceeding
-the retained history is reported without audio, never with detection audio.
+both children on stream reset, and release them on close. If a speech end
+exceeds the retained history, the adapter MUST supply an empty audio payload
+so that `on_speech_end` still runs (Section 12.3.1). It MUST NOT substitute
+the detection copy or a partial segment.
 <!-- /rfc -->
 
 #### 12.3.3 Resampler
@@ -14976,8 +14984,13 @@ speech and calls handed to the session by a backend. By default calls may
 overlap. A sequential call MUST wait for earlier calls of the session to
 finish execution and hold later calls until it finishes. Order is the order
 in which the session accepted the calls. A shared exclusive group admits
-one call at a time, across channels too. Admission precedes the gate and
-does not consume the handler's timeout. A queued call cut before admission
+one call at a time, across channels too. For a delegated call the session
+queue takes both the agent's and the session's exclusive groups, each once,
+after earlier calls sharing either group have finished. The agent MUST NOT
+hold its group while waiting for an earlier call in the session. Cancelling
+the agent turn ends its queued wait without cancelling an admitted handler.
+Admission precedes the gate and does not consume the handler's timeout.
+A queued call cut before admission
 runs no handler. Neither a cut nor a failure strands later calls. The
 session's existing response, cancellation and reporting rules still apply.
 <!-- /rfc -->

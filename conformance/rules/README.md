@@ -30,13 +30,13 @@ proof: a scenario can cite a unit without covering all of it.
 | [§3 Architecture Overview](section-3.md) | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [§4 Core Concepts](section-4.md) | 11 | 0 | 0 | 0 | 11 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [§5 Data Models](section-5.md) | 191 | 178 | 9 | 4 | 0 | 176 | 710 | 0 | 0 | 0 | 0 | 0 |
-| [§6 Channel System](section-6.md) | 703 | 685 | 8 | 10 | 0 | 630 | 3008 | 0 | 0 | 0 | 2 | 0 |
+| [§6 Channel System](section-6.md) | 703 | 685 | 8 | 10 | 0 | 630 | 3016 | 0 | 0 | 0 | 2 | 0 |
 | [§7 Permission Model](section-7.md) | 85 | 84 | 0 | 1 | 0 | 83 | 351 | 0 | 0 | 0 | 0 | 0 |
 | [§8 Event System](section-8.md) | 180 | 179 | 1 | 0 | 0 | 176 | 1306 | 0 | 0 | 0 | 0 | 0 |
 | [§9 Hook System](section-9.md) | 352 | 345 | 3 | 4 | 0 | 335 | 1380 | 0 | 0 | 0 | 0 | 0 |
 | [§10 Processing Pipelines](section-10.md) | 665 | 644 | 7 | 14 | 0 | 605 | 2315 | 0 | 0 | 0 | 0 | 0 |
 | [§11 Identity Resolution](section-11.md) | 110 | 108 | 2 | 0 | 0 | 102 | 394 | 0 | 0 | 0 | 0 | 0 |
-| [§12 Voice and Realtime Media](section-12.md) | 1381 | 1260 | 79 | 39 | 3 | 938 | 1368 | 0 | 0 | 0 | 0 | 0 |
+| [§12 Voice and Realtime Media](section-12.md) | 1381 | 1260 | 79 | 39 | 3 | 939 | 1371 | 0 | 0 | 0 | 0 | 0 |
 | [§13 Resilience and Error Handling](section-13.md) | 99 | 90 | 7 | 2 | 0 | 89 | 340 | 0 | 0 | 0 | 2 | 0 |
 | [§14 Storage Interface](section-14.md) | 119 | 116 | 1 | 2 | 0 | 108 | 203 | 0 | 0 | 0 | 0 | 0 |
 | [§15 Observability](section-15.md) | 71 | 58 | 11 | 1 | 1 | 54 | 80 | 0 | 0 | 0 | 1 | 2 |
@@ -45,7 +45,7 @@ proof: a scenario can cite a unit without covering all of it.
 | [§18 Design Principles](section-18.md) | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [§19 Multi-Agent Orchestration](section-19.md) | 569 | 562 | 3 | 3 | 1 | 552 | 1998 | 0 | 0 | 0 | 0 | 0 |
 | [§20 Memory System](section-20.md) | 63 | 62 | 0 | 1 | 0 | 60 | 246 | 0 | 0 | 0 | 0 | 0 |
-| [§21 Tool Access Control](section-21.md) | 242 | 226 | 14 | 2 | 0 | 221 | 1098 | 0 | 0 | 0 | 3 | 1 |
+| [§21 Tool Access Control](section-21.md) | 242 | 226 | 14 | 2 | 0 | 221 | 1104 | 0 | 0 | 0 | 3 | 1 |
 | [§22 Delivery Strategies](section-22.md) | 149 | 134 | 6 | 8 | 1 | 127 | 339 | 0 | 0 | 0 | 0 | 1 |
 | [§23 Task Delegation](section-23.md) | 208 | 206 | 1 | 0 | 1 | 200 | 645 | 0 | 0 | 0 | 0 | 0 |
 | [§24 Skills Framework](section-24.md) | 187 | 177 | 3 | 6 | 1 | 173 | 820 | 0 | 0 | 0 | 0 | 0 |
