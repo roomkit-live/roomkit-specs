@@ -6872,6 +6872,14 @@
     "RK-12.4.2-015": {
       "realtime/the-channel-clears-the-snapshot-at-each-turn-s-end": "9c1dacc6358d7d630b2bf00b9c4114fe5292f55eeb06eaa93a19e1bae438c79d"
     },
+    "RK-12.4.3-002": {
+      "video/webrtc-caller-video": "1336869c095be60b7ce6d99962d64c8840dd44ec5cc2d2cbffd3694d05a8940c",
+      "video/webrtc-refused-offers": "1336869c095be60b7ce6d99962d64c8840dd44ec5cc2d2cbffd3694d05a8940c"
+    },
+    "RK-12.4.3-003": {
+      "video/webrtc-caller-video": "7bcd092d42a29105d70cb05aa72edce1903d6e2cebb1f969333aaf46d51dfffe",
+      "video/webrtc-refused-answers": "7bcd092d42a29105d70cb05aa72edce1903d6e2cebb1f969333aaf46d51dfffe"
+    },
     "RK-12.5-003": {
       "voice/speech-edges-bracket-an-utterance": "bef87d14c2ce4b5d2203ba08d1e822d3155f5d022289c160c0d58629e5a9fcb9"
     },

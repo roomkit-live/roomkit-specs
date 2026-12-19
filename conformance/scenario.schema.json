@@ -4213,6 +4213,7 @@
             "video.disconnect",
             "video.read",
             "video.join",
+            "av.webrtc",
             "av.record_session",
             "av.incoming_video",
             "av.open",
@@ -6208,6 +6209,36 @@
               "participant_id": {
                 "type": "string",
                 "minLength": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "av.webrtc"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "offer",
+              "answer",
+              "session_id"
+            ],
+            "properties": {
+              "offer": {
+                "type": "string"
+              },
+              "answer": {
+                "type": "string"
+              },
+              "session_id": {
+                "type": "string"
+              },
+              "video": {
+                "type": "boolean"
               }
             }
           }

@@ -740,6 +740,12 @@
       "review": "Source inventory: Usage Reporting, split to one obligation per unit, each with its level (RMK-2047): RK-12.4.2-004 to 007, the snapshot (the rationale folded into 004; 005, the two keys the framework fixes; 006, a provider's own keys, carried; 007 non_testable, a reader takes an absent key as unreported); 008 to 012 and 015, the on_usage callback (009 non_testable, an integrator that bills uses it; 010, the next report replaces the snapshot; 015, the channel clears it at each turn's end; 011 and 012, a callback that blocks or fails); 013 and 014 bind the provider (duration, and a hosted backend's token usage). Every unit carries its level."
     },
     {
+      "section": "12.4.3",
+      "sha256": "9db6b6d899693efa8ab671b9c7df6133a0068cda6b1d261a63abf5ddc63dea3c",
+      "classification": "normative",
+      "review": "Direct WebRTC signaling. Separate offer authorization, answer validation and peer track lifecycle from managed room sessions."
+    },
+    {
       "section": "12.5",
       "sha256": "6236384bd0ebcec151c8d584f4d8400cdc229f9a9d5d4304d65efb9843ca28b1",
       "classification": "normative",
