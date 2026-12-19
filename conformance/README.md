@@ -1337,6 +1337,9 @@ scripted.
   unordered observations become stale. The round hook keeps the real results.
 - `early_tools` (§6.4) lists the names of read-only tools the host permits
   to start on complete calls during structured generation. Empty by default.
+- `failing_callbacks` lists configured host callbacks to fail on every
+  invocation (`observe`, `tool_barriers`, `is_wait`). The SDK chooses the
+  recovery, just as it does for an application callback.
 - `tool_barriers` (§6.4) lists tools whose predicate checks for the boolean
   argument `barrier: true`. Other arguments leave the static policy intact.
 - `tool_repeat_policy` selects `per_call` (default) or `consecutive_rounds`

@@ -2548,6 +2548,14 @@
             "items": { "type": "string", "minLength": 1 }
           }
         },
+        "failing_callbacks": {
+          "description": "Scripted host callbacks that fail when invoked.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": ["observe", "tool_barriers", "is_wait"]
+          }
+        },
         "tool_barriers": {
           "description": "Each named local tool runs alone when its barrier argument is true.",
           "type": "array",
