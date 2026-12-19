@@ -1542,7 +1542,8 @@ class SchemaTests(unittest.TestCase):
             ({"call": "conference.ensure_bot", "channel_id": "conf", "room_id": "r1"}, True),
             ({"call": "conference.ensure_bot", "channel_id": "conf"}, False),
             ({"call": "conference.plug", "channel_id": "conf", "kind": "stt"}, True),
-            ({"call": "conference.plug", "channel_id": "conf", "kind": "vision"}, False),
+            ({"call": "conference.plug", "channel_id": "conf", "kind": "vision"}, True),
+            ({"call": "conference.plug", "channel_id": "conf", "kind": "unknown"}, False),
             ({"call": "conference.plug", "channel_id": "conf", "kind": "tts", "tts": {}}, True),
             (
                 {"call": "conference.plug", "channel_id": "conf", "kind": "tts",
@@ -1567,6 +1568,8 @@ class SchemaTests(unittest.TestCase):
                 False,
             ),
             ({"call": "conference.unplug", "channel_id": "conf", "kind": "realtime"}, True),
+            ({"call": "conference.unplug", "channel_id": "conf", "kind": "vision"}, True),
+            ({"call": "conference.unplug", "channel_id": "conf", "kind": "unknown"}, False),
             ({"call": "conference.unplug", "channel_id": "conf"}, False),
             (
                 {"call": "conference.set_bot_grants", "channel_id": "conf",
@@ -1827,6 +1830,9 @@ class SchemaTests(unittest.TestCase):
             ({**opened, "occupants": ["alice"], "bot_identity": "assistant"}, True),
             ({**opened, "bot_grants": {"subscribe": True, "hidden": True}}, True),
             ({**opened, "bot_grants": {"vision": True}}, False),
+            ({**opened, "vision": ["A diagram"]}, True),
+            ({**opened, "vision": []}, False),
+            ({**opened, "vision": [""]}, False),
             ({**opened, "close_room_on_detach": True, "close_providers": False}, True),
             ({**opened, "identity_address_keys": ["badge"],
               "identity_trusts_unasserted_metadata": True}, True),
