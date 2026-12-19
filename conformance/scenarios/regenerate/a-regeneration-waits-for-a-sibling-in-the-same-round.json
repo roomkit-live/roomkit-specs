@@ -15,7 +15,7 @@
     "RK-9.5.1-066",
     "RK-5.1-012"
   ],
-  "notes": "The answer injects level-a and level-b. A hook on level-a requests regeneration. A hook on level-b closes the room. Each injection runs its own locked pass after its cause (RK-9.4-021, RK-9.4-022, RK-9.5.1-066). The last hook delays closure so that a turn starting as soon as the requesting hook releases the lock would reach the agent. The last pass is refused at commit (RK-5.1-012). Python finishes the buffered answer and its injected passes in one delivery round before taking the regeneration, which then sees the closed room (RK-13.6-028). The agent receives only first and second.",
+  "notes": "The answer injects level-a and level-b. Hooks on level-a request regeneration and inject level-c, which commits before its parent’s sibling level-b. A hook on level-b closes the room. Each injection runs its own locked pass after its cause (RK-9.4-021, RK-9.4-022, RK-9.5.1-066). The last hook delays closure so that a turn starting as soon as the requesting hook releases the lock would reach the agent. The last pass is refused at commit (RK-5.1-012). Python finishes the buffered answer and its injected passes in one delivery round before taking the regeneration, which then sees the closed room (RK-13.6-028). The agent receives only first and second.",
   "setup": {
     "channels": [
       {
@@ -113,6 +113,27 @@
                     "content": {
                       "type": "text",
                       "body": "level-b"
+                    }
+                  },
+                  "target_channel_ids": [
+                    "ws"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "when": {
+              "text": "level-a"
+            },
+            "result": {
+              "action": "allow",
+              "injected_events": [
+                {
+                  "event": {
+                    "content": {
+                      "type": "text",
+                      "body": "level-c"
                     }
                   },
                   "target_channel_ids": [
@@ -243,6 +264,12 @@
           "index": 4,
           "content": {
             "body": "level-a"
+          }
+        },
+        {
+          "index": 5,
+          "content": {
+            "body": "level-c"
           }
         }
       ]
