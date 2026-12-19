@@ -15842,6 +15842,46 @@ hosted backend's token usage is likewise the backend model's and is reported
 apart, attributed to it.
 <!-- /rfc -->
 
+#### 12.4.3 Direct WebRTC sessions with caller video
+
+<!-- rfc: {"id":"RK-12.4.3-001","kind":"behavior","applies":"§12.4.3 Direct WebRTC signaling on a realtime provider, Level 3. Applies only where the provider offers this operation.","level":"may"} -->
+A realtime provider MAY negotiate a direct WebRTC session between the
+caller's peer and the model. The trusted application authenticates the
+caller and chooses the model, instructions, delegation and permission to
+send video. It keeps provider credentials on the server. The peer owns
+the media tracks, event channel and hangup. No room channel is joined by
+this exchange. Room processing, hooks, tool gates, recording and recovery
+apply only to streams and events the application actually routes through
+RoomKit. A host that requires those controls uses a managed channel.
+<!-- /rfc -->
+
+<!-- rfc: {"id":"RK-12.4.3-002","kind":"behavior","applies":"§12.4.3 Direct WebRTC signaling, before contacting a provider. Video input is an explicit per-offer choice.","level":"must"} -->
+The negotiator MUST require one live bidirectional audio section and one
+data channel section. Video defaults to off. Only an explicit request for
+video admits a video section and then exactly one live send-only section
+is required. Reject missing, extra, disabled or wrongly directed sections
+before contacting the service. A provider that cannot receive the offered
+video MUST fail the request. Never open a second, audio-only session as a
+fallback. Pass the accepted offer unchanged.
+<!-- /rfc -->
+
+<!-- rfc: {"id":"RK-12.4.3-003","kind":"behavior","applies":"§12.4.3 Direct WebRTC signaling, checking the service answer before handing it to the peer.","level":"must"} -->
+A successful exchange MUST return the session identifier and unchanged
+answer to the requesting peer. Require a nonempty identifier, the same
+media sections in offer order, bidirectional audio and data, and a live
+receive-only video section when video was offered. Refuse an incomplete
+answer or a rejected track. Keep credentials, session configuration and
+unrelated service response fields out of the result.
+<!-- /rfc -->
+
+<!-- rfc: {"id":"RK-12.4.3-004","kind":"behavior","applies":"§12.4.3 A peer sharing caller video over a direct WebRTC session.","level":"should"} -->
+Negotiating the sender grants no camera access. A peer SHOULD attach
+a source only on user action after the session starts, detach it and
+release the source on stop or hangup, and keep the audio and session
+running across changes of source. An audio-only offer needs a new
+session to add video.
+<!-- /rfc -->
+
 ### 12.5 Voice Hooks
 
 <!-- rfc: {"id": "RK-12.5-003", "kind": "behavior", "applies": "§12.5 Voice hooks table, the ON_SPEECH_START row, the voice feature: ON_SPEECH_START runs ASYNC, fired by the audio pipeline's VAD (the table's purpose and its Use Case column, informative, folded in). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
