@@ -2327,7 +2327,10 @@ constants 1200, 1201 and 1202. Report whether output energy in blocks
 In `voice.detection_audio` the five samples each fill one block. The copy
 denoiser returns silence. A scripted detector on that copy emits an onset
 with one block on the fourth input and an end with two blocks on the fifth.
-Report the recognition payloads as runs of [sample, count].
+Report the recognition payloads as runs of [sample, count]. With
+`segment_seconds`, repeat the single sample in 20 ms blocks for that many
+seconds and end the entire segment at the final block. A present but empty
+payload yields an empty run list. An absent payload yields no entry.
 
 ### Scripted voice sessions
 

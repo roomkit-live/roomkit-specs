@@ -7823,10 +7823,19 @@
               "samples",
               "delay_ms"
             ],
+            "if": { "required": ["segment_seconds"] },
+            "then": { "properties": { "samples": { "maxItems": 1 } } },
+            "else": { "properties": { "samples": { "minItems": 5 } } },
             "properties": {
+              "segment_seconds": {
+                "description": "Repeat one sample for this duration and report one end covering the entire input.",
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 70
+              },
               "samples": {
                 "type": "array",
-                "minItems": 5,
+                "minItems": 1,
                 "items": {
                   "type": "integer",
                   "minimum": -32768,
