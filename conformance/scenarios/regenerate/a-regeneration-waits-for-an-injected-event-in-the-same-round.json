@@ -1,7 +1,7 @@
 {
   "$schema": "../../scenario.schema.json",
   "id": "regenerate/a-regeneration-waits-for-an-injected-event-in-the-same-round",
-  "title": "A regeneration waits for an-injected-event in the same round and finds the room closed",
+  "title": "A regeneration waits for an injected event in the same round and finds the room closed",
   "rules": [
     "§13.6",
     "§9.4 Injected events",
