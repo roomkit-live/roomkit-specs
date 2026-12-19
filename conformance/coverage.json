@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "51afa0e2646c3e691463a265851fbd42387051f4e3c4c43092fac860f2f54121",
-  "corpus_sha256": "ed3b3ac4fc51000aa0192ce47ef887128fce6e4eedf655a3918ea1b13fcdc63e",
+  "rfc_sha256": "455bf49a1bcdf15c6a7f1e01a0fc919f1c9372f76c360eb097227dc64adeefb2",
+  "corpus_sha256": "134b45db17e66e849b6099d2e1356034c4ae8d1cca6cd1cdcb5a93c79edd208c",
   "python_commit": "b284fc196cb32c34955a014e4e593a52dd277c21",
-  "scenario_count": 4979,
+  "scenario_count": 4982,
   "sections": [
     {
       "section": "0",
@@ -7972,6 +7972,22 @@
         "realtime/on-usage-is-called-on-every-report-with-its-session-and-map",
         "realtime/the-channel-clears-the-snapshot-at-each-turn-s-end",
         "realtime/the-next-usage-report-replaces-the-snapshot"
+      ]
+    },
+    {
+      "section": "12.4.3",
+      "title": "Direct WebRTC sessions with caller video",
+      "review": "normative",
+      "requirements": 4,
+      "mapping": {
+        "unmapped": 4
+      },
+      "decided_gaps": {},
+      "unannotated_keyword_lines": [],
+      "candidate_scenarios": [
+        "video/webrtc-caller-video",
+        "video/webrtc-refused-answers",
+        "video/webrtc-refused-offers"
       ]
     },
     {
@@ -33490,6 +33506,30 @@
     {
       "id": "RK-12.4.2-014",
       "section": "12.4.2",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-12.4.3-001",
+      "section": "12.4.3",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-12.4.3-002",
+      "section": "12.4.3",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-12.4.3-003",
+      "section": "12.4.3",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-12.4.3-004",
+      "section": "12.4.3",
       "mapping": "unmapped",
       "links": []
     },
