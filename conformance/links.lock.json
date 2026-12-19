@@ -6880,10 +6880,12 @@
       "realtime/the-channel-clears-the-snapshot-at-each-turn-s-end": "9c1dacc6358d7d630b2bf00b9c4114fe5292f55eeb06eaa93a19e1bae438c79d"
     },
     "RK-12.4.3-002": {
-      "video/webrtc-caller-video": "1336869c095be60b7ce6d99962d64c8840dd44ec5cc2d2cbffd3694d05a8940c",
-      "video/webrtc-refused-offers": "1336869c095be60b7ce6d99962d64c8840dd44ec5cc2d2cbffd3694d05a8940c"
+      "video/webrtc-bundle-only": "51736ddb25042fe348fff02301e7743af64611f92f0338b1eaa5ae1f9b787f79",
+      "video/webrtc-caller-video": "51736ddb25042fe348fff02301e7743af64611f92f0338b1eaa5ae1f9b787f79",
+      "video/webrtc-refused-offers": "51736ddb25042fe348fff02301e7743af64611f92f0338b1eaa5ae1f9b787f79"
     },
     "RK-12.4.3-003": {
+      "video/webrtc-bundle-only": "7bcd092d42a29105d70cb05aa72edce1903d6e2cebb1f969333aaf46d51dfffe",
       "video/webrtc-caller-video": "7bcd092d42a29105d70cb05aa72edce1903d6e2cebb1f969333aaf46d51dfffe",
       "video/webrtc-refused-answers": "7bcd092d42a29105d70cb05aa72edce1903d6e2cebb1f969333aaf46d51dfffe"
     },

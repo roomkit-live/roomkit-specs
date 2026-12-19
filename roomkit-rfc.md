@@ -15873,8 +15873,10 @@ The negotiator MUST require one live bidirectional audio section and one
 data channel section. Video defaults to off. Only an explicit request for
 video admits a video section and then exactly one live send-only section
 is required. Reject missing, extra, disabled or wrongly directed sections
-before contacting the service. A provider that cannot receive the offered
-video MUST fail the request. Never open a second, audio-only session as a
+before contacting the service. Port zero disables a media section unless
+the offer marks that same section with `a=bundle-only` (RFC 8843). An
+answer cannot use this exception. A provider that cannot receive the
+offered video MUST fail the request. Never open a second, audio-only session as a
 fallback. Pass the accepted offer unchanged.
 <!-- /rfc -->
 

@@ -741,9 +741,9 @@
     },
     {
       "section": "12.4.3",
-      "sha256": "9db6b6d899693efa8ab671b9c7df6133a0068cda6b1d261a63abf5ddc63dea3c",
+      "sha256": "938faa37a56a680f7f227d6be719b9f541db28309fe71030fcc96004eea02590",
       "classification": "normative",
-      "review": "Direct WebRTC signaling. Separate offer authorization, answer validation and peer track lifecycle from managed room sessions."
+      "review": "Direct WebRTC signaling. Only an offer can mark a port-zero section as bundle-only. Separate offer authorization, answer validation and peer track lifecycle from managed room sessions."
     },
     {
       "section": "12.5",
