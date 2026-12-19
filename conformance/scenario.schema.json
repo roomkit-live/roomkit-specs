@@ -9017,6 +9017,10 @@
               "code": {
                 "type": "string"
               },
+              "reconnect": {
+                "description": "End the provider connection before reporting loss and reconnect the same session in the error callback.",
+                "type": "boolean"
+              },
               "message": {
                 "type": "string"
               }
