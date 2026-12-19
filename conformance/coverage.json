@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "9d941020b1f03b16a300de7e1fa2dac9e61f432c9e5e0473a100598cb16c1c00",
-  "corpus_sha256": "99eee29f69d4119e7f707af8ab647c235d940ce519e610ba49d0482e417648ca",
+  "rfc_sha256": "51afa0e2646c3e691463a265851fbd42387051f4e3c4c43092fac860f2f54121",
+  "corpus_sha256": "ed3b3ac4fc51000aa0192ce47ef887128fce6e4eedf655a3918ea1b13fcdc63e",
   "python_commit": "b284fc196cb32c34955a014e4e593a52dd277c21",
-  "scenario_count": 4977,
+  "scenario_count": 4979,
   "sections": [
     {
       "section": "0",
@@ -8607,6 +8607,7 @@
         "conference/an-unpublished-track-s-lane-is-torn-down",
         "conference/any-participant-s-speech-cuts-the-bot-off",
         "conference/audio-is-subscribed-for-recognition-recording-or-a-speech-model",
+        "conference/camera-and-screen-results-identify-their-publishers",
         "conference/clearing-the-explicit-grants-returns-to-derived-ones",
         "conference/close-room-on-detach-closes-the-room-with-or-without-a-bot",
         "conference/conference-events-follow-the-participants-and-the-bot",
@@ -8633,6 +8634,7 @@
         "conference/only-the-audio-tracks-consumed-are-subscribed",
         "conference/overlapping-closes-of-a-conference-channel-share-one-shutdown",
         "conference/plugging-a-recognizer-joins-an-occupied-conference-at-once",
+        "conference/plugging-vision-subscribes-a-published-screen",
         "conference/re-attaching-the-same-conference-is-an-ordinary-attach",
         "conference/recognition-held-on-one-track-delays-no-other-track",
         "conference/revealing-a-hidden-bot-updates-its-session-in-place",
@@ -8870,7 +8872,9 @@
       },
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
-      "candidate_scenarios": []
+      "candidate_scenarios": [
+        "conference/camera-and-screen-results-identify-their-publishers"
+      ]
     },
     {
       "section": "12.10.12",

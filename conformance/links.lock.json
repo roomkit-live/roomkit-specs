@@ -4168,6 +4168,9 @@
     "RK-12.10.1-010": {
       "conference/two-tracks-speaking-at-once-are-each-transcribed-and-attributed": "6ae158906e50a841ef000199091e4b8661a59d13bafe6126acebf57ea4d008d9"
     },
+    "RK-12.10.11-003": {
+      "conference/camera-and-screen-results-identify-their-publishers": "c7930aae41cbe4956137f5afbddf5814ca101a6c82c0956e28954313db085f64"
+    },
     "RK-12.10.12-006": {
       "conference/a-synthesizer-and-a-speech-model-are-never-held-together": "118bcc76d9a25d26b915025a153861bf8bab0fd750a2fa964f2b3cf741a2464d"
     },
@@ -4403,11 +4406,14 @@
       "conference/a-mint-hands-the-backend-the-room-s-participant-and-its-name-and-no-attribute": "080d4e7b1825a6350386e7cfd9cb7103f86e51506ee1fa55d8828f7d756eb5f7"
     },
     "RK-12.10.4-001": {
-      "conference/a-recording-and-its-recorder-are-refused-apart": "c8a86bc43fde3e660322ee4fceee0184b60badb638ff7c83754663275250db9e",
-      "conference/an-encrypted-room-is-asked-of-the-backend-and-refused-without-it": "c8a86bc43fde3e660322ee4fceee0184b60badb638ff7c83754663275250db9e"
+      "conference/a-recording-and-its-recorder-are-refused-apart": "2d6948b497ee95c2a244bbf5bed4590d86bbd11e9f70572ba7231564982fbbce",
+      "conference/an-encrypted-room-is-asked-of-the-backend-and-refused-without-it": "2d6948b497ee95c2a244bbf5bed4590d86bbd11e9f70572ba7231564982fbbce"
     },
     "RK-12.10.4-008": {
       "conference/recognition-held-on-one-track-delays-no-other-track": "c46a081f7d90ba4effd09566d329b646a9d7cad81cacc55dbc040e4dad812b07"
+    },
+    "RK-12.10.4-018": {
+      "conference/camera-and-screen-results-identify-their-publishers": "6127da34d433c7c537a58a8363e9409ebb6a75daa41bc0670add56ce2b0e7c85"
     },
     "RK-12.10.4-019": {
       "conference/a-close-abandons-a-leave-past-its-budget-and-keeps-the-backend-open": "b9245f36ffc54494e3c19530cbb7342afa0ea606218cd6addbc108707f2a7a81"
@@ -4896,7 +4902,12 @@
       "conference/audio-is-subscribed-for-recognition-recording-or-a-speech-model": "a545522863372a37971bb0d9a93e87dfc48b4066983eb553de56a5fbeb513c5b"
     },
     "RK-12.10.4-164": {
-      "conference/only-the-audio-tracks-consumed-are-subscribed": "a6b97c2758458dfab6d145a0fc292ffabde4f287e53c266e90c4ae0d6578600b"
+      "conference/camera-and-screen-results-identify-their-publishers": "a6b97c2758458dfab6d145a0fc292ffabde4f287e53c266e90c4ae0d6578600b",
+      "conference/only-the-audio-tracks-consumed-are-subscribed": "a6b97c2758458dfab6d145a0fc292ffabde4f287e53c266e90c4ae0d6578600b",
+      "conference/plugging-vision-subscribes-a-published-screen": "a6b97c2758458dfab6d145a0fc292ffabde4f287e53c266e90c4ae0d6578600b"
+    },
+    "RK-12.10.4-166": {
+      "conference/plugging-vision-subscribes-a-published-screen": "2240f20d3d36e71f3d93c0bf84ef78f8835ed92a52dcb2c1cf0e14e4e4e6ce5d"
     },
     "RK-12.10.4-167": {
       "conference/the-last-consumer-s-unplug-unsubscribes-and-the-bot-stays": "64656300628a906f99b18f4da38714e32073332cb20d733a04c228169bd71bb9"
@@ -23413,7 +23424,7 @@
       "video/a-video-session-s-start-and-end-are-framework-events-of-its-room-session-and-channel": "0a47cb80e20728201a943b9e0120a635306d828adfe5c09dff7678d2c7d79bb3"
     },
     "RK-8.2-054": {
-      "video/a-published-vision-result-is-a-framework-event-carrying-its-analysis": "749343da30e282a02cfda51a8d7aba1aea1b89d77396041c85cd1198e1889f30"
+      "video/a-published-vision-result-is-a-framework-event-carrying-its-analysis": "f13ec3a57dec5daaca662933f6e0989b14a286a5327a625c48d7ace44ba2868a"
     },
     "RK-8.2-055": {
       "conference/conference-events-follow-the-participants-and-the-bot": "2e3a6c8c691296039b41b35f2fd659fbe72698089d3f3e13b1a81901b5952c99"
@@ -26568,7 +26579,7 @@
       "conference/a-synthesizer-and-a-speech-model-are-never-held-together": "1884adf6343bcc2c567369c1c1cfe280a08d347bdb64a056dbc4d54c579ea8ed"
     },
     "RK-A.15-005": {
-      "conference/a-lane-with-no-pipeline-delimits-each-utterance-and-hands-it-on-at-16-khz": "c6b1d48d144250c8522bf8eedb10c8b28bd51937b6ba1b35884926831d078c3d"
+      "conference/a-lane-with-no-pipeline-delimits-each-utterance-and-hands-it-on-at-16-khz": "d67586bf1190984b553355454290c8e0fde80f7a5de06cabdb8bfb3df566008a"
     },
     "RK-A.15-007": {
       "conference/a-recording-and-its-recorder-are-refused-apart": "0e9fafc53c6c4b9cecc5d7353700965dd941c6cdd8fbfe14a40007e17ecadce4"
