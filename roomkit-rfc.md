@@ -23091,10 +23091,10 @@ explicit handoff occurs.
 <!-- rfc: {"id": "RK-19.7.3-002", "kind": "behavior", "applies": "The supervisor serves the user and delegates work to specialist agents.", "level": "must"} -->
 A supervisor agent talks to the user and delegates work to specialist agents.<!-- /rfc --><!-- rfc: {"id": "RK-19.7.3-003", "kind": "behavior", "applies": "Workers run in isolated child rooms and return results to the supervisor.", "level": "must"} -->
 Specialists run in isolated **child rooms** — their output is collected and
-returned to the supervisor. <!-- /rfc --><!-- rfc: {"id": "RK-19.7.3-004", "kind": "behavior", "applies": "A one-pass supervisor answers media, composite or empty-text messages alone through its own channel.", "level": "must"} -->When the workers run on the user's message
-itself (one pass), a message its tasks cannot carry (a media, a composite,
-an empty text) is answered by the supervisor alone: the workers' tasks carry
-text, and the supervisor's own channel sees the media.
+returned to the supervisor. <!-- /rfc --><!-- rfc: {"id": "RK-19.7.3-004", "kind": "behavior", "applies": "Default one-pass handling of media, composites and empty text.", "level": "must"} -->In one pass the supervisor alone answers media, composites and empty text
+by default. An explicit image route can give selected parallel workers the images
+of the current request (§6.4). Others receive only the author's words (§6.6)
+when present. The supervisor retains the original request for its answer.
 
 ```
 User ↔ Supervisor

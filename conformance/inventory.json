@@ -1293,9 +1293,9 @@
     },
     {
       "section": "19.7.3",
-      "sha256": "b2dc06570ec3808609c975cfff33d5bf0859fe268239de685c1091c0f7e26ad3",
+      "sha256": "56805dd21afc5ea65456f499d6b29d027f7a2016b0d522c353cdee2ae4f032d1",
       "classification": "normative",
-      "review": "Supervisor execution separates team, child, status, timeout and cancellation behavior from optional parallelism, room/session hand-back, worker tool naming and formulation turns. A worker's end reason is scoped apart: what the strategy reads of it (RK-19.7.3-057) and what its run's failed entry names (RK-19.7.3-058)."
+      "review": "The one-pass fallback applies by default, with image routing only by explicit selection. Supervisor execution separates team, child, status, timeout and cancellation behavior from optional parallelism, room/session hand-back, worker tool naming and formulation turns. A worker's end reason is scoped apart: what the strategy reads of it (RK-19.7.3-057) and what its run's failed entry names (RK-19.7.3-058)."
     },
     {
       "section": "19.7.4",

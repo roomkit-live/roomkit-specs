@@ -10252,7 +10252,7 @@
       "orchestration/each-room-s-per-worker-tools-run-with-its-own-install-without-streaming": "80ed09c87b8c032f067c5e8e211ba2d6b529414b07164c6e2b47423392ae0365"
     },
     "RK-19.7.3-004": {
-      "orchestration/a-one-pass-supervisor-answers-alone-what-its-team-s-tasks-cannot-carry": "d9dda9220cd4709e17240fa160d77643039e713063bbc4afec33e72ea3524d4a"
+      "orchestration/a-one-pass-supervisor-answers-alone-what-its-team-s-tasks-cannot-carry": "fd3eb26792b605bee5755f26eff113fadf82db182af718f731d8c3c4cdd4d646"
     },
     "RK-19.7.3-005": {
       "orchestration/a-rejected-step-is-done-again-with-the-supervisor-s-feedback": "45d40b88bc0fce28f9f02f044f86869ace26c7cf426ed7047380d09d2c5632c7",

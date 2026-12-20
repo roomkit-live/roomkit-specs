@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "rfc_sha256": "23a305aa32dffc7f0f77740453785d9573e1df383db17ef3fa832734bb1ef8e4",
+  "rfc_sha256": "17d71160a6462c26f88902895fbf012178a3a8f25f36bd351d881e503b048612",
   "sections": [
     {
       "section": "0",
@@ -1745,7 +1745,7 @@
       "section": "19.7.3",
       "title": "Supervisor",
       "line": 23089,
-      "sha256": "b2dc06570ec3808609c975cfff33d5bf0859fe268239de685c1091c0f7e26ad3",
+      "sha256": "56805dd21afc5ea65456f499d6b29d027f7a2016b0d522c353cdee2ae4f032d1",
       "unannotated_keyword_lines": [],
       "unannotated_content_lines": []
     },
@@ -46249,12 +46249,12 @@
     {
       "id": "RK-19.7.3-004",
       "kind": "behavior",
-      "applies": "A one-pass supervisor answers media, composite or empty-text messages alone through its own channel.",
+      "applies": "Default one-pass handling of media, composites and empty text.",
       "level": "must",
       "section": "19.7.3",
       "line": 23094,
-      "text": "When the workers run on the user's message\nitself (one pass), a message its tasks cannot carry (a media, a composite,\nan empty text) is answered by the supervisor alone: the workers' tasks carry\ntext, and the supervisor's own channel sees the media.\n\n```\nUser ↔ Supervisor\n              ├── delegates to → Worker A (child room)\n              └── delegates to → Worker B (child room)\n```",
-      "sha256": "d9dda9220cd4709e17240fa160d77643039e713063bbc4afec33e72ea3524d4a"
+      "text": "In one pass the supervisor alone answers media, composites and empty text\nby default. An explicit image route can give selected parallel workers the images\nof the current request (§6.4). Others receive only the author's words (§6.6)\nwhen present. The supervisor retains the original request for its answer.\n\n```\nUser ↔ Supervisor\n              ├── delegates to → Worker A (child room)\n              └── delegates to → Worker B (child room)\n```",
+      "sha256": "fd3eb26792b605bee5755f26eff113fadf82db182af718f731d8c3c4cdd4d646"
     },
     {
       "id": "RK-19.7.3-005",
