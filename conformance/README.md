@@ -1130,7 +1130,8 @@ scripted.
   (default false), classed as a context too long for the model when
   `context_overflow` is true, as not one when it is false, unclassed when it
   is absent, refused by the provider `provider` names, none when it is
-  absent. `failure_after_calls: true` moves the
+  absent, carrying the vendor's `retry_after` (seconds) and `vendor_error`
+  (an object), each none when it is absent (§6.7). `failure_after_calls: true` moves the
   round's `fails` or `refuses` after its calls: the model writes its text,
   then its calls, then fails, never reaching its end. `failure_after_done:
   true` moves it after the done event: the model writes its text, its calls

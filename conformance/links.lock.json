@@ -3503,12 +3503,14 @@
       "executors/owners-steer-only-the-turns-they-submitted": "d5729aa5d20033cb432383a379058349f036f450cffb1b5c38461e6c04f94eec"
     },
     "RK-10.6.8-042": {
+      "executors/a-provider-s-failure-keeps-what-the-vendor-answered": "82628d731457259788979cf5a0a834f37bfefe23e9f62ef465aca1975d61c7a5",
       "host/a-task-cut-short-hands-its-failure-to-wait-task": "82628d731457259788979cf5a0a834f37bfefe23e9f62ef465aca1975d61c7a5",
       "inbound/an-agent-s-provider-refusal-keeps-its-retryability": "82628d731457259788979cf5a0a834f37bfefe23e9f62ef465aca1975d61c7a5",
       "tasks/a-failed-task-keeps-the-error-its-worker-s-turn-raised": "82628d731457259788979cf5a0a834f37bfefe23e9f62ef465aca1975d61c7a5",
       "tasks/a-failed-task-s-exception-keeps-its-attributes": "82628d731457259788979cf5a0a834f37bfefe23e9f62ef465aca1975d61c7a5"
     },
     "RK-10.6.8-043": {
+      "executors/a-provider-s-failure-keeps-what-the-vendor-answered": "d89d406b483c75ae195eaa639b14572707494b6edaf548a9a31c999ca8a1604b",
       "host-declared/record-error-permissionerror-non-streaming": "d89d406b483c75ae195eaa639b14572707494b6edaf548a9a31c999ca8a1604b",
       "host-declared/record-error-permissionerror-streaming": "d89d406b483c75ae195eaa639b14572707494b6edaf548a9a31c999ca8a1604b",
       "host-declared/record-error-runtimeerror-non-streaming": "d89d406b483c75ae195eaa639b14572707494b6edaf548a9a31c999ca8a1604b",
@@ -22263,6 +22265,9 @@
       "tool-search/past-the-provider-s-maximum-an-automatic-choice-hides-the-catalogue-under-its-thresholds": "d202534036c0da127337bfce19e0824b10e6ba26862902994f67df386fb16cc8",
       "tool-search/past-the-provider-s-maximum-tool-search-off-hides-the-catalogue": "d202534036c0da127337bfce19e0824b10e6ba26862902994f67df386fb16cc8",
       "tool-search/past-the-provider-s-maximum-what-tool-search-cannot-hide-fails-the-turn-before-any-request": "d202534036c0da127337bfce19e0824b10e6ba26862902994f67df386fb16cc8"
+    },
+    "RK-6.7-119": {
+      "executors/a-provider-s-failure-keeps-what-the-vendor-answered": "ecee09238db4b09762cafda812217cb900af64c50c06b6f47cfd186b277b69b2"
     },
     "RK-7.1-002": {
       "permissions/all-source-access-and-mute-combinations": "09e15544fea0657bef56fbca15075385d6cd074a82f5f472f02ac5c31fb5fe92",

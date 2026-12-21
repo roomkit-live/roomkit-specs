@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "8f4e1244be854d2b1a9763eaf39b82419b66f70ef32bd1f6821c6731f9b26a24",
-  "corpus_sha256": "5f5f5194530b7bce1f82c847faecb532653901482df57f70873835b0e4e6d0ef",
+  "rfc_sha256": "78055636d4c71918513eb105a8cd6e0ea099c36795d93804fae35e24295e7915",
+  "corpus_sha256": "a9463943039b8d1f40194ff64aa910e61927c7e020d6a1b5f307cca3755e7b4f",
   "python_commit": "5831ba17625fbb1e32ecbc5b702564f8a86fbf32",
-  "scenario_count": 5000,
+  "scenario_count": 5001,
   "sections": [
     {
       "section": "0",
@@ -2694,10 +2694,10 @@
       "section": "6.7",
       "title": "Provider Abstraction",
       "review": "normative",
-      "requirements": 75,
+      "requirements": 79,
       "mapping": {
         "mapped_partial": 4,
-        "unmapped": 71
+        "unmapped": 75
       },
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
@@ -2741,6 +2741,7 @@
         "author-images/a-text-held-on-a-first-try-refuses-no-image-when-its-retry-is-refused",
         "author-images/a-text-held-under-a-schema-before-a-refusal-refuses-no-image",
         "delivery/a-cut-call-reads-its-record-while-a-transport-still-sends",
+        "executors/a-provider-s-failure-keeps-what-the-vendor-answered",
         "inbound/a-binding-s-reasoning-effort-that-is-no-text-fails-the-turn",
         "inbound/a-turn-takes-its-binding-s-reasoning-effort",
         "inbound/a-turn-with-no-effort-set-asks-for-none",
@@ -6563,6 +6564,7 @@
         "executors/a-built-channel-keeps-the-message-of-a-declared-error-with-a-local-field",
         "executors/a-built-channel-receives-the-original-error-again-from-the-owner",
         "executors/a-built-channel-reports-an-undeclared-failure-as-its-provider-base",
+        "executors/a-provider-s-failure-keeps-what-the-vendor-answered",
         "executors/a-provider-the-factory-hands-every-build-outlives-its-executor-s-close",
         "executors/a-room-s-agent-presence-names-the-executors-covering-each-agent",
         "executors/a-slow-turn-apart-that-keeps-beating-is-never-failed",
@@ -20030,6 +20032,30 @@
     },
     {
       "id": "RK-6.7-106",
+      "section": "6.7",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-6.7-119",
+      "section": "6.7",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-6.7-120",
+      "section": "6.7",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-6.7-121",
+      "section": "6.7",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-6.7-122",
       "section": "6.7",
       "mapping": "unmapped",
       "links": []

@@ -5164,6 +5164,38 @@ unless its message already names the provider as a word, in any case, or it
 names no provider; its message keeps the provider's own text.
 <!-- /rfc -->
 
+<!-- rfc: {"id": "RK-6.7-119", "kind": "structural", "applies": "§6.7 What a failed generation keeps of the vendor's answer: retry_after and vendor_error, both optional. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+**What a failed generation keeps of the vendor's answer (normative).** A
+`ProviderError` has two more members, each null unless the provider states it:
+
+```
+ProviderError
+├── retry_after: float | null               # Seconds the vendor asked to wait before another request
+└── vendor_error: map<string, any> | null   # The JSON error object the vendor answered
+```
+
+They inform the host and decide nothing: neither changes `retryable` nor the
+wait before a retry. An error record carries both (§10.6.8).
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-6.7-120", "kind": "behavior", "applies": "§6.7 What a failed generation keeps of the vendor's answer: how a provider reads retry_after from the answer's headers. Enclosing capability conditions and §26 levels still apply.", "level": "should"} -->
+A provider SHOULD state `retry_after` when the answer that failed asks for a
+wait: its `retry-after-ms`, else its `retry-after`, a number of seconds or an
+HTTP date read against the provider's clock. A wait that is not a finite
+number of zero or more is null. <!-- /rfc --><!-- rfc: {"id": "RK-6.7-121", "kind": "behavior", "applies": "§6.7 What a failed generation keeps of the vendor's answer: which object vendor_error is. Enclosing capability conditions and §26 levels still apply.", "level": "should"} -->A provider SHOULD state `vendor_error`
+when the vendor answered with a JSON object in place of a generation, on an
+error status, in a 200 or inside a stream: the object under its `error`
+member, its members as the vendor wrote them. Where it holds none, those of
+its own `error`, `message`, `detail`, `code`, `type` and `param` that are a
+number or a text of at most 500 characters. <!-- /rfc --><!-- rfc: {"id": "RK-6.7-122", "kind": "behavior", "applies": "§6.7 What a failed generation keeps of the vendor's answer: a vendor_error that holds nothing else of an answer with no error object, cleaned as the message is, and bounded. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A
+provider that states `vendor_error` MUST put in it nothing else of an answer
+that holds no error object, whose other members may be the request, the
+model's answer or who asked. It MUST remove from it the secrets it removes
+from the failure's message, and MUST bound its size: an object past the bound
+is null, never cut. Like the message, it is for logs, hooks and the host,
+never for a model (§9.3).
+<!-- /rfc -->
+
 <!-- rfc: {"id": "RK-6.7-016", "kind": "structural", "applies": "§6.7 SMS provider interface, where an implementation offers SMS transports: send(), its from optional, parse_webhook() and verify_signature(), its timestamp optional. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
 **SMS Provider interface:**
 

@@ -15217,6 +15217,15 @@
             "retryable": {
               "description": "Whether the provider says the refusal is worth another try (a provider error's `retryable`, \u00a76.4): false by default.",
               "type": "boolean"
+            },
+            "retry_after": {
+              "description": "The seconds the vendor asked to wait before another request (a provider error's `retry_after`, \u00a76.7); none when absent.",
+              "type": "number",
+              "minimum": 0
+            },
+            "vendor_error": {
+              "description": "The JSON error object the vendor answered (a provider error's `vendor_error`, \u00a76.7); none when absent.",
+              "type": "object"
             }
           }
         },
