@@ -8251,8 +8251,9 @@
       "streaming/a-streamed-row-the-persistence-policy-keeps-out-keeps-its-hook-s-effects": "26973a805db7ed5e621c8b134ebf27c7744bfe5bd66e6adcda9f525b9dcbd9eb"
     },
     "RK-14.3-013": {
-      "store/a-room-update-writes-the-whole-record-and-keeps-the-counters-the-store-holds": "d6f30a96f91a17dd305b9a3849584465e677b3f9223dadbbb6983e937072cbcf",
-      "store/a-write-naming-an-event-or-a-room-the-store-lacks-is-refused-nothing-written": "d6f30a96f91a17dd305b9a3849584465e677b3f9223dadbbb6983e937072cbcf"
+      "store/a-room-update-writes-the-whole-record-and-keeps-the-counters-the-store-holds": "32588c5e68ef28232be2cf7448052ec01f924a1719e5cfa2a2fe93149624f5ca",
+      "store/a-write-naming-an-event-or-a-room-the-store-lacks-is-refused-nothing-written": "32588c5e68ef28232be2cf7448052ec01f924a1719e5cfa2a2fe93149624f5ca",
+      "store/a-write-to-a-missing-room-leaves-no-record-or-reserved-index": "32588c5e68ef28232be2cf7448052ec01f924a1719e5cfa2a2fe93149624f5ca"
     },
     "RK-14.3-014": {
       "store/a-participant-id-the-room-has-is-refused-and-an-update-rewrites-a-record": "bb294945d1783bc35c9900f61a596aeaad68fa2244e58f32b0bf129c2ee25c25",

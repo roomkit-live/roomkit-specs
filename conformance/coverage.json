@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "23a305aa32dffc7f0f77740453785d9573e1df383db17ef3fa832734bb1ef8e4",
-  "corpus_sha256": "942d2581e3ccefc4d21f3063152dcae687ed8851eac9a85c479252fb8424ab0f",
+  "rfc_sha256": "8f4e1244be854d2b1a9763eaf39b82419b66f70ef32bd1f6821c6731f9b26a24",
+  "corpus_sha256": "5f5f5194530b7bce1f82c847faecb532653901482df57f70873835b0e4e6d0ef",
   "python_commit": "5831ba17625fbb1e32ecbc5b702564f8a86fbf32",
-  "scenario_count": 4999,
+  "scenario_count": 5000,
   "sections": [
     {
       "section": "0",
@@ -9538,6 +9538,7 @@
         "store/a-verification-request-is-read-by-its-id-and-rewritten-whole",
         "store/a-voice-reservation-is-claimed-by-one-attempt-whose-owner-alone-completes-it",
         "store/a-write-naming-an-event-or-a-room-the-store-lacks-is-refused-nothing-written",
+        "store/a-write-to-a-missing-room-leaves-no-record-or-reserved-index",
         "store/an-added-event-keeps-its-index-and-the-room-s-next-is-past-it",
         "store/an-address-belongs-to-one-identity-of-an-organization-per-channel-type",
         "store/an-empty-room-read-gets-no-marker-and-its-markers-go-with-it",
@@ -9647,6 +9648,7 @@
         "store/a-room-is-created-once-under-its-id-and-the-room-it-holds-is-kept",
         "store/a-room-update-writes-the-whole-record-and-keeps-the-counters-the-store-holds",
         "store/a-write-naming-an-event-or-a-room-the-store-lacks-is-refused-nothing-written",
+        "store/a-write-to-a-missing-room-leaves-no-record-or-reserved-index",
         "store/an-added-event-keeps-its-index-and-the-room-s-next-is-past-it",
         "store/an-event-added-at-an-index-its-room-holds-is-refused-nothing-written",
         "store/an-event-holding-u-0000-in-a-text-is-never-written",
