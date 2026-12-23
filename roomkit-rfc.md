@@ -3048,6 +3048,8 @@ values including parts. Compare the complete answer even when the model
 receives a shortened copy. Ignore call ids, timing and the guard's own note.
 A different round starts a new run at one. On the third identical round
 append a warning once to the last plain text result for the model, if any.
+A text result is plain text even when its call carries `structured_content`:
+the warning goes on the text and leaves that copy as it is.
 Preserve structured values, images and the original per-call reports.
 After eight identical rounds the loop MUST request the forced answer above.
 The ordinary turn limits and cancellation still apply.

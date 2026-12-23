@@ -21493,8 +21493,9 @@
       "tools/dynamic-observations": "cb107914babf314e4adf9fca349ea5fadbdb784c59900a8ffbe9db1731731e39"
     },
     "RK-6.4-569": {
-      "tools/consecutive-tool-rounds": "2f210866dfdbf2edca273c561bc39e9bce1fb6d179b81dcafdf0beb8712d5b1f",
-      "tools/rounds-with-evicted-answers": "2f210866dfdbf2edca273c561bc39e9bce1fb6d179b81dcafdf0beb8712d5b1f"
+      "tools/consecutive-tool-rounds": "b878210791973e9a41b295f8102c3897d88d93916e596be91a9f3bd75b9c7161",
+      "tools/rounds-with-evicted-answers": "b878210791973e9a41b295f8102c3897d88d93916e596be91a9f3bd75b9c7161",
+      "tools/rounds-with-structured-copies": "b878210791973e9a41b295f8102c3897d88d93916e596be91a9f3bd75b9c7161"
     },
     "RK-6.4-570": {
       "tools/consecutive-changes": "7e6158676083869f944d015a68329faff5d3768045a70c1c803e15672e58342b",

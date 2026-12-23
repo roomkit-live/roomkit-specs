@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "8f4e1244be854d2b1a9763eaf39b82419b66f70ef32bd1f6821c6731f9b26a24",
-  "corpus_sha256": "5f5f5194530b7bce1f82c847faecb532653901482df57f70873835b0e4e6d0ef",
+  "rfc_sha256": "3b2a6cfa34eb0216d27e50b0bee488c7ad8208f1ae34bed77f06470907d2fd00",
+  "corpus_sha256": "80db33ef3b5d48fbc30a4eb6eb2e81eafdeadb5ccbb3ac490d67eb68055385f5",
   "python_commit": "5831ba17625fbb1e32ecbc5b702564f8a86fbf32",
-  "scenario_count": 5000,
+  "scenario_count": 5001,
   "sections": [
     {
       "section": "0",
@@ -2550,6 +2550,7 @@
         "tools/rewritten-arguments-are-not-repaired",
         "tools/rewritten-barrier-refusal",
         "tools/rounds-with-evicted-answers",
+        "tools/rounds-with-structured-copies",
         "tools/served-call-rows",
         "tools/steering-wakes-tools",
         "tools/text-after-early-call",
