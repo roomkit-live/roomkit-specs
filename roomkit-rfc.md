@@ -3048,6 +3048,8 @@ values including parts. Compare the complete answer even when the model
 receives a shortened copy. Ignore call ids, timing and the guard's own note.
 A different round starts a new run at one. On the third identical round
 append a warning once to the last plain text result for the model, if any.
+A text result is plain text even when its call carries `structured_content`:
+the warning goes on the text and leaves that copy as it is.
 Preserve structured values, images and the original per-call reports.
 After eight identical rounds the loop MUST request the forced answer above.
 The ordinary turn limits and cancellation still apply.
@@ -21028,12 +21030,14 @@ tie-breaker; subsequent writes and reads MUST follow the rules above.
   transition included, is announced all the same. <!-- /rfc --><!-- rfc: {"id": "RK-14.3-012", "kind": "behavior", "applies": "§14.3, persistence policy, where an implementation offers one: a hook's injected event (§9.4), a record stored BLOCKED, a record committed outside the pipeline (§10.5) and a delegation's trace in its child room (§23.3) are stored whatever the policy. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->A hook's injected event
   (§9.4), a record stored `BLOCKED`, a record committed outside the
   pipeline (§10.5) and a delegation's trace in its child room (§23.3) are
-  stored whatever the policy.<!-- /rfc --><!-- rfc: {"id": "RK-14.3-013", "kind": "behavior", "applies": "§14.3: a write naming what the store does not hold is refused, nothing written: update_room of a room it does not hold and add_participant into one (room not found), update_event of an event it does not hold (event not found); with the sentence on what a store that wrote it would keep. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
-- A write naming what the store does not hold is refused, nothing written:
-  `update_room` of a room it does not hold and `add_participant` into one
-  (room not found), `update_event` of an event it does not hold (event not
-  found). A store that wrote it would keep an event no timeline read finds,
-  or a participant of no room. <!-- /rfc --><!-- rfc: {"id": "RK-14.3-014", "kind": "behavior", "applies": "§14.3: add_participant under an id the room has is refused (participant exists, §5.5), the record it holds kept; update_participant of a record the room does not hold (participant not found) and update_task of a task the store does not hold (task not found) are refused. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->`add_participant` under an id the room has is
+  stored whatever the policy.<!-- /rfc --><!-- rfc: {"id": "RK-14.3-013", "kind": "behavior", "applies": "§14.3. Refuse a room update, event insert or commit, binding write, participant addition, task addition or observation addition for a missing room. Refuse an update of a missing event. Both refusals leave the store unchanged. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
+- A store MUST refuse the following operations on a room it does not hold
+  with a room not found error. These are `update_room`, `add_event`,
+  `add_event_auto_index`, `commit_event`, `add_binding`, `update_binding`,
+  `add_participant`, `add_task` and `add_observation`. An `update_event`
+  naming an event the store does not hold fails with an event not found
+  error. Each refusal leaves the store unchanged. A later room created
+  under the same id inherits no record, reserved index or idempotency key. <!-- /rfc --><!-- rfc: {"id": "RK-14.3-014", "kind": "behavior", "applies": "§14.3: add_participant under an id the room has is refused (participant exists, §5.5), the record it holds kept; update_participant of a record the room does not hold (participant not found) and update_task of a task the store does not hold (task not found) are refused. Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->`add_participant` under an id the room has is
   refused too (participant exists, §5.5), the record it holds kept, and
   `update_participant` of a record the room does not hold (participant not
   found), and `update_task` of a task the store does not hold (task not

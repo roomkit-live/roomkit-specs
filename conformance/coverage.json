@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "17d71160a6462c26f88902895fbf012178a3a8f25f36bd351d881e503b048612",
-  "corpus_sha256": "942d2581e3ccefc4d21f3063152dcae687ed8851eac9a85c479252fb8424ab0f",
+  "rfc_sha256": "03330dcaad40b67e7e0c9099cee09b7b9607548e8ac3ee4d6036350a63ea3025",
+  "corpus_sha256": "80db33ef3b5d48fbc30a4eb6eb2e81eafdeadb5ccbb3ac490d67eb68055385f5",
   "python_commit": "5831ba17625fbb1e32ecbc5b702564f8a86fbf32",
-  "scenario_count": 4999,
+  "scenario_count": 5001,
   "sections": [
     {
       "section": "0",
@@ -2550,6 +2550,7 @@
         "tools/rewritten-arguments-are-not-repaired",
         "tools/rewritten-barrier-refusal",
         "tools/rounds-with-evicted-answers",
+        "tools/rounds-with-structured-copies",
         "tools/served-call-rows",
         "tools/steering-wakes-tools",
         "tools/text-after-early-call",
@@ -9538,6 +9539,7 @@
         "store/a-verification-request-is-read-by-its-id-and-rewritten-whole",
         "store/a-voice-reservation-is-claimed-by-one-attempt-whose-owner-alone-completes-it",
         "store/a-write-naming-an-event-or-a-room-the-store-lacks-is-refused-nothing-written",
+        "store/a-write-to-a-missing-room-leaves-no-record-or-reserved-index",
         "store/an-added-event-keeps-its-index-and-the-room-s-next-is-past-it",
         "store/an-address-belongs-to-one-identity-of-an-organization-per-channel-type",
         "store/an-empty-room-read-gets-no-marker-and-its-markers-go-with-it",
@@ -9647,6 +9649,7 @@
         "store/a-room-is-created-once-under-its-id-and-the-room-it-holds-is-kept",
         "store/a-room-update-writes-the-whole-record-and-keeps-the-counters-the-store-holds",
         "store/a-write-naming-an-event-or-a-room-the-store-lacks-is-refused-nothing-written",
+        "store/a-write-to-a-missing-room-leaves-no-record-or-reserved-index",
         "store/an-added-event-keeps-its-index-and-the-room-s-next-is-past-it",
         "store/an-event-added-at-an-index-its-room-holds-is-refused-nothing-written",
         "store/an-event-holding-u-0000-in-a-text-is-never-written",
