@@ -1425,9 +1425,9 @@
     },
     {
       "section": "23.3",
-      "sha256": "542fcd8051d9a0286691f3bf02be1fdc168c680fc64accfaa1ca5ab14711f666",
+      "sha256": "6d91cf5283e31b6dca8ff5ac538706a751d0768c417e5d1eaa305d4f87f033ad",
       "classification": "normative",
-      "review": "The protocol separates child preparation, visibility, trace, worker outcome and reads, hand-back modes, structured results, cancellation, pre-announcement failures, bus state and progress. Voice, video and conference hand-backs have distinct applicability. A task's end reason is scoped apart: the closed list and its words (RK-23.3-116 to RK-23.3-118), then each place that carries it (RK-23.3-119 to RK-23.3-123). Amended on Python, the reference, with roomkit-rs (RMK-2232): a completed task with nothing to say is one whose output is empty or only blanks, relayed and posted alike (RK-23.3-055, RK-23.3-068, HITL 33fc95c5, lot G4-L3 RMK-2219). Amended on Python, the reference, with roomkit-rs (RMK-2223, HITL 9d20aac4): a close that begins in one of a delegation's setup calls holds the delegation, within its grace, until its task's end has started or it has returned (RK-23.3-124)."
+      "review": "The protocol separates child preparation, visibility, trace, worker outcome and reads, hand-back modes, structured results, cancellation, pre-announcement failures, bus state and progress. Voice, video and conference hand-backs have distinct applicability. A task's end reason is scoped apart: the closed list and its words (RK-23.3-116 to RK-23.3-118), then each place that carries it (RK-23.3-119 to RK-23.3-123). Amended on Python, the reference, with roomkit-rs (RMK-2232): a completed task with nothing to say is one whose output is empty or only blanks, relayed and posted alike (RK-23.3-055, RK-23.3-068, HITL 33fc95c5, lot G4-L3 RMK-2219). Amended on Python, the reference, with roomkit-rs (RMK-2223, HITL 9d20aac4): a close that begins in one of a delegation's setup calls holds the delegation, within its grace, until its task's end has started or it has returned (RK-23.3-124). Images are scoped apart: what an inline worker reads of them and what the records keep (RK-23.3-125), what a call refuses (RK-23.3-126) and a child room that is no longer the worker's alone (RK-23.3-127)."
     },
     {
       "section": "23.4",

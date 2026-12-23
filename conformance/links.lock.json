@@ -10253,7 +10253,8 @@
       "orchestration/each-room-s-per-worker-tools-run-with-its-own-install-without-streaming": "80ed09c87b8c032f067c5e8e211ba2d6b529414b07164c6e2b47423392ae0365"
     },
     "RK-19.7.3-004": {
-      "orchestration/a-one-pass-supervisor-answers-alone-what-its-team-s-tasks-cannot-carry": "fd3eb26792b605bee5755f26eff113fadf82db182af718f731d8c3c4cdd4d646"
+      "orchestration/a-one-pass-supervisor-answers-alone-what-its-team-s-tasks-cannot-carry": "fd3eb26792b605bee5755f26eff113fadf82db182af718f731d8c3c4cdd4d646",
+      "orchestration/a-one-pass-supervisor-hands-a-message-s-images-to-the-workers-it-names": "fd3eb26792b605bee5755f26eff113fadf82db182af718f731d8c3c4cdd4d646"
     },
     "RK-19.7.3-005": {
       "orchestration/a-rejected-step-is-done-again-with-the-supervisor-s-feedback": "45d40b88bc0fce28f9f02f044f86869ace26c7cf426ed7047380d09d2c5632c7",
@@ -14514,9 +14515,9 @@
       "tasks/the-kit-cancels-a-background-task-once": "1d9655fb060edc6eae0234c7f005e3dd9df5391d197cffb3a524bf16994c9138"
     },
     "RK-23.3-004": {
-      "tasks/a-delegation-hands-its-worker-the-room-s-last-messages": "9aed0710c4bdc07de3e4f02a80bd31c3f5f5e68598f4ae3d9b538c2a27870939",
-      "tasks/a-delegation-sets-how-much-of-its-result-is-handed-back": "9aed0710c4bdc07de3e4f02a80bd31c3f5f5e68598f4ae3d9b538c2a27870939",
-      "tasks/an-inline-delegation-runs-its-agent-in-a-child-room": "9aed0710c4bdc07de3e4f02a80bd31c3f5f5e68598f4ae3d9b538c2a27870939"
+      "tasks/a-delegation-hands-its-worker-the-room-s-last-messages": "dcd5aca7b5eb5b9448692c5065b53aff3d9b75340716eb2140369f78fc60f6ec",
+      "tasks/a-delegation-sets-how-much-of-its-result-is-handed-back": "dcd5aca7b5eb5b9448692c5065b53aff3d9b75340716eb2140369f78fc60f6ec",
+      "tasks/an-inline-delegation-runs-its-agent-in-a-child-room": "dcd5aca7b5eb5b9448692c5065b53aff3d9b75340716eb2140369f78fc60f6ec"
     },
     "RK-23.3-005": {
       "executors/a-turn-apart-s-delegation-and-segments-fire-their-hooks-on-the-room-owner": "6dc5ece8171ec03540023b145e176b808299cc3a6b93cc136dd13ffacc2ca174",
@@ -15160,6 +15161,15 @@
       "tasks/a-delegation-the-close-holds-is-let-go-at-the-close-s-grace": "21ad53c03f4a5f0ecaaa4301542367d9f0adbf3b16ed365d47d30c9284bff0e7",
       "tasks/a-delegation-the-close-holds-is-let-go-once-delegate-returns-though-its-caller-goes-on": "21ad53c03f4a5f0ecaaa4301542367d9f0adbf3b16ed365d47d30c9284bff0e7",
       "tasks/a-delegation-the-close-holds-stays-held-though-the-other-work-the-close-waits-for-ends": "21ad53c03f4a5f0ecaaa4301542367d9f0adbf3b16ed365d47d30c9284bff0e7"
+    },
+    "RK-23.3-125": {
+      "tasks/an-inline-delegation-s-images-reach-its-worker-alone": "776d7fe19af2ab97ea0ffa21d1d84f58e1fc2acfaa7839038b8d7aac1c373cea"
+    },
+    "RK-23.3-126": {
+      "tasks/a-delegation-that-cannot-keep-its-images-private-is-refused": "3ea2a5f5821925ed0f6e22dda243df6c0662c933912af89993354c3b64910eaf"
+    },
+    "RK-23.3-127": {
+      "tasks/an-image-task-fails-when-its-child-room-binds-another-channel": "7f22f307b575de9376ee81529531964de829b26fa4f9670763284696ee6b103a"
     },
     "RK-23.4-003": {
       "executors/a-declared-agent-s-delegate-task-is-kept-by-the-owner-for-each-build": "91b52c482f044574f044d2b51115199de87160cf9722f8d47c494402029fcfbc",

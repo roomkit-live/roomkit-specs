@@ -493,8 +493,8 @@ room callbacks of the setup are not compared.
   `agent` identity, `strategy` (absent: one `delegate_to_<worker>` tool per
   worker), `share_channels`, `task_timeout_ms`, its `task_timeout` in
   milliseconds, `max_revisions`, `auto_delegate`, `refine_task`,
-  `refine_instruction`, `delegation_message`, `wait_for_result` and
-  `async_delivery`, each the
+  `refine_instruction`, `delegation_message`, `wait_for_result`,
+  `async_delivery` and `media_workers`, each the
   implementation's default when absent. A strategy with a `swarm` is the
   implementation's **Swarm** (§19.7): `agents`, the channel ids of scripted
   agents with an `agent` identity, and `entry`, the first agent when absent.
@@ -2673,7 +2673,7 @@ turn's host is. `current_turn_host` reads whether one is.
 | `current_turn_host` | none: an action, wherever it runs | whether a turn's host is bound there, as `current_turn_host()` reads it (§10.6.5, §21.4) |
 | `declare_host_verb` | `name`, `handler` (below), `between_turns` (default false) | null; registers the callback on the kit through its public method (§10.6.5) |
 | `host.call` | `verb`, optional `arguments` (an object or null), optional `record_keys` | the actual call's `{result, error}`; an error has its recorded `kind` and exact `message`. With `record_keys`, also reads those keys from the caller's record after the reply, or null outside the turn |
-| `delegate` | `room_id`, `agent_id`, `task`, `wait` (default false), `context`, `share_channels`, `notify`, `post_status` (default true), `brief`, `conversation` (default 0), `hand_back` (default `relay`), `require_structured_result` (default false) and `max_result_retries` (default 3), an inline run's result tool, `submit_result`, served in the child room alone (§23.3), and `on_complete`, a **scripted completion callback** the task's end runs (§23.3 step 7): `name`, what `completions` reads it by, and `gate`, where it holds once called before it returns | the task: `id`, `child_room_id`, `parent_room_id`, `agent_id`, `task`, `brief`, `description`, `hand_back`, `status` and `result`, its DelegatedTaskResult once it ended (`task_id`, `child_room_id`, `parent_room_id`, `agent_id`, `status`, `output`, `error`, `duration_ms`, `metadata`); its `as` label names the task's id |
+| `delegate` | `room_id`, `agent_id`, `task`, `wait` (default false), `context`, `share_channels`, `notify`, `post_status` (default true), `brief`, `conversation` (default 0), `hand_back` (default `relay`), `require_structured_result` (default false) and `max_result_retries` (default 3), an inline run's result tool, `submit_result`, served in the child room alone (§23.3), `images`, the media contents (in the serialized form) an inline worker reads after its description (§23.3 step 4), and `on_complete`, a **scripted completion callback** the task's end runs (§23.3 step 7): `name`, what `completions` reads it by, and `gate`, where it holds once called before it returns | the task: `id`, `child_room_id`, `parent_room_id`, `agent_id`, `task`, `brief`, `description`, `hand_back`, `status` and `result`, its DelegatedTaskResult once it ended (`task_id`, `child_room_id`, `parent_room_id`, `agent_id`, `status`, `output`, `error`, `duration_ms`, `metadata`); its `as` label names the task's id |
 | `task.wait` | `task_id`: a task `delegate` returned, named by its label | its DelegatedTaskResult, once it ended |
 | `task_runner.close` | none | null, once the kit's task runner closed (§23.1): its own `close()`, the kit left open |
 | `start_task` | `room_id`, `agent_id`, `task`, `hand_back` (default: the agent's background setup's) | the task, as `delegate` returns it, started for the agent as its `work_in_background` call would (§23.4) |

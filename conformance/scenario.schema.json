@@ -10941,6 +10941,13 @@
                 "type": "integer",
                 "minimum": 0
               },
+              "images": {
+                "description": "Inline runs only (\u00a723.3 step 4): the media contents, in the serialized form, the worker reads after its description, on that turn alone.",
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
               "on_complete": {
                 "description": "A scripted completion callback the task's end runs (\u00a723.3 step 7): it holds at its gate once called, then returns; completions reads each of its calls by its name, cut or returned.",
                 "type": "object",
@@ -18445,6 +18452,13 @@
         "refine_task": {
           "description": "With `auto_delegate`, whether the supervisor first turns the message into the team's task (default true), else the team is handed the message's text.",
           "type": "boolean"
+        },
+        "media_workers": {
+          "description": "With `auto_delegate`, a `parallel` strategy and `refine_task` false, the channel ids of the workers handed the images of the message the team runs on (default none: the supervisor answers a media or a composite alone).",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         },
         "refine_instruction": {
           "description": "With `auto_delegate` and `refine_task`, the instruction the supervisor turns the message into a task with, in place of the implementation's own.",

@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "rfc_sha256": "03330dcaad40b67e7e0c9099cee09b7b9607548e8ac3ee4d6036350a63ea3025",
-  "corpus_sha256": "80db33ef3b5d48fbc30a4eb6eb2e81eafdeadb5ccbb3ac490d67eb68055385f5",
+  "rfc_sha256": "c49bff4f826ddc0695bfc9d7955f97fca79e713499acb661970cc0ddee3dbdcf",
+  "corpus_sha256": "ea0c6a7117463a77ae087d9643811e873cc961d70a562a13922c66210f7bd567",
   "python_commit": "5831ba17625fbb1e32ecbc5b702564f8a86fbf32",
-  "scenario_count": 5001,
+  "scenario_count": 5005,
   "sections": [
     {
       "section": "0",
@@ -2180,6 +2180,7 @@
         "tasks/a-worker-s-output-cannot-close-its-block-with-a-disguised-separator",
         "tasks/a-worker-s-words-in-the-tasks-note-are-quoted-and-its-name-and-ending-carry-none",
         "tasks/an-agent-that-takes-no-owner-tools-gets-none-and-hands-back-its-text",
+        "tasks/an-inline-delegation-s-images-reach-its-worker-alone",
         "tasks/an-inline-task-its-worker-s-round-cap-cut-fails-with-its-narration",
         "tasks/delegate-task-frames-and-bounds-what-the-model-passed",
         "tasks/delegate-task-hands-its-worker-the-room-s-previous-tasks-as-data",
@@ -10693,6 +10694,7 @@
         "orchestration/a-first-pass-cut-while-its-call-runs-records-on-none-of-its-rows",
         "orchestration/a-first-pass-that-wrote-no-text-records-on-none-of-its-rows",
         "orchestration/a-one-pass-supervisor-answers-alone-what-its-team-s-tasks-cannot-carry",
+        "orchestration/a-one-pass-supervisor-hands-a-message-s-images-to-the-workers-it-names",
         "orchestration/a-rejected-step-is-done-again-with-the-supervisor-s-feedback",
         "orchestration/a-repeated-team-call-reads-the-room-s-last-answer",
         "orchestration/a-step-out-of-revisions-stops-the-chain-unvalidated",
@@ -12259,10 +12261,10 @@
       "section": "23.3",
       "title": "Delegation Protocol",
       "review": "normative",
-      "requirements": 121,
+      "requirements": 124,
       "mapping": {
         "mapped_partial": 5,
-        "unmapped": 116
+        "unmapped": 119
       },
       "decided_gaps": {},
       "unannotated_keyword_lines": [],
@@ -12375,6 +12377,7 @@
         "tasks/a-delegation-resuming-before-its-announcement-once-the-close-sealed-the-kit-is-refused",
         "tasks/a-delegation-s-span-ends-with-its-task-s-status",
         "tasks/a-delegation-sets-how-much-of-its-result-is-handed-back",
+        "tasks/a-delegation-that-cannot-keep-its-images-private-is-refused",
         "tasks/a-delegation-the-close-holds-is-let-go-at-the-close-s-grace",
         "tasks/a-delegation-the-close-holds-is-let-go-once-delegate-returns-though-its-caller-goes-on",
         "tasks/a-delegation-the-close-holds-stays-held-though-the-other-work-the-close-waits-for-ends",
@@ -12444,7 +12447,9 @@
         "tasks/an-agent-starts-its-work-in-the-background",
         "tasks/an-agent-that-takes-no-owner-tools-gets-none-and-hands-back-its-text",
         "tasks/an-empty-start-task-hand-back-keeps-the-default-or-configured-mode",
+        "tasks/an-image-task-fails-when-its-child-room-binds-another-channel",
         "tasks/an-inline-delegation-runs-its-agent-in-a-child-room",
+        "tasks/an-inline-delegation-s-images-reach-its-worker-alone",
         "tasks/an-inline-task-its-worker-s-round-cap-cut-fails-with-its-narration",
         "tasks/an-unannounced-child-s-terminal-write-outlives-its-caller-and-holds-the-close",
         "tasks/an-unannounced-child-s-terminal-write-still-held-past-the-close-s-grace-is-cut",
@@ -47642,6 +47647,24 @@
     },
     {
       "id": "RK-23.3-014",
+      "section": "23.3",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-23.3-125",
+      "section": "23.3",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-23.3-126",
+      "section": "23.3",
+      "mapping": "unmapped",
+      "links": []
+    },
+    {
+      "id": "RK-23.3-127",
       "section": "23.3",
       "mapping": "unmapped",
       "links": []

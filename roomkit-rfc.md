@@ -25842,8 +25842,8 @@ DelegatedTaskResult
 <!-- rfc: {"id": "RK-23.3-004", "kind": "structural", "applies": "The public delegation operation accepts the parameters and defaults in its signature.", "level": "must"} -->
 When `delegate(room_id, agent_id, task, notify, context = null, post_status = true,
 brief = null, conversation = 0, hand_back = "relay", max_result_chars = 4000,
-require_structured_result = false, max_result_retries = 3, result_tool = null)` is
-called:<!-- /rfc --><!-- rfc: {"id": "RK-23.3-005", "kind": "behavior", "applies": "A delegation creates a child room linked to its parent in the parent's organization, with the same tenant-scoped lookup and context.", "level": "must"} -->
+require_structured_result = false, max_result_retries = 3, result_tool = null,
+images = [])` is called:<!-- /rfc --><!-- rfc: {"id": "RK-23.3-005", "kind": "behavior", "applies": "A delegation creates a child room linked to its parent in the parent's organization, with the same tenant-scoped lookup and context.", "level": "must"} -->
 
 1. Create a **child room** linked to the parent room, in the parent room's
    organization (Section 17.2). A tool, a hook or a provider acting in the
@@ -25878,7 +25878,16 @@ called:<!-- /rfc --><!-- rfc: {"id": "RK-23.3-005", "kind": "behavior", "applies
    quoted as Section 6.4 quotes a text from outside, read for the block's tags
    before it is written as JSON, set apart as data: a
    worker asked to look into what the room is talking about reads what was
-   said, which its child room, new and empty, does not hold.<!-- /rfc --><!-- rfc: {"id": "RK-23.3-015", "kind": "behavior", "applies": "A child without shared transports retains its private trace and delivers the worker's answer to nobody.", "level": "must"} -->
+   said, which its child room, new and empty, does not hold.<!-- /rfc --><!-- rfc: {"id": "RK-23.3-125", "kind": "behavior", "applies": "An inline delegation hands its worker the newest four images on that turn only, references resolved for the parent room, while child records and the StatusBus keep the text.", "level": "must"} -->
+   With `images`, an inline worker also reads those images (§6.4) after its
+   description, on that turn only, the newest four at most. A reference
+   resolves for the parent room, whose media it is, and one that does not
+   resolve reads as an image unavailable. The child room's records and the
+   StatusBus keep the description's text without them. <!-- /rfc --><!-- rfc: {"id": "RK-23.3-126", "kind": "behavior", "applies": "Images are refused before anything is created for a background, shared or structured-result delegation and for a media that is no supported image.", "level": "must"} -->A delegation that
+   runs in the background, shares a channel or requires a structured result
+   refuses them before anything is created, as it refuses a media no vision
+   provider takes: <!-- /rfc --><!-- rfc: {"id": "RK-23.3-127", "kind": "behavior", "applies": "A child room that binds another channel than the worker fails an image task without asking an agent.", "level": "must"} -->the images are the worker's alone, and a child room that
+   came to bind another channel fails the task with no agent asked.<!-- /rfc --><!-- rfc: {"id": "RK-23.3-015", "kind": "behavior", "applies": "A child without shared transports retains its private trace and delivers the worker's answer to nobody.", "level": "must"} -->
 5. The agent processes the task and generates a response. When no transport
    is shared into the child room, nobody is delivered the response, and the
    child room keeps the agent's trace (tool calls and text), written as any
