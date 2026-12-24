@@ -4264,6 +4264,9 @@
             "voice.set_stt_language",
             "voice.flush_stt",
             "voice.clear_stt_buffer",
+            "stt.duplex_turn",
+            "stt.played_prefix",
+            "stt.committed_deltas",
             "stt.transcribe_stream",
             "voice.add_backend",
             "voice.connect",
@@ -9398,6 +9401,72 @@
                   "type": "string"
                 },
                 "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {"properties": {"call": {"const": "stt.duplex_turn"}}},
+          "then": {
+            "$dynamicRef": "stt-provider-allowed#sttProviderAllowed",
+            "required": ["updates"],
+            "propertyNames": {"enum": ["call", "updates", "as", "expect"]},
+            "properties": {
+              "updates": {
+                "type": "array", "minItems": 1,
+                "items": {
+                  "type": "object", "required": ["decision"], "additionalProperties": false,
+                  "properties": {
+                    "decision": {"enum": ["keep", "wait", "yield", "stop"]},
+                    "candidate": {"type": "string"},
+                    "is_final": {"type": "boolean"}
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {"properties": {"call": {"const": "stt.played_prefix"}}},
+          "then": {
+            "$dynamicRef": "stt-provider-allowed#sttProviderAllowed",
+            "required": ["text", "marks", "played_ms"],
+            "propertyNames": {"enum": ["call", "text", "marks", "played_ms", "as", "expect"]},
+            "properties": {
+              "text": {"type": "string"},
+              "marks": {
+                "type": "array",
+                "items": {
+                  "type": "object", "required": ["prefix", "end_ms"], "additionalProperties": false,
+                  "properties": {
+                    "prefix": {"type": "string"},
+                    "end_ms": {"type": "integer", "minimum": 0}
+                  }
+                }
+              },
+              "played_ms": {"type": "array", "minItems": 1, "items": {"type": "integer", "minimum": 0}}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"call": {"const": "stt.committed_deltas"}}},
+          "then": {
+            "$dynamicRef": "stt-provider-allowed#sttProviderAllowed",
+            "description": "Collect new committed suffixes in update order, with null for a rejected hypothesis.",
+            "required": ["hypotheses"],
+            "propertyNames": {"enum": ["call", "hypotheses", "as", "expect"]},
+            "properties": {
+              "hypotheses": {
+                "type": "array", "minItems": 1,
+                "items": {
+                  "type": "object", "required": ["text"], "additionalProperties": false,
+                  "properties": {
+                    "stream": {"type": "string", "minLength": 1},
+                    "text": {"type": "string"},
+                    "stable_prefix": {"type": "string"},
+                    "is_final": {"type": "boolean"}
+                  }
+                }
               }
             }
           }

@@ -6855,6 +6855,22 @@
     "RK-12.4.1-086": {
       "realtime/a-channel-with-no-backend-answers-each-integrator-delegation-aloud": "f69b57281fafccbf05104d4d7bfc5a9e0229f299d4a379289ac045012725d4db"
     },
+    "RK-12.4.1-088": {
+      "stt/a-duplex-input-keeps-segments-apart": "5f5ed6451ebd299ebcae6621afa883b70d443e6f4eed4861bad96c483b889362",
+      "stt/a-duplex-input-rejects-revisions-without-losing-its-place": "5f5ed6451ebd299ebcae6621afa883b70d443e6f4eed4861bad96c483b889362",
+      "stt/only-confirmed-words-advance-a-duplex-input": "5f5ed6451ebd299ebcae6621afa883b70d443e6f4eed4861bad96c483b889362"
+    },
+    "RK-12.4.1-089": {
+      "stt/a-duplex-input-rejects-revisions-without-losing-its-place": "e15f08e9486d545b4497f78c0a433240ef1b60f4f7b5f6145250ae20976b4d50"
+    },
+    "RK-12.4.1-090": {
+      "stt/duplex-revisions-do-not-stop-playback": "7a626aaaf039de5309317a7718c3b509188a9490d82eac6cc39e5cf7dfe1bf3a",
+      "stt/duplex-yields-once": "7a626aaaf039de5309317a7718c3b509188a9490d82eac6cc39e5cf7dfe1bf3a"
+    },
+    "RK-12.4.1-091": {
+      "stt/duplex-keeps-only-played-words": "e0f9adb0418f9735c9eac877f55038f4acc737c6a1088d22333db7c7141bdc0c",
+      "stt/duplex-rejects-inconsistent-marks": "e0f9adb0418f9735c9eac877f55038f4acc737c6a1088d22333db7c7141bdc0c"
+    },
     "RK-12.4.2-004": {
       "realtime/last-usage-holds-what-the-provider-reported-last": "bfb5d4421d581152d28d88533df58c606907b930ce2f2ffb25166157093f04b4"
     },

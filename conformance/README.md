@@ -136,6 +136,21 @@ names are `message_session`, `protocol_trace`, `voice`, `voice_session_recording
 `source_provider`, `call_recovery`, `capture_source`, `audio_focus`, `classifier_dispatch`,
 `serving_arguments`, `frontmatter_lines`, `transport_provider`,
 `websocket_channel` and `stt_provider`.
+The `stt.committed_deltas` step also uses `stt_provider`. Each step starts with
+empty transcript cursors. Each item in `hypotheses` carries cumulative `text`,
+optional `stable_prefix`, `is_final` (default false) and `stream` (default
+`"main"`, an opaque session/speaker/segment key). The result's `deltas`
+contains one entry per update. A string is the new suffix, an empty string
+means no send and null records a rejected update. See §12.4.1.
+
+Two other `stt_provider` steps exercise the interruptible cascade in §12.4.1.
+`stt.duplex_turn` uses a fresh decision for each step. Its `updates` give a
+`decision` (keep, wait, yield or stop), an optional `candidate` (default empty)
+and optional `is_final` (default false). Each entry in `cuts` reports whether
+that update triggers a new cut. `stt.played_prefix` takes one response
+`text`, a list of `marks` with `prefix` and `end_ms`, and a list of positions
+`played_ms`. It returns `accepted` for each mark and `heard` for each position.
+
 A scenario that calls `stt.transcribe_stream` declares `stt_provider`. Its
 scripted recognizer receives a nonempty PCM stream and an optional requested
 language. The step returns the languages of its final results in order and the

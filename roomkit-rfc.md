@@ -15827,6 +15827,56 @@ usage and MUST NOT restate it as tokens;<!-- /rfc --> <!-- rfc: {"id": "RK-12.4.
 provider surfaces it, is the backend model's and is attributed to it.
 <!-- /rfc -->
 
+<!-- rfc: {"id": "RK-12.4.1-088", "kind": "behavior", "applies": "§12.4.1 A duplex provider feeding cumulative speech recognition hypotheses to an append-only text input, per speaker and recognition segment.", "level": "must"} -->
+**Committed caller text.** A full-duplex provider can compose a recognizer,
+a streaming text model and a synthesizer behind the audio contract above.
+When adapting cumulative hypotheses to an append-only model input, it MUST
+keep a separate cursor for each session, speaker and recognition segment.
+The cursor starts empty. A partial hypothesis commits only an explicitly
+confirmed text prefix. Without such confirmation it advances nothing, even
+if the same partial repeats. A final commits the entire hypothesis and seals
+that segment. A final segment alone need not end the utterance (§12.2).
+For each accepted update the adapter MUST forward only the newly committed
+suffix, preserving the exact text including whitespace, and send nothing
+for an empty suffix. A new segment starts with a fresh cursor.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.4.1-089", "kind": "behavior", "applies": "§12.4.1 Invalid updates to an append-only caller text cursor.", "level": "must"} -->
+The adapter MUST reject an update after the segment is sealed, a hypothesis
+that revises already committed text, or a supplied confirmation that is
+not a prefix of the hypothesis extending the previous commitment. Rejection
+sends nothing and leaves the cursor unchanged. Prefix comparisons are exact,
+without trimming, case folding or Unicode normalization.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.4.1-090", "kind": "behavior", "applies": "§12.4.1 Confirming a takeover in an interruptible duplex cascade using cumulative speech recognition.", "level": "must"} -->
+**Interruptible duplex cascades.** In this optional arrangement a recognizer,
+a dialogue engine and a speech synthesizer can be selected independently.
+The provider monitors input during playback and reports a speech start to
+the channel only when yielding the floor. It leaves `full_duplex` false.
+A provider that owns playback under `full_duplex` keeps the distinct rules above.
+Each utterance overlapping a response MUST start with fresh decision state.
+An explicit stop MUST cut immediately. A request to yield MUST cut on a
+final hypothesis or on two successive provisional requests with the same
+nonempty candidate key. The key identifies the opening of a request and is
+chosen by the provider. A decision to keep speaking or wait MUST NOT cut
+and clears any provisional request. A final closes the decision, including
+when the caller only acknowledged the response. After a cut or final,
+later updates for the same utterance MUST NOT trigger another cut.
+<!-- /rfc -->
+
+<!-- rfc: {"id": "RK-12.4.1-091", "kind": "behavior", "applies": "§12.4.1 Applying confirmed playback marks to one synthesized response in an interruptible duplex cascade.", "level": "must"} -->
+A cascade using word or segment end marks MUST retain only the longest
+marked prefix of this response completed by the reported playback position.
+Each accepted mark MUST pair a positive end time in milliseconds from the
+start of the response with a nonempty exact prefix of its source text.
+Marks MUST extend or equal the previous prefix without a decrease in time.
+A rejected mark leaves the previous marks intact. With no completed mark,
+including at zero, the retained prefix MUST be empty. Marks and positions
+belong to one response only. Never substitute a recognizer's spelling for
+the source text or count queued audio as confirmed playback.
+<!-- /rfc -->
+
 #### 12.4.2 Usage Reporting
 
 <!-- rfc: {"id": "RK-12.4.2-004", "kind": "behavior", "applies": "§12.4.2 Usage Reporting, the realtime feature: VoiceSession.last_usage holds what the provider recorded last for the session, a read-only map, empty until the first report (why a provider reports its usage, and the two public surfaces that carry it, informative, folded in). Enclosing capability conditions and §26 levels still apply.", "level": "must"} -->
